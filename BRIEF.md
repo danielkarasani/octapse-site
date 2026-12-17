@@ -22,7 +22,7 @@ When this brief and those files disagree, follow the current live site rules and
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Five sections: hero + interactive workspace, three simple workflows + optional module switches, plain-file proof + single-character diff card, platforms + existing folders, FAQ + closing card | `src/pages/index.astro` |
+| `/` | Six sections: hero + interactive workspace, four pillars + module switches, interactive feature explorer, plain-file proof + diff demo, platforms + comparison table, 7 FAQs + closing card | `src/pages/index.astro` |
 | `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |

@@ -38,7 +38,9 @@ const ld = {
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
 {!noindex && <meta property="og:url" content={canonical}>}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script is:inline>document.documentElement.classList.remove('no-js')</script>
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
