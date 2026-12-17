@@ -34,7 +34,7 @@
 .tree .sub { padding-left: 1.1rem; }
 .tree .on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .note { padding: 1.1rem 1.3rem 0; background-image: repeating-linear-gradient(180deg, transparent 0 27px, var(--rule) 27px 28px); }
-.note h2 { font-size: 1.3rem; margin-bottom: 0.7rem; }
+.note .note-h { font: 600 1.3rem/1.25 var(--serif); letter-spacing: -0.01em; margin-bottom: 0.7rem; }
 .note p { margin-bottom: 0.7rem; }
 .wl { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
 .wl.unres { color: var(--unresolved); border-bottom: 1px dashed var(--faint); }
@@ -43,19 +43,22 @@
 .frac span:first-child { border-bottom: 1px solid currentColor; }
 .tasks { list-style: none; padding: 0; margin: 0 0 0.8rem; }
 .tasks li { padding: 0.15rem 0; }
-.tasks label { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; min-height: 32px; cursor: pointer; }
+.tasks label { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; min-height: var(--target); cursor: pointer; }
+.tasks label:has(input:disabled) { cursor: default; }
 .tasks input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; margin: 0; }
 .tasks label:has(input:checked) { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
 .due { font: 500 0.74rem var(--mono); padding: 0.05rem 0.4rem; border-radius: 5px; background: var(--code-bg); color: var(--muted); }
 .due.today { background: var(--hl-bg); color: var(--hl-fg); }
 .due.ok { color: var(--ok); }
 .try { font: italic 0.82rem var(--serif); color: var(--accent); margin: 0 0 0.6rem; }
+.no-js .try, .no-js .diff { display: none; } /* the tick does nothing without the script */
 
 /* The file pane: line numbers, the changed character, and the sentence that names the change */
 .file { margin: 0 -1.3rem; padding: 0.7rem 1.3rem 0.9rem; border-top: 1px dashed var(--border); background: var(--bg-elev); }
 .lines { list-style: none; margin: 0 0 0.5rem; padding: 0; counter-reset: ln 5; font: 0.76rem/1.75 var(--mono); }
-.lines li { counter-increment: ln; display: flex; gap: 0.8rem; white-space: pre; overflow: hidden; text-overflow: ellipsis; border-radius: 3px; }
-.lines li::before { content: counter(ln); width: 1.4em; text-align: right; color: var(--faint); flex: none; }
+/* Long lines wrap like soft wrap in an editor, under a hanging line number; none is cut off on a phone. */
+.lines li { counter-increment: ln; position: relative; padding-left: 2.2em; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 3px; }
+.lines li::before { content: counter(ln); position: absolute; left: 0; width: 1.4em; text-align: right; color: var(--muted); }
 .lines .m { color: var(--accent); }
 .lines .d { color: var(--muted); }
 .lines li.hit { background: color-mix(in srgb, var(--mark) 55%, transparent); }
@@ -76,12 +79,14 @@
 .queue .grip { grid-row: span 2; color: var(--faint); letter-spacing: -2px; }
 .queue .now { border-color: var(--accent); background: var(--accent-soft); }
 .queue .done { opacity: 0.75; text-decoration: line-through; text-decoration-color: var(--faint); }
-.focus { display: grid; justify-items: center; align-content: center; gap: 0.3rem; padding: var(--space-4); position: relative; }
+.focus { display: grid; justify-items: center; align-content: center; gap: 0.3rem; padding: var(--space-4); }
+.dial { display: grid; place-items: center; } /* the clock sits in the ring's centre at every height */
+.dial > * { grid-area: 1 / 1; }
 .ring { width: 170px; height: 170px; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 6; }
 .ring-bg { stroke: var(--border); }
 .ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 83; transition: stroke-dashoffset 1s linear; }
-.clock { position: absolute; top: calc(var(--space-4) + 52px); text-align: center; font: 600 2rem/1 var(--mono); letter-spacing: -0.02em; }
+.clock { margin: 0; text-align: center; font: 600 2rem/1 var(--mono); letter-spacing: -0.02em; }
 .clock small { display: block; margin-top: 0.4rem; font: 0.7rem var(--mono); color: var(--muted); letter-spacing: 0; }
 .log { margin: 0.6rem 0 0; padding: 0.6rem 0.8rem; background: var(--code-bg); border-radius: 8px; font-size: 0.72rem; line-height: 1.55; white-space: pre-wrap; }
 .log code { background: none; padding: 0; }

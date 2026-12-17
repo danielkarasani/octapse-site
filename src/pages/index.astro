@@ -13,7 +13,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
   title="Octapse — notes, tasks and visual thinking in plain files"
-  description={`Octapse is a calm notes, tasks, and visual-thinking app for ${gates.windows ? 'Linux, Android and Windows' : 'Linux and Android'}. Plain Markdown and SVG files in your folder: no account, works offline.`}
+  description={`A calm notes, tasks and visual-thinking app for ${gates.windows ? 'Linux, Android and Windows' : 'Linux and Android'}. Plain Markdown and SVG files in your folder: no account, works offline.`}
   jsonLd
 >
   <!-- 1. Top -->
@@ -84,7 +84,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
       <table class="compare">
         <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">Electron note apps</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>, <code>.excalidraw</code> in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
+          <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
           <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>
           <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
           <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
@@ -111,7 +111,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
     <details><summary>Why Rust and Tauri instead of Electron?</summary><p>Rust handles Markdown parsing, indexing, graph layout and atomic saves outside the webview. Octapse uses your system webview instead of bundling its own browser.</p></details>
     <details><summary>Do optional modules slow it down?</summary><p>No. Every optional module starts switched off, loads its screens only when opened, and creates no index tables while off.</p></details>
     <details><summary>Which platforms does it run on?</summary><p>Linux and Android, phones and tablets.{gates.windows && ' Windows 10 and 11.'} macOS, iPhone and iPad are planned, with no date yet. <a href="/download">Download</a>.</p></details>
-    <details><summary>What does Octapse know about me, and how do I report a bug?</summary><p>Nothing: there is no account, no analytics and no crash reporting{gates.syncBeta && ' (sync sends notes only to the server you enter)'}. Read the <a href="/privacy">privacy page</a>, or write through <a href="/support">support</a>.</p></details>
+    <details><summary>What does Octapse know about me? How do I report a bug?</summary><p>Nothing: there is no account, no analytics and no crash reporting{gates.syncBeta && ' (sync sends notes only to the server you enter)'}. Read the <a href="/privacy">privacy page</a>, or write through <a href="/support">support</a>.</p></details>
   </section>
 
   <!-- 8. Closing line (the footer follows on every page) -->

@@ -11,8 +11,9 @@ interface Props {
   title: string;
   description: string;
   jsonLd?: boolean;
+  noindex?: boolean; // always kept out of search, with no canonical address (the 404 page)
 }
-const { title, description, jsonLd = false } = Astro.props;
+const { title, description, jsonLd = false, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = new URL(path, site.url).href;
 const ld = {
@@ -31,12 +32,12 @@ const ld = {
 <meta name="color-scheme" content="light dark">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
-{!site.indexable && <meta name="robots" content="noindex">}
+{!noindex && <link rel="canonical" href={canonical}>}
+{(noindex || !site.indexable) && <meta name="robots" content="noindex">}
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
-<meta property="og:url" content={canonical}>
+{!noindex && <meta property="og:url" content={canonical}>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script is:inline>document.documentElement.classList.remove('no-js')</script>
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}

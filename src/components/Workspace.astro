@@ -19,12 +19,12 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
       <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis/Chapter 3.md</b></div>
       <Shot id="hero-notes" eager>
         <div class="ws">
-          <aside class="tree" aria-label="Files">
+          <div class="tree">
             <p class="tree-h">Notes folder</p>
             <ul><li>Inbox.md</li><li class="dir">Daily</li><li class="sub">2026-12-17.md</li><li class="dir">Thesis</li><li class="sub on">Chapter 3.md</li><li class="sub">Literature review.md</li><li>Reading list.md</li></ul>
-          </aside>
-          <article class="note">
-            <h2>Chapter 3 — Field measurements</h2>
+          </div>
+          <div class="note">
+            <p class="note-h">Chapter 3 — Field measurements</p>
             <p>Draft the method section from <span class="wl">Literature review</span> and the sketch in <span class="wl unres">Sensor layout</span>.</p>
             <p>The mean error is <span class="tex">ē = <span class="frac"><span>1</span><span>n</span></span> ∑ |x<sub>i</sub> − x̂<sub>i</sub>|</span>.</p>
             <ul class="tasks">
@@ -43,12 +43,12 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
               </ol>
               <p class="diff" id="ws-diff" aria-live="polite">Changed in the file: nothing yet.</p>
             </div>
-          </article>
+          </div>
         </div>
       </Shot>
     </div>
     <!-- Tab 2: planner day queue and focus timer -->
-    <div class="ws-panel" role="tabpanel" id="ws-p2" aria-labelledby="ws-t2" hidden>
+    <div class="ws-panel" role="tabpanel" id="ws-p2" aria-labelledby="ws-t2" tabindex="0" hidden>
       <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Planner · Today</b></div>
       <Shot id="hero-planner">
         <div class="ws ws-plan">
@@ -62,8 +62,10 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
             </ol>
           </div>
           <div class="focus">
-            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ws-ring"/></svg>
-            <p class="clock" id="ws-clock">18:42<small>Pomodoro · 25 / 5</small></p>
+            <div class="dial">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ws-ring"/></svg>
+              <p class="clock" id="ws-clock">18:42<small>Pomodoro · 25 / 5</small></p>
+            </div>
             <pre class="log"><code>## Time log
 - 08:40–09:25 Thesis: reading notes
 - 09:35–10:00 Thesis: method section</code></pre>
@@ -72,7 +74,7 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
       </Shot>
     </div>
     <!-- Tab 3: ink sketch, mind map and canvas -->
-    <div class="ws-panel" role="tabpanel" id="ws-p3" aria-labelledby="ws-t3" hidden>
+    <div class="ws-panel" role="tabpanel" id="ws-p3" aria-labelledby="ws-t3" tabindex="0" hidden>
       <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis.canvas · Sensor layout.ink.svg</b></div>
       <Shot id="hero-visual">
         <div class="ws ws-vis">

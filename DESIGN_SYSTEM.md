@@ -227,6 +227,7 @@ Once all three hero slots are filled, the line "A drawing of the app…" disappe
 - A third-party request: fonts, CDNs, embeds, gravatars or badges loaded from a store's server.
 - A fake screenshot, invented testimonial, user count, rating, star, or "trusted by" logo row.
 - A pretend interactive editor bigger than today's one task line.
+- A heading (`h1`–`h6`), `article`, `aside` or other landmark inside an app drawing: it would enter the page's outline. Use `p` and `div` with a class.
 - Radar charts, 3D devices, gradient blobs, glowing borders, or emoji as decoration.
 - More than one accent colour, more than one primary button per view, or more than four tabs.
 

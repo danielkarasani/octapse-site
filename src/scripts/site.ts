@@ -71,26 +71,34 @@ if (task) {
   const ch = document.getElementById('ws-ch')!;
   const line = document.getElementById('ws-line')!;
   const diff = document.getElementById('ws-diff')!;
+  let fade = 0;
   task.addEventListener('change', () => {
     ch.textContent = task.checked ? 'x' : '\u00a0';
     ch.classList.add('flip');
     line.classList.add('hit');
     diff.innerHTML = `Changed in the file: <b>one character</b> on line 8, ${task.checked ? 'a space became x' : 'x became a space'}.`;
-    window.setTimeout(() => { ch.classList.remove('flip'); line.classList.remove('hit'); }, calm.matches ? 0 : 1800);
+    // The highlight fades after a moment; with reduced motion it stays, still, until the next tick.
+    window.clearTimeout(fade);
+    if (!calm.matches) fade = window.setTimeout(() => { ch.classList.remove('flip'); line.classList.remove('hit'); }, 1800);
   });
 }
 
-// Workspace, planner tab: the focus timer counts down while the tab shows and motion is allowed.
+// Workspace, planner tab: the focus timer runs only while the tab shows and motion is allowed (no idle wake-ups).
 const clock = document.getElementById('ws-clock');
 const ring = document.getElementById('ws-ring');
 const planner = document.getElementById('ws-p2');
 if (clock && ring && planner) {
   const full = 25 * 60;
   let left = 18 * 60 + 42;
-  window.setInterval(() => {
-    if (planner.hidden || calm.matches || document.hidden || left <= 0) return;
+  let timer = 0;
+  const tick = () => {
+    if (document.hidden || left <= 0) return;
     left -= 1;
     clock.firstChild!.nodeValue = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
     ring.style.strokeDashoffset = String(326.7 * (1 - left / full));
-  }, 1000);
+  };
+  planner.parentElement?.previousElementSibling?.addEventListener('tabchange', () => {
+    window.clearInterval(timer);
+    timer = !planner.hidden && !calm.matches ? window.setInterval(tick, 1000) : 0;
+  });
 }

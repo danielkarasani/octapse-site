@@ -17,6 +17,7 @@
   --fg: light-dark(#1C1917, #E8E6E3); /* body text, 16.5:1 / 14.6:1 */
   --muted: light-dark(#69605C, #A3A7AD); /* secondary text, ≥ 5.9:1 on --bg */
   --faint: light-dark(#8F8681, #7D838B); /* decoration only, never text that must be read */
+  --btn-edge: color-mix(in srgb, var(--accent) 60%, #000); /* the pressed-edge shadow under the primary button */
   --border: light-dark(#E6E1DD, #2B3036); /* hairlines between blocks */
   --control: light-dark(#8A817C, #6F767E); /* outlines of controls (≥ 3:1) */
 
