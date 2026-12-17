@@ -13,4 +13,4 @@ npm run preview   # serves dist/
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): the visual rules, components, copy lengths and how to swap in screenshots.
 - `src/config/site.ts`: gates and owner slots. `src/data/releases.json`: download links. `src/data/shots.ts`: screenshot slots.
 
-Deploy: Cloudflare Workers static assets (or Pages), build command `npm run build`, output folder `dist/`.
+Deploy: Cloudflare Workers static assets, settings in `wrangler.jsonc`; step by step in [DEPLOY.md](DEPLOY.md).

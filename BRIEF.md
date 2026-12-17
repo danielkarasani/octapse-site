@@ -81,8 +81,9 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 
 ## 5. Hosting and deployment
 
-- **Host:** Cloudflare Workers static assets, or Pages. The build command is `npm run build`, and the output folder is `dist/`.
-- **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`.
+- **Host:** Cloudflare Workers static assets. The build command is `npm run build`, the deploy command is `npx wrangler deploy`, and the settings are in `wrangler.jsonc`. Step by step: [DEPLOY.md](DEPLOY.md).
+- **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`. Unknown paths get `404.html`.
+- **Headers:** `public/_headers` sets a content security policy that allows only the site's own files, plus `nosniff`, `no-referrer` and no framing.
 - **Domain:** not chosen yet. Set it in `src/config/site.ts` → `url`.
 - **CI:** none in this repository on purpose. Every build runs the budget check (WEBSITE.md §9).
 
