@@ -10,15 +10,15 @@ import { gates } from '../config/site';
   </section>
   <section aria-label="Roadmap">
     <div class="entries three">
-      <div>
-        <span class="num">v0.1.0</span>
+      <div class="info-card">
+        <span class="card-label">v0.1.0</span>
         <h2 class="h3-size">Shipping in v0.1.0</h2>
         <p>Plain <code>.md</code> folders, the editor, backlinks, search, tasks and repeating tasks, the optional planner, Kanban, Eisenhower and Today, graph, canvas, mind maps, whiteboard, stylus ink, KaTeX, snapshots and backups, pop-out windows and quick capture.</p>
         <p>Typst and PDF export <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · WebDAV sync <span class="module-tag beta">Beta</span></>}</p>
         <p class="small">Linux and Android first{gates.windows ? ', then Windows' : ''}.</p>
       </div>
-      <div>
-        <span class="num">after v0.1.0</span>
+      <div class="info-card">
+        <span class="card-label">After v0.1.0</span>
         <h2 class="h3-size">Coming next, as updates</h2>
         <ol class="next">
           <li><b>macOS, iPhone and iPad</b>, with Apple Pencil support.</li>
@@ -29,8 +29,8 @@ import { gates } from '../config/site';
           <li><b>Importers</b>{gates.appNames && <> for Evernote (<code>.enex</code>) and Notion</>}, with a preview, a snapshot first and undo.</li>
         </ol>
       </div>
-      <div>
-        <span class="num">never</span>
+      <div class="info-card">
+        <span class="card-label">Never</span>
         <h2 class="h3-size">What Octapse will never build</h2>
         <p>A closed database, a required account, telemetry or tracking, streaks or badges, or silent rewrites of your notes.</p>
       </div>

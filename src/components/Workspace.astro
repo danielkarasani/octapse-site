@@ -1,111 +1,113 @@
 ---
-// The home page's workspace showcase: three tabs the visitor switches (never on a timer, BRIEF.md §4).
-// Each tab is a media slot: a real capture from src/data/shots.ts, or the drawn illustration until then.
-// Tab 1 carries the file-change moment: ticking the task shows the one character that changes in the .md file.
+// Hero app window preview: three tabs the visitor switches (never auto-rotating, BRIEF.md §4).
+// Each tab wraps a Shot media slot so real captures from src/data/shots.ts drop in directly before launch.
 import Shot from './Shot.astro';
 import { shots } from '../data/shots';
 import '../styles/illustrations.css';
 const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
 ---
-<figure class="studio" aria-label="A look at the app">
-  <div class="switcher" role="tablist" aria-label="Workspace">
-    <button type="button" role="tab" id="ws-t1" aria-controls="ws-p1" aria-selected="true">Notes &amp; links</button>
-    <button type="button" role="tab" id="ws-t2" aria-controls="ws-p2" aria-selected="false" tabindex="-1">Planner &amp; focus</button>
-    <button type="button" role="tab" id="ws-t3" aria-controls="ws-p3" aria-selected="false" tabindex="-1">Ink, maps &amp; canvas</button>
-  </div>
-  <div class="window">
-    <!-- Tab 1: a plain .md note, its live preview, and the same lines as stored in the file -->
-    <div class="ws-panel" role="tabpanel" id="ws-p1" aria-labelledby="ws-t1">
-      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis/Chapter 3.md</b></div>
+<figure class="app-showcase" aria-label="Interactive preview of Octapse">
+  <div class="app-frame">
+    <div class="win-header">
+      <div class="win-loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>My Notes / River study</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="App view switcher">
+        <button type="button" role="tab" id="h-t1" aria-controls="h-p1" aria-selected="true">Notes</button>
+        <button type="button" role="tab" id="h-t2" aria-controls="h-p2" aria-selected="false" tabindex="-1">Tasks</button>
+        <button type="button" role="tab" id="h-t3" aria-controls="h-p3" aria-selected="false" tabindex="-1">Sketch</button>
+      </div>
+      <span class="win-badge">Folder on device</span>
+    </div>
+
+    <!-- Tab 1: plain readable note with formatting buttons and interactive checkboxes -->
+    <div class="win-panel" role="tabpanel" id="h-p1" aria-labelledby="h-t1">
       <Shot id="hero-notes" eager>
-        <div class="ws">
-          <div class="tree">
-            <p class="tree-h">Notes folder</p>
-            <ul><li>Inbox.md</li><li class="dir">Daily</li><li class="sub">2026-12-17.md</li><li class="dir">Thesis</li><li class="sub on">Chapter 3.md</li><li class="sub">Literature review.md</li><li>Reading list.md</li></ul>
+        <div class="notes-split">
+          <div class="win-sidebar" aria-hidden="true">
+            <p class="side-group">My Notes</p>
+            <div class="side-item">Inbox</div>
+            <div class="side-item">Daily note</div>
+            <div class="side-folder">Study</div>
+            <div class="side-item indent active">River study</div>
+            <div class="side-item indent">Sensor notes</div>
+            <div class="side-item indent">Reading list</div>
           </div>
-          <div class="note">
-            <p class="note-h">Chapter 3 — Field measurements</p>
-            <p>Draft the method section from <span class="wl">Literature review</span> and the sketch in <span class="wl unres">Sensor layout</span>.</p>
-            <p>The mean error is <span class="tex">ē = <span class="frac"><span>1</span><span>n</span></span> ∑ |x<sub>i</sub> − x̂<sub>i</sub>|</span>.</p>
-            <ul class="tasks">
-              <li><label><input type="checkbox" checked disabled> Collect the river samples <span class="due ok">15 Dec</span></label></li>
-              <li><label><input type="checkbox" id="ws-task"> Write the method section <span class="due today">Today</span></label></li>
-              <li><label><input type="checkbox" disabled> Ask Marta about calibration <span class="due">20 Dec</span></label></li>
+          <div class="win-editor">
+            <div class="format-bar" aria-hidden="true">
+              <span class="fmt-chip">B</span>
+              <span class="fmt-chip"><em>I</em></span>
+              <span class="fmt-chip">Link</span>
+              <span class="fmt-chip">Task</span>
+              <span class="fmt-chip">Table</span>
+              <span class="fmt-hint">Format with buttons or keyboard</span>
+            </div>
+            <p class="note-title">Field trip — River study</p>
+            <p class="note-body">Measurements from the north bank look steady. Compare them with <span class="note-link">Sensor notes</span> before drafting the summary.</p>
+            <ul class="task-list">
+              <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">Collect north bank samples</span><span class="pill pill-ok">Done</span></label></li>
+              <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">Write up the method section</span><span class="pill pill-today">Today</span></label></li>
+              <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Call Marta about calibration</span><span class="pill">Thu</span></label></li>
             </ul>
-            <p class="try">Tick “Write the method section”: the file changes by one character, nothing else.</p>
-            <div class="file" aria-label="The same lines, as stored in the file">
-              <p class="tree-h">In the file · Chapter 3.md</p>
-              <ol class="lines">
-                <li>Draft the method section from [[Literature review]] and the sketch in [[Sensor layout]].</li>
-                <li><span class="m">- [x]</span> Collect the river samples <span class="d">@due(2026-12-15)</span></li>
-                <li id="ws-line"><span class="m">- [<span class="ch" id="ws-ch">&nbsp;</span>]</span> Write the method section <span class="d">@due(2026-12-17)</span></li>
-                <li><span class="m">- [ ]</span> Ask Marta about calibration <span class="d">@due(2026-12-20)</span></li>
-              </ol>
-              <p class="diff" id="ws-diff" aria-live="polite">Changed in the file: nothing yet.</p>
+            <div class="editor-foot">
+              <span id="hero-count">1 of 3 tasks done</span>
+              <span>Saved locally</span>
             </div>
           </div>
         </div>
       </Shot>
     </div>
-    <!-- Tab 2: planner day queue and focus timer -->
-    <div class="ws-panel" role="tabpanel" id="ws-p2" aria-labelledby="ws-t2" tabindex="0" hidden>
-      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Planner · Today</b></div>
+
+    <!-- Tab 2: Today tasks gathered from notes -->
+    <div class="win-panel tasks-panel" role="tabpanel" id="h-p2" aria-labelledby="h-t2" hidden tabindex="0">
       <Shot id="hero-planner">
-        <div class="ws ws-plan">
-          <div class="queue">
-            <p class="tree-h">Today · day queue</p>
-            <ol>
-              <li class="now"><span class="grip" aria-hidden="true">⋮⋮</span>Write the method section<small>Thesis · @est(90m)</small></li>
-              <li><span class="grip" aria-hidden="true">⋮⋮</span>Ask Marta about calibration<small>Thesis · @est(15m)</small></li>
-              <li><span class="grip" aria-hidden="true">⋮⋮</span>Read two papers<small>Reading list · @est(45m)</small></li>
-              <li class="done"><span class="grip" aria-hidden="true">⋮⋮</span>Collect the river samples<small>done</small></li>
-            </ol>
-          </div>
-          <div class="focus">
-            <div class="dial">
-              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ws-ring"/></svg>
-              <p class="clock" id="ws-clock">18:42<small>Pomodoro · 25 / 5</small></p>
-            </div>
-            <pre class="log"><code>## Time log
-- 08:40–09:25 Thesis: reading notes
-- 09:35–10:00 Thesis: method section</code></pre>
-          </div>
+        <div class="panel-top">
+          <p class="panel-top-title">Today</p>
+          <p class="panel-top-sub">Collected automatically from checkboxes across your notes</p>
+        </div>
+        <ul class="today-list">
+          <li class="today-item"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">Write up the method section</span></label><span class="source-tag">River study</span><span class="pill pill-today">Today</span></li>
+          <li class="today-item"><label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Call Marta about calibration</span></label><span class="source-tag">River study</span><span class="pill">Thu</span></li>
+          <li class="today-item"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">Collect north bank samples</span></label><span class="source-tag">River study</span><span class="pill pill-ok">Done</span></li>
+        </ul>
+        <div class="editor-foot">
+          <span id="tasks-count">1 of 3 tasks done</span>
+          <span>No separate to-do list to maintain</span>
         </div>
       </Shot>
     </div>
-    <!-- Tab 3: ink sketch, mind map and canvas -->
-    <div class="ws-panel" role="tabpanel" id="ws-p3" aria-labelledby="ws-t3" tabindex="0" hidden>
-      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis.canvas · Sensor layout.ink.svg</b></div>
+
+    <!-- Tab 3: optional stylus ink drawing -->
+    <div class="win-panel sketch-panel" role="tabpanel" id="h-p3" aria-labelledby="h-t3" hidden tabindex="0">
       <Shot id="hero-visual">
-        <div class="ws ws-vis">
-          <figure class="ink-card">
-            <svg viewBox="0 0 220 150" role="img" aria-label="A pen sketch of a river cross-section with two sensors">
-              <path class="pen" d="M10 40c30 6 40 70 100 72s70-64 100-70"/>
-              <path class="pen thin" d="M30 60c25 4 40 28 80 30s55-20 80-28"/>
-              <circle class="pen" cx="80" cy="96" r="6"/><circle class="pen" cx="150" cy="88" r="6"/>
-              <path class="pen thin" d="M80 90V20M150 82V30"/><path class="hl" d="M60 120c30 4 70 4 110-2"/>
-            </svg>
-            <figcaption>Sensor layout.ink.svg</figcaption>
-          </figure>
-          <figure class="map-card">
-            <svg viewBox="0 0 220 150" role="img" aria-label="A mind map drawn from the headings of Chapter 3">
-              <path class="edge" d="M70 75C95 75 95 30 125 30M70 75h55M70 75C95 75 95 120 125 120"/>
-              <rect class="node root" x="8" y="60" width="62" height="30" rx="6"/><text x="39" y="79">Chapter 3</text>
-              <rect class="node" x="125" y="17" width="86" height="26" rx="6"/><text x="168" y="34">Method</text>
-              <rect class="node" x="125" y="62" width="86" height="26" rx="6"/><text x="168" y="79">Sites</text>
-              <rect class="node" x="125" y="107" width="86" height="26" rx="6"/><text x="168" y="124">Results</text>
-            </svg>
-            <figcaption>Mind map of Chapter 3.md</figcaption>
-          </figure>
-          <figure class="canvas-card">
-            <div class="cv-node">Literature review<small>note card</small></div>
-            <div class="cv-node cv-b">Field trip 12 Dec<small>note card</small></div>
-            <svg class="cv-edge" viewBox="0 0 100 40" aria-hidden="true"><path d="M5 5C40 5 60 35 95 35"/></svg>
-            <figcaption>Thesis.canvas</figcaption>
-          </figure>
+        <div class="sketch-tools" aria-hidden="true">
+          <div class="seg">
+            <span class="sk-pill on">Pen</span>
+            <span class="sk-pill">Highlighter</span>
+            <span class="sk-pill">Eraser</span>
+          </div>
+          <span class="pill">Optional Ink module</span>
+        </div>
+        <div class="sketch-canvas">
+          <svg viewBox="0 0 560 220" role="img" aria-label="Stylus sketch of a river cross-section with two marked sensors">
+            <path class="sk-hl" d="M130 164c75 18 195 18 285-2"/>
+            <path class="sk-stroke" d="M32 64c64 12 88 104 228 108 134 4 176-94 268-104"/>
+            <path class="sk-stroke sk-thin" d="M78 96c55 8 92 44 182 46 92 2 140-36 196-46"/>
+            <line class="sk-stroke" x1="196" y1="54" x2="196" y2="148"/>
+            <line class="sk-stroke" x1="378" y1="62" x2="378" y2="138"/>
+            <circle class="sk-dot" cx="196" cy="148" r="6"/>
+            <circle class="sk-dot" cx="378" cy="138" r="6"/>
+            <text class="sk-label" x="166" y="42">Sensor A</text>
+            <text class="sk-label" x="348" y="50">Sensor B</text>
+          </svg>
+        </div>
+        <div class="editor-foot">
+          <span>Sensor layout.ink.svg</span>
+          <span>Off by default until you switch Ink on</span>
         </div>
       </Shot>
     </div>
   </div>
-  {drawn && <figcaption class="mini-cap">A drawing of the app. Real screenshots replace it before launch.</figcaption>}
+  {drawn && <figcaption class="cap-under">Interactive preview layout. Real Linux and Android captures replace it before launch.</figcaption>}
 </figure>
