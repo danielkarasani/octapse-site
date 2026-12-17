@@ -45,13 +45,15 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 | `legalDraft` | "Draft, not checked" on `/privacy` and `/legal` | **Turning it off** needs an Italian lawyer to confirm both texts |
 | `site.indexable` | Search engines may index the site | Launch day |
 | `releases.publicDownloads` | Direct download links | Owner decision O-19: the release files are public |
+| `donate` | The `/donate` page ("Support Octapse", a link to Ko-fi) and its footer link on every page except `/support` | The tax answer (O-46) is in and `site.donateUrl` holds the owner's Ko-fi page. Donations live on the website only, never in the app (O-51, amended 2026-12-17) |
 
 The empty slots in `site.ts` are:
 - publisher (O-18);
 - address (O-33);
 - contact e-mail (O-52);
 - Partita IVA (O-46);
-- the privacy date.
+- the privacy date;
+- the Ko-fi page (`donateUrl`, O-51).
 
 While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
 
@@ -66,7 +68,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
   - the workspace switcher changes only when the visitor clicks.
 - **Banned words:**
   - no pricing, no "Pro", no "free" (owner decision O-17 is open);
-  - no donations;
+  - no donations, except on `/donate` behind `gates.donate`; never on `/support`, which the store listings link to (Google Play forbids leading to another way to pay);
   - never the word "AI";
   - never "open source" (O-1).
 - **Numbers:** no millisecond, megabyte or percentage claim unless the release notes or the app's measurements back it. Write "search 100,000 notes as you type", never a time.

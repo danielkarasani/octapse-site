@@ -17,6 +17,7 @@ const contact = site.contactEmail;
       {gates.syncBeta && <li>The internet permission is used only by the sync module, when you switch it on, and only to send notes to the server you entered.</li>}
     </ul>
     <h2>Part 2 — This website</h2>
+    {gates.donate && site.donateUrl && <p>If you choose to support Octapse from the <a href="/donate">support page</a>, the payment happens on Ko-fi's site, not here. Ko-fi passes your name, e-mail address, the amount and any message you write to the publisher, who uses them only to keep records of the payment as the law requires.</p>}
     <p>This site sets no cookies, stores nothing on your device and loads nothing from other sites. Cloudflare processes your IP address to deliver pages and protect against attacks (legitimate interest, GDPR Art. 6(1)(f)); it is kept for <span class="slot">retention period</span>. Transfers to the US rely on the EU-US Data Privacy Framework.</p>
     <h2>Both parts</h2>
     <p>Controller: {site.publisher || <span class="slot">publisher</span>}, {contact ? <a href={`mailto:${contact}`}>{contact}</a> : <span class="slot">contact address</span>}.</p>

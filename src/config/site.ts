@@ -14,6 +14,8 @@ export const site = {
   contactEmail: '', // O-52: support and legal contact
   vatNumber: '', // O-46: Partita IVA, only once it exists
   privacyLastChanged: '', // date of the last privacy text change, e.g. "17 December 2026"
+  // O-51: the owner's Ko-fi page, e.g. 'https://ko-fi.com/<name>'. Used only by /donate (gates.donate).
+  donateUrl: '',
 };
 
 export const gates = {
@@ -33,6 +35,10 @@ export const gates = {
   trailer: false,
   // [G-law] Show the "Draft, not checked by a lawyer" notice on /privacy and /legal. Set false only after the check.
   legalDraft: true,
+  // [G-O-46] The /donate page and its footer link (O-51: donations live on the website only, never in the app).
+  // Turn on only after the tax answer (O-46) and with site.donateUrl filled. /support never links to it:
+  // Google Play's listing points there, and Play forbids leading to another way to pay.
+  donate: false,
 };
 
 export const nav = [

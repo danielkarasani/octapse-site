@@ -212,6 +212,7 @@ Once all three hero slots are filled, the line "A drawing of the app…" disappe
 
 - **Add release links:** fill `url`, `size` and `sha256` per file in `src/data/releases.json`. Also fill `releaseTag`, `releaseNotes`, `checksumsUrl` and `releasesPage`. Then set `publicDownloads: true` (only once O-19 says the files are public).
 - **Turn on Windows:** set `gates.windows = true`. The sub-line, card, FAQ, JSON-LD and page titles follow. Fill the `.exe` entry.
+- **Turn on donations:** only after the tax answer (O-46). Set `site.donateUrl` to the Ko-fi page, then `gates.donate = true`. The `/donate` page, its footer link, the sitemap entry and the privacy paragraph follow. Never add a donation link to `/support` or to the home page's text, and never a Ko-fi widget or script (it loads from another site).
 - **Add a store badge:** set `store.url` for the platform. Use the store's official badge image only after reading its usage rules, and keep it in `public/`.
 - **Add a page:**
   1. Create `src/pages/<name>.astro` with `<Base title description>`, a `.page-head` and sections.
