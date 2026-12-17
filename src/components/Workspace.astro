@@ -1,0 +1,109 @@
+---
+// The home page's workspace showcase: three tabs the visitor switches (never on a timer, BRIEF.md §4).
+// Each tab is a media slot: a real capture from src/data/shots.ts, or the drawn illustration until then.
+// Tab 1 carries the file-change moment: ticking the task shows the one character that changes in the .md file.
+import Shot from './Shot.astro';
+import { shots } from '../data/shots';
+import '../styles/illustrations.css';
+const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
+---
+<figure class="studio" aria-label="A look at the app">
+  <div class="switcher" role="tablist" aria-label="Workspace">
+    <button type="button" role="tab" id="ws-t1" aria-controls="ws-p1" aria-selected="true">Notes &amp; links</button>
+    <button type="button" role="tab" id="ws-t2" aria-controls="ws-p2" aria-selected="false" tabindex="-1">Planner &amp; focus</button>
+    <button type="button" role="tab" id="ws-t3" aria-controls="ws-p3" aria-selected="false" tabindex="-1">Ink, maps &amp; canvas</button>
+  </div>
+  <div class="window">
+    <!-- Tab 1: a plain .md note, its live preview, and the same lines as stored in the file -->
+    <div class="ws-panel" role="tabpanel" id="ws-p1" aria-labelledby="ws-t1">
+      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis/Chapter 3.md</b></div>
+      <Shot id="hero-notes" eager>
+        <div class="ws">
+          <aside class="tree" aria-label="Files">
+            <p class="tree-h">Notes folder</p>
+            <ul><li>Inbox.md</li><li class="dir">Daily</li><li class="sub">2026-12-17.md</li><li class="dir">Thesis</li><li class="sub on">Chapter 3.md</li><li class="sub">Literature review.md</li><li>Reading list.md</li></ul>
+          </aside>
+          <article class="note">
+            <h2>Chapter 3 — Field measurements</h2>
+            <p>Draft the method section from <span class="wl">Literature review</span> and the sketch in <span class="wl unres">Sensor layout</span>.</p>
+            <p>The mean error is <span class="tex">ē = <span class="frac"><span>1</span><span>n</span></span> ∑ |x<sub>i</sub> − x̂<sub>i</sub>|</span>.</p>
+            <ul class="tasks">
+              <li><label><input type="checkbox" checked disabled> Collect the river samples <span class="due ok">15 Dec</span></label></li>
+              <li><label><input type="checkbox" id="ws-task"> Write the method section <span class="due today">Today</span></label></li>
+              <li><label><input type="checkbox" disabled> Ask Marta about calibration <span class="due">20 Dec</span></label></li>
+            </ul>
+            <p class="try">Tick “Write the method section”: the file changes by one character, nothing else.</p>
+            <div class="file" aria-label="The same lines, as stored in the file">
+              <p class="tree-h">In the file · Chapter 3.md</p>
+              <ol class="lines">
+                <li>Draft the method section from [[Literature review]] and the sketch in [[Sensor layout]].</li>
+                <li><span class="m">- [x]</span> Collect the river samples <span class="d">@due(2026-12-15)</span></li>
+                <li id="ws-line"><span class="m">- [<span class="ch" id="ws-ch">&nbsp;</span>]</span> Write the method section <span class="d">@due(2026-12-17)</span></li>
+                <li><span class="m">- [ ]</span> Ask Marta about calibration <span class="d">@due(2026-12-20)</span></li>
+              </ol>
+              <p class="diff" id="ws-diff" aria-live="polite">Changed in the file: nothing yet.</p>
+            </div>
+          </article>
+        </div>
+      </Shot>
+    </div>
+    <!-- Tab 2: planner day queue and focus timer -->
+    <div class="ws-panel" role="tabpanel" id="ws-p2" aria-labelledby="ws-t2" hidden>
+      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Planner · Today</b></div>
+      <Shot id="hero-planner">
+        <div class="ws ws-plan">
+          <div class="queue">
+            <p class="tree-h">Today · day queue</p>
+            <ol>
+              <li class="now"><span class="grip" aria-hidden="true">⋮⋮</span>Write the method section<small>Thesis · @est(90m)</small></li>
+              <li><span class="grip" aria-hidden="true">⋮⋮</span>Ask Marta about calibration<small>Thesis · @est(15m)</small></li>
+              <li><span class="grip" aria-hidden="true">⋮⋮</span>Read two papers<small>Reading list · @est(45m)</small></li>
+              <li class="done"><span class="grip" aria-hidden="true">⋮⋮</span>Collect the river samples<small>done</small></li>
+            </ol>
+          </div>
+          <div class="focus">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ws-ring"/></svg>
+            <p class="clock" id="ws-clock">18:42<small>Pomodoro · 25 / 5</small></p>
+            <pre class="log"><code>## Time log
+- 08:40–09:25 Thesis: reading notes
+- 09:35–10:00 Thesis: method section</code></pre>
+          </div>
+        </div>
+      </Shot>
+    </div>
+    <!-- Tab 3: ink sketch, mind map and canvas -->
+    <div class="ws-panel" role="tabpanel" id="ws-p3" aria-labelledby="ws-t3" hidden>
+      <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>Thesis.canvas · Sensor layout.ink.svg</b></div>
+      <Shot id="hero-visual">
+        <div class="ws ws-vis">
+          <figure class="ink-card">
+            <svg viewBox="0 0 220 150" role="img" aria-label="A pen sketch of a river cross-section with two sensors">
+              <path class="pen" d="M10 40c30 6 40 70 100 72s70-64 100-70"/>
+              <path class="pen thin" d="M30 60c25 4 40 28 80 30s55-20 80-28"/>
+              <circle class="pen" cx="80" cy="96" r="6"/><circle class="pen" cx="150" cy="88" r="6"/>
+              <path class="pen thin" d="M80 90V20M150 82V30"/><path class="hl" d="M60 120c30 4 70 4 110-2"/>
+            </svg>
+            <figcaption>Sensor layout.ink.svg</figcaption>
+          </figure>
+          <figure class="map-card">
+            <svg viewBox="0 0 220 150" role="img" aria-label="A mind map drawn from the headings of Chapter 3">
+              <path class="edge" d="M70 75C95 75 95 30 125 30M70 75h55M70 75C95 75 95 120 125 120"/>
+              <rect class="node root" x="8" y="60" width="62" height="30" rx="6"/><text x="39" y="79">Chapter 3</text>
+              <rect class="node" x="125" y="17" width="86" height="26" rx="6"/><text x="168" y="34">Method</text>
+              <rect class="node" x="125" y="62" width="86" height="26" rx="6"/><text x="168" y="79">Sites</text>
+              <rect class="node" x="125" y="107" width="86" height="26" rx="6"/><text x="168" y="124">Results</text>
+            </svg>
+            <figcaption>Mind map of Chapter 3.md</figcaption>
+          </figure>
+          <figure class="canvas-card">
+            <div class="cv-node">Literature review<small>note card</small></div>
+            <div class="cv-node cv-b">Field trip 12 Dec<small>note card</small></div>
+            <svg class="cv-edge" viewBox="0 0 100 40" aria-hidden="true"><path d="M5 5C40 5 60 35 95 35"/></svg>
+            <figcaption>Thesis.canvas</figcaption>
+          </figure>
+        </div>
+      </Shot>
+    </div>
+  </div>
+  {drawn && <figcaption class="mini-cap">A drawing of the app. Real screenshots replace it before launch.</figcaption>}
+</figure>

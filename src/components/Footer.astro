@@ -1,0 +1,11 @@
+---
+import { footerNav, site } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <nav aria-label="Footer"><ul>
+    {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+  </ul></nav>
+  <p class="no-track">This site uses no cookies and no tracking.</p>
+  {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
+</footer>

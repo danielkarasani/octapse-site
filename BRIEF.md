@@ -1,0 +1,94 @@
+# Brief: the Octapse website
+
+What this site is for, what it may say, and the limits it must stay inside. The visual rules are in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+
+Sources (in the app repository `danielkarasani/octapse`, which is private):
+- `docs/marketing/WEBSITE_COPY_UNIFIED.md`: the text of every page.
+- `docs/marketing/WEBSITE.md`: the plan (hosting, budgets, legal duties, launch).
+- `docs/marketing/prototypes/`: the two prototypes. The owner chose **Direction A, "Paper, Ink & Calm Studio"**, plus Direction B's file-change demo (2026-12-17).
+
+When this brief and those files disagree, those files win. Then correct this brief.
+
+## 1. Purpose
+
+- **The one job:** a visitor understands in five seconds what Octapse is and gets to a download.
+- **Who it is for:**
+  - students and researchers: Markdown, maths, tasks and tablet ink in one app;
+  - developers: a native Rust core, plain files, crash-safe saves;
+  - calm-software users: no account, no streaks, no tracking.
+- **Headline:** "Your tasks live inside your notes, and Octapse finds them." This is the working headline. Owner decision O-13 may replace it.
+
+## 2. Pages
+
+| Route | Content | Source file |
+|---|---|---|
+| `/` | Eight sections: top, four pillars, four feature tabs, proof (+ trailer), comparison, migration, FAQ, closing line | `src/pages/index.astro` |
+| `/features` | The same four tabs, with the full list | `src/pages/features.astro`, `src/data/features.ts` |
+| `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
+| `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
+| `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
+| `/roadmap` | Shipping in v0.1.0 · Coming next, as updates · Never | `src/pages/roadmap.astro` |
+| `/guides`, `/support`, `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
+
+## 3. Gates: nothing goes live before its condition is met
+
+All switches are in `src/config/site.ts`. Download links are in `src/data/releases.json`.
+
+| Gate | Shows | Turn on only when |
+|---|---|---|
+| `windows` | "and Windows" in the sub-line, the full Windows card, the FAQ line | Windows has passed its first-boot check on real machines |
+| `appNames` | Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, Nextcloud, Syncthing …), the `/migrate` app cards, the guide pages | The owner decides O-38, and each guide has been checked against the release |
+| `releaseFeatures` | Planner, optional modules, repeating tasks, Typst | The linked release contains them; turn it off before go-live if it does not |
+| `syncBeta` | Sync lines, marked Beta | The sync module is in the linked release |
+| `downloadSizes` | Sizes in the proof list (from `releases.json`) | Sizes are taken from the release notes after the device pass |
+| `trailer` | The trailer block (`src/data/shots.ts`) | The trailer exists, with captions and a text version |
+| `legalDraft` | "Draft, not checked" on `/privacy` and `/legal` | **Turning it off** needs an Italian lawyer to confirm both texts |
+| `site.indexable` | Search engines may index the site | Launch day |
+| `releases.publicDownloads` | Direct download links | Owner decision O-19: the release files are public |
+
+The empty slots in `site.ts` are:
+- publisher (O-18);
+- address (O-33);
+- contact e-mail (O-52);
+- Partita IVA (O-46);
+- the privacy date.
+
+While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
+
+## 4. Hard limits (each one is checked or must be)
+
+- **No data collection:** no forms, no e-mail sign-up, no cookies, no `localStorage` or `sessionStorage`, no analytics, no tracking pixel.
+- **No outside requests:** no font service, no CDN, no video embed that loads on its own. Every page loads only from its own domain.
+  - `npm run build` fails on a page that loads from another host.
+- **JavaScript ≤ 5 kB per page** (gzip). **HTML + CSS ≤ 50 kB per page** (gzip). `npm run build` checks both.
+- **Interaction:**
+  - no carousels, no auto-rotating content, no pop-ups, no cookie banner, no chat widget;
+  - the workspace switcher changes only when the visitor clicks.
+- **Banned words:**
+  - no pricing, no "Pro", no "free" (owner decision O-17 is open);
+  - no donations;
+  - never the word "AI";
+  - never "open source" (O-1).
+- **Numbers:** no millisecond, megabyte or percentage claim unless the release notes or the app's measurements back it. Write "search 100,000 notes as you type", never a time.
+- **Tone:** no exclamation marks outside code. No "best", "#1", "revolutionary", "blazing".
+- **Pictures:** no invented quotes, user counts or ratings. No stock photos, no AI images of a UI, no radar charts, no glow gradients.
+- **Accessibility:**
+  - WCAG 2.2 AA;
+  - 44 px touch targets;
+  - nothing depends on hover;
+  - every page works without JavaScript (tabs become stacked sections);
+  - `prefers-reduced-motion` stops all motion.
+
+## 5. Hosting and deployment
+
+- **Host:** Cloudflare Workers static assets, or Pages. The build command is `npm run build`, and the output folder is `dist/`.
+- **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`.
+- **Domain:** not chosen yet. Set it in `src/config/site.ts` → `url`.
+- **CI:** none in this repository on purpose. Every build runs the budget check (WEBSITE.md §9).
+
+## 6. Copy
+
+- The text comes from `WEBSITE_COPY_UNIFIED.md`. Change wording there first, or say why here.
+- **German and Italian:** they come later (`/de/`, `/it/`), drafted by AI and reviewed by the owner. The legal pages come first in Italian.
+- **The 404 page:** it is the site's one live easter egg.
+- **Two more eggs are planned:** `.md` twins of every page, and the console greeting. The greeting names `/index.md`, so it waits for the twins.

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, gates } from '../config/site';
+const contact = site.contactEmail;
+---
+<Base title="Privacy — Octapse" description="What the Octapse app and website do with data.">
+  <section class="page-head">
+    <p class="kicker">Privacy</p>
+    <h1>Privacy</h1>
+  </section>
+  <section class="prose" aria-label="Privacy policy">
+    {gates.legalDraft && <p class="notice">Draft: this text has not been checked by a lawyer yet. The Italian version will be the binding one.</p>}
+    <h2>Part 1 — The Octapse app</h2>
+    <p>Octapse does not collect, transmit or share personal data. It has no account, no analytics, no advertising and no crash reporting. Your notes stay in the folder you choose; Octapse reads and writes only there, plus its local cache and settings.</p>
+    <ul>
+      <li>On Android, Octapse asks for access to the folder you choose for your notes.</li>
+      {gates.syncBeta && <li>The internet permission is used only by the sync module, when you switch it on, and only to send notes to the server you entered.</li>}
+    </ul>
+    <h2>Part 2 — This website</h2>
+    <p>This site sets no cookies, stores nothing on your device and loads nothing from other sites. Cloudflare processes your IP address to deliver pages and protect against attacks (legitimate interest, GDPR Art. 6(1)(f)); it is kept for <span class="slot">retention period</span>. Transfers to the US rely on the EU-US Data Privacy Framework.</p>
+    <h2>Both parts</h2>
+    <p>Controller: {site.publisher || <span class="slot">publisher</span>}, {contact ? <a href={`mailto:${contact}`}>{contact}</a> : <span class="slot">contact address</span>}.</p>
+    <p>You can ask for access, correction or erasure of your data and object to its processing. You can also complain to the Garante per la protezione dei dati personali.</p>
+    <p class="small">Last changed: {site.privacyLastChanged || <span class="slot">date</span>}</p>
+  </section>
+</Base>

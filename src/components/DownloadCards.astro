@@ -1,0 +1,49 @@
+---
+// Download cards from src/data/releases.json. Linux and Android lead; Windows shows "Later" until gates.windows;
+// macOS, iPhone and iPad stay "Planned, no date yet". A file without a url is listed without a link.
+import releases from '../data/releases.json';
+import { gates } from '../config/site';
+
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const live = (url: string) => releases.publicDownloads && url !== '';
+const statusOf = (p: (typeof releases.platforms)[number]) =>
+  p.id === 'windows' && !gates.windows ? 'later' : p.status === 'later' && gates.windows ? 'available' : p.status;
+const label: Record<string, string> = { available: 'Available', later: 'Later', planned: 'After launch' };
+---
+<div class="dl-grid">
+  {releases.platforms.map((p) => {
+    const status = statusOf(p);
+    return (
+      <article class:list={['dl', { lead: p.lead, muted: status !== 'available' }]} id={p.id} aria-labelledby={`dl-${p.id}`}>
+        <p class="status">{label[status]}</p>
+        <h3 id={`dl-${p.id}`}>{p.name}</h3>
+        {status === 'later' && <p>Later: Windows 10 and 11, once it passes its first-start check on real machines.</p>}
+        {status !== 'later' && <p>{p.summary}{p.id === 'android' && p.minVersion && <> Android {p.minVersion} or newer.</>}</p>}
+        {status === 'available' && !compact && (
+          <ul class="files">
+            {p.files.map((f) => (
+              <li>
+                {live(f.url) ? (
+                  <a href={f.url}><b>{f.label}</b><span>{f.note}{f.size && ` · ${f.size}`}</span></a>
+                ) : (
+                  <span class="file"><b>{f.label}</b><span>{f.note}</span></span>
+                )}
+                {live(f.url) && f.sha256 && <p class="sha">SHA-256 {f.sha256}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {status === 'available' && compact && (
+          <p class="small">{p.files.map((f) => f.label).join(' · ')}</p>
+        )}
+        {status === 'available' && p.store && (p.store.url || p.store.note) && (
+          <p class="small store">{p.store.url ? <a href={p.store.url}>Get it on {p.store.name}</a> : p.store.note}</p>
+        )}
+        {p.id === 'apple' && releases.releasesPage && (
+          <p class="small store"><a href={releases.releasesPage}>Follow new releases</a></p>
+        )}
+      </article>
+    );
+  })}
+</div>

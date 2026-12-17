@@ -1,0 +1,16 @@
+---
+import { nav } from '../config/site';
+import Logo from './Logo.astro';
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Octapse, home"><Logo /><span>Octapse</span></a>
+  <nav aria-label="Main"><ul>
+    {nav.map((item) => (
+      <li><a href={item.href} aria-current={here === item.href ? 'page' : undefined}>{item.label}</a></li>
+    ))}
+  </ul></nav>
+  <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Dark theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</header>

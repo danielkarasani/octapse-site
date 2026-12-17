@@ -1,0 +1,16 @@
+{
+  "name": "octapse-site",
+  "private": true,
+  "type": "module",
+  "description": "The Octapse website: static pages built with Astro, no client framework.",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-budget.mjs",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check:budget": "node scripts/check-budget.mjs"
+  },
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "astro": "7.5.2"
+  }
+}

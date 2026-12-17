@@ -1,0 +1,97 @@
+/* Octapse website: every visual token in one file. Direction A, "Paper, Ink & Calm Studio".
+   Colours come from the app's palette (Octapse repo, docs/design/APPEARANCE.md §3): warm paper and ink in light,
+   a slate charcoal in dark. Each colour is written once as light-dark(light, dark); the theme follows the system
+   until the visitor presses the theme button, which sets data-theme on <html> for that page view only (nothing is
+   stored). Change a value here, never a hex code in a component. Rules: DESIGN_SYSTEM.md. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: light-dark(#FAF9F6, #15171A); /* page */
+  --bg-elev: light-dark(#F4F1EE, #1C1F23); /* cards, panels, footer band */
+  --bg-hover: light-dark(#ECE7E3, #252A2F);
+  --code-bg: light-dark(#F1EDE9, #20242A);
+
+  /* Ink */
+  --fg: light-dark(#1C1917, #E8E6E3); /* body text, 16.5:1 / 14.6:1 */
+  --muted: light-dark(#69605C, #A3A7AD); /* secondary text, ≥ 5.9:1 on --bg */
+  --faint: light-dark(#8F8681, #7D838B); /* decoration only, never text that must be read */
+  --border: light-dark(#E6E1DD, #2B3036); /* hairlines between blocks */
+  --control: light-dark(#8A817C, #6F767E); /* outlines of controls (≥ 3:1) */
+
+  /* Accent and links: salmon is the one accent; ocean blue is for links in running text */
+  --accent: light-dark(#B24628, #FF856D);
+  --accent-soft: light-dark(#FEF0EB, #3A211D);
+  --on-accent: light-dark(#FFFFFF, #1C1917); /* text on an --accent fill */
+  --link: light-dark(#0369A1, #38BDF8);
+  --unresolved: light-dark(#7E625D, #9D8782); /* a [[link]] to a note that does not exist */
+
+  /* States and marks */
+  --ok: light-dark(#147839, #4ADE80);
+  --warn: light-dark(#A94E08, #FBBF24);
+  --hl-bg: light-dark(#FEF3C7, #78350F);
+  --hl-fg: light-dark(#92400E, #FBBF24);
+  --mark: light-dark(#FDF27A, #3B3700); /* ==highlight== and the changed character */
+  --pen: light-dark(#24314F, #C9D3EA); /* ink strokes in drawings */
+  --callout: light-dark(#0369A1, #38BDF8);
+  --callout-bg: light-dark(#EAF2F7, #1A272D);
+
+  /* Notebook texture: faint rules and the red margin line of the hero */
+  --rule: light-dark(rgba(3, 105, 161, 0.08), rgba(56, 189, 248, 0.06));
+  --margin-line: light-dark(rgba(178, 70, 40, 0.28), rgba(255, 133, 109, 0.22));
+
+  /* Shadows: one soft lift, used for windows and the leading download cards only */
+  --shadow-edge: light-dark(rgba(28, 25, 23, 0.04), rgba(0, 0, 0, 0.3));
+  --shadow-drop: light-dark(rgba(28, 25, 23, 0.28), rgba(0, 0, 0, 0.7));
+  --shadow: 0 1px 0 var(--shadow-edge), 0 16px 38px -19px var(--shadow-drop);
+
+  /* Type: system fonts only (no font files, no font services) */
+  --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace;
+
+  /* Type scale (fluid where it matters). Body 17px desktop, 16px phone. */
+  --text-xs: 0.75rem; /* chips, captions in mono */
+  --text-sm: 0.875rem; /* small print, labels */
+  --text-base: 1.0625rem; /* body */
+  --text-lg: 1.18rem; /* lede under h1 */
+  --text-h3: 1.25rem;
+  --text-h2: clamp(1.7rem, 3.4vw, 2.5rem);
+  --text-h1: clamp(2.3rem, 5.4vw, 4.1rem);
+  --leading: 1.6;
+  --leading-tight: 1.15;
+  --measure: 40em; /* longest line of running text */
+
+  /* Spacing: a 4px base; sections breathe, components stay tight */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-section: clamp(3rem, 8vw, 6.5rem); /* vertical padding of a page section */
+  --gutter: clamp(1rem, 5vw, 4rem); /* page side padding */
+  --max-width: 1240px;
+
+  /* Radii and borders */
+  --radius-sm: 4px; /* code, keys, chips' inner marks */
+  --radius-md: 10px; /* buttons, small panels */
+  --radius-lg: 14px; /* cards, windows */
+  --radius-pill: 999px;
+  --hairline: 1px solid var(--border);
+  --rule-strong: 2px solid var(--fg); /* the top rule of numbered entries */
+
+  /* Motion: short and soft; everything here is switched off under prefers-reduced-motion (base.css) */
+  --ease: cubic-bezier(0.6, 0, 0.3, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.4s;
+  --dur-draw: 1.1s; /* the hand-drawn underline in the hero */
+
+  /* Touch target */
+  --target: 44px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

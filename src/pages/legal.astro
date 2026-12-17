@@ -1,0 +1,21 @@
+---
+// Legal notice under Italian D.Lgs. 70/2003 art. 7: slots only until the owner's decisions O-18, O-33, O-46, O-52.
+import Base from '../layouts/Base.astro';
+import { site, gates } from '../config/site';
+const slot = (v: string, name: string) => v || `[${name}]`;
+---
+<Base title="Legal notice — Octapse" description="Publisher details.">
+  <section class="page-head">
+    <p class="kicker">Legal notice</p>
+    <h1>Legal notice</h1>
+  </section>
+  <section class="prose" aria-label="Publisher">
+    {gates.legalDraft && <p class="notice">Draft: this text has not been checked by a lawyer yet. The Italian version (Note legali) will be the binding one.</p>}
+    <dl class="facts">
+      <dt>Publisher</dt><dd>{slot(site.publisher, 'publisher')}</dd>
+      <dt>Address</dt><dd>{slot(site.seat, 'registered address')}</dd>
+      <dt>E-mail</dt><dd>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : '[contact address]'}</dd>
+      {site.vatNumber && <><dt>Partita IVA</dt><dd>{site.vatNumber}</dd></>}
+    </dl>
+  </section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title="Octapse support" description="How to ask a question or report a bug.">
+  <section class="page-head">
+    <p class="kicker">Support</p>
+    <h1>Questions and bug reports</h1>
+  </section>
+  <section class="prose" aria-label="Contact">
+    <p>Questions, bug reports and ideas are welcome. Write to {site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span class="slot">contact address</span>} and include your device, its system version and the Octapse version (Settings › About › Copy version info).</p>
+    <p>Please do not send your notes, unless we ask for one note to reproduce a bug.</p>
+    <p>Before you write: the <a href="/guides">guides</a> explain how to bring notes over and keep them on every device.</p>
+  </section>
+</Base>

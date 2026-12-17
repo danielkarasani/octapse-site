@@ -1,0 +1,24 @@
+---
+// One switching guide per app. Built only when gates.appNames is on (O-38); otherwise no page exists.
+import Base from '../../../layouts/Base.astro';
+import { gates } from '../../../config/site';
+import { apps, trademarkNotice, type AppGuide } from '../../../data/apps';
+
+export function getStaticPaths() {
+  return gates.appNames ? apps.map((a) => ({ params: { app: a.slug }, props: { guide: a } })) : [];
+}
+const { guide } = Astro.props as { guide: AppGuide };
+---
+<Base title={`Coming from ${guide.name} — Octapse`} description={`How to bring your notes from ${guide.name} into Octapse, as plain Markdown files.`}>
+  <section class="page-head">
+    <p class="kicker"><a href="/migrate">Migrate</a> · Guide</p>
+    <h1>Coming from {guide.name}</h1>
+    <p class="lede">{guide.summary}</p>
+  </section>
+  <section class="prose" aria-label="Steps">
+    <ol class="steps">{guide.steps.map((s) => <li set:html={s} />)}</ol>
+    <h2>What stays the same</h2>
+    <p set:html={guide.keeps} />
+    <p class="small">{trademarkNotice}</p>
+  </section>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import FeatureTabs from '../components/FeatureTabs.astro';
+---
+<Base title="Features — Octapse" description="Explore local-first notes, tasks, planner, canvas, whiteboard and stylus notes in Octapse.">
+  <section class="page-head">
+    <p class="kicker">Features</p>
+    <h1>Everything lives in your notes folder.</h1>
+    <p class="lede">Four areas, one rule: your notes stay plain files. Optional modules start switched off and load nothing until you turn them on.</p>
+  </section>
+  <section aria-labelledby="areas-h">
+    <h2 id="areas-h" class="sr-only">Feature areas</h2>
+    <FeatureTabs full idPrefix="fp" />
+  </section>
+  <section class="center" aria-label="Next steps">
+    <p class="close-line">Try it on your own notes folder.</p>
+    <p class="link-row"><a href="/download">Download</a><a href="/migrate">How to switch</a><a href="/roadmap">Roadmap</a></p>
+  </section>
+</Base>

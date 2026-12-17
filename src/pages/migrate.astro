@@ -1,0 +1,46 @@
+---
+// /migrate: how to bring notes over. App cards and their guide pages appear only when gates.appNames is on (O-38).
+import Base from '../layouts/Base.astro';
+import { gates } from '../config/site';
+import { apps, trademarkNotice } from '../data/apps';
+---
+<Base title="Switch to Octapse — bring your notes" description="Open an existing Markdown notes folder as it is, or bring Markdown exports from another app.">
+  <section class="page-head">
+    <p class="kicker">Migrate</p>
+    <h1>Bring your folder. Keep your files.</h1>
+    <p class="lede">Octapse works on plain Markdown files in a folder you choose. There is nothing to import into: point it at your notes, or at an export from another app.</p>
+  </section>
+  <section aria-labelledby="paths-h">
+    <h2 id="paths-h" class="sr-only">Two ways in</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="num">i.</span>
+        <h3>You already have Markdown files</h3>
+        <p>Pick the folder on the Welcome screen. Octapse changes no file until you edit one, and then only what you changed.</p>
+      </div>
+      <div class="card">
+        <span class="num">ii.</span>
+        <h3>Your notes are in another app</h3>
+        <p>Export them as Markdown into an empty folder, then open that folder. Folders stay folders; links and attachments keep working where the export keeps them.</p>
+      </div>
+    </div>
+  </section>
+  {gates.appNames && (
+    <section aria-labelledby="apps-h">
+      <div class="section-head"><h2 id="apps-h">Coming from another app</h2><p>Short guides, each checked against the current release.</p></div>
+      <div class="cards">
+        {apps.map((a) => (
+          <a class="card" href={`/guides/coming-from/${a.slug}`}>
+            <h3>{a.name}</h3>
+            <p>{a.summary}</p>
+            <span class="more">Read the guide →</span>
+          </a>
+        ))}
+      </div>
+      <p class="small">{trademarkNotice}</p>
+    </section>
+  )}
+  <section class="center" aria-label="Next steps">
+    <p class="link-row"><a href="/download">Download</a><a href="/guides">All guides</a><a href="/features">Features</a></p>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCards from '../components/DownloadCards.astro';
+import releases from '../data/releases.json';
+import { gates } from '../config/site';
+const where = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
+---
+<Base title={`Download Octapse for ${where}`} description={`Get Octapse for ${where}. Notes stay plain Markdown files in a folder you choose.`}>
+  <section class="page-head">
+    <p class="kicker">Download</p>
+    <h1>Download Octapse</h1>
+    <p class="lede">One app for each platform. Your notes stay in a folder you choose; uninstalling Octapse leaves them where they are.</p>
+  </section>
+  <section aria-labelledby="platforms-h">
+    <h2 id="platforms-h" class="sr-only">Platforms</h2>
+    <DownloadCards />
+    {!releases.publicDownloads && <p class="small">Download links appear here with the first public release.</p>}
+  </section>
+  <section class="prose" aria-labelledby="check-h">
+    <h2 id="check-h">How to check a download</h2>
+    <p>Compare the file's SHA-256 with the one listed in <code>SHA256SUMS</code>{releases.checksumsUrl && <> (<a href={releases.checksumsUrl}>SHA256SUMS</a>)</>}. On Linux: <code>sha256sum file</code>.</p>
+    {releases.releaseNotes && <p><a href={releases.releaseNotes}>Release notes{releases.releaseTag && ` for ${releases.releaseTag}`}</a></p>}
+  </section>
+</Base>
