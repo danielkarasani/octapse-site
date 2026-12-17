@@ -5,25 +5,25 @@ What this site is for, what it may say, and the limits it must stay inside. The 
 Sources (in the app repository `danielkarasani/octapse`, which is private):
 - `docs/marketing/WEBSITE_COPY_UNIFIED.md`: the text of every page.
 - `docs/marketing/WEBSITE.md`: the plan (hosting, budgets, legal duties, launch).
-- `docs/marketing/prototypes/`: the two prototypes. The owner chose **Direction A, "Paper, Ink & Calm Studio"**, plus Direction B's file-change demo (2026-12-17).
+- Redesign v2 (2026-12-17): crisp neutral surfaces with Icon Ocean Blue (`#0B69D4` / `#38BDF8`), native GNOME/macOS system sans-serif typography, real brand vector mark, and a simplified 5-section homepage while keeping the interactive plain-file change demo.
 
-When this brief and those files disagree, those files win. Then correct this brief.
+When this brief and those files disagree, follow the current live site rules and sync the docs in `danielkarasani/octapse` afterwards.
 
 ## 1. Purpose
 
 - **The one job:** a visitor understands in five seconds what Octapse is and gets to a download.
 - **Who it is for:**
-  - students and researchers: Markdown, maths, tasks and tablet ink in one app;
+  - students and researchers: plain notes, tasks, maths and tablet ink in one app;
   - developers: a native Rust core, plain files, crash-safe saves;
   - calm-software users: no account, no streaks, no tracking.
-- **Headline:** "Your tasks live inside your notes, and Octapse finds them." This is the working headline. Owner decision O-13 may replace it.
+- **Headline:** "Simple notes and tasks, saved right on your device." (plain-English v2 homepage headline; O-13 covers final launch wording).
 
 ## 2. Pages
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Eight sections: top, four pillars, four feature tabs, proof (+ trailer), comparison, migration, FAQ, closing line | `src/pages/index.astro` |
-| `/features` | The same four tabs, with the full list | `src/pages/features.astro`, `src/data/features.ts` |
+| `/` | Five sections: hero + interactive workspace, three simple workflows + optional module switches, plain-file proof + single-character diff card, platforms + existing folders, FAQ + closing card | `src/pages/index.astro` |
+| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |

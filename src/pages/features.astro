@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FeatureTabs from '../components/FeatureTabs.astro';
+import { gates } from '../config/site';
 ---
 <Base title="Features — Octapse" description="Explore local-first notes, tasks, planner, canvas, whiteboard and stylus notes in Octapse.">
   <section class="page-head">
@@ -11,6 +12,25 @@ import FeatureTabs from '../components/FeatureTabs.astro';
   <section aria-labelledby="areas-h">
     <h2 id="areas-h" class="sr-only">Feature areas</h2>
     <FeatureTabs full idPrefix="fp" />
+  </section>
+  <section aria-labelledby="cmp-h">
+    <div class="section-head">
+      <h2 id="cmp-h">How Octapse compares</h2>
+      <p class="section-sub">Next to cloud-only note suites and bundled-browser desktop apps.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+      <table class="compare">
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">Bundled-browser note apps</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
+          <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled browser and runtime per app</td></tr>
+          <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
+          <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
+          <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>
+          <tr><th scope="row">Offline and privacy</th><td>Offline core, no telemetry{gates.syncBeta && <>; opt-in WebDAV sync (Beta)</>}</td><td>Account required; a limited offline cache</td><td>Local core; vendor sync and add-ons vary</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
   <section class="center" aria-label="Next steps">
     <p class="close-line">Try it on your own notes folder.</p>

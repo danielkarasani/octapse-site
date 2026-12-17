@@ -1,22 +1,22 @@
-// The site's only script (budget: 5 kB, BRIEF.md §4). Theme button, accessible tabs, the platform-aware
-// download button, and the two small moments of the home page's workspace. No requests, no storage.
+// The site's only script (budget: 5 kB gzip, BRIEF.md §4). Theme button, accessible tabs, platform-aware
+// download button, synced workspace checkboxes, optional module switches, and the plain-file diff demo.
+// No external requests, no cookies or device storage.
 
 const root = document.documentElement;
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 // Theme: follows the system until pressed; the choice lasts for this page view only (nothing is stored).
 const themeBtn = document.getElementById('theme-btn');
 if (themeBtn) {
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
-  const show = () => themeBtn.setAttribute('aria-pressed', String(isDark()));
+  const show = () => {
+    const dark = isDark();
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
   show();
   darkQuery.addEventListener('change', show);
   themeBtn.addEventListener('click', () => {
-    if (!calm.matches) {
-      root.classList.add('theming');
-      window.setTimeout(() => root.classList.remove('theming'), 400);
-    }
     root.dataset.theme = isDark() ? 'light' : 'dark';
     show();
   });
@@ -32,10 +32,9 @@ document.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((list) => {
       t.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(t.getAttribute('aria-controls') || '');
       if (panel) panel.hidden = !on;
-      if (panel && on && focus !== null) panel.classList.add('rise'); // a soft entrance, only when the visitor switches
+      if (panel && on && focus !== null) panel.classList.add('rise');
     });
     if (focus) tab.focus();
-    list.dispatchEvent(new CustomEvent('tabchange', { detail: tab }));
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(t, false));
@@ -47,7 +46,6 @@ document.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((list) => {
       select(tabs[to], true);
     });
   });
-  // A link such as /features#tasks opens that tab.
   const wanted = tabs.find((t) => t.dataset.key && `#${t.dataset.key}` === location.hash);
   if (wanted) select(wanted, null);
 });
@@ -65,40 +63,52 @@ document.querySelectorAll<HTMLAnchorElement>('[data-dl]').forEach((b) => {
 });
 if (os) document.getElementById(os)?.classList.add('here');
 
-// Workspace, note tab: ticking the task changes one character in the file.
-const task = document.getElementById('ws-task') as HTMLInputElement | null;
-if (task) {
-  const ch = document.getElementById('ws-ch')!;
-  const line = document.getElementById('ws-line')!;
-  const diff = document.getElementById('ws-diff')!;
-  let fade = 0;
-  task.addEventListener('change', () => {
-    ch.textContent = task.checked ? 'x' : '\u00a0';
-    ch.classList.add('flip');
-    line.classList.add('hit');
-    diff.innerHTML = `Changed in the file: <b>one character</b> on line 8, ${task.checked ? 'a space became x' : 'x became a space'}.`;
-    // The highlight fades after a moment; with reduced motion it stays, still, until the next tick.
-    window.clearTimeout(fade);
-    if (!calm.matches) fade = window.setTimeout(() => { ch.classList.remove('flip'); line.classList.remove('hit'); }, 1800);
+// Hero workspace: keep Notes and Tasks checkboxes in sync.
+const heroBoxes = [...document.querySelectorAll<HTMLInputElement>('.hero-cb')];
+const heroCount = document.getElementById('hero-count');
+const tasksCount = document.getElementById('tasks-count');
+if (heroBoxes.length && heroCount && tasksCount) {
+  const syncHero = (id: string | undefined, checked: boolean) => {
+    heroBoxes.forEach((cb) => { if (cb.dataset.task === id) cb.checked = checked; });
+    const done = [0, 1, 2].filter((k) => {
+      const box = document.querySelector<HTMLInputElement>(`.hero-cb[data-task="${k}"]`);
+      return Boolean(box?.checked);
+    }).length;
+    const label = `${done} of 3 tasks done`;
+    heroCount.textContent = label;
+    tasksCount.textContent = label;
+  };
+  heroBoxes.forEach((cb) => cb.addEventListener('change', () => syncHero(cb.dataset.task, cb.checked)));
+}
+
+// Section 2: interactive optional module switches.
+const switches = [...document.querySelectorAll<HTMLElement>('[role="switch"][data-mod]')];
+const modStatus = document.getElementById('mod-status');
+if (switches.length && modStatus) {
+  switches.forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const next = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(next));
+      const active = switches.filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => s.dataset.mod);
+      modStatus.textContent = active.length
+        ? `Active now: Notes & tasks, ${active.join(', ')}. Everything else stays hidden and loads nothing at start.`
+        : 'Active now: Notes & tasks only. Off modules stay hidden from menus and load nothing at start.';
+    });
   });
 }
 
-// Workspace, planner tab: the focus timer runs only while the tab shows and motion is allowed (no idle wake-ups).
-const clock = document.getElementById('ws-clock');
-const ring = document.getElementById('ws-ring');
-const planner = document.getElementById('ws-p2');
-if (clock && ring && planner) {
-  const full = 25 * 60;
-  let left = 18 * 60 + 42;
-  let timer = 0;
-  const tick = () => {
-    if (document.hidden || left <= 0) return;
-    left -= 1;
-    clock.firstChild!.nodeValue = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
-    ring.style.strokeDashoffset = String(326.7 * (1 - left / full));
-  };
-  planner.parentElement?.previousElementSibling?.addEventListener('tabchange', () => {
-    window.clearInterval(timer);
-    timer = !planner.hidden && !calm.matches ? window.setInterval(tick, 1000) : 0;
+// Section 3: plain-file single-character diff demo.
+const pfCb = document.getElementById('pf-cb') as HTMLInputElement | null;
+const pfCh = document.getElementById('pf-ch');
+const pfHint = document.getElementById('pf-hint');
+const pfStatus = document.getElementById('pf-status');
+if (pfCb && pfCh && pfHint && pfStatus) {
+  pfCb.addEventListener('change', () => {
+    pfCh.textContent = pfCb.checked ? 'x' : '\u00a0';
+    pfCh.classList.add('changed');
+    pfHint.textContent = 'Updated. Switch to "What saves to disk" to see the exact file change.';
+    pfStatus.textContent = pfCb.checked
+      ? 'Changed in River study.md: one character (space became x). Every other line stayed identical.'
+      : 'Changed in River study.md: one character (x became space). Every other line stayed identical.';
   });
 }

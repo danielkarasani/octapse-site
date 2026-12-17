@@ -6,10 +6,14 @@ const onSupport = Astro.url.pathname.replace(/\.html$/, '') === '/support';
 const donate = gates.donate && site.donateUrl && !onSupport;
 ---
 <footer class="site-foot">
-  <nav aria-label="Footer"><ul>
-    {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-    {donate && <li><a href="/donate">Support Octapse</a></li>}
-  </ul></nav>
-  <p class="no-track">This site uses no cookies and no tracking.</p>
-  {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {donate && <li><a href="/donate">Support Octapse</a></li>}
+      </ul>
+    </nav>
+    <p class="no-track">This site uses no cookies and no tracking.</p>
+    {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
+  </div>
 </footer>
