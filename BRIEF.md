@@ -83,7 +83,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 
 ## 5. Hosting and deployment
 
-- **Live:** https://octapse-site.daniel-karasani.workers.dev (since 17 December 2026; hidden from search engines until launch).
+- **Live:** https://octapse-site.octapse.workers.dev (since 17 December 2026; hidden from search engines until launch).
 - **Host:** Cloudflare Workers static assets. The build command is `npm run build`, the deploy command is `npx wrangler deploy`, and the settings are in `wrangler.jsonc`. Step by step: [DEPLOY.md](DEPLOY.md).
 - **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`. Unknown paths get `404.html`.
 - **Headers:** `public/_headers` sets a content security policy that allows only the site's own files, plus `nosniff`, `no-referrer` and no framing.

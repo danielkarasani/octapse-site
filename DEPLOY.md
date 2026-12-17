@@ -12,10 +12,10 @@ It is written for the owner and for any person or AI model who maintains the sit
 
 | | |
 |---|---|
-| Live address | https://octapse-site.daniel-karasani.workers.dev |
+| Live address | https://octapse-site.octapse.workers.dev |
 | Source | https://github.com/danielkarasani/octapse-site (public), branch `main` |
 | Host | Cloudflare Workers with static assets, free plan, Worker name `octapse-site` |
-| Cloudflare subdomain | `daniel-karasani.workers.dev` (Workers & Pages › Account details) |
+| Cloudflare subdomain | `octapse.workers.dev` (Workers & Pages › Account details) |
 | Set up | 17 December 2026, by the owner, following §2 |
 | Search engines | Kept out until launch: every page says `noindex`, and `robots.txt` disallows all |
 | Own domain | None yet (§6) |
@@ -38,7 +38,7 @@ you edit a file ──► push to main on GitHub
           3. npx wrangler deploy → uploads dist/ as the Worker "octapse-site"
                         │
                         ▼
-        live at octapse-site.daniel-karasani.workers.dev (about 1–2 minutes after the push)
+        live at octapse-site.octapse.workers.dev (about 1–2 minutes after the push)
 ```
 
 | File | What it does |
@@ -110,11 +110,11 @@ Do this after the first deploy, after a domain change, and after any change to `
 With a terminal, check the status codes and headers:
 
 ```bash
-curl -sI https://octapse-site.daniel-karasani.workers.dev/ | grep -i "content-security\|x-frame"
+curl -sI https://octapse-site.octapse.workers.dev/ | grep -i "content-security\|x-frame"
 ```
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://octapse-site.daniel-karasani.workers.dev/nope
+curl -s -o /dev/null -w "%{http_code}\n" https://octapse-site.octapse.workers.dev/nope
 ```
 
 The first prints the headers; the second prints `404`.

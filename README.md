@@ -2,7 +2,7 @@
 
 The Octapse website: static pages built with [Astro](https://astro.build), with no client framework and no tracking.
 
-**Live:** https://octapse-site.daniel-karasani.workers.dev. It is hidden from search engines until launch, and every push to `main` redeploys it.
+**Live:** https://octapse-site.octapse.workers.dev. It is hidden from search engines until launch, and every push to `main` redeploys it.
 
 ## Documentation
 
