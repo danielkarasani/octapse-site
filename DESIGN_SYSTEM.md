@@ -180,7 +180,7 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 
 ## 11. Before you push
 
-1. `npm run build` must pass (checks HTML+CSS ≤ 50 kB and JS ≤ 5 kB gzip per page, and zero foreign host requests).
+1. `npm run build` must pass locally (checks HTML+CSS ≤ 50 kB and JS ≤ 5 kB gzip per page, and zero foreign host requests). GitHub Actions is off by owner decision (BRIEF.md, CI), so this local run is the check; never wait on or re-run a GitHub workflow.
    - Minifier traps (both shipped broken once): it keeps only the last of `-webkit-backdrop-filter`/`backdrop-filter`, so write the standard one last; and it folds `animation-timeline` into the `animation` shorthand, which browsers reject, so write scroll-driven animations as longhands (`animation-name`, `animation-timing-function`, `animation-fill-mode`, `animation-timeline`).
 2. Run `npm run preview` and inspect desktop (`1440px`) and phone (`390px`) in light and dark themes with zero horizontal scroll.
 3. Verify keyboard navigation (`Tab`, arrow keys on tabs, visible focus rings).
