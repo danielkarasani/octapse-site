@@ -21,9 +21,11 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | File | Holds | Rule |
 |---|---|---|
 | `src/styles/tokens.css` | Every colour, font, size, space, radius, border, glow, and motion value | The **only** place a hex code or a raw `rgba()` colour may appear |
-| `src/styles/base.css` | Elements, sticky glass header, footer, buttons, full-bleed bands, `.spot` / `.spot-edge`, `[data-tilt]`, `[data-mag]`, `[data-scroll-lift]` | Uses tokens only |
-| `src/styles/components.css` | Hero wash, philosophy pillar cards, 12-folder showcase, modular preset bar, plain-file card, kinetic orbital Endframe, tabs, downloads, roadmap, prose | Uses tokens only |
-| `src/styles/hero-preview.css` | Interactive homepage HeroPreview frame styles (loaded only on `/`) | Uses tokens only |
+| `src/styles/base.css` | Elements, `@view-transition`, sticky glass header, footer, buttons, full-bleed bands, `.spot` / `.spot-edge`, `[data-tilt]`, `[data-mag]`, `[data-scroll-lift]` | Uses tokens only |
+| `src/styles/components.css` | Shared components across pages: `.seg`, info cards, kinetic orbital Endframe, tabs, feature panels, roadmap entries, prose, media slots, switches, raw code blocks | Uses tokens only; page-only rules live in scoped CSS |
+| `src/styles/home.css` | Homepage-only CSS loaded by `/`: ambient hero wash, 4 pillars, 12-folder showcase, plain-files disk card, 4-step safety flow, modular bar, explore grid, FAQ | Uses tokens only |
+| `src/styles/hero-preview.css` | Interactive homepage HeroPreview frame styles (`Desktop / Tablet / Phone`, live line, freehand ink canvas; loaded only on `/`) | Uses tokens only |
+| `src/styles/demo.css`, `features.css`, `download.css` | Route/component-scoped CSS for `/demo` explorer/lab, `/features` compare table, and `DownloadCards` grid | Uses tokens only |
 | `src/styles/illustrations.css` | Interactive `/demo` workspace, diagrams, and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
 | `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached transparent `/mark.svg?v=2` and loads lean `core.ts` |
 | `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` or `/features` |
@@ -97,10 +99,10 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 
 - **Unified CTA (`<ActionPair />`):** two even 48px magnetic buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
 - **Homepage (`/`):** cohesive 8-section overview:
-  1. `.hero.hero-ambient.hero-showcase-band`: crisp headline, 2-line subtitle, `<ActionPair />`, and interactive `<HeroPreview />` (`Everyday` · `Study` · `Writing` · `Engineering` with live `Plain .md` flip and `Focus` sidebar toggle).
+  1. `.hero.hero-ambient.hero-showcase-band`: crisp headline, 2-line subtitle, `<ActionPair />`, and interactive `<HeroPreview />` (`Desktop`/`Tablet`/`Phone` switcher, `Everyday` · `Study` · `Writing` · `Engineering` tabs, live editable line 6, freehand `.ink.svg` sketching canvas, `Plain .md` flip, and `Focus` sidebar toggle; chrome gated cleanly behind `{drawn}`).
   2. `#philosophy`: 4 numbered `.pillar-card` blocks (`Plain files you own`, `Tasks inside your notes`, `Fast native Rust core`, `Calm by default`).
-  3. `#use-cases`: 4-category × 3-folder `<ProjectShowcase />` (12 real-world folders across Everyday, Study, Work & Writing, Software & Engineering) + link to `/demo#fields`.
-  4. `#plain-files`: checkmarks + interactive `Weekly-Plan.md` disk-diff card.
+  3. `#use-cases`: 4-category × 3-folder `<ProjectShowcase />` (12 real-world folders across Everyday, Study, Work & Writing, Software & Engineering) with distinct `/demo#...` deep links.
+  4. `#plain-files`: checkmarks + interactive `Weekly-Plan.md` disk-diff card + 4-step `.safety-flow` file protection pipeline.
   5. `#modular`: interactive preset preview (`Minimal Notes`, `Student & Tablet`, `Calm Planner`, `Technical Lab`) + link to `/demo#modules`.
   6. `#explore`: 2×2 `.dest-grid` cards linking to `/demo`, `/features`, `/download`, `/migrate`.
   7. `#faq`: centered 8 `<details>` questions.

@@ -1,0 +1,10 @@
+/* Comparison table styles for /features (imported only by src/pages/features.astro).
+   Values come strictly from tokens.css. */
+
+.table-wrap { overflow-x: auto; border: var(--hairline); border-radius: var(--radius-lg); background: var(--bg-elev); box-shadow: var(--shadow-card); }
+.compare { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.9375rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 0.95rem var(--space-4); border-bottom: var(--hairline); }
+.compare thead th { font-size: 0.8125rem; font-weight: 600; color: var(--muted); background: var(--bg-subtle); }
+.compare tbody th { font-weight: 600; color: var(--fg); }
+.compare td:nth-child(2) { background: var(--accent-soft); }
+.compare tr:last-child > * { border-bottom: 0; }

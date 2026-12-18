@@ -1,6 +1,6 @@
 ---
 // Compact interactive Octapse preview directly inside the homepage hero.
-// Wraps <Shot id="hero-notes" eager> so real captures swap in automatically (DESIGN_SYSTEM.md §7).
+// Wraps <Shot id="hero-notes" eager> and gates dummy chrome behind {drawn} so real captures swap cleanly.
 // Obeys DESIGN_SYSTEM.md §10: zero heading tags (h1-h6), article, or aside elements inside app drawings.
 import Shot from './Shot.astro';
 import { shots } from '../data/shots';
@@ -9,25 +9,47 @@ import '../styles/hero-preview.css';
 const drawn = !shots['hero-notes'];
 ---
 <figure class="hero-stage-wrap" aria-label="Interactive preview of Octapse" data-scroll-lift>
-  <div class="hero-stage spot" id="hero-stage" data-tilt="soft">
-    <div class="hp-head">
-      <div class="hp-loc">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <span id="hp-path">Personal / Weekly-Plan.md</span>
-      </div>
-
-      <div class="hp-tabs" id="hp-tabs" role="tablist" aria-label="Sample folder preview">
-        <button type="button" role="tab" id="hp-t-everyday" aria-controls="hp-p-everyday" aria-selected="true" data-path="Personal / Weekly-Plan.md" data-nav="everyday">Everyday</button>
-        <button type="button" role="tab" id="hp-t-study" aria-controls="hp-p-study" aria-selected="false" tabindex="-1" data-path="Study / Thermodynamics-L04.md" data-nav="study">Study</button>
-        <button type="button" role="tab" id="hp-t-writing" aria-controls="hp-p-writing" aria-selected="false" tabindex="-1" data-path="Work / Product-Launch.md" data-nav="writing">Writing</button>
-        <button type="button" role="tab" id="hp-t-tech" aria-controls="hp-p-tech" aria-selected="false" tabindex="-1" data-path="Energy / Microgrid-PV.md" data-nav="tech">Engineering</button>
-      </div>
-
-      <div class="hp-ctls">
-        <button type="button" class="hp-ctl" id="hp-mode-btn" aria-pressed="false">Plain .md</button>
-        <button type="button" class="hp-ctl" id="hp-focus-btn" aria-pressed="false">Focus</button>
-      </div>
+  {drawn && (
+    <div class="hp-dev-bar" id="hp-dev-bar" role="group" aria-label="Preview device form factor">
+      <button type="button" class="hp-dev-btn" data-dev="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" class="hp-dev-btn" data-dev="tablet" aria-pressed="false">Tablet</button>
+      <button type="button" class="hp-dev-btn" data-dev="phone" aria-pressed="false">Phone</button>
     </div>
+  )}
+
+  <div class="hero-stage spot" id="hero-stage" data-tilt="soft">
+    {drawn && (
+      <div class="hp-head">
+        <div class="hp-loc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span id="hp-path">Personal / Weekly-Plan.md</span>
+        </div>
+
+        <div class="hp-tabs" id="hp-tabs" role="tablist" aria-label="Sample folder preview">
+          <button type="button" role="tab" id="hp-t-everyday" aria-controls="hp-p-everyday" aria-selected="true"
+            data-path="Personal / Weekly-Plan.md"
+            data-status="1 of 3 tasks done · Minimal byte-preserving edits"
+            data-nav="everyday">Everyday</button>
+          <button type="button" role="tab" id="hp-t-study" aria-controls="hp-p-study" aria-selected="false" tabindex="-1"
+            data-path="Study / Thermodynamics-L04.md"
+            data-status="Inline KaTeX + open Lecture-Sketch.ink.svg"
+            data-nav="study">Study</button>
+          <button type="button" role="tab" id="hp-t-writing" aria-controls="hp-p-writing" aria-selected="false" tabindex="-1"
+            data-path="Work / Product-Launch.md"
+            data-status="2 backlinks · #status/ tags live"
+            data-nav="writing">Writing</button>
+          <button type="button" role="tab" id="hp-t-tech" aria-controls="hp-p-tech" aria-selected="false" tabindex="-1"
+            data-path="Energy / Microgrid-PV.md"
+            data-status="Maths table + vector Microgrid-Dispatch.ink.svg"
+            data-nav="tech">Engineering</button>
+        </div>
+
+        <div class="hp-ctls">
+          <button type="button" class="hp-ctl" id="hp-mode-btn" aria-pressed="false">Plain .md</button>
+          <button type="button" class="hp-ctl" id="hp-focus-btn" aria-pressed="false">Focus</button>
+        </div>
+      </div>
+    )}
 
     <Shot id="hero-notes" eager>
       <div class="hp-body">
@@ -63,15 +85,21 @@ const drawn = !shots['hero-notes'];
                   <label><input type="checkbox" id="hp-cb-2"><span class="hp-task-txt">Finish Thermodynamics review</span></label>
                 </li>
               </ul>
-              <p class="hp-hint" id="hp-everyday-hint">Tick a task or date, then click Plain .md above.</p>
+              <div class="hp-live-row">
+                <label class="sr-only" for="hp-live-in">Edit live note line</label>
+                <input type="text" id="hp-live-in" class="hp-live-in" value="Draft weekend hiking route" maxlength="48" autocomplete="off">
+                <span class="hp-live-badge">Live line 6</span>
+              </div>
+              <p class="hp-hint" id="hp-everyday-hint">Tick a task, edit line 6, or flip Plain .md above.</p>
             </div>
             <div data-hp-view="raw">
               <pre class="hp-raw"><code><span class="hp-dim"># Weekly Plan</span>
 Keep errands, shopping lists, and focus logs beside [[2026-12-18]].
 
 <span class="hp-dim">- [x]</span> Outline monthly budget <span class="hp-dim">@due(2026-12-15)</span>
-- [<span class="hp-hl" id="hp-raw-cb1">&nbsp;</span>] Book train tickets <span class="hp-dim">@due(</span><span class="hp-hl" id="hp-raw-due">2026-12-18</span><span class="hp-dim">)</span>
-- [<span class="hp-hl" id="hp-raw-cb2">&nbsp;</span>] Finish Thermodynamics review <span class="hp-dim">@due(2026-12-21)</span></code></pre>
+- [<span class="hp-hl" id="hp-raw-cb1">&nbsp;</span>] Book train tickets <span class="hp-dim">@due(</span><span class="hp-hl hp-hl-txt" id="hp-raw-due">2026-12-18</span><span class="hp-dim">)</span>
+- [<span class="hp-hl" id="hp-raw-cb2">&nbsp;</span>] Finish Thermodynamics review <span class="hp-dim">@due(2026-12-21)</span>
+- [ ] <span class="hp-hl hp-hl-txt" id="hp-raw-live">Draft weekend hiking route</span></code></pre>
             </div>
           </div>
 
@@ -90,7 +118,7 @@ Keep errands, shopping lists, and focus logs beside [[2026-12-18]].
                   </ul>
                 </div>
                 <div class="hp-sketch">
-                  <svg viewBox="0 0 220 105" role="img" aria-label="Carnot pressure-volume cycle stylus sketch">
+                  <svg id="hp-ink-svg" viewBox="0 0 220 105" role="img" aria-label="Carnot pressure-volume cycle interactive stylus sketch">
                     <line class="hp-svg-axis" x1="24" y1="12" x2="24" y2="88"/>
                     <line class="hp-svg-axis" x1="24" y1="88" x2="204" y2="88"/>
                     <path class="hp-svg-curve" d="M54,26 Q92,38 140,42 Q158,64 178,72 Q115,66 76,54 Q62,38 54,26 Z"/>
@@ -98,8 +126,12 @@ Keep errands, shopping lists, and focus logs beside [[2026-12-18]].
                     <text class="hp-svg-lbl" x="196" y="99">V</text>
                     <text class="hp-svg-acc" x="96" y="27">T_H isotherm</text>
                     <text class="hp-svg-lbl" x="114" y="81">T_C</text>
+                    <g id="hp-ink-user"></g>
                   </svg>
-                  <p class="hp-sketch-cap">Lecture-Sketch.ink.svg</p>
+                  <div class="hp-sketch-bar">
+                    <span class="hp-sketch-cap">Lecture-Sketch.ink.svg &middot; Draw here</span>
+                    <button type="button" class="hp-ink-clear" id="hp-ink-clear" hidden>Clear ink</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -109,6 +141,7 @@ $$\eta_&#123;Carnot&#125; = 1 - \frac&#123;T_C&#125;&#123;T_H&#125;$$
 ![[Lecture-Sketch.ink.svg]]
 
 - [<span class="hp-hl" id="hp-raw-study">&nbsp;</span>] Derive entropy balance for Problem Set 3</code></pre>
+              <pre class="hp-raw hp-raw-ink-box" id="hp-raw-ink-wrap" hidden><code class="hp-hl hp-hl-txt" id="hp-raw-ink"></code></pre>
             </div>
           </div>
 
@@ -137,7 +170,7 @@ $$\eta_&#123;Carnot&#125; = 1 - \frac&#123;T_C&#125;&#123;T_H&#125;$$
 Linked from [[Meeting-Notes]] and [[Chapters]].
 
 <span class="hp-dim">- [x]</span> Confirm launch checklist with team
-- [ ] Draft press summary <span class="hp-hl" id="hp-raw-status">#status/next</span></code></pre>
+- [ ] Draft press summary <span class="hp-hl hp-hl-txt" id="hp-raw-status">#status/next</span></code></pre>
             </div>
           </div>
 
@@ -179,10 +212,21 @@ $$P_&#123;bat&#125;(t) = P_&#123;PV&#125;(t) - P_&#123;load&#125;(t) - P_&#123;g
       </div>
     </Shot>
 
-    <div class="hp-foot">
-      <span id="hp-foot-status">1 of 3 tasks done &middot; Minimal byte-preserving edits</span>
-      <a class="hp-foot-link" href="/demo">Open full interactive demo &rarr;</a>
-    </div>
+    {drawn && (
+      <div class="hp-phone-bar" aria-hidden="true">
+        <span>Notes</span>
+        <span>Tasks</span>
+        <span>Stylus ink</span>
+        <span>Quick capture</span>
+      </div>
+    )}
+
+    {drawn && (
+      <div class="hp-foot">
+        <span id="hp-foot-status">1 of 3 tasks done &middot; Minimal byte-preserving edits</span>
+        <a class="hp-foot-link" href="/demo">Open full interactive demo &rarr;</a>
+      </div>
+    )}
   </div>
-  {drawn && <figcaption class="hp-cap">Live interactive preview. Switch tabs, tick a task, flip Plain .md, or try Focus mode.</figcaption>}
+  {drawn && <figcaption class="hp-cap">Live interactive preview. Switch Desktop, Tablet, or Phone, edit text, draw stylus ink, or flip Plain .md.</figcaption>}
 </figure>

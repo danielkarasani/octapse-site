@@ -3,15 +3,16 @@
 
 const doc = document;
 const root = doc.documentElement;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
 const byId = (id: string) => doc.getElementById(id);
-const all = <T extends Element>(sel: string, parent: ParentNode = doc) => [...parent.querySelectorAll<T>(sel)];
-const setXY = (el: HTMLElement | null, a: string, va: string, b: string, vb: string) => {
+const all = <T extends Element>(s: string, p: ParentNode = doc) => [...p.querySelectorAll<T>(s)];
+const rect = (el: Element) => el.getBoundingClientRect();
+const sxy = (el: HTMLElement | null, k: string, a: string, b: string) => {
   if (el) {
-    el.style.setProperty(a, va);
-    el.style.setProperty(b, vb);
+    el.style.setProperty(`--${k}x`, a);
+    el.style.setProperty(`--${k}y`, b);
   }
 };
 
@@ -26,14 +27,15 @@ addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // 2. Scroll reveals + smooth pointer lighting, 3D tilt & magnetics
-if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-  all('[data-reveal]').forEach((el) => el.classList.add('in'));
+const reveals = all('[data-reveal],[data-scroll-lift]');
+if (reduced || !('IntersectionObserver' in window)) {
+  reveals.forEach((el) => el.classList.add('in'));
 } else {
   const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
     { rootMargin: '0px 0px -28px' },
   );
-  all('[data-reveal]').forEach((el) => io.observe(el));
+  reveals.forEach((el) => io.observe(el));
 
   const hero = doc.querySelector<HTMLElement>('.hero-ambient');
   let prevFx: HTMLElement | null = null;
@@ -42,14 +44,12 @@ if (reducedMotion.matches || !('IntersectionObserver' in window)) {
 
   const setPx = (el: HTMLElement | null, k: string, ev: PointerEvent) => {
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    setXY(el, `--${k}x`, `${ev.clientX - r.left}px`, `--${k}y`, `${ev.clientY - r.top}px`);
+    const r = rect(el);
+    sxy(el, k, `${ev.clientX - r.left}px`, `${ev.clientY - r.top}px`);
   };
   const clearFx = () => {
-    if (prevFx) {
-      setXY(prevFx, '--fx', '0', '--fy', '0');
-      prevFx = null;
-    }
+    sxy(prevFx, 'f', '0', '0');
+    prevFx = null;
   };
 
   doc.addEventListener(
@@ -62,13 +62,13 @@ if (reducedMotion.matches || !('IntersectionObserver' in window)) {
         raf = 0;
         if (!last) return;
         const t = last.target as Element | null;
-        setPx(hero, 'h', last);
+        if (hero && scrollY < innerHeight * 1.4) setPx(hero, 'h', last);
         setPx(t?.closest<HTMLElement>('.spot') ?? null, 'm', last);
         const fx = t?.closest<HTMLElement>('[data-tilt],[data-mag]') ?? null;
         if (prevFx && prevFx !== fx) clearFx();
         if (fx) {
-          const r = fx.getBoundingClientRect();
-          setXY(fx, '--fx', ((last.clientX - r.left) / r.width - 0.5).toFixed(3), '--fy', ((last.clientY - r.top) / r.height - 0.5).toFixed(3));
+          const r = rect(fx);
+          sxy(fx, 'f', ((last.clientX - r.left) / r.width - 0.5).toFixed(3), ((last.clientY - r.top) / r.height - 0.5).toFixed(3));
         }
         prevFx = fx;
       });
@@ -90,7 +90,7 @@ if (themeBtn) {
   syncTheme();
   darkQuery.addEventListener('change', syncTheme);
   themeBtn.addEventListener('click', () => {
-    if (!reducedMotion.matches) {
+    if (!reduced) {
       root.classList.add('theming');
       setTimeout(() => root.classList.remove('theming'), 400);
     }
@@ -99,7 +99,8 @@ if (themeBtn) {
   });
 }
 
-const os = /Android/i.test(navigator.userAgent) ? 'Android' : /Win/i.test(navigator.userAgent) ? 'Windows' : /Linux|X11/i.test(navigator.userAgent) ? 'Linux' : '';
+const ua = navigator.userAgent;
+const os = /Android/i.test(ua) ? 'Android' : /Win/i.test(ua) ? 'Windows' : /Linux|X11/i.test(ua) ? 'Linux' : '';
 const osLow = os.toLowerCase();
 all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
   if (os && (link.dataset.dl || '').includes(osLow)) {
@@ -109,7 +110,7 @@ all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
 });
 if (osLow) byId(osLow)?.classList.add('here');
 
-// 4. Accessible WAI-ARIA tabs + deep-link #hash activation (/demo#study, /demo#mech, /features#visual)
+// 4. Accessible WAI-ARIA tabs + deep-link #hash activation (/demo#study, /demo#lab-safe, /demo#planner, /features#visual)
 const selectTab = (list: Element, tab: HTMLElement, focus: boolean | null) => {
   all<HTMLElement>('[role="tab"]', list).forEach((item) => {
     const on = item === tab;
@@ -141,9 +142,8 @@ all('[role="tablist"]').forEach((list) => {
 });
 
 const onHash = () => {
-  const raw = location.hash.slice(1);
-  if (!raw) return;
-  const key = ({ mech: 'energy', ind: 'energy', ctrl: 'energy' } as Record<string, string>)[raw] || raw;
+  const key = location.hash.slice(1).replace(/^(mech|ind|ctrl)$/, 'energy');
+  if (!key) return;
   const tab = all<HTMLElement>('[role="tab"][data-key]').find((t) => t.dataset.key === key);
   const list = tab?.closest('[role="tablist"]');
   if (tab && list) {

@@ -5,12 +5,12 @@
 ---
 <div class="lab-shell spot spot-edge" data-reveal style="--d:60ms">
   <div class="tablist lab-tabs" role="tablist" aria-label="Built-in workflow tools">
-    <button type="button" role="tab" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true">Pairwise ranking</button>
-    <button type="button" role="tab" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1">Typst PDF <em class="lab-beta">Beta</em></button>
-    <button type="button" role="tab" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1">PDF reader <em class="lab-planned">After v0.1.0</em></button>
-    <button type="button" role="tab" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1">Rename &amp; replace</button>
-    <button type="button" role="tab" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1">EXIF &amp; backups</button>
-    <button type="button" role="tab" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">Quick capture</button>
+    <button type="button" role="tab" data-key="lab-rank" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true">Pairwise ranking</button>
+    <button type="button" role="tab" data-key="lab-typst" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1">Typst PDF <em class="lab-beta">Beta</em></button>
+    <button type="button" role="tab" data-key="lab-pdf" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1">PDF reader <em class="lab-planned">After v0.1.0</em></button>
+    <button type="button" role="tab" data-key="lab-ops" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1">Rename &amp; replace</button>
+    <button type="button" role="tab" data-key="lab-safe" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1">EXIF &amp; backups</button>
+    <button type="button" role="tab" data-key="lab-quick" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">Quick capture</button>
   </div>
 
   <!-- 1. Pairwise Ranking & Tier Board -->
@@ -20,7 +20,7 @@
       <div class="mini">
         <div class="mini-top">
           <span class="tree-h" id="rank-step">Pair 1 of 3: Pick higher priority</span>
-          <button type="button" class="fmt-chip fmt-btn" id="rank-reset">Reset</button>
+          <button type="button" class="fmt-chip fmt-btn" id="rank-reset" data-say="rank-out=Compare two items at a time to build ordered tiers without complex scores.">Reset</button>
         </div>
         <div class="rank-duel">
           <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">Draft thesis outline</button>
