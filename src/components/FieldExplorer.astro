@@ -1,87 +1,81 @@
 ---
-// Six-field workflow explorer showing how everyday productivity, energy, mechanical, industrial,
-// control systems, and economics teams organise plain files inside their Octapse folder.
+// Rebalanced 6-category workflow explorer covering Everyday, Study, Work & Writing,
+// Software & Dev, Engineering (Energy, Mechanical, Industrial & Control), and Economics.
 const fields = [
   {
     id: 'prod',
-    tabLabel: 'Productivity',
-    label: 'Productivity & Everyday',
-    title: 'Organise weekly plans, project notes, and meeting checklists in plain text.',
-    desc: 'Write meeting notes, lecture summaries, and checklists in plain Markdown. Check off a task inside any note and it syncs to your Today queue and daily ## Time log automatically.',
-    files: ['Weekly-Plan.md', 'Project-Brief.md', 'Daily/2026-12-17.md'],
-    modules: ['Core Notes & Tasks', 'Day planner', 'Focus timer'],
-    cta: 'Open Weekly-Plan.md in preview',
-    tab: 'h-t1',
-    note: 'weekly',
+    tabLabel: 'Everyday & Personal',
+    label: 'Everyday & Personal',
+    title: 'Organise weekly plans, trips, recipes, and daily time logs in plain text.',
+    desc: 'Write checklists, shopping notes, and daily journals in plain Markdown. Check off a task inside any note and it syncs to your Today queue and daily ## Time log.',
+    files: ['Weekly-Plan.md', 'Dolomites-Hike.md', 'Daily/2026-12-17.md'],
+    modules: ['Core Notes & Tasks', 'Day planner', 'Photo privacy'],
+    jumps: [{ label: 'Open Weekly-Plan.md in preview', go: 'h-t1', note: 'weekly' }],
+  },
+  {
+    id: 'study',
+    tabLabel: 'Study & Research',
+    label: 'Study & Research',
+    title: 'Keep lecture equations, tablet ink sketches, and thesis sources together.',
+    desc: 'Type lecture notes beside pressure-sensitive .ink.svg diagrams, map literature on .canvas boards, and export clean Typst PDFs completely offline.',
+    files: ['Thermodynamics-L04.md', 'Lecture-Sketch.ink.svg', 'Literature-Map.canvas'],
+    modules: ['Core + Maths', 'Stylus ink', 'Typst PDF (Beta)'],
+    jumps: [{ label: 'Open Thermodynamics-L04.md', go: 'h-t1', note: 'study' }],
+  },
+  {
+    id: 'writing',
+    tabLabel: 'Work & Writing',
+    label: 'Work, Writing & Creative',
+    title: 'Outline chapters, manage meeting actions, and write in calm Focus mode.',
+    desc: 'Draft long-form manuscripts or team briefs, move action items across #status/ Kanban columns, and inspect structure live in Mind map view.',
+    files: ['Book-Outline.md', 'Product-Launch.md', 'Story-Board.canvas'],
+    modules: ['Focus mode', 'Kanban boards', 'Mind maps'],
+    jumps: [
+      { label: 'Open Book-Outline.md', go: 'h-t1', note: 'writing' },
+      { label: 'Open Mind map view', go: 'h-t3,v-t2' },
+    ],
+  },
+  {
+    id: 'dev',
+    tabLabel: 'Software & Dev',
+    label: 'Software & Architecture',
+    title: 'Keep RFCs, local runbooks, and architecture sketches right next to your code.',
+    desc: 'Write clean architecture notes with code blocks, link modules with [[wikilinks]], and sketch system diagrams on the offline Whiteboard island.',
+    files: ['API-Architecture.md', 'Runbooks.md', 'System-Board.excalidraw'],
+    modules: ['Plain .md core', 'Whiteboard', 'Local graph'],
+    jumps: [
+      { label: 'Open API-Architecture.md', go: 'h-t1', note: 'dev' },
+      { label: 'Open Whiteboard view', go: 'h-t3,v-t4' },
+    ],
   },
   {
     id: 'energy',
-    tabLabel: 'Energy Engineering',
-    label: 'Energy Engineering',
-    title: 'Size microgrids, track inverter efficiency, and sketch load curves beside specs.',
-    desc: 'Keep capacity tables, equations, commissioning checklists, and 24-hour PV plus battery dispatch diagrams together as ordinary text and SVG files.',
-    files: ['Microgrid-PV.md', 'Inverter-Specs.md', 'Microgrid-Dispatch.ink.svg'],
-    modules: ['Core Notes + Maths', 'Stylus ink', 'Canvas'],
-    cta: 'Open Microgrid-Dispatch.ink.svg',
-    tab: 'h-t3',
-    subtab: 'v-t1',
-    diag: 'd-t-energy',
-  },
-  {
-    id: 'mech',
-    tabLabel: 'Mechanical Engineering',
-    label: 'Mechanical Engineering',
-    title: 'Combine beam load sketches, tolerance tables, and BOM tasks in one folder.',
-    desc: 'Embed vector shear and bending-moment diagrams directly beside design notes and material test logs, knowing everything stays readable in ten years.',
-    files: ['Beam-Calc.md', 'BOM-RevC.md', 'Beam-SFD-BMD.ink.svg'],
-    modules: ['Core Notes + Maths', 'Stylus ink', 'PDF export (Beta)'],
-    cta: 'Open Beam-SFD-BMD.ink.svg',
-    tab: 'h-t3',
-    subtab: 'v-t1',
-    diag: 'd-t-mech',
-  },
-  {
-    id: 'ind',
-    tabLabel: 'Industrial Engineering',
-    label: 'Industrial Engineering',
-    title: 'Track takt time, station bottlenecks, and Kaizen actions in one place.',
-    desc: 'Capture shop-floor observations, move Kaizen tasks across Kanban columns built from #status/ tags, and inspect line balance targets side by side.',
-    files: ['Assembly-VSM.md', 'Kaizen-Board.md', 'Line-Balance-VSM.ink.svg'],
-    modules: ['Kanban boards', 'Mind maps', 'Day planner'],
-    cta: 'Open Line-Balance-VSM.ink.svg',
-    tab: 'h-t3',
-    subtab: 'v-t1',
-    diag: 'd-t-ind',
-  },
-  {
-    id: 'ctrl',
-    tabLabel: 'Control Systems',
-    label: 'Systems & Control',
-    title: 'Keep transfer functions, PID loop sketches, and lab benches together.',
-    desc: 'Write differential equations with inline KaTeX, sketch closed-loop block diagrams in open .ink.svg, and log damping trials right inside your lab folder.',
-    files: ['PID-Tuning.md', 'Plant-Model.md', 'PID-Loop.ink.svg'],
-    modules: ['Core Notes + Maths', 'Stylus ink', 'Local graph'],
-    cta: 'Open PID-Loop.ink.svg',
-    tab: 'h-t3',
-    subtab: 'v-t1',
-    diag: 'd-t-control',
+    tabLabel: 'Engineering',
+    label: 'Energy, Mechanical, Industrial & Control',
+    title: 'Combine microgrid sizing, beam loads, takt balance, and PID loops in one folder.',
+    desc: 'Store transfer functions, structural tables, and assembly-line Kaizen notes alongside verified open .ink.svg diagrams readable in ten years.',
+    files: ['Microgrid-Dispatch.ink.svg', 'Beam-SFD-BMD.ink.svg', 'Line-Balance-VSM.ink.svg', 'PID-Loop.ink.svg'],
+    modules: ['Core Notes + Maths', 'Stylus ink', 'Canvas & Kanban'],
+    jumps: [
+      { label: 'Energy Dispatch', go: 'h-t3,v-t1,d-t-energy' },
+      { label: 'Beam Moment', go: 'h-t3,v-t1,d-t-mech' },
+      { label: 'Line Balance', go: 'h-t3,v-t1,d-t-ind' },
+      { label: 'PID Loop', go: 'h-t3,v-t1,d-t-control' },
+    ],
   },
   {
     id: 'econ',
     tabLabel: 'Economics & Finance',
     label: 'Economics & Finance',
-    title: 'Link quarterly assumptions, break-even charts, and research memos offline.',
-    desc: 'Cross-link sources with [[wikilinks]], model break-even sensitivity, outline articles in Mind map view, and export clean client reports offline.',
+    title: 'Link quarterly assumptions, break-even models, and research memos offline.',
+    desc: 'Cross-link sources with [[wikilinks]], model cost-volume-profit sensitivity, outline articles in Mind map view, and export clean client reports.',
     files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.ink.svg'],
     modules: ['Core Wikilinks', 'Mind maps', 'Typst PDF (Beta)'],
-    cta: 'Open Market-BreakEven.ink.svg',
-    tab: 'h-t3',
-    subtab: 'v-t1',
-    diag: 'd-t-econ',
+    jumps: [{ label: 'Open Market-BreakEven.ink.svg', go: 'h-t3,v-t1,d-t-econ' }],
   },
 ];
 ---
-<div class="field-box spot" aria-labelledby="fields-h" data-reveal>
+<div class="field-box spot spot-edge" aria-labelledby="fe-demo-h" data-reveal>
 
   <div class="tablist field-tabs" role="tablist" aria-label="Use cases by field">
     {fields.map((f, i) => (
@@ -96,10 +90,17 @@ const fields = [
         <p class="panel-label">{f.label}</p>
         <h4>{f.title}</h4>
         <p>{f.desc}</p>
-        <button type="button" class="btn-sm btn-sm-primary field-jump"
-          data-go={[f.tab, f.subtab, f.diag].filter(Boolean).join(',')}
-          data-note={f.note}
-          data-scroll="workspace">{f.cta} &uarr;</button>
+        <div class="field-jump-row">
+          {f.jumps.map((j, ji) => (
+            <button
+              type="button"
+              class:list={['btn-sm', 'field-jump', { 'btn-sm-primary': ji === 0 }]}
+              data-go={j.go}
+              data-note={j.note}
+              data-scroll="workspace"
+            >{j.label} &uarr;</button>
+          ))}
+        </div>
       </div>
       <div class="field-meta">
         <div>

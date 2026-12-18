@@ -11,6 +11,7 @@
   --bg-subtle: light-dark(#F5F7FA, #141922);
   --bg-elev: light-dark(#FFFFFF, #161C26);
   --bg-hover: light-dark(#EDF1F7, #1E2633);
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.84), rgba(13, 17, 23, 0.84));
   --code-bg: light-dark(#EEF2F6, #1B222E);
 
   /* Text and borders */
@@ -30,9 +31,14 @@
   --link: light-dark(#0B69D4, #38BDF8);
   --unresolved: light-dark(#64748B, #94A3B8);
 
-  /* Semantic and icon-derived spark */
+  /* Semantic, lighting, and orbital accents */
   --spark-bg: light-dark(#FFF3ED, #2D1B14);
   --spark-fg: light-dark(#C2410C, #FB923C);
+  --accent-glow: light-dark(rgba(11, 105, 212, 0.13), rgba(56, 189, 248, 0.18));
+  --accent-edge: light-dark(rgba(11, 105, 212, 0.42), rgba(56, 189, 248, 0.50));
+  --spark-glow: light-dark(rgba(194, 65, 12, 0.08), rgba(251, 146, 60, 0.12));
+  --orbit-line: light-dark(rgba(11, 105, 212, 0.22), rgba(56, 189, 248, 0.26));
+  --orbit-outer: light-dark(rgba(11, 105, 212, 0.12), rgba(56, 189, 248, 0.14));
   --ok: light-dark(#15803D, #4ADE80);
   --ok-soft: light-dark(#ECFDF5, #0F291E);
   --warn: light-dark(#B45309, #FBBF24);
@@ -47,9 +53,15 @@
   --shadow-window:
     0 1px 2px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.45)),
     0 20px 44px -16px light-dark(rgba(15, 23, 42, 0.14), rgba(0, 0, 0, 0.65));
+  --shadow-hero:
+    0 2px 4px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.5)),
+    0 28px 68px -20px light-dark(rgba(11, 105, 212, 0.18), rgba(0, 0, 0, 0.78));
   --shadow-card:
     0 1px 2px light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.32)),
     0 8px 24px -12px light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.48));
+  --shadow-lift:
+    0 4px 10px light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.42)),
+    0 18px 38px -14px light-dark(rgba(11, 105, 212, 0.16), rgba(0, 0, 0, 0.62));
   --shadow-btn: 0 1px 2px light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.42));
   --shadow: var(--shadow-card);
 
@@ -92,6 +104,8 @@
   /* Motion */
   --dur-fast: 0.15s;
   --dur: 0.2s;
+  --dur-slow: 0.55s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Touch target */
   --target: 44px;

@@ -3,7 +3,7 @@
 // Pairwise Ranking, Typst PDF preview (Beta), PDF highlights, Safe Rename/Replace with snapshots,
 // EXIF photo stripping & .zip backup restore, and Quick Capture + Lone files + Pop-out windows.
 ---
-<div class="lab-shell spot" data-reveal style="--d:60ms">
+<div class="lab-shell spot spot-edge" data-reveal style="--d:60ms">
   <div class="tablist lab-tabs" role="tablist" aria-label="Built-in workflow tools">
     <button type="button" role="tab" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true">Pairwise ranking</button>
     <button type="button" role="tab" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1">Typst PDF <em class="lab-beta">Beta</em></button>
@@ -15,7 +15,7 @@
 
   <!-- 1. Pairwise Ranking & Tier Board -->
   <div class="lab-panel" role="tabpanel" id="lab-p-rank" aria-labelledby="lab-t-rank"
-    data-pairs="Size BESS peak shave|Review Q1 unit economics;Balance S3 takt|Check beam load;Draft lecture notes|Verify PID damping">
+    data-pairs="Draft thesis outline|Review Q1 budget;Finish lecture notes|Balance S3 takt;Size microgrid BESS|Verify API runbook">
     <div class="lab-grid">
       <div class="mini">
         <div class="mini-top">
@@ -23,9 +23,9 @@
           <button type="button" class="fmt-chip fmt-btn" id="rank-reset">Reset</button>
         </div>
         <div class="rank-duel">
-          <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">Size BESS peak shave</button>
+          <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">Draft thesis outline</button>
           <button type="button" class="btn-sm" id="rank-s" data-rank-pick="s">Same</button>
-          <button type="button" class="rank-card" id="rank-b" data-rank-pick="b">Review Q1 unit economics</button>
+          <button type="button" class="rank-card" id="rank-b" data-rank-pick="b">Review Q1 budget</button>
         </div>
         <p class="mini-status" id="rank-out" aria-live="polite">Compare two items at a time to build ordered tiers without complex scores.</p>
       </div>
@@ -43,22 +43,23 @@
   <div class="lab-panel" role="tabpanel" id="lab-p-typst" aria-labelledby="lab-t-typst" hidden tabindex="0">
     <div class="vis-sub-bar">
       <div class="seg disk-seg" role="group" aria-label="Typst template">
-        <button type="button" class="mode-btn" data-say="typ-file=Energy-Brief.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Microgrid Peak Shaving&#10;BESS bank caps evening import at $P_&quot;cap&quot; = 62 &quot;kW&quot;$.||typ-title=Microgrid Peak Shaving||typ-sec=1. Dispatch Balance||typ-eq=P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW||typ-note=Peak grid draw drops 34.7% across evening hours.||typ-status=Loaded Energy-Brief.typ preview." aria-pressed="true">Energy Brief</button>
+        <button type="button" class="mode-btn" data-say="typ-file=Thesis-Chapter.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Entropy &amp; Heat Engines&#10;Carnot limit: $\eta = 1 - T_C / T_H$.||typ-title=Entropy &amp; Heat Engines||typ-sec=1. Reversible Cycle||typ-eq=eta_Carnot = 1 - T_C / T_H = 48.2%||typ-note=Cold reservoir 293 K, hot source 566 K in lab trial 04.||typ-status=Loaded Thesis-Chapter.typ preview." aria-pressed="true">Thesis Chapter</button>
+        <button type="button" class="mode-btn" data-say="typ-file=Energy-Brief.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Microgrid Peak Shaving&#10;BESS bank caps evening import at $P_&quot;cap&quot; = 62 &quot;kW&quot;$.||typ-title=Microgrid Peak Shaving||typ-sec=1. Dispatch Balance||typ-eq=P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW||typ-note=Peak grid draw drops 34.7% across evening hours.||typ-status=Loaded Energy-Brief.typ preview." aria-pressed="false">Energy Brief</button>
         <button type="button" class="mode-btn" data-say="typ-file=Beam-Sheet.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Simply Supported Span&#10;For $w = 12 &quot;kN/m&quot;$ over $6 &quot;m&quot;$, $M_&quot;max&quot; = 54 &quot;kN&quot; dot.c &quot;m&quot;$.||typ-title=Simply Supported Span||typ-sec=1. Bending Check||typ-eq=M_max = w L^2 / 8 = 54.0 kN·m||typ-note=With point load +P = 24 kN at midspan, M_max reaches 90.0 kN·m.||typ-status=Loaded Beam-Sheet.typ preview." aria-pressed="false">Beam Sheet</button>
         <button type="button" class="mode-btn" data-say="typ-file=Econ-Memo.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Quarterly Break-Even&#10;Fixed $F = 40&quot;k&quot;$, margin $P - V = 50 &quot;/u&quot;$.||typ-title=Quarterly Break-Even||typ-sec=1. CVP Sensitivity||typ-eq=Q_BE = 40,000 / (120 - 70) = 800 units||typ-note=Cutting variable cost 15% reduces break-even to 661 units.||typ-status=Loaded Econ-Memo.typ preview." aria-pressed="false">Econ Memo</button>
       </div>
       <button type="button" class="btn-sm btn-sm-primary" id="typ-export">Export PDF</button>
     </div>
     <div class="lab-grid">
-      <div class="mini"><p class="tree-h" id="typ-file">Energy-Brief.typ (plain text)</p><pre class="raw-lines"><code id="typ-src">#set page(margin: 2cm)
-= Microgrid Peak Shaving
-BESS bank caps evening import at $P_"cap" = 62 "kW"$.</code></pre></div>
+      <div class="mini"><p class="tree-h" id="typ-file">Thesis-Chapter.typ (plain text)</p><pre class="raw-lines"><code id="typ-src">#set page(margin: 2cm)
+= Entropy &amp; Heat Engines
+Carnot limit: $\eta = 1 - T_C / T_H$.</code></pre></div>
       <div class="mini typ-page">
         <p class="tree-h">Live Typst Preview</p>
-        <p class="note-title" id="typ-title">Microgrid Peak Shaving</p>
-        <p class="small-hint" id="typ-sec">1. Dispatch Balance</p>
-        <div class="eq-box"><code id="typ-eq">P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW</code></div>
-        <p class="note-body" id="typ-note">Peak grid draw drops 34.7% across evening hours.</p>
+        <p class="note-title" id="typ-title">Entropy &amp; Heat Engines</p>
+        <p class="small-hint" id="typ-sec">1. Reversible Cycle</p>
+        <div class="eq-box"><code id="typ-eq">eta_Carnot = 1 - T_C / T_H = 48.2%</code></div>
+        <p class="note-body" id="typ-note">Cold reservoir 293 K, hot source 566 K in lab trial 04.</p>
         <p class="mini-status" id="typ-status" aria-live="polite">Offline New Computer Modern engine ready (zero cloud compile).</p>
       </div>
     </div>
@@ -95,7 +96,7 @@ BESS bank caps evening import at $P_"cap" = 62 "kW"$.</code></pre></div>
       </div>
     </div>
     <div class="mini">
-      <p class="tree-h">3 matching vault files (minimal link update preview)</p>
+      <p class="tree-h">3 matching files (minimal link update preview)</p>
       <pre class="raw-lines"><code id="ops-diff">Weekly-Plan.md:     Review [[Unit-Economics]] -&gt; [[Q4-Economics]]
 Microgrid-PV.md:    Target margin from [[Unit-Economics#CVP]] -&gt; [[Q4-Economics#CVP]]
 Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
@@ -110,18 +111,18 @@ Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
         <p class="tree-h">Photo import privacy</p>
         <button type="button" class="mini-sw-row" role="switch" aria-checked="true" id="exif-sw"
           data-tog="checked"
-          data-on="exif-meta=site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before vault write."
+          data-on="exif-meta=site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before file write."
           data-off="exif-meta=Warning: GPS 45.46N 9.19E &amp; camera EXIF kept in file.">
           <span>Strip GPS &amp; camera details</span><span class="toggle-track" aria-hidden="true"></span>
         </button>
-        <p class="atomic-bar" id="exif-meta" aria-live="polite">site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before vault write.</p>
+        <p class="atomic-bar" id="exif-meta" aria-live="polite">site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before file write.</p>
       </div>
       <div class="mini">
         <div class="mini-top">
           <span class="tree-h">Scheduled .zip backups</span>
           <button type="button" class="fmt-chip fmt-btn" id="bak-prev"
             data-en="bak-go"
-            data-say="bak-list=Weekly-Plan.md (modified) · Microgrid-PV.md (modified) · PID-Tuning.md (unchanged)||bak-status=Diff ready: 2 files changed since 2026-12-16.">Preview 2026-12-16.zip</button>
+            data-say="bak-list=Weekly-Plan.md (modified) · Thermodynamics-L04.md (modified) · PID-Tuning.md (unchanged)||bak-status=Diff ready: 2 files changed since 2026-12-16.">Preview 2026-12-16.zip</button>
         </div>
         <p class="small-hint" id="bak-list">Click preview to inspect changes before restoring.</p>
         <div class="focus-actions" style="margin-top:0.65rem;justify-content:flex-start;">
@@ -139,12 +140,13 @@ Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
       <div class="mini">
         <p class="tree-h">One-step Quick Capture (Desktop &amp; Android share)</p>
         <div class="qc-row">
-          <input type="text" id="qc-input" class="side-filter" value="Site reading: 61.8 kW" aria-label="Quick capture note text">
+          <input type="text" id="qc-input" class="side-filter" value="Book train tickets @due(2026-12-20)" aria-label="Quick capture note text">
           <button type="button" class="btn-sm btn-sm-primary" id="qc-add">Capture</button>
         </div>
         <div class="hints">
-          <button type="button" class="hint-btn" data-val="qc-input=Inverter check @due(2026-12-18)">Preset: Site task</button>
-          <button type="button" class="hint-btn" data-val="qc-input=Q1 margin verified at 41.6%">Preset: Budget note</button>
+          <button type="button" class="hint-btn" data-val="qc-input=Book train tickets @due(2026-12-20)">Personal task</button>
+          <button type="button" class="hint-btn" data-val="qc-input=Thesis citation: Carnot 1824 Ch.2">Study note</button>
+          <button type="button" class="hint-btn" data-val="qc-input=Site reading: 61.8 kW @due(2026-12-18)">Field log</button>
         </div>
         <pre class="raw-lines" style="margin-top:0.6rem;"><code id="qc-log"><span class="raw-dim"># Inbox.md</span>
 - 09:12 Quick capture ready</code></pre>
@@ -153,7 +155,7 @@ Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
         <p class="tree-h">Single files &amp; Pop-out windows</p>
         <div class="lone-bar">
           <span class="small-hint" id="lone-msg">Opened on its own: Draft.md</span>
-          <button type="button" class="fmt-chip fmt-btn" id="lone-btn" data-say="lone-msg=Vault opened: Projects/Draft.md (tabs &amp; search ready)||lone-btn=Opened folder">Open folder as vault</button>
+          <button type="button" class="fmt-chip fmt-btn" id="lone-btn" data-say="lone-msg=Folder opened: Projects/Draft.md (tabs &amp; search ready)||lone-btn=Opened folder">Open notes folder</button>
         </div>
         <div class="lone-bar" style="margin-top:0.6rem;">
           <span class="small-hint" id="pop-msg">Desktop multi-window editing</span>

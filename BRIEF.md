@@ -5,7 +5,7 @@ What this site is for, what it may say, and the limits it must stay inside. The 
 Sources (in the app repository `danielkarasani/octapse`, which is private):
 - `docs/marketing/WEBSITE_COPY_UNIFIED.md`: the text of every page.
 - `docs/marketing/WEBSITE.md`: the plan (hosting, budgets, legal duties, launch).
-- Redesign v2 (2026-12-17): crisp neutral surfaces with Icon Ocean Blue (`#0B69D4` / `#38BDF8`), native GNOME/macOS system sans-serif typography, real brand vector mark, and a simplified 5-section homepage while keeping the interactive plain-file change demo.
+- Redesign v8 (2026-12-18): preserves Ocean Blue Native Clarity (`#0B69D4` / `#38BDF8`) and restrained amber sparks, restores a compact interactive `<HeroPreview />` and 12-folder `<ProjectShowcase />` (Everyday, Study, Work & Writing, Software & Engineering) onto `/`, adds cursor surface+edge lighting, gentle 3D tilt, magnetic CTAs, and a kinetic 3-ring orbital `<Endframe />`, while rebalancing `/demo` across all disciplines.
 
 When this brief and those files disagree, follow the current live site rules and sync the docs in `danielkarasani/octapse` afterwards.
 
@@ -13,18 +13,19 @@ When this brief and those files disagree, follow the current live site rules and
 
 - **The one job:** a visitor understands in five seconds what Octapse is and gets to a download.
 - **Who it is for:**
-  - everyday productivity, projects, and meetings: plain notes, daily time logs, and calm planning;
-  - engineers and economists (energy, mechanical, industrial, control systems, economics): maths, tables, open `.ink.svg` diagrams, and cross-linked specs;
-  - students, researchers, and calm-software users: a native Rust core, plain files, crash-safe saves, no account, no streaks, no tracking.
-- **Headline:** "Your notes, tasks, and diagrams, saved on your device." (plain-English universal homepage headline; O-13 covers final launch wording).
+  - everyday planning, personal projects, recipes, trips, and reading notes;
+  - students, writers, and researchers: lecture equations, tablet `.ink.svg` sketches, thesis outlines, and calm focus;
+  - software developers, engineers, and economists: architecture docs, maths, tables, microgrids, structural checks, and open vector diagrams;
+  - calm-software users: a native Rust core, plain files, crash-safe saves, no account, no streaks, no tracking.
+- **Headline:** "Your notes, tasks, and ideas, in plain files you own." (plain-English universal homepage headline; O-13 covers final launch wording).
 
 ## 2. Pages
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Concise 7-section overview: crisp hero + ActionPair CTAs, 4 clean pillars, 6-field editorial summary grid, plain-file byte diff proof card, 2x2 Explore destination cards, 8 FAQs, and full-bleed aesthetic Endframe | `src/pages/index.astro` |
-| `/demo` | Dedicated interactive playground: `<Workspace />`, `<FieldExplorer />`, `<ModulesSandbox />`, and the 6-tab `<AppToolsLab />` + compact Endframe | `src/pages/demo.astro` |
-| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") and link to `/demo` | `src/pages/features.astro`, `src/data/features.ts` |
+| `/` | 8-section homepage: interactive `<HeroPreview />`, 4 philosophy pillar cards, 12-folder `<ProjectShowcase />`, plain-file diff proof card, modular preset preview, 2x2 Explore cards, 8 FAQs, and kinetic orbital `<Endframe />` | `src/pages/index.astro` |
+| `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + compact Endframe | `src/pages/demo.astro` |
+| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") and link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
