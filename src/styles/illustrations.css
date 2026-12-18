@@ -422,8 +422,8 @@ mark { background: var(--mark); color: var(--fg); padding: 0 0.2em; border-radiu
 .wb-box span { font: 400 0.73rem var(--mono); color: var(--muted); }
 
 @media (max-width: 860px) {
-  .notes-split, .ws-plan { grid-template-columns: 1fr; min-height: 0; }
-  .win-sidebar { border-right: 0; border-bottom: var(--hairline); }
+  .notes-split, .ws-plan { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .win-sidebar { min-width: 0; border-right: 0; border-bottom: var(--hairline); }
   .sb-pane[data-sb-pane="files"] { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3rem; }
   .side-filter { width: 100%; margin-bottom: 0.25rem; }
   .side-group { display: none; }
