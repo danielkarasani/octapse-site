@@ -3,19 +3,11 @@
 // Pairwise Ranking, Typst PDF preview (Beta), PDF highlights, Safe Rename/Replace with snapshots,
 // EXIF photo stripping & .zip backup restore, and Quick Capture + Lone files + Pop-out windows.
 ---
-<div class="lab-shell spot" id="tools-lab" data-reveal style="--d:60ms">
-  <div class="lab-head">
-    <div>
-      <p class="panel-label">Interactive Tools Lab</p>
-      <h3>Try the built-in workflows live</h3>
-    </div>
-    <p class="small">Try six built-in workflows without leaving the page. Each one writes plain files.</p>
-  </div>
-
+<div class="lab-shell spot" data-reveal style="--d:60ms">
   <div class="tablist lab-tabs" role="tablist" aria-label="Built-in workflow tools">
     <button type="button" role="tab" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true">Pairwise ranking</button>
     <button type="button" role="tab" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1">Typst PDF <em class="lab-beta">Beta</em></button>
-    <button type="button" role="tab" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1">PDF reader</button>
+    <button type="button" role="tab" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1">PDF reader <em class="lab-planned">After v0.1.0</em></button>
     <button type="button" role="tab" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1">Rename &amp; replace</button>
     <button type="button" role="tab" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1">EXIF &amp; backups</button>
     <button type="button" role="tab" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">Quick capture</button>
@@ -38,10 +30,10 @@
         <p class="mini-status" id="rank-out" aria-live="polite">Compare two items at a time to build ordered tiers without complex scores.</p>
       </div>
       <div class="mini">
-        <p class="tree-h">Live Tier Board (saved as folder order)</p>
+        <p class="tree-h">Live Tier Board (saved in ranking note)</p>
         <div class="tier-cols">
-          <div><p class="kb-head"><b>Tier A</b></p><div class="tier-list" id="rank-ta"><span class="kb-card">Weekly-Plan.md</span></div></div>
-          <div><p class="kb-head"><b>Tier B</b></p><div class="tier-list" id="rank-tb"><span class="kb-card">PID-Tuning.md</span></div></div>
+          <div><p class="kb-head"><b>Tier A</b></p><div class="tier-list" id="rank-ta"><span class="small-hint" data-empty>Pick a pair to rank</span></div></div>
+          <div><p class="kb-head"><b>Tier B</b></p><div class="tier-list" id="rank-tb"><span class="small-hint" data-empty>Lower priority items appear here</span></div></div>
         </div>
       </div>
     </div>
@@ -51,16 +43,16 @@
   <div class="lab-panel" role="tabpanel" id="lab-p-typst" aria-labelledby="lab-t-typst" hidden tabindex="0">
     <div class="vis-sub-bar">
       <div class="seg disk-seg" role="group" aria-label="Typst template">
-        <button type="button" class="mode-btn" data-say="typ-file=Energy-Brief.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Microgrid Peak Shaving&#10;BESS bank caps evening import at $P_&#123;cap&#125; = 62\text&#123; kW&#125;$.||typ-title=Microgrid Peak Shaving||typ-sec=1. Dispatch Balance||typ-eq=P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW||typ-note=Peak grid draw drops 34.7% across evening hours.||typ-status=Loaded Energy-Brief.typ preview." aria-pressed="true">Energy Brief</button>
-        <button type="button" class="mode-btn" data-say="typ-file=Beam-Sheet.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Simply Supported Span&#10;For $w = 12\text&#123; kN/m&#125;$ over $6\text&#123; m&#125;$, $M_&#123;max&#125; = 54\text&#123; kN\cdot m&#125;$.||typ-title=Simply Supported Span||typ-sec=1. Bending Check||typ-eq=M_max = w L^2 / 8 = 54.0 kN·m||typ-note=With point load +P = 24 kN at midspan, M_max reaches 90.0 kN·m.||typ-status=Loaded Beam-Sheet.typ preview." aria-pressed="false">Beam Sheet</button>
-        <button type="button" class="mode-btn" data-say="typ-file=Econ-Memo.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Quarterly Break-Even&#10;Fixed $F = 40\text&#123;k&#125;$, margin $P - V = 50\text&#123;/u&#125;$.||typ-title=Quarterly Break-Even||typ-sec=1. CVP Sensitivity||typ-eq=Q_BE = 40,000 / (120 - 70) = 800 units||typ-note=Cutting variable cost 15% reduces break-even to 661 units.||typ-status=Loaded Econ-Memo.typ preview." aria-pressed="false">Econ Memo</button>
+        <button type="button" class="mode-btn" data-say="typ-file=Energy-Brief.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Microgrid Peak Shaving&#10;BESS bank caps evening import at $P_&quot;cap&quot; = 62 &quot;kW&quot;$.||typ-title=Microgrid Peak Shaving||typ-sec=1. Dispatch Balance||typ-eq=P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW||typ-note=Peak grid draw drops 34.7% across evening hours.||typ-status=Loaded Energy-Brief.typ preview." aria-pressed="true">Energy Brief</button>
+        <button type="button" class="mode-btn" data-say="typ-file=Beam-Sheet.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Simply Supported Span&#10;For $w = 12 &quot;kN/m&quot;$ over $6 &quot;m&quot;$, $M_&quot;max&quot; = 54 &quot;kN&quot; dot.c &quot;m&quot;$.||typ-title=Simply Supported Span||typ-sec=1. Bending Check||typ-eq=M_max = w L^2 / 8 = 54.0 kN·m||typ-note=With point load +P = 24 kN at midspan, M_max reaches 90.0 kN·m.||typ-status=Loaded Beam-Sheet.typ preview." aria-pressed="false">Beam Sheet</button>
+        <button type="button" class="mode-btn" data-say="typ-file=Econ-Memo.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Quarterly Break-Even&#10;Fixed $F = 40&quot;k&quot;$, margin $P - V = 50 &quot;/u&quot;$.||typ-title=Quarterly Break-Even||typ-sec=1. CVP Sensitivity||typ-eq=Q_BE = 40,000 / (120 - 70) = 800 units||typ-note=Cutting variable cost 15% reduces break-even to 661 units.||typ-status=Loaded Econ-Memo.typ preview." aria-pressed="false">Econ Memo</button>
       </div>
       <button type="button" class="btn-sm btn-sm-primary" id="typ-export">Export PDF</button>
     </div>
     <div class="lab-grid">
       <div class="mini"><p class="tree-h" id="typ-file">Energy-Brief.typ (plain text)</p><pre class="raw-lines"><code id="typ-src">#set page(margin: 2cm)
 = Microgrid Peak Shaving
-BESS bank caps evening import at $P_&#123;cap&#125; = 62\text&#123; kW&#125;$.</code></pre></div>
+BESS bank caps evening import at $P_"cap" = 62 "kW"$.</code></pre></div>
       <div class="mini typ-page">
         <p class="tree-h">Live Typst Preview</p>
         <p class="note-title" id="typ-title">Microgrid Peak Shaving</p>
@@ -72,8 +64,9 @@ BESS bank caps evening import at $P_&#123;cap&#125; = 62\text&#123; kW&#125;$.</
     </div>
   </div>
 
-  <!-- 3. Large PDF Reader & Page-Linked Markdown Highlights -->
+  <!-- 3. Large PDF Reader & Page-Linked Markdown Highlights (Planned after v0.1.0) -->
   <div class="lab-panel" role="tabpanel" id="lab-p-pdf" aria-labelledby="lab-t-pdf" hidden tabindex="0">
+    <p class="small-hint" style="margin-bottom:0.7rem;">Planned post-v0.1.0 preview: click a passage to see how page-linked Markdown citations will work.</p>
     <div class="lab-grid">
       <div class="mini">
         <p class="tree-h">Inverter-Datasheet.pdf &middot; Page 3 (click a passage to highlight)</p>

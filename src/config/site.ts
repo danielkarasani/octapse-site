@@ -43,6 +43,7 @@ export const gates = {
 
 export const nav = [
   { href: '/features', label: 'Features' },
+  { href: '/demo', label: 'Demo' },
   { href: '/download', label: 'Download' },
   { href: '/migrate', label: 'Migrate' },
   { href: '/roadmap', label: 'Roadmap' },
@@ -50,6 +51,7 @@ export const nav = [
 
 export const footerNav = [
   { href: '/features', label: 'Features' },
+  { href: '/demo', label: 'Interactive demo' },
   { href: '/download', label: 'Download' },
   { href: '/migrate', label: 'Migrate' },
   { href: '/roadmap', label: 'Roadmap' },

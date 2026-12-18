@@ -1,6 +1,7 @@
 ---
 // /migrate: how to bring notes over. App cards and their guide pages appear only when gates.appNames is on (O-38).
 import Base from '../layouts/Base.astro';
+import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
 import { apps, trademarkNotice } from '../data/apps';
 ---
@@ -40,7 +41,5 @@ import { apps, trademarkNotice } from '../data/apps';
       <p class="small">{trademarkNotice}</p>
     </section>
   )}
-  <section class="center" aria-label="Next steps">
-    <p class="link-row"><a href="/download">Download</a><a href="/guides">All guides</a><a href="/features">Features</a></p>
-  </section>
+  <Endframe compact headline="Ready to try it on your own notes folder?" secondaryHref="/features" secondaryLabel="Explore all features" />
 </Base>
