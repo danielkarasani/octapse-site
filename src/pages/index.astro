@@ -1,6 +1,6 @@
 ---
-// Homepage: universal clarity on first glance, ambient + cursor-following effects,
-// interactive 6-domain examples, FeatureTabs, and Built-in AppToolsLab.
+// Homepage: lean editorial cadence with progressive disclosure drawers for deep labs/tables
+// and a dedicated full-bleed aesthetic Endframe. Zero lost facts or interactive modules.
 import Base from '../layouts/Base.astro';
 import Workspace from '../components/Workspace.astro';
 import FieldExplorer from '../components/FieldExplorer.astro';
@@ -16,154 +16,179 @@ const dlFor = gates.windows ? 'linux android windows' : 'linux android';
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
-  title="Octapse — Simple notes, tasks, and visual thinking saved on your device"
-  description={`Write everyday notes, check off tasks inside any page, plan your day, and turn on maths, sketching, or diagrams only when you want them. Built for ${platforms}.`}
+  title="Octapse | Notes, tasks, and diagrams on your device"
+  description={`Write everyday notes, track tasks inside any page, plan your day, and turn on maths, sketching, or diagrams only when you need them. Built for ${platforms}.`}
   jsonLd
 >
-  <!-- 1. Hero & Interactive Multi-Field Workspace -->
+  <!-- 1. Hero & Interactive Workspace -->
   <section class="hero hero-ambient" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <p class="kicker">Notes &middot; Tasks &middot; Visual thinking &middot; Plain files</p>
-      <h1 id="hero-h">Your notes, tasks, and diagrams &mdash; saved right on your device.</h1>
-      <p class="hero-sub">Write everyday notes, check off tasks inside any page, plan your day, and switch on maths, sketching, or boards only when you want them. Everything stays in ordinary files on your computer or phone &mdash; no account, no cloud lock-in. Built for {platforms}.</p>
+      <p class="kicker">Notes, tasks, and visual tools in plain files</p>
+      <h1 id="hero-h">Your notes, tasks, and diagrams, saved on your device.</h1>
+      <p class="hero-sub">Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them. Everything stays in ordinary files on your computer or phone, with no account and no cloud lock-in. Built for {platforms}.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
         <a class="btn btn-quiet" href="#features">Explore features</a>
         <a class="text-link" href="/download">Other platforms</a>
       </div>
-      <p class="trust">No account &middot; No tracking &middot; Works offline &middot; Plain .md &amp; .svg files</p>
+      <p class="trust">No account, no tracking, works offline, plain .md and .svg files</p>
     </div>
 
     <Workspace />
 
     <div class="how-strip" aria-label="How Octapse works in three steps">
-      <div class="how-step spot" data-reveal style="--d:0ms">
+      <div class="how-step" data-reveal style="--d:0ms">
         <span class="how-num">1</span>
         <div>
           <strong>Open any folder</strong>
-          <p>Point Octapse at existing notes or start a new vault; files stay readable Markdown.</p>
+          <p>Point Octapse at existing notes or start a new vault. Files stay readable Markdown.</p>
         </div>
       </div>
-      <div class="how-step spot" data-reveal style="--d:70ms">
+      <div class="how-step" data-reveal style="--d:70ms">
         <span class="how-num">2</span>
         <div>
-          <strong>Tasks collect themselves</strong>
-          <p>Write <code>- [ ]</code> anywhere and work from one calm Today queue, Kanban, or timer.</p>
+          <strong>Tasks stay inside notes</strong>
+          <p>Write <code>- [ ]</code> anywhere and work from one Today queue, Kanban, or timer.</p>
         </div>
       </div>
-      <div class="how-step spot" data-reveal style="--d:140ms">
+      <div class="how-step" data-reveal style="--d:140ms">
         <span class="how-num">3</span>
         <div>
-          <strong>Switch on visuals when ready</strong>
-          <p>Turn on stylus diagrams, mind maps, or JSON Canvas without cluttering writing mode.</p>
+          <strong>Turn on visuals when needed</strong>
+          <p>Add stylus diagrams, mind maps, or JSON Canvas without cluttering writing mode.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Four Value Pillars, 6-Field Switcher, and Interactive Workspace Builder -->
+  <!-- 2. Value Pillars, Field Switcher & Modular Sidebar Drawer -->
   <section class="band band-top-line" id="workflows" aria-labelledby="wf-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="wf-h">Simple at first glance. Capable across your whole work.</h2>
-        <p class="section-sub">Open Octapse and you have a fast, quiet place to write. Extra planning, maths, and engineering tools stay hidden until you turn them on.</p>
+        <h2 id="wf-h">Starts simple, grows with your work.</h2>
+        <p class="section-sub">Open Octapse and you get a fast editor with nothing in the way. Planning views, maths, and engineering tools stay hidden until you turn them on.</p>
       </div>
 
       <div class="pillars-4">
-        <article class="pillar spot" data-reveal style="--d:0ms">
+        <article class="pillar" data-reveal style="--d:0ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
           </div>
           <h3>Plain files you own</h3>
           <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> file in your folder. Octapse edits only what you change and keeps formatting intact. Maths written as <code>$&hellip;$</code> renders in place.</p>
         </article>
-        <article class="pillar spot" data-reveal style="--d:60ms">
+        <article class="pillar" data-reveal style="--d:60ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
           </div>
           <h3>Tasks inside your notes</h3>
           <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> anywhere to collect tasks in Today, Kanban, Eisenhower, or a day queue. Time logs append readable lines to your daily note.</p>
         </article>
-        <article class="pillar spot" data-reveal style="--d:120ms">
+        <article class="pillar" data-reveal style="--d:120ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
           <h3>Visual tools, off until wanted</h3>
           <p>Whiteboard, stylus ink, canvas, mind maps, and link graphs live in separate modules. Any module you leave off loads nothing at start and creates zero index tables.</p>
         </article>
-        <article class="pillar spot" data-reveal style="--d:180ms">
+        <article class="pillar" data-reveal style="--d:180ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
           </div>
           <h3>Fast native Rust core</h3>
-          <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview, without bundling a second browser runtime.</p>
+          <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview, leaving out bundled Chromium or Node runtimes.</p>
         </article>
       </div>
 
       <FieldExplorer />
 
-      <div class="modules-box spot" data-reveal>
-        <div class="modules-head">
-          <div>
-            <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
-            <p class="modules-hint">Flip switches below to see active menu views update live</p>
+      <details class="drawer-box spot" id="modules-drawer" data-reveal>
+        <summary class="drawer-sum">
+          <span>
+            <span class="drawer-kicker">Modular sidebar</span>
+            <strong class="drawer-title">Test turning optional modules on or off</strong>
+            <span class="drawer-desc">Flip switches to see how menus stay uncluttered until you enable a tool.</span>
+          </span>
+          <span class="drawer-pill">Try switches</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="modules-box">
+            <div class="modules-head">
+              <div>
+                <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
+                <p class="modules-hint">Flip switches below to see active menu views update live</p>
+              </div>
+            </div>
+            <div class="switch-grid">
+              <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Day planner">
+                <span>Day planner</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Kanban & Eisenhower">
+                <span>Kanban &amp; Eisenhower</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Stylus ink">
+                <span>Stylus ink</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Whiteboard">
+                <span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Mind maps">
+                <span>Mind maps</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Link graph">
+                <span>Link graph</span><span class="toggle-track" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="mod-preview" id="mod-preview" aria-label="Simulated active workspace sidebar items">
+              <span class="mp-label">Visible in sidebar:</span>
+              <span class="mp-chip core">Notes</span>
+              <span class="mp-chip core">Tasks</span>
+              <span class="mp-chip" data-mp="Day planner" hidden>Day planner</span>
+              <span class="mp-chip" data-mp="Kanban & Eisenhower" hidden>Kanban &amp; Eisenhower</span>
+              <span class="mp-chip" data-mp="Stylus ink" hidden>Stylus ink</span>
+              <span class="mp-chip" data-mp="Whiteboard" hidden>Whiteboard</span>
+              <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
+              <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
+            </div>
+            <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
           </div>
         </div>
-        <div class="switch-grid">
-          <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Day planner">
-            <span>Day planner</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Kanban & Eisenhower">
-            <span>Kanban &amp; Eisenhower</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Stylus ink">
-            <span>Stylus ink</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Whiteboard">
-            <span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Mind maps">
-            <span>Mind maps</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Link graph">
-            <span>Link graph</span><span class="toggle-track" aria-hidden="true"></span>
-          </button>
-        </div>
-        <div class="mod-preview" id="mod-preview" aria-label="Simulated active workspace sidebar items">
-          <span class="mp-label">Visible in sidebar:</span>
-          <span class="mp-chip core">Notes</span>
-          <span class="mp-chip core">Tasks</span>
-          <span class="mp-chip" data-mp="Day planner" hidden>Day planner</span>
-          <span class="mp-chip" data-mp="Kanban & Eisenhower" hidden>Kanban &amp; Eisenhower</span>
-          <span class="mp-chip" data-mp="Stylus ink" hidden>Stylus ink</span>
-          <span class="mp-chip" data-mp="Whiteboard" hidden>Whiteboard</span>
-          <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
-          <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
-        </div>
-        <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- 3. Interactive Feature Explorer + Built-in Tools Lab -->
+  <!-- 3. Feature Explorer & Built-in Tools Lab Drawer -->
   <section class="band band-top-line" id="features" aria-labelledby="features-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="features-h">What it does</h2>
-        <p class="section-sub">Explore the core Markdown editor, calm task planning, optional visual modules, local-first safety, and built-in productivity tools.</p>
+        <h2 id="features-h">What Octapse includes</h2>
+        <p class="section-sub">Start with Markdown notes and inline tasks, then add planning or visual modules as your projects grow.</p>
       </div>
       <FeatureTabs idPrefix="home-f" />
-      <AppToolsLab />
+
+      <details class="drawer-box spot" id="tools-drawer" data-reveal>
+        <summary class="drawer-sum">
+          <span>
+            <span class="drawer-kicker">Interactive Tools Lab</span>
+            <strong class="drawer-title">Try 6 more built-in workflows live</strong>
+            <span class="drawer-desc">Pairwise ranking, Typst PDF, PDF citations, bulk rename with undo, EXIF backups, and quick capture. Each writes plain files.</span>
+          </span>
+          <span class="drawer-pill">Open 6 tools</span>
+        </summary>
+        <div class="drawer-body">
+          <AppToolsLab />
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- 4. Plain Files on Disk, 6 Proofs + Live Byte Diff + Optional Trailer -->
+  <!-- 4. Plain Files Proof + Live Byte Diff -->
   <section class="band band-alt" id="plain-files" aria-labelledby="pf-h">
     <div class="wrap">
       <div class="split-2">
         <div data-reveal>
-          <h2 id="pf-h">What you can check on your own files.</h2>
+          <h2 id="pf-h">Check it on your own files.</h2>
           <p class="section-sub">Pick any folder on your computer or phone. Every note stays a standard Markdown file and every drawing stays a standard SVG.</p>
           <ul class="checks">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account, no sign-in.</span></li>
@@ -227,7 +252,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
     </div>
   </section>
 
-  <!-- 5. Platforms, Migration & Category Comparison Table -->
+  <!-- 5. Platforms, Existing Notes & Comparison Table Drawer -->
   <section class="band" id="platforms" aria-labelledby="pl-h">
     <div class="wrap">
       <div class="two-cards">
@@ -247,8 +272,8 @@ Cross-check assumptions with [[Unit-Economics]] before release.
 
         <article class="info-card spot" data-reveal style="--d:70ms">
           <span class="card-label">Existing notes</span>
-          <h3>Bring your folder. Keep your files.</h3>
-          <p>Open an existing Markdown notes folder without converting it, or bring Markdown exports from another app.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
+          <h3>Open your existing folder. Keep your files.</h3>
+          <p>Point Octapse at any Markdown folder as it is, or bring exports from another app.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
           <div class="chip-row">
             <span class="os-chip">Reads existing folders in place</span>
             <span class="os-chip">Safe undo snapshots</span>
@@ -260,33 +285,39 @@ Cross-check assumptions with [[Unit-Economics]] before release.
         </article>
       </div>
 
-      <div class="cmp-block" aria-labelledby="cmp-h" data-reveal>
-        <div class="section-head">
-          <h2 id="cmp-h">Next to cloud-only and {gates.appNames ? 'Electron' : 'bundled-browser'} note apps</h2>
-          <p class="section-sub">How Octapse compares on file ownership, runtime overhead, optional modules, and offline privacy.</p>
+      <details class="drawer-box spot" id="cmp-drawer" data-reveal>
+        <summary class="drawer-sum">
+          <span>
+            <span class="drawer-kicker">Comparison</span>
+            <strong class="drawer-title" id="cmp-h">Compare with cloud and {gates.appNames ? 'Electron' : 'bundled-browser'} note apps</strong>
+            <span class="drawer-desc">Files and ownership, runtime, startup load, visuals, edit safety, and privacy.</span>
+          </span>
+          <span class="drawer-pill">View table</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+            <table class="compare">
+              <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
+                <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>
+                <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
+                <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
+                <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>
+                <tr><th scope="row">Offline and privacy</th><td>Offline core, no telemetry{gates.syncBeta && <>; opt-in WebDAV sync (Beta)</>}</td><td>Account required; a limited offline cache</td><td>Local core; vendor sync and add-ons vary</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
-          <table class="compare">
-            <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
-              <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>
-              <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
-              <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
-              <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>
-              <tr><th scope="row">Offline and privacy</th><td>Offline core, no telemetry{gates.syncBeta && <>; opt-in WebDAV sync (Beta)</>}</td><td>Account required; a limited offline cache</td><td>Local core; vendor sync and add-ons vary</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- 6. All 8 Questions & Closing CTA -->
+  <!-- 6. All 8 Questions -->
   <section class="band band-top-line" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
-        <h2 id="faq-h">Questions</h2>
+        <h2 id="faq-h">Common questions</h2>
         <div class="faq-list">
           <details>
             <summary>Where are my notes stored?</summary>
@@ -322,16 +353,30 @@ Cross-check assumptions with [[Unit-Economics]] before release.
           </details>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="closing-card spot" data-reveal>
-        <Logo class="closing-icon" />
-        <h2>Your notes, as files, on your devices. Nothing else.</h2>
-        <p>Start with a calm place to write. Add tasks, planning, maths, and visual diagrams whenever your work calls for them.</p>
+  <!-- 7. Studio-grade full-bleed Endframe -->
+  <section class="endframe spot" aria-labelledby="end-h">
+    <div class="wrap">
+      <div class="endframe-inner" data-reveal>
+        <div class="endframe-emblem" aria-hidden="true">
+          <Logo class="endframe-logo" />
+        </div>
+        <p class="kicker">Available for {platforms}</p>
+        <h2 id="end-h">Keep your notes as files on your device.</h2>
+        <p class="endframe-sub">Open any folder on {platforms}, write in plain Markdown, and enable planning or visual modules only when a project needs them.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
           <a class="btn btn-quiet" href="/features">Explore all features</a>
           <a class="text-link" href="/download">Other platforms</a>
         </div>
+        <ul class="endframe-rail" aria-label="Core guarantees">
+          <li>Plain .md and .ink.svg</li>
+          <li>Offline by default</li>
+          <li>No account or telemetry</li>
+          <li>Native Rust core</li>
+        </ul>
       </div>
     </div>
   </section>
