@@ -22,12 +22,13 @@ When this brief and those files disagree, follow the current live site rules and
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Seven lean sections: hero (ambient glow + cursor highlight + Command Palette/Focus Workspace + open 3-step strip), four pillars + 6-field explorer + sidebar switcher drawer, FeatureTabs + interactive Tools Lab drawer, plain-file proof + live diff card, platforms + comparison drawer, centered 8 FAQs, and full-bleed aesthetic Endframe | `src/pages/index.astro` |
-| `/features` | The four feature deep-dive tabs, the 6-tab Built-in Tools Lab, plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
-| `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
+| `/` | Concise 7-section overview: crisp hero + ActionPair CTAs, 4 clean pillars, 6-field editorial summary grid, plain-file byte diff proof card, 2x2 Explore destination cards, 8 FAQs, and full-bleed aesthetic Endframe | `src/pages/index.astro` |
+| `/demo` | Dedicated interactive playground: `<Workspace />`, `<FieldExplorer />`, `<ModulesSandbox />`, and the 6-tab `<AppToolsLab />` + compact Endframe | `src/pages/demo.astro` |
+| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") and link to `/demo` | `src/pages/features.astro`, `src/data/features.ts` |
+| `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
-| `/roadmap` | Shipping in v0.1.0 · Coming next, as updates · Never | `src/pages/roadmap.astro` |
+| `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo` | `src/pages/roadmap.astro` |
 | `/guides`, `/support`, `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
 
 ## 3. Gates: nothing goes live before its condition is met
@@ -65,7 +66,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 - **JavaScript ≤ 5 kB per page** (gzip). **HTML + CSS ≤ 50 kB per page** (gzip). `npm run build` checks both.
 - **Interaction:**
   - no carousels, no auto-rotating content, no pop-ups, no cookie banner, no chat widget;
-  - the workspace switcher changes only when the visitor clicks.
+  - interactive playgrounds live on `/demo`, leaving `/` scannable and calm.
 - **Banned words:**
   - no pricing, no "Pro", no "free" (owner decision O-17 is open);
   - no donations, except on `/donate` behind `gates.donate`; never on `/support`, which the store listings link to (Google Play forbids leading to another way to pay);
@@ -73,7 +74,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
   - never "open source" (O-1).
 - **Numbers:** no millisecond, megabyte or percentage claim unless the release notes or the app's measurements back it. Write "search 100,000 notes as you type", never a time.
 - **Tone:** no exclamation marks outside code. No "best", "#1", "revolutionary", "blazing".
-- **Pictures:** no invented quotes, user counts or ratings. No stock photos, no AI images of a UI, no radar charts, no glow gradients.
+- **Pictures:** no invented quotes, user counts or ratings. No stock photos, no AI images of a UI, no radar charts; only subtle low-opacity accent/dot-grid ambient surface lighting is allowed (no loud neon or rainbow glow gradients).
 - **Accessibility:**
   - WCAG 2.2 AA;
   - 44 px touch targets;

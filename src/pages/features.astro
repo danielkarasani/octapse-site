@@ -1,7 +1,8 @@
 ---
+// Feature specification page (/features): deep-dive feature tabs + side-by-side comparison + link to /demo.
 import Base from '../layouts/Base.astro';
 import FeatureTabs from '../components/FeatureTabs.astro';
-import AppToolsLab from '../components/AppToolsLab.astro';
+import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
 ---
 <Base title="Features | Octapse" description="Explore offline notes, tasks, planner, canvas, whiteboard and stylus notes in Octapse.">
@@ -9,16 +10,19 @@ import { gates } from '../config/site';
     <p class="kicker">Features</p>
     <h1>Everything lives in your notes folder.</h1>
     <p class="lede">Four areas, one rule: your notes stay plain files. Optional modules start switched off and load nothing until you turn them on.</p>
+    <nav class="page-jump" aria-label="Jump to feature section">
+      <a href="#areas">Core areas</a>
+      <a href="#compare">Comparison</a>
+      <a href="/demo">Interactive demo</a>
+    </nav>
   </section>
-  <section aria-labelledby="areas-h">
+
+  <section id="areas" aria-labelledby="areas-h">
     <h2 id="areas-h" class="sr-only">Feature areas</h2>
     <FeatureTabs full idPrefix="fp" />
   </section>
-  <section aria-labelledby="tools-h">
-    <h2 id="tools-h" class="sr-only">Built-in tools lab</h2>
-    <AppToolsLab />
-  </section>
-  <section aria-labelledby="cmp-h">
+
+  <section id="compare" aria-labelledby="cmp-h">
     <div class="section-head">
       <h2 id="cmp-h">How Octapse compares</h2>
       <p class="section-sub">Next to cloud-only note suites and {gates.appNames ? 'Electron' : 'bundled-browser'} desktop apps.</p>
@@ -36,9 +40,15 @@ import { gates } from '../config/site';
         </tbody>
       </table>
     </div>
+
+    <div class="explore-bar spot" data-reveal>
+      <div>
+        <strong>Want to click through the workspace, diagrams, module toggles, and 6 workflow tools?</strong>
+        <span>Test every interactive view in the browser without installing anything first.</span>
+      </div>
+      <a class="btn btn-quiet" href="/demo">Open interactive demo &rarr;</a>
+    </div>
   </section>
-  <section class="center" aria-label="Next steps">
-    <p class="close-line">Try it on your own notes folder.</p>
-    <p class="link-row"><a href="/download">Download</a><a href="/migrate">How to switch</a><a href="/roadmap">Roadmap</a></p>
-  </section>
+
+  <Endframe compact headline="Ready to try it on your own folder?" secondaryHref="/demo" secondaryLabel="Try live demo" />
 </Base>

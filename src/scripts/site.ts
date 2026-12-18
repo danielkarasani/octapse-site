@@ -78,8 +78,6 @@ const updCnt = () => {
 const syncTask = (t: string | undefined, chk: boolean, tok?: string) => {
   hBoxes.forEach((x) => { if (x.dataset.task === t) x.checked = chk; });
   all(`[data-src-task="${t}"]`).forEach((el) => { el.textContent = tok || (chk ? 'x' : '\u00a0'); cls(el, 'changed', true); });
-  const hc = byId('hero-diff-ch'), hm = byId('hero-diff-msg');
-  if (t === '1' && hc && hm) { hc.textContent = chk ? 'x' : '\u00a0'; cls(hc, 'changed', true); hm.textContent = `Updated [${chk ? 'x' : ' '}] (rest untouched).`; }
   updCnt();
 };
 hBoxes.forEach((cb) => on(cb, 'change', () => syncTask(cb.dataset.task, cb.checked)));
@@ -123,12 +121,12 @@ const ra0 = byId('rank-ta')?.innerHTML || '', rb0 = byId('rank-tb')?.innerHTML |
 const pairs = (byId('lab-p-rank')?.dataset.pairs || '').split(';').map((s) => s.split('|'));
 const setRank = () => {
   const p = pairs[rIdx], ra = byId('rank-a'), rb = byId('rank-b'), rs = byId('rank-step'), ro = byId('rank-out');
-  if (ra && rb && rs) p ? (rs.textContent = `Pair ${rIdx + 1}/${pairs.length}: Pick priority`, ra.textContent = p[0], rb.textContent = p[1]) : (rs.textContent = 'Ranking complete: Tiers saved', ro && (ro.textContent = 'Ordered inside order file.'));
+  if (ra && rb && rs) p ? (rs.textContent = `Pair ${rIdx + 1}/${pairs.length}: Pick priority`, ra.textContent = p[0], rb.textContent = p[1]) : (rs.textContent = 'Ranking complete: Tiers saved to Ranking-Board.md.', ro && (ro.textContent = 'Ordered list saved inside Ranking-Board.md.'));
 };
 
 // 5. Unified Click Delegation: Declarative Runner + Algorithmic Handlers
 on(d, 'click', (e: Event) => {
-  const el = (e.target as Element | null)?.closest<HTMLElement>('button, [data-gnode]');
+  const el = (e.target as Element | null)?.closest<HTMLElement>('button, [data-cmd-row], [data-gnode]');
   if (!el) return;
   const ds = el.dataset, scope = el.closest<HTMLElement>('.mini'), sc = scope || d, has = (a: string) => el.hasAttribute(a);
   const res = (s: string) => (s === '.mini' ? scope : s[0] === '[' || s[0] === '.' ? q(s, sc) : byId(s));
@@ -156,7 +154,7 @@ on(d, 'click', (e: Event) => {
   if (ds.cmd) setCmd(ds.cmd === 't' ? (cmdDraw?.hidden ?? true) : false);
   doIds(ds.go, (x) => x.click());
   if (ds.note) openNote(ds.note);
-  if (ds.scroll) { const t = byId(ds.scroll), det = t?.closest<HTMLDetailsElement>('details'); if (det) det.open = true; t?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); }
+  if (ds.scroll) byId(ds.scroll)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
   if (has('data-cmd-row')) setCmd(false);
 
   if (ds.act === 'task' && extra) { openNote('weekly'); extra.hidden = !flip(el); updCnt(); }
@@ -187,10 +185,10 @@ on(d, 'click', (e: Event) => {
   } else if (has('data-eisen')) { const done = cls(el, 'done'), o = q('[data-kb-out]', sc); if (o) o.textContent = `${q('strong', el)?.textContent}: ${q('span', el)?.textContent} (${done ? 'done' : 'open'}).`; }
   else if (has('data-gnode')) { const g = ds.gnode || ''; sc.querySelectorAll<SVGElement>('[data-pair]').forEach((ed) => cls(ed, 'on', (ed.dataset.pair || '').split(',').includes(g))); }
   else if (ds.rankPick) {
-    const p = pairs[rIdx], s = ds.rankPick, add = (id: string, tx: string) => { const x = d.createElement('span'); x.className = 'kb-card'; x.textContent = tx; byId(id)?.append(x); };
-    if (p) { add(s === 'b' ? 'rank-tb' : 'rank-ta', p[0]); add(s === 'a' ? 'rank-tb' : 'rank-ta', p[1]); rIdx++; setRank(); }
+    const p = pairs[rIdx], s = ds.rankPick, add = (id: string, tx: string) => { const box = byId(id); if (!box) return; q('[data-empty]', box)?.remove(); const x = d.createElement('span'); x.className = 'kb-card'; x.textContent = tx; box.append(x); };
+    if (p) { if (s === 's') { add('rank-ta', p[0]); add('rank-ta', p[1]); } else { add(s === 'b' ? 'rank-tb' : 'rank-ta', p[0]); add(s === 'a' ? 'rank-tb' : 'rank-ta', p[1]); } rIdx++; setRank(); }
   } else if (el.id === 'rank-reset') {
-    rIdx = 0; const ta = byId('rank-ta'), tb = byId('rank-tb'); if (ta) ta.innerHTML = ra0; if (tb) tb.innerHTML = rb0; setRank();
+    rIdx = 0; const ta = byId('rank-ta'), tb = byId('rank-tb'), ro = byId('rank-out'); if (ta) ta.innerHTML = ra0; if (tb) tb.innerHTML = rb0; if (ro) ro.textContent = 'Compare two items at a time to build ordered tiers without complex scores.'; setRank();
   } else if (el.id === 'typ-export') {
     const ts = byId('typ-status'), fn = (byId('typ-file')?.textContent || 'Doc.typ').split(' ')[0].replace('.typ', '.pdf'); if (ts) ts.textContent = `Exported ${fn} offline via Typst.`;
   } else if (ds.pdfHl && !el.classList.contains('is-hl')) {

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
 ---
 <Base title="Roadmap | Octapse" description="What ships in Octapse v0.1.0 and what is coming next.">
@@ -11,14 +12,14 @@ import { gates } from '../config/site';
   <section aria-label="Roadmap">
     <div class="entries three">
       <div class="info-card">
-        <span class="card-label">v0.1.0</span>
+        <div><span class="status-pill is-live">v0.1.0</span></div>
         <h2 class="h3-size">Shipping in v0.1.0</h2>
         <p>Plain <code>.md</code> folders, the editor, backlinks, search, tasks and repeating tasks, the optional planner, Kanban, Eisenhower and Today, graph, canvas, mind maps, whiteboard, stylus ink, KaTeX, snapshots and backups, pop-out windows and quick capture.</p>
         <p>Typst and PDF export <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · WebDAV sync <span class="module-tag beta">Beta</span></>}</p>
         <p class="small">Linux and Android first{gates.windows ? ', then Windows' : ''}.</p>
       </div>
       <div class="info-card">
-        <span class="card-label">After v0.1.0</span>
+        <div><span class="status-pill is-next">After v0.1.0</span></div>
         <h2 class="h3-size">Coming next, as updates</h2>
         <ol class="next">
           <li><b>macOS, iPhone and iPad</b>, with Apple Pencil support.</li>
@@ -30,10 +31,11 @@ import { gates } from '../config/site';
         </ol>
       </div>
       <div class="info-card">
-        <span class="card-label">Never</span>
+        <div><span class="status-pill is-never">Never</span></div>
         <h2 class="h3-size">What Octapse will never build</h2>
         <p>A closed database, a required account, telemetry or tracking, streaks or badges, or silent rewrites of your notes.</p>
       </div>
     </div>
   </section>
+  <Endframe compact headline="Want to try the tools live?" secondaryHref="/demo" secondaryLabel="Open interactive demo" />
 </Base>

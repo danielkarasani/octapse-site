@@ -1,7 +1,7 @@
 import { site, gates } from '../config/site';
 import { apps } from '../data/apps';
 export function GET() {
-  const paths = ['/', '/features', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal',
+  const paths = ['/', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal',
     ...(gates.appNames ? apps.map((a) => `/guides/coming-from/${a.slug}`) : []),
     ...(gates.donate && site.donateUrl ? ['/donate'] : [])];
   const urls = paths.map((p) => `<url><loc>${new URL(p, site.url).href}</loc></url>`).join('');

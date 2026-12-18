@@ -1,68 +1,32 @@
 ---
-// Homepage: lean editorial cadence with progressive disclosure drawers for deep labs/tables
-// and a dedicated full-bleed aesthetic Endframe. Zero lost facts or interactive modules.
+// Homepage: concise, unambiguous 7-section overview modeled on calm icon-led rhythm.
+// Full interactive workspace, domain diagrams, and tools lab live cleanly on /demo.
 import Base from '../layouts/Base.astro';
-import Workspace from '../components/Workspace.astro';
-import FieldExplorer from '../components/FieldExplorer.astro';
-import FeatureTabs from '../components/FeatureTabs.astro';
-import AppToolsLab from '../components/AppToolsLab.astro';
-import Logo from '../components/Logo.astro';
+import ActionPair from '../components/ActionPair.astro';
+import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
 import { trailer } from '../data/shots';
 import releases from '../data/releases.json';
 
 const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
-const dlFor = gates.windows ? 'linux android windows' : 'linux android';
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
   title="Octapse | Notes, tasks, and diagrams on your device"
-  description={`Write everyday notes, track tasks inside any page, plan your day, and turn on maths, sketching, or diagrams only when you need them. Built for ${platforms}.`}
+  description={`Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them. Built for ${platforms}.`}
   jsonLd
 >
-  <!-- 1. Hero & Interactive Workspace -->
-  <section class="hero hero-ambient" aria-labelledby="hero-h">
+  <!-- 1. Crisp Hero Overview -->
+  <section class="hero hero-ambient hero-overview" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <p class="kicker">Notes, tasks, and visual tools in plain files</p>
       <h1 id="hero-h">Your notes, tasks, and diagrams, saved on your device.</h1>
-      <p class="hero-sub">Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them. Everything stays in ordinary files on your computer or phone, with no account and no cloud lock-in. Built for {platforms}.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
-        <a class="btn btn-quiet" href="#features">Explore features</a>
-        <a class="text-link" href="/download">Other platforms</a>
-      </div>
-      <p class="trust">No account, no tracking, works offline, plain .md and .svg files</p>
-    </div>
-
-    <Workspace />
-
-    <div class="how-strip" aria-label="How Octapse works in three steps">
-      <div class="how-step" data-reveal style="--d:0ms">
-        <span class="how-num">1</span>
-        <div>
-          <strong>Open any folder</strong>
-          <p>Point Octapse at existing notes or start a new vault. Files stay readable Markdown.</p>
-        </div>
-      </div>
-      <div class="how-step" data-reveal style="--d:70ms">
-        <span class="how-num">2</span>
-        <div>
-          <strong>Tasks stay inside notes</strong>
-          <p>Write <code>- [ ]</code> anywhere and work from one Today queue, Kanban, or timer.</p>
-        </div>
-      </div>
-      <div class="how-step" data-reveal style="--d:140ms">
-        <span class="how-num">3</span>
-        <div>
-          <strong>Turn on visuals when needed</strong>
-          <p>Add stylus diagrams, mind maps, or JSON Canvas without cluttering writing mode.</p>
-        </div>
-      </div>
+      <p class="hero-sub">Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them.</p>
+      <ActionPair secondaryHref="/demo" secondaryLabel="Try live demo" />
     </div>
   </section>
 
-  <!-- 2. Value Pillars, Field Switcher & Modular Sidebar Drawer -->
-  <section class="band band-top-line" id="workflows" aria-labelledby="wf-h">
+  <!-- 2. Core Pillars (airy, readable intro) -->
+  <section class="band band-top-line" id="overview" aria-labelledby="wf-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="wf-h">Starts simple, grows with your work.</h2>
@@ -99,92 +63,79 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
           <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview, leaving out bundled Chromium or Node runtimes.</p>
         </article>
       </div>
-
-      <FieldExplorer />
-
-      <details class="drawer-box spot" id="modules-drawer" data-reveal>
-        <summary class="drawer-sum">
-          <span>
-            <span class="drawer-kicker">Modular sidebar</span>
-            <strong class="drawer-title">Test turning optional modules on or off</strong>
-            <span class="drawer-desc">Flip switches to see how menus stay uncluttered until you enable a tool.</span>
-          </span>
-          <span class="drawer-pill">Try switches</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="modules-box">
-            <div class="modules-head">
-              <div>
-                <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
-                <p class="modules-hint">Flip switches below to see active menu views update live</p>
-              </div>
-            </div>
-            <div class="switch-grid">
-              <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Day planner">
-                <span>Day planner</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Kanban & Eisenhower">
-                <span>Kanban &amp; Eisenhower</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Stylus ink">
-                <span>Stylus ink</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Whiteboard">
-                <span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Mind maps">
-                <span>Mind maps</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Link graph">
-                <span>Link graph</span><span class="toggle-track" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="mod-preview" id="mod-preview" aria-label="Simulated active workspace sidebar items">
-              <span class="mp-label">Visible in sidebar:</span>
-              <span class="mp-chip core">Notes</span>
-              <span class="mp-chip core">Tasks</span>
-              <span class="mp-chip" data-mp="Day planner" hidden>Day planner</span>
-              <span class="mp-chip" data-mp="Kanban & Eisenhower" hidden>Kanban &amp; Eisenhower</span>
-              <span class="mp-chip" data-mp="Stylus ink" hidden>Stylus ink</span>
-              <span class="mp-chip" data-mp="Whiteboard" hidden>Whiteboard</span>
-              <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
-              <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
-            </div>
-            <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
-          </div>
-        </div>
-      </details>
     </div>
   </section>
 
-  <!-- 3. Feature Explorer & Built-in Tools Lab Drawer -->
-  <section class="band band-top-line" id="features" aria-labelledby="features-h">
+  <!-- 3. Built for Everyday & Technical Work -->
+  <section class="band band-alt" id="fields" aria-labelledby="fields-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="features-h">What Octapse includes</h2>
-        <p class="section-sub">Start with Markdown notes and inline tasks, then add planning or visual modules as your projects grow.</p>
+        <h2 id="fields-h">One folder, any field.</h2>
+        <p class="section-sub">Keep notes, checklists, maths, and diagrams together whether you are planning a week or engineering a system.</p>
       </div>
-      <FeatureTabs idPrefix="home-f" />
 
-      <details class="drawer-box spot" id="tools-drawer" data-reveal>
-        <summary class="drawer-sum">
-          <span>
-            <span class="drawer-kicker">Interactive Tools Lab</span>
-            <strong class="drawer-title">Try 6 more built-in workflows live</strong>
-            <span class="drawer-desc">Pairwise ranking, Typst PDF, PDF citations, bulk rename with undo, EXIF backups, and quick capture. Each writes plain files.</span>
-          </span>
-          <span class="drawer-pill">Open 6 tools</span>
-        </summary>
-        <div class="drawer-body">
-          <AppToolsLab />
-        </div>
-      </details>
+      <div class="field-summary-grid">
+        <article class="field-summary-item" data-reveal style="--d:0ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 10h16"/></svg>
+          </div>
+          <h3>Productivity &amp; Everyday</h3>
+          <p>Organise weekly plans, meeting notes, and daily time logs in plain Markdown.</p>
+          <code class="field-file">Weekly-Plan.md</code>
+        </article>
+
+        <article class="field-summary-item" data-reveal style="--d:40ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+          </div>
+          <h3>Energy Engineering</h3>
+          <p>Size PV arrays and battery peak shaving beside commissioning specs.</p>
+          <code class="field-file">Microgrid-Dispatch.ink.svg</code>
+        </article>
+
+        <article class="field-summary-item" data-reveal style="--d:80ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M6 12v6"/><path d="M18 12v6"/><path d="M12 6v6"/></svg>
+          </div>
+          <h3>Mechanical Engineering</h3>
+          <p>Combine shear and moment diagrams, tolerance tables, and BOM checklists.</p>
+          <code class="field-file">Beam-SFD-BMD.ink.svg</code>
+        </article>
+
+        <article class="field-summary-item" data-reveal style="--d:120ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+          </div>
+          <h3>Industrial Engineering</h3>
+          <p>Track station takt time, bottlenecks, and Kaizen columns built from tags.</p>
+          <code class="field-file">Line-Balance-VSM.ink.svg</code>
+        </article>
+
+        <article class="field-summary-item" data-reveal style="--d:160ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>
+          </div>
+          <h3>Control Systems</h3>
+          <p>Write transfer functions in KaTeX beside closed-loop PID diagrams.</p>
+          <code class="field-file">PID-Loop.ink.svg</code>
+        </article>
+
+        <article class="field-summary-item" data-reveal style="--d:200ms">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 4 2 5-6"/></svg>
+          </div>
+          <h3>Economics &amp; Finance</h3>
+          <p>Link quarterly break-even models, assumptions, and client reports offline.</p>
+          <code class="field-file">Unit-Economics.md</code>
+        </article>
+      </div>
+
+      <p class="fields-more"><a class="link-arrow" href="/demo#fields">Explore all 6 folders in the interactive demo &rarr;</a></p>
     </div>
   </section>
 
-  <!-- 4. Plain Files Proof + Live Byte Diff -->
-  <section class="band band-alt" id="plain-files" aria-labelledby="pf-h">
+  <!-- 4. Plain-Files Guarantee & Live Byte Diff -->
+  <section class="band" id="plain-files" aria-labelledby="pf-h">
     <div class="wrap">
       <div class="split-2">
         <div data-reveal>
@@ -252,69 +203,48 @@ Cross-check assumptions with [[Unit-Economics]] before release.
     </div>
   </section>
 
-  <!-- 5. Platforms, Existing Notes & Comparison Table Drawer -->
-  <section class="band" id="platforms" aria-labelledby="pl-h">
+  <!-- 5. Explore Details (clean links to dedicated pages) -->
+  <section class="band band-alt" id="explore" aria-labelledby="explore-h">
     <div class="wrap">
-      <div class="two-cards">
-        <article class="info-card spot" data-reveal>
-          <span class="card-label">Platforms</span>
-          <h3 id="pl-h">{gates.windows ? 'Linux, Android and Windows' : 'Linux and Android first'}</h3>
-          <p>One workspace across Linux desktops{gates.windows ? ', Windows 10 and 11,' : ''} and Android phones and tablets, including stylus tablets. {!gates.windows && 'Windows, '}macOS, iPhone, and iPad are planned later.</p>
-          <div class="chip-row">
-            <span class="os-chip">Linux &middot; .rpm, .deb, AppImage</span>
-            <span class="os-chip">Android &middot; Phone &amp; Tablet</span>
-            {gates.windows && <span class="os-chip">Windows &middot; 10 &amp; 11</span>}
-          </div>
-          <div class="card-links">
-            <a class="link-arrow" href="/download">Downloads and checksums &rarr;</a>
-          </div>
-        </article>
-
-        <article class="info-card spot" data-reveal style="--d:70ms">
-          <span class="card-label">Existing notes</span>
-          <h3>Open your existing folder. Keep your files.</h3>
-          <p>Point Octapse at any Markdown folder as it is, or bring exports from another app.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
-          <div class="chip-row">
-            <span class="os-chip">Reads existing folders in place</span>
-            <span class="os-chip">Safe undo snapshots</span>
-          </div>
-          <div class="card-links">
-            <a class="link-arrow" href="/migrate">How to switch &rarr;</a>
-            <a class="link-arrow" href="/roadmap">View roadmap &rarr;</a>
-          </div>
-        </article>
+      <div class="section-head" data-reveal>
+        <h2 id="explore-h">Explore the details</h2>
+        <p class="section-sub">Open any topic below for full walkthroughs, interactive tools, and downloads.</p>
       </div>
 
-      <details class="drawer-box spot" id="cmp-drawer" data-reveal>
-        <summary class="drawer-sum">
-          <span>
-            <span class="drawer-kicker">Comparison</span>
-            <strong class="drawer-title" id="cmp-h">Compare with cloud and {gates.appNames ? 'Electron' : 'bundled-browser'} note apps</strong>
-            <span class="drawer-desc">Files and ownership, runtime, startup load, visuals, edit safety, and privacy.</span>
-          </span>
-          <span class="drawer-pill">View table</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
-            <table class="compare">
-              <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
-                <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>
-                <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
-                <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
-                <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>
-                <tr><th scope="row">Offline and privacy</th><td>Offline core, no telemetry{gates.syncBeta && <>; opt-in WebDAV sync (Beta)</>}</td><td>Account required; a limited offline cache</td><td>Local core; vendor sync and add-ons vary</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
+      <div class="dest-grid">
+        <a class="dest-card spot" href="/demo" data-reveal style="--d:0ms">
+          <span class="card-label">Hands-on</span>
+          <h3>Interactive Demo</h3>
+          <p>Try the live workspace, 5 engineering diagrams, focus timer, module switches, and 6 workflow tools in your browser.</p>
+          <span class="dest-more">Open demo &rarr;</span>
+        </a>
+
+        <a class="dest-card spot" href="/features" data-reveal style="--d:50ms">
+          <span class="card-label">Deep dive</span>
+          <h3>Features &amp; Comparison</h3>
+          <p>Full breakdown of Notes, Tasks, Visual thinking, Offline safety, and how Octapse compares with other apps.</p>
+          <span class="dest-more">View features &rarr;</span>
+        </a>
+
+        <a class="dest-card spot" href="/download" data-reveal style="--d:100ms">
+          <span class="card-label">Platforms</span>
+          <h3>Linux &amp; Android</h3>
+          <p>Packages for Linux (.rpm, .deb, AppImage) and Android phones or stylus tablets, with SHA-256 checksums.</p>
+          <span class="dest-more">View downloads &rarr;</span>
+        </a>
+
+        <a class="dest-card spot" href="/migrate" data-reveal style="--d:150ms">
+          <span class="card-label">Existing notes</span>
+          <h3>Switch Without Converting</h3>
+          <p>Point Octapse at any existing Markdown folder in place, or bring exports from another app safely.</p>
+          <span class="dest-more">How to switch &rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- 6. All 8 Questions -->
-  <section class="band band-top-line" id="faq" aria-labelledby="faq-h">
+  <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">Common questions</h2>
@@ -357,27 +287,5 @@ Cross-check assumptions with [[Unit-Economics]] before release.
   </section>
 
   <!-- 7. Studio-grade full-bleed Endframe -->
-  <section class="endframe spot" aria-labelledby="end-h">
-    <div class="wrap">
-      <div class="endframe-inner" data-reveal>
-        <div class="endframe-emblem" aria-hidden="true">
-          <Logo class="endframe-logo" />
-        </div>
-        <p class="kicker">Available for {platforms}</p>
-        <h2 id="end-h">Keep your notes as files on your device.</h2>
-        <p class="endframe-sub">Open any folder on {platforms}, write in plain Markdown, and enable planning or visual modules only when a project needs them.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
-          <a class="btn btn-quiet" href="/features">Explore all features</a>
-          <a class="text-link" href="/download">Other platforms</a>
-        </div>
-        <ul class="endframe-rail" aria-label="Core guarantees">
-          <li>Plain .md and .ink.svg</li>
-          <li>Offline by default</li>
-          <li>No account or telemetry</li>
-          <li>Native Rust core</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <Endframe secondaryHref="/demo" secondaryLabel="Try live demo" />
 </Base>

@@ -1,0 +1,61 @@
+---
+// Dedicated interactive playground (/demo) housing the live workspace mockup, 6-field explorer,
+// modular sidebar switcher, and 6 workflow tools. Kept off / so first-time visitors see a clean overview first.
+import Base from '../layouts/Base.astro';
+import Workspace from '../components/Workspace.astro';
+import FieldExplorer from '../components/FieldExplorer.astro';
+import ModulesSandbox from '../components/ModulesSandbox.astro';
+import AppToolsLab from '../components/AppToolsLab.astro';
+import Endframe from '../components/Endframe.astro';
+---
+<Base
+  title="Interactive Demo | Octapse"
+  description="Try the Octapse workspace, 6 field folders, optional sidebar module switches, and built-in workflow tools directly in your browser."
+>
+  <section class="page-head">
+    <p class="kicker">Interactive demo</p>
+    <h1>Try Octapse in your browser.</h1>
+    <p class="lede">Click through the workspace, switch fields, toggle optional sidebar modules, and test six built-in workflows. Real app captures replace these previews before launch.</p>
+    <nav class="page-jump" aria-label="Jump to demo section">
+      <a href="#workspace">Workspace</a>
+      <a href="#fields">By field</a>
+      <a href="#modules">Optional modules</a>
+      <a href="#tools-lab">Workflow tools</a>
+    </nav>
+  </section>
+
+  <section id="workspace" aria-labelledby="ws-demo-h">
+    <h2 id="ws-demo-h" class="sr-only">Interactive workspace preview</h2>
+    <Workspace />
+  </section>
+
+  <section class="band band-alt" id="fields" aria-labelledby="fe-demo-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="fe-demo-h">See how different fields organise a folder</h2>
+        <p class="section-sub">Pick a field to see what stays in its folder and open it directly in the workspace preview above.</p>
+      </div>
+      <FieldExplorer />
+    </div>
+  </section>
+
+  <section id="modules" aria-labelledby="mod-demo-h">
+    <div class="section-head" data-reveal>
+      <h2 id="mod-demo-h">Test turning optional modules on or off</h2>
+      <p class="section-sub">Flip switches to see how menus stay uncluttered until you enable a tool.</p>
+    </div>
+    <ModulesSandbox />
+  </section>
+
+  <section class="band band-alt" id="tools-lab" aria-labelledby="tools-demo-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="tools-demo-h">Try 6 workflow tools live</h2>
+        <p class="section-sub">Pairwise ranking, Typst PDF export, planned PDF citations, bulk rename with undo, EXIF privacy backups, and quick capture.</p>
+      </div>
+      <AppToolsLab />
+    </div>
+  </section>
+
+  <Endframe compact headline="Ready to try it on your own folder?" secondaryHref="/features" secondaryLabel="Explore all features" />
+</Base>

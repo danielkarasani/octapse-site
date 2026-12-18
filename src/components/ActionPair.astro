@@ -1,0 +1,24 @@
+---
+// Unified 2-button CTA pair + clean sub-row directly underneath so primary download, secondary action,
+// and platform link never mix styles on a single uneven line.
+import { gates } from '../config/site';
+
+interface Props {
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+const { secondaryHref = '/demo', secondaryLabel = 'Try live demo' } = Astro.props;
+const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
+const dlFor = gates.windows ? 'linux android windows' : 'linux android';
+---
+<div class="cta-group">
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
+    <a class="btn btn-quiet" href={secondaryHref}>{secondaryLabel}</a>
+  </div>
+  <p class="cta-sub">
+    <a href="/download">Other platforms ({platforms})</a>
+    <span aria-hidden="true">&middot;</span>
+    <span>No account, works offline</span>
+  </p>
+</div>

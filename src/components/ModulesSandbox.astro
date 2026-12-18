@@ -1,0 +1,45 @@
+---
+// Interactive Modular Sidebar switcher: toggle optional modules on/off to see sidebar items update live.
+// Lives in a clean dedicated section on /features#modules while keeping / focused and uncluttered.
+---
+<div class="modules-box spot" data-reveal>
+  <div class="modules-head">
+    <div>
+      <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
+      <p class="modules-hint">Flip switches below to see active menu views update live</p>
+    </div>
+  </div>
+  <div class="switch-grid">
+    <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Day planner">
+      <span>Day planner</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Kanban & Eisenhower">
+      <span>Kanban &amp; Eisenhower</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Stylus ink">
+      <span>Stylus ink</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Whiteboard">
+      <span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Mind maps">
+      <span>Mind maps</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Link graph">
+      <span>Link graph</span><span class="toggle-track" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="mod-preview" id="mod-preview" aria-label="Simulated active workspace sidebar items">
+    <span class="mp-label">Visible in sidebar:</span>
+    <span class="mp-chip core">Notes</span>
+    <span class="mp-chip core">Tasks</span>
+    <span class="mp-chip" data-mp="Day planner" hidden>Day planner</span>
+    <span class="mp-chip" data-mp="Kanban & Eisenhower" hidden>Kanban &amp; Eisenhower</span>
+    <span class="mp-chip" data-mp="Stylus ink" hidden>Stylus ink</span>
+    <span class="mp-chip" data-mp="Whiteboard" hidden>Whiteboard</span>
+    <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
+    <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
+  </div>
+  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
+</div>

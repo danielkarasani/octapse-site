@@ -41,7 +41,7 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> focus mode f11" data-go="focus-btn"><span>&gt; Toggle Focus Mode</span><small><kbd>F11</kbd></small></button>
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> plain markdown source ctrl e" data-go="h-t1,vm-src"><span>&gt; Switch Preview / Plain .md</span><small><kbd>Ctrl+E</kbd></small></button>
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> diagrams ink svg control energy" data-go="h-t3,v-t1"><span>&gt; Open Diagrams (.ink.svg)</span><small>Visual module</small></button>
-        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> pairwise ranking tier board" data-go="lab-t-rank" data-scroll="tools-drawer"><span>&gt; Jump to Pairwise Ranking</span><small>Tools lab</small></button>
+        <a class="cmd-row" data-cmd-row data-cmd-q="> pairwise ranking tier board tools lab" href="#tools-lab"><span>&gt; Jump to Pairwise Ranking &amp; Tools Lab</span><small>Below</small></a>
       </div>
     </div>
 
@@ -125,10 +125,6 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
                   </li>
                   <li class="task-row dyn-task" id="ws-extra-task" hidden><label><input type="checkbox" class="hero-cb" data-task="4"><span class="task-text">Draft supplier capacity table</span><span class="pill pill-today">Added</span></label></li>
                 </ul>
-                <div class="hero-diff-bar" id="hero-diff-bar">
-                  <code class="hero-diff-line">- [<span class="raw-hl" id="hero-diff-ch">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)</code>
-                  <span class="hero-diff-msg" id="hero-diff-msg" aria-live="polite">Tick &ldquo;Review weekly budget with team&rdquo; or click [ ] Open to cycle all 4 task states.</span>
-                </div>
               </div>
               <div data-view="source" hidden>
                 <pre class="raw-lines"><code><span class="raw-dim"># Weekly Plan - Product &amp; Study</span>

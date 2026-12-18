@@ -1,6 +1,6 @@
 ---
 // Download cards from src/data/releases.json. Linux and Android lead; Windows shows "Later" until gates.windows;
-// macOS, iPhone and iPad stay "Planned, no date yet". A file without a url is listed without a link.
+// macOS, iPhone and iPad stay "After launch". A file without a url is listed without a link.
 import releases from '../data/releases.json';
 import { gates } from '../config/site';
 
@@ -16,7 +16,15 @@ const label: Record<string, string> = { available: 'Available', later: 'Later', 
     const status = statusOf(p);
     return (
       <article class:list={['dl', { lead: p.lead, muted: status !== 'available' }]} id={p.id} aria-labelledby={`dl-${p.id}`}>
-        <p class="status">{label[status]}</p>
+        <div class="dl-top">
+          <span class="dl-icon" aria-hidden="true">
+            {p.id === 'linux' && <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2.5L7 15"/><path d="M12 15h5"/></svg>}
+            {p.id === 'android' && <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>}
+            {p.id === 'windows' && <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>}
+            {p.id === 'apple' && <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>}
+          </span>
+          <span class:list={['status-pill', { 'is-live': status === 'available', 'is-next': status !== 'available' }]}>{label[status]}</span>
+        </div>
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
         {status === 'later' && <p>Later: Windows 10 and 11, once it passes its first-start check on real machines.</p>}
         {status !== 'later' && <p>{p.summary}{p.id === 'android' && p.minVersion && <> Android {p.minVersion} or newer.</>}</p>}

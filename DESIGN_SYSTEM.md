@@ -24,7 +24,7 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | `src/styles/base.css` | Elements, sticky header, footer, buttons, full-bleed bands and sections | Uses tokens only |
 | `src/styles/components.css` | Hero header, workflows, module switches, plain-file card, platform cards, FAQ, tabs, downloads, roadmap, prose | Uses tokens only |
 | `src/styles/illustrations.css` | Hero app showcase and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
-| `src/layouts/Base.astro` | Head tags and the single inline SVG sprite (`#octapse-icon`) | Keeps `<svg>` hidden with zero dimensions (never `display:none`) so WebKit renders SVG gradients |
+| `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached `/icon.svg?v=2` instead of per-page inline SVG gradients |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
 | `src/data/*.ts`, `releases.json` | Text and links that change often | Edit data, not markup |
 
@@ -88,24 +88,26 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Spacing:** `--space-section` vertically and `--gutter` horizontally; content max width `--max-width` (`1120px`).
 - **Radii:** `--radius-sm` (`6px`), `--radius-md` (`10px`), `--radius-lg` (`14px`), `--radius-xl` (`16px`), `--radius-pill` (`999px`).
 - **Borders:** `--hairline` between sections and cards; `--border-strong` for window frames and interactive buttons/controls.
-- **Shadow:** `--shadow-window` on the hero app frame; `--shadow-card` on elevated cards and screenshots.
+- **Shadow:** `--shadow-window` on the hero/demo app frame; `--shadow-card` on elevated cards and screenshots (`light-dark()` wraps only `<color>` inside each shadow).
 - **Motion:** refined ambient radial hero wash, subtle pointer-following `.spot` card sheen and top window hairline (hover desktops only), scroll reading progress hairline, and staggered `[data-reveal]` entrances. All ambient motion, cursor lighting, and scroll transforms stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation, parallax, or blocking pop-ups.
 
 ## 6. Components and their patterns
 
-- **Homepage (`/`):** 7 lean sections:
-  1. `.hero.hero-ambient` + `<Workspace />` (`Notes & links` with `Files/Tags/Links` & Command Palette/Focus | `Planner & focus` with Quest & Heatmap | `Ink, maps & canvas` with 5-domain `<DomainDiagrams />` & Whiteboard) + open 3-step `.how-strip`.
-  2. `#workflows` (borderless 4 pillars + 6-field `<FieldExplorer />` + expandable `#modules-drawer` with interactive `[role="switch"]` sidebar builder).
-  3. `#features` (`<FeatureTabs />` + expandable `#tools-drawer` containing `<AppToolsLab />` interactive Pairwise Ranking, Typst PDF, PDF Highlights, Safe Rename/Replace, EXIF & Backups, and Quick Capture).
-  4. `#plain-files` (full-bleed `.band-alt` split with 6 checkable proofs + interactive task & due-date byte diff card).
-  5. `#platforms` (`.two-cards` + expandable `#cmp-drawer` containing `.compare` table).
-  6. `#faq` (centered 8 `<details>` questions).
-  7. `.endframe.spot` (full-bleed closing canvas with concentric logo emblem, headline, CTAs, and 4-item plain guarantee rail).
-- **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 tabs. Without JavaScript every panel shows stacked. `src/scripts/site.ts` handles every tablist on the page (`data-key` opens `/features#key`).
-- **Comparison table & Tools Lab:** expandable inside `<details class="drawer-box">` on `/`, expanded directly on `/features` below the deep-dive tabs.
+- **Unified CTA (`<ActionPair />`):** two even 48px buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
+- **Homepage (`/`):** concise 7-section overview with zero collapsible drawers:
+  1. `.hero.hero-ambient.hero-overview`: crisp headline, 2-line subtitle, and `<ActionPair />`.
+  2. `#overview`: 4 airy `.pillars-4` blocks.
+  3. `#fields`: 6-item `.field-summary-grid` + link to `/demo#fields`.
+  4. `#plain-files`: checkmarks + interactive `Weekly-Plan.md` disk-diff card.
+  5. `#explore`: 2×2 `.dest-grid` cards linking to `/demo`, `/features`, `/download`, `/migrate`.
+  6. `#faq`: centered 8 `<details>` questions.
+  7. `<Endframe />`: full-bleed closing section (`Start with one folder.`, concentric medallion emblem, `<ActionPair />`, 4-item plain guarantee rail). Main subpages (`/features`, `/demo`, `/download`, `/migrate`, `/roadmap`, `/guides`) end with `<Endframe compact />`; `/support` never does.
+- **Interactive Demo (`/demo`):** `.page-jump` strip, `<Workspace />`, `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
+- **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe compact />`.
+- **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.
 - **FAQ:** `<details>` with sans `<summary>` question (≤ 12 words) and one answer paragraph (≤ 50 words).
-- **Notice** (`.notice`): dashed box for "Draft" legal states. **Slot** (`.slot`): dashed inline placeholder for unfilled owner values.
+- **Notice** (`.notice`): dashed box for "Draft" legal states or pre-release download status. **Slot** (`.slot`): dashed inline placeholder for unfilled owner values.
 
 ## 7. Screenshots and video: how to fill a slot
 
