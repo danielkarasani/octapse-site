@@ -29,17 +29,11 @@
   color: var(--muted); line-height: 1.55;
 }
 .how-strip {
-  max-width: 980px; margin: 1.75rem auto 0; display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
+  max-width: 980px; margin: 2.25rem auto 0; padding-top: 1.5rem; border-top: var(--hairline);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem;
 }
-.how-step {
-  display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.9rem 1rem;
-  border: var(--hairline); border-radius: var(--radius-md); background: var(--bg-subtle);
-  transition: transform var(--dur) ease, border-color var(--dur) ease;
-}
-.how-step:hover, .pillar:hover, .info-card:hover { transform: translateY(-2px); border-color: var(--control); }
-.pillar { padding: 1.1rem; border: 1px solid transparent; border-radius: var(--radius-lg); transition: transform var(--dur) ease, border-color var(--dur) ease, background-color var(--dur) ease; }
-.pillar:hover { background: var(--bg-subtle); border-color: var(--border); }
+.how-step { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.25rem 0; }
+.pillar { padding: 0.25rem 0; }
 .how-num {
   width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center;
   background: var(--accent-soft); color: var(--accent); font: 700 0.8rem var(--mono);
@@ -158,7 +152,9 @@
 .info-card {
   padding: 1.75rem; border: var(--hairline); border-radius: var(--radius-lg);
   background: var(--bg-elev); box-shadow: var(--shadow-card); display: flex; flex-direction: column;
+  transition: transform var(--dur) ease, border-color var(--dur) ease;
 }
+.info-card:hover { transform: translateY(-2px); border-color: var(--control); }
 .card-label { font-size: 0.8125rem; font-weight: 600; color: var(--accent); margin-bottom: 0.4rem; }
 .info-card p { margin-top: 0.65rem; color: var(--muted); font-size: 0.96875rem; line-height: 1.6; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
@@ -170,8 +166,45 @@
 .cmp-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .cmp-block .section-head { margin-bottom: 1.5rem; }
 
-/* 6. FAQ & Closing */
-.faq-wrap { max-width: 740px; }
+/* Progressive Disclosure Drawers */
+.drawer-box {
+  margin-top: 2rem; border: var(--hairline); border-radius: var(--radius-xl);
+  background: var(--bg-elev); box-shadow: var(--shadow-card); overflow: hidden;
+}
+.drawer-box[open] { border-color: var(--border-strong); }
+.drawer-sum {
+  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.45rem; cursor: pointer; transition: background-color var(--dur) ease;
+}
+.drawer-sum::-webkit-details-marker { display: none; }
+.drawer-sum:hover { background: var(--bg-subtle); }
+.drawer-sum > span:first-child { display: grid; gap: 0.2rem; }
+.drawer-kicker { font: 600 var(--text-xs)/1.3 var(--sans); color: var(--accent); }
+.drawer-title { font-size: 1.05rem; font-weight: 600; color: var(--fg); line-height: 1.35; }
+.drawer-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+.drawer-pill {
+  flex: none; display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 36px; padding: 0 0.85rem; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong); background: var(--bg-subtle);
+  font: 600 0.8125rem var(--sans); color: var(--fg); white-space: nowrap;
+}
+.drawer-pill::after {
+  content: ""; width: 0.45rem; height: 0.45rem;
+  border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
+  transform: translateY(-1px) rotate(45deg); transition: transform var(--dur) ease;
+}
+.drawer-box[open] .drawer-pill { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.drawer-box[open] .drawer-pill::after { transform: translateY(2px) rotate(-135deg); }
+.drawer-body { padding: 1.35rem 1.45rem 1.5rem; border-top: var(--hairline); background: var(--bg-subtle); }
+.drawer-body [data-reveal] { opacity: 1; transform: none; transition: none; }
+.drawer-body .modules-box, .drawer-body .lab-shell { margin-top: 0; padding: 0; border: 0; border-radius: 0; overflow: visible; background: transparent; box-shadow: none; }
+.drawer-body .lab-shell::before, .drawer-body .lab-head { display: none; }
+.drawer-body .lab-shell .lab-tabs { margin-top: 0; }
+.drawer-body .table-wrap { box-shadow: none; }
+
+/* 6. FAQ */
+.faq-wrap { max-width: 720px; margin-inline: auto; }
+#faq-h { text-align: center; }
 .faq-list { margin-top: 1.75rem; border-top: var(--hairline); }
 .faq-list details { border-bottom: var(--hairline); }
 .faq-list summary {
@@ -184,12 +217,49 @@
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { padding: 0 0 1.15rem; color: var(--muted); font-size: 0.96875rem; line-height: 1.6; }
 
-.closing-card {
-  margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
-  border: var(--hairline); border-radius: 18px; background: var(--bg-subtle); text-align: center;
+/* 7. Full-Bleed Endframe */
+.endframe {
+  position: relative; overflow: hidden; border-top: var(--hairline);
+  padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) clamp(3.5rem, 6vw, 5rem);
+  background: var(--bg-subtle);
 }
-.closing-icon { width: 48px; height: 48px; margin-bottom: 1rem; }
-.closing-card p { margin: 0.65rem auto 0; max-width: 48ch; color: var(--muted); font-size: 1.03125rem; }
+.endframe::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(680px 440px at 50% 18%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%),
+    radial-gradient(520px 340px at 80% 72%, color-mix(in srgb, var(--spark-fg) 6%, transparent), transparent 74%),
+    radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, color-mix(in srgb, var(--fg) 90%, transparent), transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, color-mix(in srgb, var(--fg) 90%, transparent), transparent 100%);
+  animation: amb-drift 20s ease-in-out infinite alternate;
+}
+@media (hover: hover) and (pointer: fine) {
+  .endframe.spot::before {
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%);
+  }
+}
+.endframe > .wrap { position: relative; z-index: 1; }
+.endframe-inner { text-align: center; max-width: 680px; margin-inline: auto; }
+.endframe-emblem {
+  position: relative; width: 84px; height: 84px; margin: 1.5rem auto 4.25rem;
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg-elev); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);
+}
+.endframe-emblem::before, .endframe-emblem::after {
+  content: ""; position: absolute; border-radius: 50%; border: var(--hairline); pointer-events: none;
+}
+.endframe-emblem::before { width: 132px; height: 132px; border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); }
+.endframe-emblem::after { width: 188px; height: 188px; border-color: color-mix(in srgb, var(--accent) 12%, var(--border)); }
+.endframe-logo { width: 50px; height: 50px; }
+.endframe h2 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); max-width: 18ch; margin: 0.45rem auto 0; letter-spacing: -0.03em; }
+.endframe-sub { margin: 0.9rem auto 0; max-width: 50ch; color: var(--muted); font-size: 1.03125rem; line-height: 1.6; }
+.endframe-rail {
+  list-style: none; margin: 3rem auto 0; padding: 1.5rem 0 0; border-top: var(--hairline);
+  max-width: 720px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem 2rem;
+  font-size: 0.84375rem; font-weight: 500; color: var(--muted);
+}
+#workspace, #tools-drawer, #tools-lab, #modules-drawer, #cmp-drawer { scroll-margin-top: 84px; }
 
 /* FeatureTabs, comparison table, cards, downloads, roadmap, prose */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
@@ -352,4 +422,7 @@ a.card h3 { color: var(--accent); }
 @media (max-width: 640px) {
   .pillars-4, .entries, .dl-grid, .rank-duel { grid-template-columns: 1fr; }
   .disk-seg [role="tab"] { min-height: var(--target); }
+  .drawer-sum { flex-direction: column; align-items: flex-start; padding: 1rem 1.1rem; }
+  .drawer-body { padding: 1rem 1.1rem 1.15rem; }
+  .endframe-emblem::after { width: 164px; height: 164px; }
 }

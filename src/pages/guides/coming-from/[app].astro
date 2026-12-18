@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { guide } = Astro.props as { guide: AppGuide };
 ---
-<Base title={`Coming from ${guide.name} — Octapse`} description={`How to bring your notes from ${guide.name} into Octapse, as plain Markdown files.`}>
+<Base title={`Coming from ${guide.name} | Octapse`} description={`How to bring your notes from ${guide.name} into Octapse, as plain Markdown files.`}>
   <section class="page-head">
     <p class="kicker"><a href="/migrate">Migrate</a> · Guide</p>
     <h1>Coming from {guide.name}</h1>

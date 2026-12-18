@@ -93,15 +93,16 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 
 ## 6. Components and their patterns
 
-- **Homepage (`/`):** 6 focused sections:
-  1. `.hero.hero-ambient` + `<Workspace />` (`Notes & links` with `Files/Tags/Links` & Command Palette/Focus | `Planner & focus` with Quest & Heatmap | `Ink, maps & canvas` with 5-domain `<DomainDiagrams />` & Whiteboard) + `.how-strip`.
-  2. `#workflows` (4 pillars + 6-field `<FieldExplorer />` + interactive `[role="switch"]` module builder with live sidebar preview).
-  3. `#features` (`<FeatureTabs />` + `<AppToolsLab />` interactive Pairwise Ranking, Typst PDF, PDF Highlights, Safe Rename/Replace, EXIF & Backups, and Quick Capture).
+- **Homepage (`/`):** 7 lean sections:
+  1. `.hero.hero-ambient` + `<Workspace />` (`Notes & links` with `Files/Tags/Links` & Command Palette/Focus | `Planner & focus` with Quest & Heatmap | `Ink, maps & canvas` with 5-domain `<DomainDiagrams />` & Whiteboard) + open 3-step `.how-strip`.
+  2. `#workflows` (borderless 4 pillars + 6-field `<FieldExplorer />` + expandable `#modules-drawer` with interactive `[role="switch"]` sidebar builder).
+  3. `#features` (`<FeatureTabs />` + expandable `#tools-drawer` containing `<AppToolsLab />` interactive Pairwise Ranking, Typst PDF, PDF Highlights, Safe Rename/Replace, EXIF & Backups, and Quick Capture).
   4. `#plain-files` (full-bleed `.band-alt` split with 6 checkable proofs + interactive task & due-date byte diff card).
-  5. `#platforms` (`.two-cards` + `.compare` table).
-  6. `#faq` (8 `<details>` questions + `.closing-card` CTA).
+  5. `#platforms` (`.two-cards` + expandable `#cmp-drawer` containing `.compare` table).
+  6. `#faq` (centered 8 `<details>` questions).
+  7. `.endframe.spot` (full-bleed closing canvas with concentric logo emblem, headline, CTAs, and 4-item plain guarantee rail).
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 tabs. Without JavaScript every panel shows stacked. `src/scripts/site.ts` handles every tablist on the page (`data-key` opens `/features#key`).
-- **Comparison table:** lives on `/features` below the deep-dive tabs (`.table-wrap` > `.compare`).
+- **Comparison table & Tools Lab:** expandable inside `<details class="drawer-box">` on `/`, expanded directly on `/features` below the deep-dive tabs.
 - **Download cards:** generated from `releases.json`; never hand-write one.
 - **FAQ:** `<details>` with sans `<summary>` question (≤ 12 words) and one answer paragraph (≤ 50 words).
 - **Notice** (`.notice`): dashed box for "Draft" legal states. **Slot** (`.slot`): dashed inline placeholder for unfilled owner values.

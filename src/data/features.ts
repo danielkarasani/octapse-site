@@ -40,18 +40,18 @@ export const features: Feature[] = [
   {
     id: 'tasks',
     label: 'Tasks & planner',
-    headline: 'Calm planning without streaks, badges or rigid time blocks.',
+    headline: 'Simple planning without streaks, badges, or rigid time blocks.',
     intro: 'Octapse reads tasks straight from your notes and shows them where you work. No red overdue counters, no nagging prompts, no separate task database.',
     bullets: [
       { html: 'Tasks <code>[ ]</code> <code>[/]</code> <code>[x]</code> <code>[-]</code> with <code>@due(…)</code>, <code>📅</code>, <code>@pri(…)</code>, <code>@est(…)</code> and a date and time picker.' },
       { html: 'A hand-ordered day queue and a focus view with a stopwatch or an opt-in Pomodoro timer.', gate: 'releaseFeatures', tag: 'Planner module' },
-      { html: 'Plain <code>## Time log</code> lines in the daily note, weekly quest targets, a weekly review note and a calm 84-day heatmap.', gate: 'releaseFeatures', tag: 'Planner module' },
+      { html: 'Plain <code>## Time log</code> lines in the daily note, weekly quest targets, a weekly review note and an 84-day activity heatmap.', gate: 'releaseFeatures', tag: 'Planner module' },
       { html: 'Kanban, Eisenhower and Today: three separate modules, each paged from the index.', gate: 'releaseFeatures', tag: 'Optional modules' },
     ],
     more: [
       { html: 'Repeating tasks, on a fixed schedule or counted from when you finish.', gate: 'releaseFeatures' },
       { html: 'Pomodoro lengths of 25/5, 50/10 or 90/20, shown as a slim bar or a ring.', gate: 'releaseFeatures', tag: 'Planner module' },
-      { html: 'Kanban columns come from <code>#status/</code> tags, with a calm count of work in progress.', gate: 'releaseFeatures', tag: 'Kanban module' },
+      { html: 'Kanban columns come from <code>#status/</code> tags, with a simple count of work in progress.', gate: 'releaseFeatures', tag: 'Kanban module' },
     ],
   },
   {
@@ -79,8 +79,8 @@ export const features: Feature[] = [
   },
   {
     id: 'local',
-    label: 'Local-first & privacy',
-    headline: 'No account, crash-safe saves, honest sync.',
+    label: 'Offline & privacy',
+    headline: 'No account, crash-safe saves, optional sync.',
     intro: 'Everything works offline from the first start. Network features stay off until you point an optional module at your own server.',
     bullets: [
       { html: 'Every save writes a temporary file and renames it, tested against a process killed mid-save. Deleted notes go to <code>.trash/</code>; snapshots before bulk changes, with undo.' },

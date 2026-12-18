@@ -85,7 +85,7 @@ const syncTask = (t: string | undefined, chk: boolean, tok?: string) => {
 hBoxes.forEach((cb) => on(cb, 'change', () => syncTask(cb.dataset.task, cb.checked)));
 
 const pfCb = byId('pf-cb') as HTMLInputElement | null, pfCh = byId('pf-ch'), pfDue = byId('pf-due'), pfSt = byId('pf-status');
-const syncPf = () => { if (pfSt) pfSt.textContent = `Line 5: [${pfCb?.checked ? 'x' : ' '}] @due(${pfDue?.textContent}) — rest untouched.`; };
+const syncPf = () => { if (pfSt) pfSt.textContent = `Line 5: [${pfCb?.checked ? 'x' : ' '}] @due(${pfDue?.textContent}). Rest untouched.`; };
 on(pfCb, 'change', () => { if (pfCh) { pfCh.textContent = pfCb!.checked ? 'x' : '\u00a0'; cls(pfCh, 'changed', true); } syncPf(); });
 
 const clock = byId('ws-clock'), ring = byId('ws-ring'), togBtn = byId('ws-toggle'), mLbl = byId('ws-mode-label'), p2 = byId('h-p2'), pFocus = byId('ws-focus-task');
@@ -100,11 +100,11 @@ if (clock && ring && togBtn && mLbl && p2) {
   on(byId('h-t1')?.parentElement || null, 'tabchange', () => { if (p2.hidden && run) stop(); });
   on(byId('ws-log-btn'), 'click', () => {
     logged++; const fmt = (m: number) => `${10 + (m / 60 | 0)}:${String(m % 60).padStart(2, '0')}`;
-    const span = `${fmt(15 + (logged - 1) * 25)}\u2013${fmt(15 + logged * 25)}`, task = (pFocus?.textContent || 'Focus').slice(0, 34), line = `\n- ${span} Note: ${task}`;
+    const span = `${fmt(15 + (logged - 1) * 25)}-${fmt(15 + logged * 25)}`, task = (pFocus?.textContent || 'Focus').slice(0, 34), line = `\n- ${span} Note: ${task}`;
     const wl = byId('ws-log'), dl = byId('daily-log-list'), dr = byId('daily-log-raw'), ht = byId('ws-heat-today'), ho = byId('ws-heat-out'), qe = byId('ws-quest');
     [wl, dr].forEach((x) => x && (x.textContent += line));
     if (dl) { const li = d.createElement('li'); li.innerHTML = `<code>${span}</code> Note: `; li.append(task); dl.append(li); }
-    if (ht && ho) { const m = Number(ht.dataset.mins || 85) + 25, msg = `Thu (today): ${m}m logged \u00b7 calm pace`; ht.dataset.mins = '' + m; ht.className = `heat-cell today ${m >= 90 ? 'lvl-3' : 'lvl-2'}`; ht.dataset.say = `ws-heat-out=${msg}`; ho.textContent = msg; }
+    if (ht && ho) { const m = Number(ht.dataset.mins || 85) + 25, msg = `Thu (today): ${m}m logged \u00b7 no streaks`; ht.dataset.mins = '' + m; ht.className = `heat-cell today ${m >= 90 ? 'lvl-3' : 'lvl-2'}`; ht.dataset.say = `ws-heat-out=${msg}`; ho.textContent = msg; }
     if (qe) { const nh = Math.min(5, +(Number(qe.dataset.hrs || 3.5) + 0.4).toFixed(1)); qe.dataset.hrs = '' + nh; const qt = byId('ws-quest-txt'), qf = byId('ws-quest-fill'); if (qt) qt.textContent = `Quest: Deep work \u00b7 ${nh.toFixed(1)} / 5.0 h`; if (qf) qf.style.width = `${(nh / 5) * 100}%`; }
   });
 }
@@ -123,7 +123,7 @@ const ra0 = byId('rank-ta')?.innerHTML || '', rb0 = byId('rank-tb')?.innerHTML |
 const pairs = (byId('lab-p-rank')?.dataset.pairs || '').split(';').map((s) => s.split('|'));
 const setRank = () => {
   const p = pairs[rIdx], ra = byId('rank-a'), rb = byId('rank-b'), rs = byId('rank-step'), ro = byId('rank-out');
-  if (ra && rb && rs) p ? (rs.textContent = `Pair ${rIdx + 1}/${pairs.length} — Pick priority`, ra.textContent = p[0], rb.textContent = p[1]) : (rs.textContent = 'Ranking complete — Tiers saved', ro && (ro.textContent = 'Ordered inside order file.'));
+  if (ra && rb && rs) p ? (rs.textContent = `Pair ${rIdx + 1}/${pairs.length}: Pick priority`, ra.textContent = p[0], rb.textContent = p[1]) : (rs.textContent = 'Ranking complete: Tiers saved', ro && (ro.textContent = 'Ordered inside order file.'));
 };
 
 // 5. Unified Click Delegation: Declarative Runner + Algorithmic Handlers
@@ -156,7 +156,7 @@ on(d, 'click', (e: Event) => {
   if (ds.cmd) setCmd(ds.cmd === 't' ? (cmdDraw?.hidden ?? true) : false);
   doIds(ds.go, (x) => x.click());
   if (ds.note) openNote(ds.note);
-  if (ds.scroll) byId(ds.scroll)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+  if (ds.scroll) { const t = byId(ds.scroll), det = t?.closest<HTMLDetailsElement>('details'); if (det) det.open = true; t?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); }
   if (has('data-cmd-row')) setCmd(false);
 
   if (ds.act === 'task' && extra) { openNote('weekly'); extra.hidden = !flip(el); updCnt(); }

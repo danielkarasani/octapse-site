@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import FeatureTabs from '../components/FeatureTabs.astro';
+import AppToolsLab from '../components/AppToolsLab.astro';
 import { gates } from '../config/site';
 ---
-<Base title="Features — Octapse" description="Explore local-first notes, tasks, planner, canvas, whiteboard and stylus notes in Octapse.">
+<Base title="Features | Octapse" description="Explore offline notes, tasks, planner, canvas, whiteboard and stylus notes in Octapse.">
   <section class="page-head">
     <p class="kicker">Features</p>
     <h1>Everything lives in your notes folder.</h1>
@@ -13,14 +14,18 @@ import { gates } from '../config/site';
     <h2 id="areas-h" class="sr-only">Feature areas</h2>
     <FeatureTabs full idPrefix="fp" />
   </section>
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h" class="sr-only">Built-in tools lab</h2>
+    <AppToolsLab />
+  </section>
   <section aria-labelledby="cmp-h">
     <div class="section-head">
       <h2 id="cmp-h">How Octapse compares</h2>
-      <p class="section-sub">Next to cloud-only note suites and bundled-browser desktop apps.</p>
+      <p class="section-sub">Next to cloud-only note suites and {gates.appNames ? 'Electron' : 'bundled-browser'} desktop apps.</p>
     </div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
       <table class="compare">
-        <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">Bundled-browser note apps</th></tr></thead>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
         <tbody>
           <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
           <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>

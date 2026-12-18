@@ -16,14 +16,14 @@ When this brief and those files disagree, follow the current live site rules and
   - everyday productivity, projects, and meetings: plain notes, daily time logs, and calm planning;
   - engineers and economists (energy, mechanical, industrial, control systems, economics): maths, tables, open `.ink.svg` diagrams, and cross-linked specs;
   - students, researchers, and calm-software users: a native Rust core, plain files, crash-safe saves, no account, no streaks, no tracking.
-- **Headline:** "Your notes, tasks, and diagrams — saved right on your device." (plain-English universal v3 homepage headline; O-13 covers final launch wording).
+- **Headline:** "Your notes, tasks, and diagrams, saved on your device." (plain-English universal homepage headline; O-13 covers final launch wording).
 
 ## 2. Pages
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Six sections: hero (ambient light + cursor highlight + Command Palette/Focus Workspace + 3-step overview), four pillars + 6-field explorer + live sidebar builder, interactive FeatureTabs + Built-in Tools Lab, plain-file proof + live diff card, platforms + comparison table, 8 FAQs + closing card | `src/pages/index.astro` |
-| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
+| `/` | Seven lean sections: hero (ambient glow + cursor highlight + Command Palette/Focus Workspace + open 3-step strip), four pillars + 6-field explorer + sidebar switcher drawer, FeatureTabs + interactive Tools Lab drawer, plain-file proof + live diff card, platforms + comparison drawer, centered 8 FAQs, and full-bleed aesthetic Endframe | `src/pages/index.astro` |
+| `/features` | The four feature deep-dive tabs, the 6-tab Built-in Tools Lab, plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
