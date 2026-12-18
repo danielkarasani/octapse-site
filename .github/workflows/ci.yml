@@ -1,6 +1,6 @@
-# DISABLED in GitHub (owner decision, 2026-12-18): no GitHub-hosted runners for this site.
-# Checks run locally with `npm run build` (BRIEF.md, CI). Keep this file for a later self-hosted runner on the
-# owner's netcup or Hostinger server; do not re-enable it with GitHub-hosted runners.
+# Runs on GitHub's standard hosted runner (ubuntu-latest), which costs nothing for this public repository
+# (owner decision, 2026-12-18). Never use a self-hosted runner here: a pull request from a fork would run a
+# stranger's code on the owner's servers. Never use a larger runner either: those are billed even when public.
 name: Build and Compliance Check
 
 on:

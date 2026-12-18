@@ -91,7 +91,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 - **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`. Unknown paths get `404.html`.
 - **Headers:** `public/_headers` sets a content security policy that allows only the site's own files, plus `nosniff`, `no-referrer` and no framing.
 - **Domain:** not chosen yet. Set it in `src/config/site.ts` → `url`.
-- **CI:** no GitHub Actions (owner decision, 2026-12-18): `.github/workflows/ci.yml` stays in the repository but is disabled in GitHub, until a self-hosted runner on the owner's netcup or Hostinger server takes it over. Run `npm run build` locally before every push; it runs the budget and rules checks (WEBSITE.md §9). Cloudflare Workers Builds runs the same build for every push to `main` and keeps the last good version live if it fails.
+- **CI:** `.github/workflows/ci.yml` runs `npm run build` (budget and rules checks, WEBSITE.md §9) on every pull request to `main` and every push to `main`, on GitHub's standard hosted runner `ubuntu-latest`. That costs nothing for this public repository (owner decision, 2026-12-18). Never a self-hosted runner (fork pull requests would run a stranger's code on the owner's servers) and never a larger runner (billed even when public). Run `npm run build` locally before every push as well. Cloudflare Workers Builds runs the same build for every push to `main` and keeps the last good version live if it fails.
 
 ## 6. Copy
 
