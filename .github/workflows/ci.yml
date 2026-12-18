@@ -1,3 +1,6 @@
+# DISABLED in GitHub (owner decision, 2026-12-18): no GitHub-hosted runners for this site.
+# Checks run locally with `npm run build` (BRIEF.md, CI). Keep this file for a later self-hosted runner on the
+# owner's netcup or Hostinger server; do not re-enable it with GitHub-hosted runners.
 name: Build and Compliance Check
 
 on:
