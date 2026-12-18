@@ -10,14 +10,14 @@
   color: var(--muted); line-height: 1.55;
 }
 
-/* 2. Workflows & module controls */
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+/* 2. Four value pillars & module controls */
+.pillars, .pillars-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
 .pillar-icon {
   width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--accent);
-  display: grid; place-items: center; margin-bottom: 1rem;
+  display: grid; place-items: center; margin-bottom: 0.9rem;
 }
 .pillar-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.pillar p { margin-top: 0.5rem; color: var(--muted); font-size: 0.96875rem; line-height: 1.6; }
+.pillar p { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
 
 .modules-box {
   margin-top: 2.5rem; padding: 1.35rem 1.5rem;
@@ -45,15 +45,15 @@
   content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
   border-radius: 50%; background: var(--bg-elev); transition: transform var(--dur) ease;
 }
-.mod-chip[aria-checked="true"] .toggle-track { background: var(--accent); }
-.mod-chip[aria-checked="true"] .toggle-track::after { transform: translateX(14px); background: var(--on-accent); }
+[aria-checked="true"] .toggle-track { background: var(--accent); }
+[aria-checked="true"] .toggle-track::after { transform: translateX(14px); background: var(--on-accent); }
 .modules-status { margin-top: 0.9rem; font-size: var(--text-sm); color: var(--muted); }
 .no-js .modules-hint { display: none; }
 
-/* 3. Plain files split & interactive disk card */
+/* 4. Plain files split & interactive disk card */
 .split-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 4.5vw, 3.5rem); align-items: center; }
 .checks { list-style: none; margin: 1.35rem 0 0; padding: 0; display: grid; gap: 0.65rem; }
-.checks li { display: flex; align-items: flex-start; gap: 0.6rem; color: var(--fg-secondary); font-size: 0.96875rem; }
+.checks li { display: flex; align-items: flex-start; gap: 0.6rem; color: var(--fg-secondary); font-size: 0.95rem; }
 .checks svg { width: 18px; height: 18px; flex: none; margin-top: 0.22rem; stroke: var(--ok); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .disk-card {
@@ -76,7 +76,7 @@
 .no-js .disk-try { display: none; }
 .raw-lines {
   margin: 0; padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--code-bg);
-  font: 400 0.8125rem/1.7 var(--mono); color: var(--fg); overflow-x: auto; white-space: pre-wrap;
+  font: 400 0.8rem/1.7 var(--mono); color: var(--fg); overflow-x: auto; white-space: pre-wrap;
 }
 .raw-lines code { background: none; padding: 0; font-size: inherit; }
 .raw-dim { color: var(--muted); }
@@ -84,7 +84,7 @@
 .raw-hl.changed { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .disk-status { margin-top: 0.8rem; font-size: 0.84375rem; color: var(--muted); }
 
-/* 4. Platforms & Existing folders cards */
+/* 5. Platforms, Migration & Comparison */
 .two-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .info-card {
   padding: 1.75rem; border: var(--hairline); border-radius: var(--radius-lg);
@@ -98,8 +98,10 @@
   background: var(--bg-subtle); border: var(--hairline); color: var(--fg-secondary);
 }
 .card-links { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.cmp-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.cmp-block .section-head { margin-bottom: 1.5rem; }
 
-/* 5. FAQ & Closing */
+/* 6. FAQ & Closing */
 .faq-wrap { max-width: 740px; }
 .faq-list { margin-top: 1.75rem; border-top: var(--hairline); }
 .faq-list details { border-bottom: var(--hairline); }
@@ -118,9 +120,9 @@
   border: var(--hairline); border-radius: 18px; background: var(--bg-subtle); text-align: center;
 }
 .closing-icon { width: 48px; height: 48px; margin-bottom: 1rem; }
-.closing-card p { margin: 0.65rem auto 0; max-width: 46ch; color: var(--muted); font-size: 1.03125rem; }
+.closing-card p { margin: 0.65rem auto 0; max-width: 48ch; color: var(--muted); font-size: 1.03125rem; }
 
-/* Subpages: FeatureTabs, comparison table, cards, downloads, roadmap, prose */
+/* FeatureTabs, comparison table, cards, downloads, roadmap, prose */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
 .tablist { display: flex; flex-wrap: wrap; gap: var(--space-1); border-bottom: var(--hairline); margin: var(--space-5) 0 var(--space-6); }
 .tablist [role="tab"] {
@@ -238,13 +240,13 @@ a.card h3 { color: var(--accent); }
 
 @media (max-width: 980px) {
   .panel { grid-template-columns: minmax(0, 1fr); }
-  .entries, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillars-4, .entries, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entries.three { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .pillars, .two-cards, .split-2 { grid-template-columns: 1fr; }
+  .two-cards, .split-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .entries, .dl-grid { grid-template-columns: 1fr; }
+  .pillars-4, .entries, .dl-grid { grid-template-columns: 1fr; }
   .disk-seg [role="tab"] { min-height: var(--target); }
 }

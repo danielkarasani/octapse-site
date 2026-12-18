@@ -1,8 +1,8 @@
 ---
-// Redesigned 5-section homepage: instant 5-second clarity, optional tools hidden until chosen, plain-file proof,
-// platforms & existing folders, and 5 plain-English questions. Technical comparison & full specs live on /features.
+// Homepage: combines v2 clarity and Ocean Blue native craft with every feature, section, and interactive flow from v1.
 import Base from '../layouts/Base.astro';
 import Workspace from '../components/Workspace.astro';
+import FeatureTabs from '../components/FeatureTabs.astro';
 import Logo from '../components/Logo.astro';
 import { gates } from '../config/site';
 import { trailer } from '../data/shots';
@@ -14,59 +14,66 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
   title="Octapse — Simple notes and tasks, saved right on your device"
-  description={`Write normally, check off tasks inside any note, and turn on planning or sketching only when you want them. Built for ${platforms}.`}
+  description={`Write normally, check off tasks inside any note, and turn on planning, maths, or sketching only when you want them. Built for ${platforms}.`}
   jsonLd
 >
-  <!-- 1. Top & Interactive Workspace Preview -->
+  <!-- 1. Hero & Interactive Workspace -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-copy">
       <h1 id="hero-h">Simple notes and tasks, saved right on your device.</h1>
-      <p class="hero-sub">Write normally, check off tasks inside any note, and turn on planning or sketching only when you want them. Built for {platforms}.</p>
+      <p class="hero-sub">Write normally, check off tasks inside any note, and turn on planning, maths, or sketching only when you want them. Built for {platforms}.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
-        <a class="btn btn-quiet" href="#workflows">See what it does</a>
+        <a class="btn btn-quiet" href="#features">Explore features</a>
       </div>
       <p class="trust">No account &middot; No tracking &middot; Works offline</p>
     </div>
     <Workspace />
   </section>
 
-  <!-- 2. Simple at first glance + module switcher -->
+  <!-- 2. Four Value Pillars (owner W1 order) + Interactive Workspace Module Switcher -->
   <section class="band band-top-line" id="workflows" aria-labelledby="wf-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="wf-h">Simple at first glance. Capable when you need more.</h2>
-        <p class="section-sub">Open Octapse and you just have a fast, quiet place to write. Extra tools stay hidden until you switch them on.</p>
+        <p class="section-sub">Open Octapse and you have a fast, quiet place to write. Extra tools stay off until you switch them on.</p>
       </div>
 
-      <div class="pillars">
+      <div class="pillars-4">
         <article class="pillar">
           <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
           </div>
-          <h3>Write and find anything</h3>
-          <p>Type formatted notes with headings, tables, images, and links between pages. Search finds words across your entire folder as you type.</p>
+          <h3>Plain files you own</h3>
+          <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> file in your folder. Octapse edits only what you change and keeps line breaks intact. Maths written as <code>$&hellip;$</code> stays plain text and renders in place.</p>
         </article>
         <article class="pillar">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
           </div>
-          <h3>Tasks where you already write</h3>
-          <p>Add a checkbox and a due date inside any note. Octapse gathers them into a calm Today view so nothing gets buried in old pages.</p>
+          <h3>Tasks inside your notes</h3>
+          <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> anywhere to collect tasks in Today, Kanban or a day queue. Time logs append readable lines to your daily note instead of a hidden database.</p>
         </article>
         <article class="pillar">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
-          <h3>Visual tools, off by default</h3>
-          <p>Need a stylus canvas, whiteboard, mind map, or task board? Switch on just the tools you want and leave everything else out of sight.</p>
+          <h3>Visual tools, off until you want them</h3>
+          <p>Whiteboard, stylus ink, canvas, mind maps and graph views live in separate modules. A module that stays off loads nothing at start and creates no index tables.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+          </div>
+          <h3>Fast native Rust core</h3>
+          <p>Parsing, SQLite FTS5 search indexing across 100,000 notes, and atomic crash-safe saves run in Rust under your system webview, without bundling a second browser runtime.</p>
         </article>
       </div>
 
       <div class="modules-box">
         <div class="modules-head">
           <p class="modules-title">You decide what appears in your workspace</p>
-          <p class="modules-hint">Try switching optional tools on or off</p>
+          <p class="modules-hint">Try switching optional modules on or off</p>
         </div>
         <div class="switch-grid">
           <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
@@ -88,27 +95,41 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
     </div>
   </section>
 
-  <!-- 3. Plain files on disk (+ optional gated trailer) -->
+  <!-- 3. Interactive Feature Explorer (restored from v1) -->
+  <section class="band band-top-line" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-h">What it does</h2>
+        <p class="section-sub">Explore the core editor, task planning, optional visual modules, and local-first safety.</p>
+      </div>
+      <FeatureTabs idPrefix="home-f" />
+    </div>
+  </section>
+
+  <!-- 4. Plain Files on Disk, Checkable Proof & Optional Trailer -->
   <section class="band band-alt" id="plain-files" aria-labelledby="pf-h">
     <div class="wrap">
       <div class="split-2">
         <div>
-          <h2 id="pf-h">Your notes stay ordinary files.</h2>
-          <p class="section-sub">Pick any folder on your computer or phone. Octapse saves every note as a standard Markdown file and every drawing as a standard SVG, so your work never gets trapped inside an app or an account.</p>
+          <h2 id="pf-h">What you can check on your own files.</h2>
+          <p class="section-sub">Pick any folder on your computer or phone. Every note stays a standard Markdown file and every drawing stays a standard SVG.</p>
           <ul class="checks">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or sign-in required</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline from the first launch{gates.syncBeta && <> (sync stays off unless you point it to your own server)</>}</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Never reformats your notes — edits touch only what you changed</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account, no sign-in.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No analytics, no ads, no crash reports. Nothing leaves your device{gates.syncBeta && <> unless you turn on sync, and then only to the server you entered</>}.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline, always.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Your notes stay Markdown: open the same folder in any editor.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Opens an existing folder of Markdown notes{gates.appNames && <>, such as an Obsidian vault,</>} without changing a file.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Octapse never reformats your notes: an edit changes only what you changed.</span></li>
             {gates.downloadSizes && sizes.length > 0 && (
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Download size: {sizes.map((p) => `${p.files.find((f) => f.size)?.size} on ${p.name}`).join(', ')}.</span></li>
             )}
           </ul>
-          <a class="link-arrow" href="/features">Technical details and full feature list &rarr;</a>
+          <a class="link-arrow" href="/features">See all features &rarr;</a>
         </div>
 
         <div class="disk-card">
           <div class="disk-bar">
-            <span class="disk-name">River study.md</span>
+            <span class="disk-name">PID-Tuning.md</span>
             <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
               <button type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true">How you write it</button>
               <button type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1">What saves to disk</button>
@@ -116,21 +137,21 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
           </div>
 
           <div class="disk-body" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
-            <p class="disk-note-h">Field trip</p>
-            <p class="disk-note-p">Compare north bank readings with <span class="note-link">Sensor notes</span>.</p>
+            <p class="disk-note-h">Bench checklist</p>
+            <p class="disk-note-p">Verify gains against <span class="note-link">Plant-Model</span> before saving.</p>
             <ul class="task-list">
-              <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Collect north bank samples</span><span class="pill pill-ok">Done</span></label></li>
-              <li class="task-row"><label><input type="checkbox" id="pf-cb"><span class="task-text">Write up the method section</span><span class="pill pill-today">Today</span></label></li>
+              <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Measure rotor inertia J and friction b</span><span class="pill pill-ok">Done</span></label></li>
+              <li class="task-row"><label><input type="checkbox" id="pf-cb"><span class="task-text">Run step-response test at &zeta; = 0.70</span><span class="pill pill-today">Today</span></label></li>
             </ul>
-            <p class="disk-try" id="pf-hint">Tick &ldquo;Write up the method section&rdquo;, then switch to &ldquo;What saves to disk&rdquo;.</p>
+            <p class="disk-try" id="pf-hint">Tick &ldquo;Run step-response test at &zeta; = 0.70&rdquo;, then switch to &ldquo;What saves to disk&rdquo;.</p>
           </div>
 
           <div class="disk-body" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden tabindex="0">
-            <pre class="raw-lines"><code><span class="raw-dim">## Field trip</span>
-Compare north bank readings with [[Sensor notes]].
+            <pre class="raw-lines"><code><span class="raw-dim">## Bench checklist</span>
+Verify gains against [[Plant-Model]] before saving.
 
-<span class="raw-dim">- [x]</span> Collect north bank samples
-- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Write up the method section <span class="raw-dim">@due(2026-12-17)</span></code></pre>
+<span class="raw-dim">- [x]</span> Measure rotor inertia J and friction b <span class="raw-dim">@due(2026-12-15)</span>
+- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Run step-response test at &zeta; = 0.70 <span class="raw-dim">@due(2026-12-17)</span></code></pre>
             <p class="disk-status" id="pf-status" aria-live="polite">Plain text file on disk. Tick the task in &ldquo;How you write it&rdquo; and only one character changes here.</p>
           </div>
         </div>
@@ -151,14 +172,13 @@ Compare north bank readings with [[Sensor notes]].
     </div>
   </section>
 
-  <!-- 4. Platforms & Existing folders -->
+  <!-- 5. Platforms, Migration & Comparison Table (restored from v1) -->
   <section class="band" id="platforms" aria-labelledby="pl-h">
     <div class="wrap">
-      <h2 id="pl-h" class="sr-only">Platforms and existing notes</h2>
       <div class="two-cards">
         <article class="info-card">
           <span class="card-label">Platforms</span>
-          <h3>{gates.windows ? 'Linux, Android and Windows' : 'Linux and Android first'}</h3>
+          <h3 id="pl-h">{gates.windows ? 'Linux, Android and Windows' : 'Linux and Android first'}</h3>
           <p>One workspace across Linux desktops{gates.windows ? ', Windows 10 and 11,' : ''} and Android phones and tablets, including stylus tablets. {!gates.windows && 'Windows, '}macOS, iPhone, and iPad are planned later.</p>
           <div class="chip-row">
             <span class="os-chip">Linux &middot; .rpm, .deb, AppImage</span>
@@ -172,54 +192,82 @@ Compare north bank readings with [[Sensor notes]].
 
         <article class="info-card">
           <span class="card-label">Existing notes</span>
-          <h3>Open a folder you already have</h3>
-          <p>Already keep plain notes in another folder? Pick it on the welcome screen. Octapse reads your files in place without converting or rearranging them.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
+          <h3>Bring your folder. Keep your files.</h3>
+          <p>Open an existing Markdown notes folder without converting it, or bring Markdown exports from another app.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
           <div class="chip-row">
-            <span class="os-chip">Reads existing Markdown folders</span>
+            <span class="os-chip">Reads existing folders in place</span>
             <span class="os-chip">Safe undo snapshots</span>
           </div>
           <div class="card-links">
-            <a class="link-arrow" href="/migrate">Migration guides &rarr;</a>
+            <a class="link-arrow" href="/migrate">How to switch &rarr;</a>
             <a class="link-arrow" href="/roadmap">View roadmap &rarr;</a>
           </div>
         </article>
       </div>
+
+      <div class="cmp-block" aria-labelledby="cmp-h">
+        <div class="section-head">
+          <h2 id="cmp-h">Next to cloud-only and bundled-browser note apps</h2>
+          <p class="section-sub">How Octapse handles your files, startup weight, editing safety, and privacy.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+          <table class="compare">
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
+              <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled browser and runtime per app</td></tr>
+              <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
+              <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
+              <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>
+              <tr><th scope="row">Offline and privacy</th><td>Offline core, no telemetry{gates.syncBeta && <>; opt-in WebDAV sync (Beta)</>}</td><td>Account required; a limited offline cache</td><td>Local core; vendor sync and add-ons vary</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 5. FAQ & Closing CTA -->
+  <!-- 6. Common Questions (all 7 FAQs) & Closing CTA -->
   <section class="band band-top-line" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap">
-        <h2 id="faq-h">Common questions</h2>
+        <h2 id="faq-h">Questions</h2>
         <div class="faq-list">
           <details>
             <summary>Where are my notes stored?</summary>
-            <p>In a plain folder you choose on your computer or phone, called a vault, with one Markdown file per note. Octapse keeps its search index in an app cache folder you can delete anytime without losing a note.</p>
+            <p>In a folder you choose, called a vault, as plain Markdown files, one file per note. Octapse keeps its search index in an app cache folder; delete it at any time without losing a note.</p>
           </details>
           <details>
             <summary>Do I need to know Markdown syntax to use Octapse?</summary>
-            <p>No. You can format headings, insert tables, check off tasks, and pick due dates with normal buttons and menus. Plain-text shortcuts also work whenever you want them.</p>
+            <p>No. Format headings, insert tables or maths, check off tasks, and pick due dates with toolbar buttons and menus. Plain-text shortcuts also work whenever you want them.</p>
           </details>
           <details>
-            <summary>Will all those extra tools make the app feel cluttered?</summary>
-            <p>No. Every optional module starts switched off, loads nothing at startup, and stays completely out of your menus until you enable it.</p>
+            <summary>Can I open my existing notes folder without converting it?</summary>
+            <p>Yes. Pick the folder on the Welcome screen; Octapse leaves your files untouched until you edit one. <a href="/migrate">How to switch</a>.</p>
           </details>
           <details>
-            <summary>Can I sync notes between my computer and phone?</summary>
-            <p>Because your notes are ordinary files in a folder, {gates.appNames ? 'Syncthing, Git or any folder sync' : 'any folder-sync tool'} works today.{gates.syncBeta ? <> You can also switch on built-in WebDAV sync, off by default, to your own server{gates.appNames && ', such as Nextcloud'}.</> : ' An optional built-in sync to your own server is also on the way.'}</p>
+            <summary>Do optional modules slow it down or clutter the interface?</summary>
+            <p>No. Every optional module starts switched off, loads its screens only when opened, and creates no index tables while off.</p>
           </details>
           <details>
-            <summary>What data does Octapse collect?</summary>
-            <p>Nothing. There is no account, no analytics, no ads, and no crash reporting{gates.syncBeta && ' (sync sends notes only to the server you enter)'}. Read the <a href="/privacy">privacy page</a> or write through <a href="/support">support</a>.</p>
+            <summary>Does it sync without an Octapse account?</summary>
+            <p>Your notes are ordinary files, so {gates.appNames ? 'Syncthing, Git or any folder sync' : 'any folder sync'} works today.{gates.syncBeta ? <> You can also switch on the built-in WebDAV sync, off by default, to your own server{gates.appNames && ', such as Nextcloud'}.</> : ' An optional built-in WebDAV sync to your own server is also on the way.'}</p>
+          </details>
+          <details>
+            <summary>Why Rust and Tauri instead of a bundled browser?</summary>
+            <p>Rust handles Markdown parsing, SQLite FTS5 indexing, graph layout and atomic saves outside the webview. Octapse uses your system webview instead of bundling its own browser.</p>
+          </details>
+          <details>
+            <summary>Which platforms does it run on, and what does it know about me?</summary>
+            <p>Linux and Android (phones and tablets).{gates.windows && ' Windows 10 and 11.'} macOS, iPhone and iPad are planned, with no date yet (<a href="/download">Download</a>). Octapse collects nothing: no account, no analytics, no crash reporting{gates.syncBeta && ' (sync sends notes only to the server you enter)'}. Read <a href="/privacy">privacy</a> or <a href="/support">support</a>.</p>
           </details>
         </div>
       </div>
 
       <div class="closing-card">
         <Logo class="closing-icon" />
-        <h2>A calmer place for your notes.</h2>
-        <p>Plain files on your own device, with tasks and visual tools only when you want them.</p>
+        <h2>Your notes, as files, on your devices.</h2>
+        <p>Write simply at first glance, with tasks, maths and engineering visuals ready whenever you switch them on.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/download" data-dl={dlFor}>Download</a>
           <a class="btn btn-quiet" href="/features">Explore all features</a>

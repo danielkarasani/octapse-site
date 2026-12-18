@@ -1,6 +1,6 @@
 ---
-// The four feature tabs. On the home page: headline, intro and four bullets. On /features (full): the extra lines too.
-// Each tab's picture is a media slot: the real capture from src/data/shots.ts, or a small drawing until then.
+// The four feature tabs shared by / (headline, intro, four bullets) and /features (full list).
+// Each tab's preview wraps a Shot slot (real captures replace the interactive widget before launch).
 import Shot from './Shot.astro';
 import { features, type Line } from '../data/features';
 import { gates } from '../config/site';
@@ -32,37 +32,81 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
           </li>
         ))}
       </ul>
-      {!full && <p><a class="text-link" href={`/features#${f.id}`}>More about {f.label.toLowerCase()}</a></p>}
+      {!full && <p><a class="link-arrow" href={`/features#${f.id}`}>More about {f.label.toLowerCase()} &rarr;</a></p>}
     </div>
     <Shot id={`feature-${f.id}`}>
       <div>
         {f.id === 'notes' && (
-          <div class="mini" aria-hidden="true">
-            <div class="callout"><b>ⓘ Note</b><p>Calibrate before every field day.</p></div>
-            <table><tr><th>Site</th><th>Depth</th><th>Sensor</th></tr><tr><td>North bank</td><td>1.2 m</td><td>A</td></tr><tr><td>Weir</td><td><mark>0.8 m</mark></td><td>B</td></tr></table>
-            <p class="hints"><span>a</span> Open <span>s</span> Split <span>d</span> Link</p>
+          <div class="mini">
+            <div class="callout"><b>Note</b><p>Verify encoder zero before step test.</p></div>
+            <table>
+              <tr><th>Param</th><th>Value</th><th>Unit</th></tr>
+              <tr><td>Inertia J</td><td>0.014</td><td>kg&middot;m&sup2;</td></tr>
+              <tr><td>Damping b</td><td><mark>0.08</mark></td><td>N&middot;m&middot;s</td></tr>
+            </table>
+            <div class="hints" role="group" aria-label="Keyboard hints demo">
+              <button type="button" class="hint-btn" data-hint="Open linked note: Plant-Model.md"><span>a</span> Open</button>
+              <button type="button" class="hint-btn" data-hint="Split pane beside PID-Tuning.md"><span>s</span> Split</button>
+              <button type="button" class="hint-btn" data-hint="Insert link [[Plant-Model]]"><span>d</span> Link</button>
+            </div>
+            <p class="mini-status" data-hint-out aria-live="polite">Click a key hint to preview Ctrl+J navigation.</p>
           </div>
         )}
         {f.id === 'tasks' && (
-          <div class="mini mini-kanban" aria-hidden="true">
-            <div><b>#status/next</b><p>Method section</p><p>Calibration call</p></div>
-            <div><b>#status/doing</b><p>Reading notes</p></div>
-            <div><b>#status/done</b><p class="struck">River samples</p></div>
+          <div class="mini">
+            <div class="mini-kanban">
+              <div data-col="next">
+                <p class="kb-head"><b>#status/next</b><span data-col-count>2</span></p>
+                <button type="button" class="kb-card" data-kb>Step-response test</button>
+                <button type="button" class="kb-card" data-kb>Calibration PDF</button>
+              </div>
+              <div data-col="doing">
+                <p class="kb-head"><b>#status/doing</b><span data-col-count>1</span></p>
+                <button type="button" class="kb-card" data-kb>Plant model check</button>
+              </div>
+              <div data-col="done">
+                <p class="kb-head"><b>#status/done</b><span data-col-count>1</span></p>
+                <button type="button" class="kb-card struck" data-kb>Rotor inertia J</button>
+              </div>
+            </div>
+            <p class="mini-status" data-kb-out aria-live="polite">Click any card to move it across columns.</p>
           </div>
         )}
         {f.id === 'visual' && (
-          <div class="mini mini-graph" aria-hidden="true">
-            <svg viewBox="0 0 200 130"><g class="g-edges"><path d="M100 65 40 30M100 65 160 28M100 65 165 100M100 65 45 105M40 30 20 70"/></g><g class="g-nodes"><circle cx="100" cy="65" r="10"/><circle cx="40" cy="30" r="6"/><circle cx="160" cy="28" r="7"/><circle cx="165" cy="100" r="5"/><circle cx="45" cy="105" r="6"/><circle cx="20" cy="70" r="4"/></g></svg>
+          <div class="mini mini-graph">
+            <svg viewBox="0 0 260 156" role="img" aria-label="Interactive local link graph">
+              <g class="g-edges">
+                <line data-pair="pid,plant" x1="130" y1="74" x2="54" y2="34"/>
+                <line data-pair="pid,loop" x1="130" y1="74" x2="206" y2="34"/>
+                <line data-pair="pid,bench" x1="130" y1="74" x2="206" y2="116"/>
+                <line data-pair="pid,daily" x1="130" y1="74" x2="62" y2="122"/>
+                <line data-pair="plant,read" x1="54" y1="34" x2="26" y2="82"/>
+                <line data-pair="loop,bench" x1="206" y1="34" x2="206" y2="116"/>
+              </g>
+              <g class="g-nodes">
+                <g class="g-node active" tabindex="0" role="button" data-gnode="pid" data-ginfo="PID-Tuning.md · 4 links · central note"><circle cx="130" cy="74" r="11"/><text x="130" y="99">PID-Tuning</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="plant" data-ginfo="Plant-Model.md · 2 links · linked from PID-Tuning"><circle cx="54" cy="34" r="8"/><text x="54" y="18">Plant-Model</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="loop" data-ginfo="PID-Loop.ink.svg · 2 links · embedded schematic"><circle cx="206" cy="34" r="8"/><text x="206" y="18">PID-Loop.ink</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="bench" data-ginfo="Bench-Log.md · 2 links · step test measurements"><circle cx="206" cy="116" r="7"/><text x="206" y="139">Bench-Log</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="daily" data-ginfo="2026-12-17.md · 1 link · time log entry"><circle cx="62" cy="122" r="7"/><text x="62" y="145">Daily</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="read" data-ginfo="Reading-List.md · 1 link · depth 2 neighbour"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Refs</text></g>
+              </g>
+            </svg>
+            <p class="mini-status" data-graph-out aria-live="polite">PID-Tuning.md &middot; 4 links &middot; click a node to inspect.</p>
           </div>
         )}
         {f.id === 'local' && (
-          <div class="mini mini-modules" aria-hidden="true">
-            <p class="tree-h">Settings › Modules</p>
-            <p><span>Planner</span><i class="sw on"></i></p><p><span>Ink</span><i class="sw on"></i></p><p><span>Whiteboard</span><i class="sw"></i></p><p><span>Graph</span><i class="sw"></i></p>
-            {gates.syncBeta && <p><span>Sync <em>Beta</em></span><i class="sw"></i></p>}
+          <div class="mini mini-modules">
+            <p class="tree-h">Settings &rsaquo; Modules</p>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Planner"><span>Planner</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Ink"><span>Ink</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Whiteboard"><span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Graph"><span>Graph</span><span class="toggle-track" aria-hidden="true"></span></button>
+            {gates.syncBeta && <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Sync"><span>Sync <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>}
+            <p class="mini-status" data-ft-mod-out aria-live="polite">Active: Planner, Ink &middot; off modules create zero index tables.</p>
           </div>
         )}
-        <p class="mini-cap">A drawing, not a screenshot.</p>
+        <p class="mini-cap">Interactive preview &mdash; replaced by real captures before launch.</p>
       </div>
     </Shot>
   </div>
