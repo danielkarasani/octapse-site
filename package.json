@@ -5,9 +5,10 @@
   "description": "The Octapse website: static pages built with Astro, no client framework.",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-budget.mjs",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-budget.mjs && node scripts/check-rules.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "check:budget": "node scripts/check-budget.mjs"
+    "check:budget": "node scripts/check-budget.mjs",
+    "check:rules": "node scripts/check-rules.mjs"
   },
   "engines": { "node": ">=22.12" },
   "dependencies": {

@@ -31,6 +31,7 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` or `/features` |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
 | `src/data/*.ts`, `releases.json` | Use cases (`usecases.ts`), features, switching apps, release links, shots | Edit data, not markup |
+| `scripts/check-budget.mjs`, `check-rules.mjs` | Build gates for gzip budgets, zero foreign hosts, token-only colours, and copy rules | Run automatically by `npm run build` |
 
 **Never add:**
 - a CSS framework (Tailwind, Bootstrap), a UI kit or a client framework (React, Vue, Svelte runtime);

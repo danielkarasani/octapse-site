@@ -213,11 +213,11 @@ $$P_&#123;bat&#125;(t) = P_&#123;PV&#125;(t) - P_&#123;load&#125;(t) - P_&#123;g
     </Shot>
 
     {drawn && (
-      <div class="hp-phone-bar" aria-hidden="true">
-        <span>Notes</span>
-        <span>Tasks</span>
-        <span>Stylus ink</span>
-        <span>Quick capture</span>
+      <div class="hp-phone-bar" role="group" aria-label="Android phone preview tabs">
+        <button type="button" class="hp-pnav active" data-hp-go="hp-t-everyday">Notes</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-writing">Tasks</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-study">Stylus ink</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-everyday" data-hp-cap="1">Capture</button>
       </div>
     )}
 

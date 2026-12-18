@@ -546,12 +546,23 @@
   align-items: center;
   justify-content: space-around;
   gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.4rem 0.65rem;
   border-top: var(--hairline);
   background: var(--bg-elev);
-  font: 600 0.72rem var(--sans);
-  color: var(--muted);
 }
+.hp-pnav {
+  min-height: 30px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.72rem var(--sans);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.hp-pnav:hover { color: var(--fg); }
+.hp-pnav.active { background: var(--accent-soft); color: var(--accent); }
 
 .hp-foot {
   display: flex;

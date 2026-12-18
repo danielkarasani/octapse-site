@@ -316,6 +316,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     const hpFocus = g('hp-focus-btn');
     const hpFoot = g('hp-foot-status');
     const navBtns = [...d.querySelectorAll<HTMLElement>('.hp-nav-btn')];
+    const pnavBtns = [...d.querySelectorAll<HTMLElement>('.hp-pnav')];
     const devBtns = [...d.querySelectorAll<HTMLElement>('.hp-dev-btn')];
 
     devBtns.forEach((btn) =>
@@ -332,8 +333,18 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       if (sel?.dataset.path && hpPath) hpPath.textContent = sel.dataset.path;
       if (sel?.dataset.status && hpFoot) hpFoot.textContent = sel.dataset.status;
       navBtns.forEach((b) => b.classList.toggle('active', b.dataset.hpGo === sel?.id));
+      pnavBtns.forEach((b) => b.classList.toggle('active', b.dataset.hpGo === sel?.id && !b.dataset.hpCap));
     });
     navBtns.forEach((b) => b.addEventListener('click', () => g(b.dataset.hpGo || '')?.click()));
+    pnavBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        g(b.dataset.hpGo || '')?.click();
+        if (b.dataset.hpCap) {
+          if (stage?.classList.contains('is-raw')) hpMode?.click();
+          g('hp-live-in')?.focus();
+        }
+      }),
+    );
 
     hpMode?.addEventListener('click', () => {
       const raw = stage?.classList.toggle('is-raw') ?? false;
@@ -510,5 +521,30 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         if (modStatus && btn.dataset.modMsg) modStatus.textContent = btn.dataset.modMsg;
       }),
     );
+
+    // Cross-category filter across all 12 ProjectShowcase folders
+    const ucWrap = g('uc-wrap');
+    const ucFilter = g('uc-filter') as HTMLInputElement | null;
+    const ucEmpty = g('uc-empty');
+    const ucPanels = [...d.querySelectorAll<HTMLElement>('#uc-wrap .uc-panel')];
+    const ucCards = [...d.querySelectorAll<HTMLElement>('#uc-wrap .case-card')];
+    const applyUcFilter = (q = '') => {
+      let shown = 0;
+      ucWrap?.classList.toggle('is-filtering', !!q);
+      ucPanels.forEach((p) => (p.hidden = q ? false : g(p.getAttribute('aria-labelledby') || '')?.getAttribute('aria-selected') !== 'true'));
+      ucCards.forEach((c) => {
+        const ok = !q || (c.dataset.ucQ || '').includes(q);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (ucEmpty) ucEmpty.hidden = !q || shown > 0;
+    };
+    ucFilter?.addEventListener('input', () => applyUcFilter(ucFilter.value.trim().toLowerCase()));
+    ucWrap?.querySelector('.showcase-tabs')?.addEventListener('tabchange', () => {
+      if (ucFilter?.value) {
+        ucFilter.value = '';
+        applyUcFilter();
+      }
+    });
   </script>
 </Base>
