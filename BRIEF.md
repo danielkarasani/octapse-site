@@ -6,6 +6,7 @@ Sources (in the app repository `danielkarasani/octapse`, which is private):
 - `docs/marketing/WEBSITE_COPY_UNIFIED.md`: the text of every page.
 - `docs/marketing/WEBSITE.md`: the plan (hosting, budgets, legal duties, launch).
 - Redesign v9 (2026-12-18): removes cursor spotlights, 3D tilt, magnetic buttons, and spinning orbital medallions for a calm editorial layout; adds a stateless **Simple (default) ↔ Technical & Power Users** toggle (header + hero, zero storage); restructures `/` into 5 clear bands featuring `<SimpleHeroDemo />`, 3 plain-English steps (or 4-area PKM/Kanban/Eisenhower suite + byte-diff in Expert mode), **9 Areas of Application** (retaining full engineering depth in the `Engineering` tab), and a **3-slot real screenshot placeholder gallery** (`gallery-desktop`, `gallery-tablet`, `gallery-phone`).
+- Redesign v10 (2026-12-18, owner request): brings back moving light, calmly and accessibly (cursor glow, card spotlights, hero aurora, scroll effects, a closing note graph; see DESIGN_SYSTEM.md §5); leads with the selling sentence "Your tasks live inside your notes, and Octapse finds them."; adds a **Folder ideas** section (21 example folders in five groups: home and life, study and teaching, work and business, creative, science and tech) so the page speaks to everyone, not only engineers; removes the unbacked "100,000 notes" claim from the hero.
 
 When this brief and those files disagree, follow the current live site rules and sync the docs in `danielkarasani/octapse` afterwards.
 

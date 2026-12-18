@@ -1,6 +1,7 @@
-/* Homepage styles for v9 (loaded only by src/pages/index.astro).
-   Calm, grounded editorial spacing — zero neon glows, cursor spotlights, or spinning orbitals.
-   All values come strictly from tokens.css. */
+/* Homepage styles, v10 (loaded only by src/pages/index.astro). Tokens only.
+   Layout stays calm and editorial. Moving light and depth live elsewhere: ambient.css (hero aurora,
+   cursor glow, scroll effects), endframe.css (closing note graph), folders.css (folder ideas grid).
+   Still none of: tilt, magnetic buttons, spinning orbitals (DESIGN_SYSTEM.md §5). */
 
 /* 1. Hero */
 .hero {

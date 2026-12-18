@@ -96,7 +96,7 @@
 .card-links { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
 /* Full-Bleed Grounded Editorial Endframe (Full & Compact) */
-main > .endframe { max-width: none; }
+main > section.endframe:not(.band) { max-width: none; } /* beats base.css main > section cap: full-bleed band */
 .endframe {
   border-top: var(--hairline);
   padding: clamp(3.5rem, 6.5vw, 5rem) var(--gutter);
@@ -122,7 +122,7 @@ main > .endframe { max-width: none; }
 .endframe-rail li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .endframe-rail svg { width: 15px; height: 15px; stroke: var(--ok); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-#workspace, #how-it-works, #applications, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
+#workspace, #how-it-works, #folders, #applications, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
 
 /* FeatureTabs, cards, roadmap, prose & media slots */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }

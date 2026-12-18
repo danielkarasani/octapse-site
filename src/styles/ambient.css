@@ -1,0 +1,61 @@
+/* Ambient layer (v10, owner request 2026-12-18): cursor glow, hero aurora, card spotlights hooks and
+   scroll-driven touches. Everything is decoration: aria-hidden, pointer-events none, transform/opacity only,
+   absent without JS where it needs JS, and fully still under prefers-reduced-motion. Tokens only. */
+
+/* 1. Cursor glow: a soft accent light that trails a fine pointer (core.ts §6 moves it). */
+#glow {
+  position: fixed; left: 0; top: 0; z-index: 1; width: 36rem; height: 36rem; margin: -18rem 0 0 -18rem;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+  transition: opacity var(--dur-slow) var(--ease-out);
+  will-change: transform;
+}
+#glow.on { opacity: 1; }
+.no-js #glow { display: none; }
+@media (pointer: coarse) { #glow { display: none; } }
+
+/* 2. Hero aurora: three blurred colour fields drifting slowly behind the headline. */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-aura { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero-aura span {
+  position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; opacity: 0.55;
+  animation: aura-drift 26s ease-in-out infinite alternate;
+}
+.hero-aura span:nth-child(1) {
+  left: -14vmax; top: -22vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
+}
+.hero-aura span:nth-child(2) {
+  right: -16vmax; top: -12vmax; animation-duration: 32s; animation-delay: -9s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pen) 22%, transparent), transparent);
+}
+.hero-aura span:nth-child(3) {
+  left: 30%; bottom: -30vmax; animation-duration: 38s; animation-delay: -17s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--spark-fg) 20%, transparent), transparent);
+}
+@keyframes aura-drift {
+  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+  to { transform: translate3d(-4vmax, 7vmax, 0) scale(0.94); }
+}
+/* A faint dot grid fades out under the copy, so the hero reads as "paper". */
+.hero-aura::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background: radial-gradient(circle, var(--border-strong) 1px, transparent 1.5px) 0 0 / 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, var(--fg), transparent);
+}
+
+/* 3. Scroll-driven touches (only where the browser supports scroll timelines). */
+@supports (animation-timeline: scroll()) {
+  .hero-aura { animation: aura-away linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  @keyframes aura-away { to { transform: translate3d(0, 18vh, 0); opacity: 0.2; } }
+
+  /* Screenshot frames tilt flat as they scroll into view. */
+  .shot-ph { animation: shot-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  @keyframes shot-rise { from { transform: perspective(1200px) rotateX(10deg) scale(0.96); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #glow, .hero-aura span { display: none; }
+  .hero-aura, .shot-ph { animation: none; }
+}
+@media print { #glow, .hero-aura { display: none; } }

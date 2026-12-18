@@ -1,0 +1,77 @@
+/* Full endframe scene (src/components/Endframe.astro). Tokens only.
+   Layers, back to front: horizon glow (section background) -> link graph (SVG) -> drifting note chips
+   -> message. The centre of the scene is masked out so text stays on a quiet background.
+   --px/--py (-1..1) come from core.ts §6 while a fine pointer moves over the band. */
+
+.endframe:has(.ef-scene) {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-block: clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(60% 55% at 50% 108%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 50% 50%, var(--bg), transparent),
+    var(--bg-subtle);
+}
+.ef-scene {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  mask-image: radial-gradient(closest-side, transparent 30%, var(--fg) 75%);
+}
+
+.ef-graph {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.ef-graph path {
+  fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-linecap: round; opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s var(--ease-out) calc(var(--i) * 45ms);
+}
+html:not(.no-js) .ef-scene:not(.in) .ef-graph path { stroke-dashoffset: 1; }
+.ef-graph circle {
+  fill: var(--accent); transform-box: fill-box; transform-origin: center;
+  animation: ef-pulse 4.8s var(--ease-out) calc(var(--i) * -0.6s) infinite;
+}
+@keyframes ef-pulse { 0%, 100% { scale: 1; opacity: 0.7; } 50% { scale: 1.6; opacity: 1; } }
+
+.ef-notes {
+  position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;
+  transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.ef-notes li {
+  position: absolute; translate: -50% -50%;
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--bg-glass); box-shadow: var(--shadow-card); backdrop-filter: blur(6px);
+  color: var(--fg-secondary); font-family: var(--mono); font-size: var(--text-xs); white-space: nowrap;
+  animation: ef-drift 9s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+}
+@keyframes ef-drift { to { transform: translate3d(0, -10px, 0); } }
+
+/* The logo breathes softly: the visual "heart" every link leads to. */
+.endframe:has(.ef-scene) .endframe-mark { position: relative; width: 72px; height: 72px; border-radius: var(--radius-xl); }
+.endframe:has(.ef-scene) .endframe-mark::before {
+  content: ""; position: absolute; inset: -18px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+  animation: ef-breathe 5s ease-in-out infinite;
+}
+@keyframes ef-breathe { 50% { scale: 1.25; opacity: 0.55; } }
+.endframe:has(.ef-scene) h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); max-width: 18ch; }
+
+/* Scroll-driven: the message settles into place as the band rises into view. */
+@supports (animation-timeline: view()) {
+  .endframe:has(.ef-scene) .endframe-inner {
+    animation: ef-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+  }
+  @keyframes ef-settle { from { scale: 0.94; } }
+}
+
+@media (max-width: 760px) {
+  .ef-notes { display: none; }
+  .ef-graph path { opacity: 0.22; }
+  .ef-scene { mask-image: radial-gradient(closest-side, transparent 45%, var(--fg) 95%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-graph path { stroke-dashoffset: 0 !important; }
+  .ef-graph, .ef-notes { transform: none; }
+}

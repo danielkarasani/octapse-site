@@ -1,5 +1,7 @@
 // Shared lean runtime: scroll progress, header elevation, calm reveals, stateless Simple/Expert toggle,
-// session-only theme switch, OS download links, and WAI-ARIA tabs with #hash activation.
+// session-only theme switch, OS download links, WAI-ARIA tabs with #hash activation, and (§6) pointer effects:
+// cursor glow, card spotlights ([data-spot] > *) and endframe parallax. §6 runs only for a fine pointer
+// without reduced motion, writes CSS variables once per frame, and never blocks scrolling (passive listener).
 
 const doc = document;
 const root = doc.documentElement;
@@ -123,3 +125,31 @@ const onHash = () => {
 };
 onHash();
 addEventListener('hashchange', onHash);
+
+// 6. Pointer effects (decoration only; CSS in ambient.css, folders.css, endframe.css)
+const glow = byId('glow');
+if (glow && !reduced && matchMedia('(pointer: fine)').matches) {
+  let x = 0, y = 0, target: Element | null = null, queued = false;
+  const paint = () => {
+    queued = false;
+    glow.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const card = target?.closest<HTMLElement>('[data-spot] > *');
+    if (card) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${x - r.left}px`);
+      card.style.setProperty('--y', `${y - r.top}px`);
+    }
+    const end = target?.closest<HTMLElement>('.endframe');
+    if (end) {
+      const r = end.getBoundingClientRect();
+      end.style.setProperty('--px', ((x - r.left) / r.width * 2 - 1).toFixed(3));
+      end.style.setProperty('--py', ((y - r.top) / r.height * 2 - 1).toFixed(3));
+    }
+  };
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY; target = e.target as Element;
+    glow.classList.add('on');
+    if (!queued) (queued = true), requestAnimationFrame(paint);
+  }, { passive: true });
+  root.addEventListener('pointerleave', () => glow.classList.remove('on'));
+}

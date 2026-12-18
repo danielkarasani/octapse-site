@@ -1,0 +1,41 @@
+---
+// "Folder ideas" gallery on the homepage: everyday examples of what one Octapse folder can hold.
+// Filtering is pure CSS (radio chips + :has(), rules in home.css), so it works with JavaScript off.
+// Browsers without :has() simply show every card. The pointer spotlight (--x/--y) is set by core.ts §6.
+import { folderGroups, folders } from '../data/folders';
+import '../styles/folders.css';
+
+// The extension decides the little file dot colour: note, sketch, or attachment.
+const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWith('.md') ? 'md' : 'att');
+---
+<div class="fi">
+  <fieldset class="fi-filter" data-reveal>
+    <legend class="sr-only">Show example folders for</legend>
+    {folderGroups.map((g, i) => (
+      <>
+        <input type="radio" name="fi-group" id={`fi-${g.id}`} value={g.id} checked={i === 0} class="sr-only" />
+        <label for={`fi-${g.id}`}>{g.label}</label>
+      </>
+    ))}
+    <input type="radio" name="fi-group" id="fi-all" value="all" class="sr-only" />
+    <label for="fi-all">All {folders.length}</label>
+  </fieldset>
+
+  <ul class="fi-grid" role="list" data-spot>
+    {folders.map((f) => (
+      <li class="fi-card" data-g={f.group}>
+        <div class="fi-top">
+          <svg class="fi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>
+          <h3>{f.name}</h3>
+          <span class="fi-who">{f.who}</span>
+        </div>
+        <p>{f.desc}</p>
+        <ul class="fi-files" aria-label={`Example files in ${f.name}`}>
+          {f.files.map((file) => <li data-k={kind(file)}>{file}</li>)}
+        </ul>
+        <span class="fi-tool only-expert">{f.tool}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="fi-legend" aria-hidden="true"><span><i></i>Note (.md)</span><span><i class="ink"></i>Sketch</span><span><i class="att"></i>Attachment</span></p>
+</div>
