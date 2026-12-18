@@ -21,7 +21,7 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
     <label for="fi-all">All {folders.length}</label>
   </fieldset>
 
-  <ul class="fi-grid" role="list" data-spot>
+  <ul class="fi-grid" role="list" aria-label="Example folders" tabindex="0" data-spot>
     {folders.map((f) => (
       <li class="fi-card" data-g={f.group}>
         <div class="fi-top">

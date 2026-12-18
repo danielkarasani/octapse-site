@@ -3,7 +3,7 @@
 // Swap in final PNG/WebP captures by setting gallery-desktop, gallery-tablet, and gallery-phone in src/data/shots.ts.
 import Shot from './Shot.astro';
 ---
-<div class="shot-grid" data-reveal>
+<div class="shot-grid" role="region" aria-label="App screenshots" tabindex="0" data-reveal>
   <figure class="shot-card">
     <Shot id="gallery-desktop">
       <div class="shot-ph shot-ph-desktop" role="img" aria-label="Placeholder frame for a real Linux desktop screenshot of Octapse">
@@ -77,7 +77,7 @@ import Shot from './Shot.astro';
 </div>
 
 <div class="spec-status" data-reveal>
-  <p><strong>Design in progress:</strong> Features from the Tier 1, Tier 2, and Tier 3 specifications are still being integrated, and the final app interface is being refined. Real screenshots replace these placeholders directly in <code>src/data/shots.ts</code>.</p>
+  <p><strong>Design in progress:</strong> the app is still gaining features and its final look is being refined. Real screenshots from Linux and Android will replace these frames.</p>
   <div class="spec-links">
     <a href="/roadmap">View roadmap &rarr;</a>
     <a href="/features">Explore features &rarr;</a>
