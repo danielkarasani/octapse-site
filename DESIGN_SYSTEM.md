@@ -22,10 +22,10 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 |---|---|---|
 | `src/styles/tokens.css` | Every colour, font, size, space, radius, border, glow, and motion value | The **only** place a hex code or a raw `rgba()` colour may appear |
 | `src/styles/base.css` | Elements, `@view-transition`, sticky glass header, footer, buttons, full-bleed bands, `[data-reveal]`, Simple/Expert visibility (`.only-simple`, `.only-expert`), reduced-motion and print blocks | Uses tokens only |
-| `src/styles/components.css` | Shared components across pages: `.seg`, info cards, Endframe base (compact and full), tabs, feature panels, roadmap entries, prose, media slots, switches, raw code blocks | Uses tokens only |
+| `src/styles/components.css` | Shared components across pages: `.seg`, info cards, Endframe base (one version on every page that closes with it), tabs, feature panels, roadmap entries, prose, media slots, switches, raw code blocks | Uses tokens only |
 | `src/styles/home.css` | Homepage-only layout loaded by `/`: hero, steps, areas of application, gallery, FAQ | Uses tokens only |
-| `src/styles/ambient.css` | Moving light (v10): hero aurora (`.hero-aura`), cursor glow (`#glow`), scroll-driven hero parallax and screenshot rise | Uses tokens only; off under reduced motion, coarse pointers, no JS and print |
-| `src/styles/endframe.css` | Full Endframe scene (v10): note graph that draws in, drifting note chips, pointer parallax, logo halo | Uses tokens only; graph drawn complete without JS |
+| `src/styles/ambient.css` | Moving light (v10), on every page: hero aurora (`.hero-aura`), sub-page aurora (CSS only, behind every `.page-head`), cursor glow (`#glow`), card spotlight (`[data-spot] > *`), scroll-driven hero parallax and screenshot rise | Uses tokens only; off under reduced motion, coarse pointers, no JS and print |
+| `src/styles/endframe.css` | Endframe scene (v10, every page with an Endframe): note graph that draws in, drifting note chips, pointer parallax, logo halo | Uses tokens only; graph drawn complete without JS |
 | `src/styles/folders.css`, `src/components/FolderIdeas.astro`, `src/data/folders.ts` | Folder ideas section on `/` (v10): radio-chip filter (CSS `:has()`, no JS), card grid with pointer spotlight | Edit folders in `folders.ts`; tool names only for features the app plan backs |
 | `src/styles/hero-preview.css` | Interactive homepage HeroPreview frame styles (`Desktop / Tablet / Phone`, live line, freehand ink canvas; loaded only on `/`) | Uses tokens only |
 | `src/styles/demo.css`, `features.css`, `download.css` | Route/component-scoped CSS for `/demo` explorer/lab, `/features` compare table, and `DownloadCards` grid | Uses tokens only |
@@ -97,7 +97,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Radii:** `--radius-sm` (`6px`), `--radius-md` (`10px`), `--radius-lg` (`14px`), `--radius-xl` (`16px`), `--radius-pill` (`999px`).
 - **Borders:** `--hairline` between sections and cards; `--border-strong` for window frames and interactive buttons/controls.
 - **Shadow:** `--shadow-hero` and `--shadow-window` on interactive app frames; `--shadow-card` and `--shadow-lift` on cards and screenshots (`light-dark()` wraps only `<color>` inside each shadow).
-- **Motion (v10, owner request 2026-12-18):** reading-progress hairline, entrance reveals (`opacity` + short `translateY`), theme transitions, and, since v10, a slow hero aurora, a soft cursor glow, a pointer-following spotlight inside cards marked `[data-spot]`, gentle pointer parallax and a line-drawing note graph in the full Endframe, plus scroll-driven parallax where `animation-timeline` exists. All of it is decoration: nothing depends on it, it only runs for fine pointers with JS, and `prefers-reduced-motion` stops every bit. Still never: 3D tilt, magnetic buttons, spinning orbital rings, or motion that moves text the reader is reading.
+- **Motion (v10, owner request 2026-12-18):** reading-progress hairline, entrance reveals (`opacity` + short `translateY`), theme transitions, and, since v10, a slow hero aurora (and a lighter one behind every sub-page's `.page-head`), a soft cursor glow, a pointer-following spotlight inside cards marked `[data-spot]`, gentle pointer parallax and a line-drawing note graph in the Endframe, plus scroll-driven parallax where `animation-timeline` exists. All of it is decoration: nothing depends on it, it only runs for fine pointers with JS, and `prefers-reduced-motion` stops every bit. Still never: 3D tilt, magnetic buttons, spinning orbital rings, or motion that moves text the reader is reading.
 
 ## 6. Components and their patterns
 
@@ -110,7 +110,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
   4. `#screenshots`: 3-slot real screenshot placeholder gallery (`<ScreenshotGallery />`: `Desktop · Linux`, `Tablet · Android & Stylus`, `Phone · Android`) backed by `src/data/shots.ts`, plus honest Tier 1–3 integration note.
   5. `#faq` + grounded `<Endframe />`: 6 plain-English FAQs + 2 `.only-expert` technical FAQs, followed by a calm static logo tile, `<ActionPair />`, and 4-item inline checkmark rail.
 - **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
-- **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe compact />`.
+- **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe />` (since v10 every Endframe carries the note graph; pages differ only in headline, sub-line and links).
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.
 - **FAQ:** `<details>` with sans `<summary>` question (≤ 12 words) and one answer paragraph (≤ 50 words).

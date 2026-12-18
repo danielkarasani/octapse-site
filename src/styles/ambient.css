@@ -1,5 +1,5 @@
-/* Ambient layer (v10, owner request 2026-12-18): cursor glow, hero aurora, card spotlights hooks and
-   scroll-driven touches. Everything is decoration: aria-hidden, pointer-events none, transform/opacity only,
+/* Ambient layer (v10, owner request 2026-12-18): cursor glow, hero aurora, sub-page aurora, card spotlight and
+   scroll-driven touches, on every page. Everything is decoration: aria-hidden, pointer-events none, transform/opacity only,
    absent without JS where it needs JS, and fully still under prefers-reduced-motion. Tokens only. */
 
 /* 1. Cursor glow: a soft accent light that trails a fine pointer (core.ts §6 moves it). */
@@ -44,6 +44,29 @@
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, var(--fg), transparent);
 }
 
+/* 2b. Sub-page aurora: the same light, CSS only, behind every .page-head (no markup on the pages).
+   The layers run the full viewport width; main clips the overflow sideways without becoming a scroll box. */
+main { overflow-x: clip; }
+.page-head { position: relative; isolation: isolate; }
+.page-head::before, .page-head::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
+}
+.page-head::before {
+  background:
+    radial-gradient(38vmax 26vmax at 10% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(34vmax 24vmax at 90% 8%, color-mix(in srgb, var(--pen) 16%, transparent), transparent 70%),
+    radial-gradient(28vmax 20vmax at 55% 100%, color-mix(in srgb, var(--spark-fg) 12%, transparent), transparent 70%);
+  mask-image: linear-gradient(var(--fg) 55%, transparent);
+  animation: head-drift 30s ease-in-out infinite alternate;
+}
+.page-head::after {
+  opacity: 0.45;
+  background: radial-gradient(circle, var(--border-strong) 1px, transparent 1.5px) 0 0 / 28px 28px;
+  mask-image: radial-gradient(ellipse 55% 75% at 25% 30%, var(--fg), transparent);
+}
+@keyframes head-drift { to { transform: translate3d(3vmax, 2vmax, 0) scale(1.06); } }
+
 /* 3. Scroll-driven touches (only where the browser supports scroll timelines). */
 @supports (animation-timeline: scroll()) {
   .hero-aura { animation: aura-away linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
@@ -54,8 +77,20 @@
   @keyframes shot-rise { from { transform: perspective(1200px) rotateX(10deg) scale(0.96); } }
 }
 
+/* 4. Card spotlight: any grid marked data-spot lights the hovered card where the pointer is
+   (--x/--y from core.ts §6). Used by Folder ideas, download cards, roadmap, migrate, guides and the demo tools. */
+[data-spot] > * { position: relative; isolation: isolate; }
+[data-spot] > *::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 0%), var(--accent-soft), transparent 70%);
+  transition: opacity var(--dur) var(--ease-out);
+}
+[data-spot] > *:hover::before { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   #glow, .hero-aura span { display: none; }
-  .hero-aura, .shot-ph { animation: none; }
+  .hero-aura, .shot-ph, .page-head::before { animation: none; }
+  [data-spot] > *::before { transition: none; }
 }
-@media print { #glow, .hero-aura { display: none; } }
+@media (pointer: coarse) { [data-spot] > *::before { display: none; } }
+@media print { #glow, .hero-aura, .page-head::before, .page-head::after { display: none; } }

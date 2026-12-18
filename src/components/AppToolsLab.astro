@@ -16,7 +16,7 @@
   <!-- 1. Pairwise Ranking & Tier Board -->
   <div class="lab-panel" role="tabpanel" id="lab-p-rank" aria-labelledby="lab-t-rank"
     data-pairs="Draft thesis outline|Review Q1 budget;Finish lecture notes|Balance S3 takt;Size microgrid BESS|Verify API runbook">
-    <div class="lab-grid">
+    <div class="lab-grid" data-spot>
       <div class="mini">
         <div class="mini-top">
           <span class="tree-h" id="rank-step">Pair 1 of 3: Pick higher priority</span>
@@ -50,7 +50,7 @@
       </div>
       <button type="button" class="btn-sm btn-sm-primary" id="typ-export">Export PDF</button>
     </div>
-    <div class="lab-grid">
+    <div class="lab-grid" data-spot>
       <div class="mini"><p class="tree-h" id="typ-file">Thesis-Chapter.typ (plain text)</p><pre class="raw-lines"><code id="typ-src">#set page(margin: 2cm)
 = Entropy &amp; Heat Engines
 Carnot limit: $\eta = 1 - T_C / T_H$.</code></pre></div>
@@ -68,7 +68,7 @@ Carnot limit: $\eta = 1 - T_C / T_H$.</code></pre></div>
   <!-- 3. Large PDF Reader & Page-Linked Markdown Highlights (Planned after v0.1.0) -->
   <div class="lab-panel" role="tabpanel" id="lab-p-pdf" aria-labelledby="lab-t-pdf" hidden tabindex="0">
     <p class="small-hint" style="margin-bottom:0.7rem;">Planned post-v0.1.0 preview: click a passage to see how page-linked Markdown citations will work.</p>
-    <div class="lab-grid">
+    <div class="lab-grid" data-spot>
       <div class="mini">
         <p class="tree-h">Inverter-Datasheet.pdf &middot; Page 3 (click a passage to highlight)</p>
         <button type="button" class="pdf-line" data-pdf-hl="Peak MPPT efficiency reaches 96.4% at 400 V AC.">Peak MPPT efficiency reaches 96.4% at 400 V AC.</button>
@@ -106,7 +106,7 @@ Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
 
   <!-- 5. Photo EXIF Stripping & .zip Backup Restore -->
   <div class="lab-panel" role="tabpanel" id="lab-p-safe" aria-labelledby="lab-t-safe" hidden tabindex="0">
-    <div class="lab-grid">
+    <div class="lab-grid" data-spot>
       <div class="mini">
         <p class="tree-h">Photo import privacy</p>
         <button type="button" class="mini-sw-row" role="switch" aria-checked="true" id="exif-sw"
@@ -136,7 +136,7 @@ Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
 
   <!-- 6. Quick Capture, Lone .md Files & Pop-out Windows -->
   <div class="lab-panel" role="tabpanel" id="lab-p-quick" aria-labelledby="lab-t-quick" hidden tabindex="0">
-    <div class="lab-grid">
+    <div class="lab-grid" data-spot>
       <div class="mini">
         <p class="tree-h">One-step Quick Capture (Desktop &amp; Android share)</p>
         <div class="qc-row">
