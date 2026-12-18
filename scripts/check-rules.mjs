@@ -1,7 +1,8 @@
 // Automated content, token-only styling, form-free, and preview-semantics audit run by `npm run build`.
-// Zero dependencies: inspects dist/**/*.html and src/**/*.{css,astro}.
+// Zero dependencies: inspects dist/**/*.html, src/**/*.{css,astro} and the example folders in dist/samples/*.zip.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { inflateRawSync } from 'node:zlib';
 
 const root = new URL('../', import.meta.url).pathname;
 const walk = (dir) =>
@@ -89,8 +90,35 @@ for (const page of pages) {
   }
 }
 
+// 4. Example folders (dist/samples/*.zip, from samples/ and src/data/samples.ts): the same wording rules as the
+// pages, in every zipped text file. Reads the local file headers in order; method 8 = deflate, 0 = stored.
+const zips = walk(join(root, 'dist')).filter((f) => f.endsWith('.zip'));
+let zipped = 0;
+for (const file of zips) {
+  const buf = readFileSync(file);
+  for (let at = 0; buf.readUInt32LE(at) === 0x04034b50; ) {
+    const method = buf.readUInt16LE(at + 8);
+    const size = buf.readUInt32LE(at + 18);
+    const nameLen = buf.readUInt16LE(at + 26);
+    const name = buf.toString('utf8', at + 30, at + 30 + nameLen);
+    const start = at + 30 + nameLen + buf.readUInt16LE(at + 28);
+    const raw = buf.subarray(start, start + size);
+    const text = (method === 8 ? inflateRawSync(raw) : raw).toString('utf8');
+    const where = `${file.slice(root.length)} › ${name}`;
+    // Sketch files are drawing data, not prose; notes keep `![[embeds]]`, the only allowed '!'.
+    if (!name.endsWith('.svg')) {
+      if (text.replace(/!\[\[[^\]]+\]\]/g, '').includes('!')) errors.push(`'!' in ${where}`);
+      const bm = text.match(banned);
+      if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${where}`);
+      if (/\bvault\b/i.test(text)) errors.push(`'vault' in ${where}`);
+    }
+    zipped++;
+    at = start + size;
+  }
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`ERR: ${e}`);
   process.exit(1);
 }
-console.log(`ok   rules audit passed (${pages.length} pages checked)`);
+console.log(`ok   rules audit passed (${pages.length} pages, ${zipped} files in ${zips.length} example downloads)`);
