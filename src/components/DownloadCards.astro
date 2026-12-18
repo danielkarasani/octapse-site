@@ -12,7 +12,7 @@ const statusOf = (p: (typeof releases.platforms)[number]) =>
   p.id === 'windows' && !gates.windows ? 'later' : p.status === 'later' && gates.windows ? 'available' : p.status;
 const label: Record<string, string> = { available: 'Available', later: 'Later', planned: 'After launch' };
 ---
-<div class="dl-grid">
+<div class="dl-grid" data-spot>
   {releases.platforms.map((p) => {
     const status = statusOf(p);
     return (

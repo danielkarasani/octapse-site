@@ -13,7 +13,8 @@
 }
 .ef-scene {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  mask-image: radial-gradient(closest-side, transparent 30%, var(--fg) 75%);
+  /* An oval sized to the text block (not to the band), so short and tall bands keep their text clear. */
+  mask-image: radial-gradient(ellipse 36rem 62% at 50% 50%, transparent 56%, var(--fg) 92%);
 }
 
 .ef-graph {

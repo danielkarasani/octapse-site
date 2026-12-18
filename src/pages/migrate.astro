@@ -13,7 +13,7 @@ import { apps, trademarkNotice } from '../data/apps';
   </section>
   <section aria-labelledby="paths-h">
     <h2 id="paths-h" class="sr-only">Two ways in</h2>
-    <div class="two-cards">
+    <div class="two-cards" data-spot>
       <div class="info-card" data-reveal>
         <span class="card-label">Option 1</span>
         <h3>You already have Markdown files</h3>
@@ -29,7 +29,7 @@ import { apps, trademarkNotice } from '../data/apps';
   {gates.appNames && (
     <section aria-labelledby="apps-h">
       <div class="section-head"><h2 id="apps-h">Coming from another app</h2><p>Short guides, each checked against the current release.</p></div>
-      <div class="cards">
+      <div class="cards" data-spot>
         {apps.map((a) => (
           <a class="card" data-reveal href={`/guides/coming-from/${a.slug}`}>
             <h3>{a.name}</h3>
@@ -41,5 +41,5 @@ import { apps, trademarkNotice } from '../data/apps';
       <p class="small">{trademarkNotice}</p>
     </section>
   )}
-  <Endframe compact headline="Ready to try it on your own notes folder?" secondaryHref="/features" secondaryLabel="Explore all features" />
+  <Endframe headline="Ready to try it on your own notes folder?" secondaryHref="/features" secondaryLabel="Explore all features" />
 </Base>

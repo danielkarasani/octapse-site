@@ -1,7 +1,7 @@
 ---
-// Closing band. Full version (home): an animated note graph behind the message. Lines draw in when the band
-// scrolls into view, note chips drift slowly and lean towards the pointer (--px/--py from core.ts §6).
-// Compact version (subpages: /features, /demo, /download, /migrate, /roadmap, /guides): text and buttons only.
+// Closing band on every page that has one (home, /features, /demo, /download, /migrate, /roadmap, /guides):
+// an animated note graph behind the message. Lines draw in when the band scrolls into view, note chips drift
+// slowly and lean towards the pointer (--px/--py from core.ts §6). Pages differ only in headline, sub-line and links.
 // Without JS the graph is drawn complete; under reduced motion nothing moves (styles in endframe.css).
 import Logo from './Logo.astro';
 import '../styles/endframe.css';
@@ -9,7 +9,6 @@ import ActionPair from './ActionPair.astro';
 import { gates } from '../config/site';
 
 interface Props {
-  compact?: boolean;
   headline?: string;
   sub?: string;
   primaryHref?: string;
@@ -21,11 +20,8 @@ interface Props {
 
 const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
 const {
-  compact = false,
   headline = 'Your notes, in your folder, built to stay yours.',
-  sub = compact
-    ? ''
-    : `Pick any folder on ${platforms}, write calmly, and switch on extra tools only when a project needs them.`,
+  sub = '',
   primaryHref = '/download',
   primaryLabel = 'Download',
   secondaryHref = '/demo',
@@ -64,9 +60,8 @@ const links = pairs.map(([a, b]) => {
   return `M${p.x} ${p.y}Q${mx.toFixed(0)} ${my.toFixed(0)} ${q.x} ${q.y}`;
 });
 ---
-<section class:list={['endframe', { 'endframe-compact': compact }]} aria-labelledby="end-h">
-  {!compact && (
-    <div class="ef-scene" aria-hidden="true" data-reveal>
+<section class="endframe" aria-labelledby="end-h">
+  <div class="ef-scene" aria-hidden="true" data-reveal>
       <svg class="ef-graph" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
         {links.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
         {dots.map((d, i) => <circle cx={d.x} cy={d.y} r="4" style={`--i:${i}`} />)}
@@ -76,18 +71,13 @@ const links = pairs.map(([a, b]) => {
           <li style={`left:${(n.x / 12).toFixed(2)}%;top:${(n.y / 6.4).toFixed(2)}%;--i:${i}`}>{n.label}</li>
         ))}
       </ul>
-    </div>
-  )}
+  </div>
   <div class="wrap">
     <div class="endframe-inner" data-reveal>
-      {!compact && (
-        <>
-          <div class="endframe-mark" aria-hidden="true">
-            <Logo class="endframe-logo" />
-          </div>
-          <p class="kicker">Available for {platforms}</p>
-        </>
-      )}
+      <div class="endframe-mark" aria-hidden="true">
+        <Logo class="endframe-logo" />
+      </div>
+      <p class="kicker">Available for {platforms}</p>
       <h2 id="end-h">{headline}</h2>
       {sub && <p class="endframe-sub">{sub}</p>}
       <ActionPair
@@ -97,14 +87,12 @@ const links = pairs.map(([a, b]) => {
         secondaryLabel={secondaryLabel}
         showMeta={showMeta}
       />
-      {!compact && (
-        <ul class="endframe-rail" aria-label="Core guarantees">
+      <ul class="endframe-rail" aria-label="Core guarantees">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Plain files you own</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or tracking</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{platforms}</span></li>
-        </ul>
-      )}
+      </ul>
     </div>
   </div>
 </section>
