@@ -1,15 +1,16 @@
 ---
-// Hero workspace preview: three interactive tabs (Notes & links, Planner & focus, Ink/maps/canvas).
-// Default note (Weekly-Plan.md) is clear on first visit for everyone, with instant folder access across
-// Productivity, Energy, Engineering, and Economics. Shot slots drop in real captures before launch.
+// Hero workspace preview: Notes & links (Files/Tags/Links sidebar, 4-state tasks, Command Palette, Focus mode),
+// Planner & focus (day queue reorder, presets, weekly quest, calm heatmap, Time log), and
+// Ink, maps & canvas (5-domain SVG diagrams, Mind map, Canvas board, offline Whiteboard).
 import Shot from './Shot.astro';
 import DomainDiagrams from './DomainDiagrams.astro';
+import { gates } from '../config/site';
 import { shots } from '../data/shots';
 import '../styles/illustrations.css';
 const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
 ---
 <figure class="app-showcase" id="workspace" aria-label="Interactive preview of Octapse">
-  <div class="app-frame">
+  <div class="app-frame spot" id="app-frame">
     <div class="win-header">
       <div class="win-loc">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -20,63 +21,119 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
         <button type="button" role="tab" id="h-t2" aria-controls="h-p2" aria-selected="false" tabindex="-1">Planner &amp; focus</button>
         <button type="button" role="tab" id="h-t3" aria-controls="h-p3" aria-selected="false" tabindex="-1">Ink, maps &amp; canvas</button>
       </div>
-      <span class="win-badge">Folder on device</span>
+      <div class="win-controls">
+        <button type="button" class="hdr-btn" id="cmd-btn" data-cmd="t" aria-expanded="false" aria-controls="cmd-drawer"><kbd>&#8984;K</kbd> Commands</button>
+        <button type="button" class="hdr-btn" id="focus-btn" data-focus-mode data-tog="pressed" data-cls="app-frame:is-focus" aria-pressed="false">Focus</button>
+      </div>
     </div>
 
-    <!-- Tab 1: Multi-folder search filter, interactive formatting bar, Preview/Plain .md, and live file diff -->
+    <!-- Collapsible Command Palette / Quick Switcher (Ctrl+K / > commands) -->
+    <div class="cmd-drawer" id="cmd-drawer" hidden>
+      <div class="cmd-top">
+        <input type="search" id="cmd-input" class="side-filter" placeholder="Jump to note or type > for commands..." aria-label="Quick switcher and command palette">
+        <button type="button" class="hdr-btn" data-cmd="0">Close</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Quick switcher and commands">
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="weekly plan budget" data-go="h-t1" data-note="weekly"><span>Personal / Weekly-Plan.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="microgrid pv energy solar" data-go="h-t1" data-note="energy"><span>Energy / Microgrid-PV.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="pid tuning control beam" data-go="h-t1" data-note="pid"><span>Engineering / PID-Tuning.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="unit economics break even" data-go="h-t1" data-note="econ"><span>Economics / Unit-Economics.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> focus mode f11" data-go="focus-btn"><span>&gt; Toggle Focus Mode</span><small><kbd>F11</kbd></small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> plain markdown source ctrl e" data-go="h-t1,vm-src"><span>&gt; Switch Preview / Plain .md</span><small><kbd>Ctrl+E</kbd></small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> diagrams ink svg control energy" data-go="h-t3,v-t1"><span>&gt; Open Diagrams (.ink.svg)</span><small>Visual module</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="> pairwise ranking tier board" data-go="lab-t-rank" data-scroll="tools-lab"><span>&gt; Jump to Pairwise Ranking</span><small>Tools lab</small></button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Files/Tags/Links sidebar, formatting actions, 4-state tasks, Preview/Source, live file diff -->
     <div class="win-panel" role="tabpanel" id="h-p1" aria-labelledby="h-t1">
       <Shot id="hero-notes" eager>
         <div class="notes-split">
-          <div class="win-sidebar" aria-label="Notes folder">
-            <input type="search" id="side-filter" class="side-filter" placeholder="Filter notes..." aria-label="Filter notes in folder">
-            <p class="side-group" data-group="Personal">Personal</p>
-            <button type="button" class="side-btn active" data-note="weekly" data-path="Personal / Weekly-Plan.md" data-search="weekly plan budget lecture milestones">Weekly-Plan.md</button>
-            <p class="side-group" data-group="Energy">Energy</p>
-            <button type="button" class="side-btn" data-note="energy" data-path="Energy / Microgrid-PV.md" data-search="microgrid pv solar battery bess energy">Microgrid-PV.md</button>
-            <p class="side-group" data-group="Engineering">Engineering</p>
-            <button type="button" class="side-btn" data-note="pid" data-path="Engineering / PID-Tuning.md" data-search="pid tuning control mechanical beam actuator">PID-Tuning.md</button>
-            <p class="side-group" data-group="Economics">Economics</p>
-            <button type="button" class="side-btn" data-note="econ" data-path="Economics / Unit-Economics.md" data-search="unit economics break even cost margin revenue">Unit-Economics.md</button>
-            <p class="side-group" data-group="Daily">Daily</p>
-            <button type="button" class="side-btn" data-note="daily" data-path="Daily / 2026-12-17.md" data-search="daily time log journal focus session">2026-12-17.md</button>
-            <p class="side-empty" id="side-empty" hidden>No matching notes.</p>
+          <div class="win-sidebar" aria-label="Workspace sidebar">
+            <div class="sb-tabs" role="group" aria-label="Sidebar view">
+              <button type="button" class="sb-tab" data-sb-tab="files" data-panes="data-sb-pane:files" aria-pressed="true">Files</button>
+              <button type="button" class="sb-tab" data-sb-tab="tags" data-panes="data-sb-pane:tags" aria-pressed="false">Tags</button>
+              <button type="button" class="sb-tab" data-sb-tab="links" data-panes="data-sb-pane:links" aria-pressed="false">Links</button>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="files">
+              <input type="search" id="side-filter" class="side-filter" placeholder="Filter notes..." aria-label="Filter notes in folder">
+              <p class="side-group" data-group="Personal">Personal</p>
+              <button type="button" class="side-btn active" data-note="weekly" data-path="Personal / Weekly-Plan.md" data-search="weekly plan budget lecture milestones">Weekly-Plan.md</button>
+              <p class="side-group" data-group="Energy">Energy</p>
+              <button type="button" class="side-btn" data-note="energy" data-path="Energy / Microgrid-PV.md" data-search="microgrid pv solar battery bess energy">Microgrid-PV.md</button>
+              <p class="side-group" data-group="Engineering">Engineering</p>
+              <button type="button" class="side-btn" data-note="pid" data-path="Engineering / PID-Tuning.md" data-search="pid tuning control mechanical beam actuator">PID-Tuning.md</button>
+              <p class="side-group" data-group="Economics">Economics</p>
+              <button type="button" class="side-btn" data-note="econ" data-path="Economics / Unit-Economics.md" data-search="unit economics break even cost margin revenue">Unit-Economics.md</button>
+              <p class="side-group" data-group="Daily">Daily</p>
+              <button type="button" class="side-btn" data-note="daily" data-path="Daily / 2026-12-17.md" data-search="daily time log journal focus session">2026-12-17.md</button>
+              <p class="side-empty" id="side-empty" hidden>No matching notes.</p>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="tags" hidden>
+              <p class="side-group">Tag tree</p>
+              <button type="button" class="side-btn" data-tag-note="weekly" data-note="weekly" data-pick="[data-tag-note]" data-say="tag-out=#project/q1 (2)">#project/q1 <em>2</em></button>
+              <button type="button" class="side-btn" data-tag-note="energy" data-note="energy" data-pick="[data-tag-note]" data-say="tag-out=#field/energy (1)">#field/energy <em>1</em></button>
+              <button type="button" class="side-btn" data-tag-note="pid" data-note="pid" data-pick="[data-tag-note]" data-say="tag-out=#field/control (1)">#field/control <em>1</em></button>
+              <button type="button" class="side-btn" data-tag-note="econ" data-note="econ" data-pick="[data-tag-note]" data-say="tag-out=#field/econ (1)">#field/econ <em>1</em></button>
+              <button type="button" class="side-btn" data-tag-note="daily" data-note="daily" data-pick="[data-tag-note]" data-say="tag-out=#status/doing (2)">#status/doing <em>2</em></button>
+              <p class="small-hint sb-note" id="tag-out">Tap a tag to filter matching notes.</p>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="links" hidden>
+              <p class="side-group" id="bl-head">Linked mentions (2)</p>
+              <button type="button" class="side-btn" data-note="daily">2026-12-17.md</button>
+              <button type="button" class="side-btn" data-note="econ">Unit-Economics.md</button>
+              <p class="side-group">Unlinked mentions</p>
+              <div class="ul-row" id="ul-row">
+                <span class="small-hint">Unit economics</span>
+                <button type="button" class="fmt-chip fmt-btn" id="promote-link" data-promote-link
+                  data-hide="ul-row"
+                  data-say="bl-head=Linked mentions (3)||bl-out=Promoted to [[Unit-Economics]] inside Weekly-Plan.md.||weekly-ul-btn=[[Unit-Economics]]||weekly-ul-src=[[Unit-Economics]]">Link</button>
+              </div>
+              <p class="small-hint sb-note" id="bl-out">Promote unlinked mentions to [[wikilinks]] in one click.</p>
+            </div>
           </div>
 
           <div class="win-editor" id="win-editor">
             <div class="format-bar">
               <div class="fmt-group">
                 <button type="button" class="fmt-chip fmt-btn" data-act="task" aria-pressed="false">+ Task</button>
-                <button type="button" class="fmt-chip fmt-btn" data-act="callout" aria-pressed="false">Callout</button>
-                <button type="button" class="fmt-chip fmt-btn" data-act="math" aria-pressed="false">&sum; Maths</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="callout" data-tog="pressed" data-cls="win-editor:show-callout" aria-pressed="false">Callout</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="math" data-tog="pressed" data-cls="win-editor:hl-math" aria-pressed="false">&sum; Maths</button>
                 <span class="fmt-chip" aria-hidden="true">Link</span>
               </div>
               <div class="mode-seg" role="group" aria-label="Note view mode">
-                <button type="button" class="mode-btn" data-note-mode="preview" aria-pressed="true">Preview</button>
-                <button type="button" class="mode-btn" data-note-mode="source" aria-pressed="false">Plain .md</button>
+                <button type="button" class="mode-btn" data-note-mode="preview" data-panes="data-view:preview" aria-pressed="true">Preview</button>
+                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false">Plain .md</button>
               </div>
             </div>
 
-            <!-- Note 1 (Default): Weekly-Plan.md (universally understandable) -->
+            <!-- Note 1 (Default): Weekly-Plan.md -->
             <div class="note-pane" data-note-panel="weekly">
               <div data-view="preview">
                 <p class="note-title">Weekly Plan &mdash; Product &amp; Study</p>
-                <p class="note-body">Keep milestones, budgets, and diagrams in plain files. Review <button type="button" class="note-link-btn" data-open-note="econ">Unit-Economics</button> or open <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-energy">Microgrid-Dispatch.ink.svg</button>.</p>
-                <div class="callout dyn-callout"><b>Tip</b><p>Check off any box below &mdash; only one character changes in the <code>.md</code> file.</p></div>
+                <p class="note-body">Keep milestones, budgets, and diagrams in plain files. Review <button type="button" class="note-link-btn" id="weekly-ul-btn" data-note="econ">Unit economics</button> or open <button type="button" class="note-link-btn" data-go="h-t3,d-t-energy">Microgrid-Dispatch.ink.svg</button>.</p>
+                <div class="callout dyn-callout"><b>Tip</b><p>Check off any box or cycle task states below &mdash; only those characters change in the <code>.md</code> file.</p></div>
                 <ul class="task-list">
                   <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">Outline Q1 project milestones</span><span class="pill pill-ok">Done</span></label></li>
                   <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">Review weekly budget with team</span><span class="pill pill-today">Today</span></label></li>
-                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Prepare Friday lecture notes</span><span class="pill">Fri</span></label></li>
+                  <li class="task-row">
+                    <label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Prepare Friday lecture notes</span></label>
+                    <button type="button" class="pill-btn st-btn" data-task-state="0" title="Click to cycle 4 task tokens: [ ] [/] [x] [-]">[ ] Open</button>
+                  </li>
                   <li class="task-row dyn-task" id="ws-extra-task" hidden><label><input type="checkbox" class="hero-cb" data-task="4"><span class="task-text">Draft supplier capacity table</span><span class="pill pill-today">Added</span></label></li>
                 </ul>
                 <div class="hero-diff-bar" id="hero-diff-bar">
                   <code class="hero-diff-line">- [<span class="raw-hl" id="hero-diff-ch">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)</code>
-                  <span class="hero-diff-msg" id="hero-diff-msg" aria-live="polite">Tick &ldquo;Review weekly budget with team&rdquo;: only 1 character changes in Weekly-Plan.md.</span>
+                  <span class="hero-diff-msg" id="hero-diff-msg" aria-live="polite">Tick &ldquo;Review weekly budget with team&rdquo; or click [ ] Open to cycle all 4 task states.</span>
                 </div>
               </div>
               <div data-view="source" hidden>
                 <pre class="raw-lines"><code><span class="raw-dim"># Weekly Plan - Product &amp; Study</span>
 Keep milestones, budgets, and diagrams in plain files.
-Review [[Unit-Economics]] or [[Microgrid-Dispatch.ink.svg]].
+Review <span id="weekly-ul-src">Unit economics</span> or [[Microgrid-Dispatch.ink.svg]].
 
 - [<span class="raw-hl" data-src-task="0">x</span>] Outline Q1 project milestones @due(2026-12-15)
 - [<span class="raw-hl" data-src-task="1">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)
@@ -88,7 +145,7 @@ Review [[Unit-Economics]] or [[Microgrid-Dispatch.ink.svg]].
             <div class="note-pane" data-note-panel="energy" hidden>
               <div data-view="preview">
                 <p class="note-title">Microgrid PV &amp; BESS Sizing</p>
-                <p class="note-body">Evaluate battery peak shaving against <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-energy">Microgrid-Dispatch.ink.svg</button> and cost targets in <button type="button" class="note-link-btn" data-open-note="econ">Unit-Economics</button>.</p>
+                <p class="note-body">Evaluate battery peak shaving against <button type="button" class="note-link-btn" data-go="h-t3,d-t-energy">Microgrid-Dispatch.ink.svg</button> and cost targets in <button type="button" class="note-link-btn" data-note="econ">Unit-Economics</button>.</p>
                 <div class="callout dyn-callout"><b>Commissioning note</b><p>Inverter efficiency curve measured at 400 V AC three-phase bus.</p></div>
                 <div class="eq-box" aria-label="Microgrid power balance">
                   <code>P<sub>bat</sub>(t) = P<sub>PV</sub>(t) &minus; P<sub>load</sub>(t) &minus; P<sub>grid</sub>(t)</code>
@@ -113,7 +170,7 @@ $$P_&#123;bat&#125;(t) = P_&#123;PV&#125;(t) - P_&#123;load&#125;(t) - P_&#123;g
             <div class="note-pane" data-note-panel="pid" hidden>
               <div data-view="preview">
                 <p class="note-title">PID Tuning &amp; Beam Bench</p>
-                <p class="note-body">Closed-loop parameters for <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-control">PID-Loop.ink.svg</button>. Structural frame checks link to <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-mech">Beam-SFD-BMD.ink.svg</button>.</p>
+                <p class="note-body">Closed-loop parameters for <button type="button" class="note-link-btn" data-go="h-t3,d-t-control">PID-Loop.ink.svg</button>. Structural frame checks link to <button type="button" class="note-link-btn" data-go="h-t3,d-t-mech">Beam-SFD-BMD.ink.svg</button>.</p>
                 <div class="callout dyn-callout"><b>Safety limit</b><p>Verify encoder zero before running the step-response test.</p></div>
                 <div class="eq-box" aria-label="PID control law">
                   <code>u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> &int; e(&tau;) d&tau; + K<sub>d</sub> &#279;(t)</code>
@@ -135,7 +192,7 @@ $$u(t) = K_p e(t) + K_i \int e(\tau)\,d\tau + K_d \dot&#123;e&#125;(t)$$
             <div class="note-pane" data-note-panel="econ" hidden>
               <div data-view="preview">
                 <p class="note-title">Unit Economics &amp; Break-Even</p>
-                <p class="note-body">Quarterly model plotted in <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-econ">Market-BreakEven.ink.svg</button>; assembly throughput tracked in <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-ind">Line-Balance-VSM.ink.svg</button>.</p>
+                <p class="note-body">Quarterly model plotted in <button type="button" class="note-link-btn" data-go="h-t3,d-t-econ">Market-BreakEven.ink.svg</button>; assembly throughput tracked in <button type="button" class="note-link-btn" data-go="h-t3,d-t-ind">Line-Balance-VSM.ink.svg</button>.</p>
                 <div class="callout dyn-callout"><b>Sensitivity</b><p>Reducing variable unit cost by 15% lowers break-even volume from 800 to 661 units.</p></div>
                 <div class="eq-box" aria-label="Break-even quantity formula">
                   <code>Q<sub>BE</sub> = F / (P &minus; V) = 40,000 / (120 &minus; 70) = 800 units</code>
@@ -182,7 +239,7 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
       </Shot>
     </div>
 
-    <!-- Tab 2: Today queue (collected from notes + reorder), Focus Timer + Calm 7-day heatmap -->
+    <!-- Tab 2: Today queue (recurrence + reorder), Focus Timer, Weekly Quest, Calm 7-day heatmap & Time log -->
     <div class="win-panel" role="tabpanel" id="h-p2" aria-labelledby="h-t2" hidden tabindex="0">
       <Shot id="hero-planner">
         <div class="ws-plan">
@@ -196,7 +253,7 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
             <ol class="q-list" id="q-list">
               <li class="q-item now" data-qtitle="Review weekly budget with team">
                 <input type="checkbox" class="hero-cb" data-task="1" aria-label="Review weekly budget with team">
-                <button type="button" class="q-btn"><span class="q-title">Review weekly budget with team</span><small>Weekly-Plan &middot; @est(45m)</small></button>
+                <button type="button" class="q-btn"><span class="q-title">Review weekly budget with team</span><small>Weekly-Plan &middot; @est(45m) &middot; &#8635; weekly</small></button>
                 <span class="q-move">
                   <button type="button" class="q-arr" data-qmove="-1" aria-label="Move up">&#8593;</button>
                   <button type="button" class="q-arr" data-qmove="1" aria-label="Move down">&#8595;</button>
@@ -251,15 +308,20 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
               <button type="button" class="btn-sm" id="ws-log-btn">Log session</button>
             </div>
 
+            <div class="quest-bar" id="ws-quest" data-hrs="3.5">
+              <span id="ws-quest-txt">Quest: Deep work &middot; 3.5 / 5.0 h</span>
+              <div class="quest-track"><span class="quest-fill" id="ws-quest-fill" style="width:70%"></span></div>
+            </div>
+
             <div class="ws-heat-wrap" aria-label="Calm 7-day focus activity">
               <div class="ws-heat" id="ws-heat">
-                <button type="button" class="heat-cell lvl-2" data-day="Mon" data-mins="50">M</button>
-                <button type="button" class="heat-cell lvl-1" data-day="Tue" data-mins="25">T</button>
-                <button type="button" class="heat-cell lvl-3" data-day="Wed" data-mins="95">W</button>
-                <button type="button" class="heat-cell lvl-2 today" id="ws-heat-today" data-day="Thu (today)" data-mins="85">T</button>
-                <button type="button" class="heat-cell lvl-0" data-day="Fri" data-mins="0">F</button>
-                <button type="button" class="heat-cell lvl-1" data-day="Sat" data-mins="30">S</button>
-                <button type="button" class="heat-cell lvl-0" data-day="Sun" data-mins="0">S</button>
+                <button type="button" class="heat-cell lvl-2" data-say="ws-heat-out=Mon: 50m logged &middot; calm pace">M</button>
+                <button type="button" class="heat-cell lvl-1" data-say="ws-heat-out=Tue: 25m logged &middot; calm pace">T</button>
+                <button type="button" class="heat-cell lvl-3" data-say="ws-heat-out=Wed: 95m logged &middot; calm pace">W</button>
+                <button type="button" class="heat-cell lvl-2 today" id="ws-heat-today" data-mins="85" data-say="ws-heat-out=Thu (today): 85m logged &middot; calm pace">T</button>
+                <button type="button" class="heat-cell lvl-0" data-say="ws-heat-out=Fri: 0m logged &middot; calm pace">F</button>
+                <button type="button" class="heat-cell lvl-1" data-say="ws-heat-out=Sat: 30m logged &middot; calm pace">S</button>
+                <button type="button" class="heat-cell lvl-0" data-say="ws-heat-out=Sun: 0m logged &middot; calm pace">S</button>
               </div>
               <p class="small-hint" id="ws-heat-out" aria-live="polite">Thu (today): 85m logged &middot; calm pace, no streaks</p>
             </div>
@@ -272,7 +334,7 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
       </Shot>
     </div>
 
-    <!-- Tab 3: Multi-domain interactive .ink.svg diagrams, Mind map, and Canvas board -->
+    <!-- Tab 3: Multi-domain .ink.svg diagrams, Mind map, Canvas board & Offline Whiteboard -->
     <div class="win-panel sketch-panel" role="tabpanel" id="h-p3" aria-labelledby="h-t3" hidden tabindex="0">
       <Shot id="hero-visual">
         <div class="vis-bar">
@@ -280,32 +342,31 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
             <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true">Diagrams .ink.svg</button>
             <button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false" tabindex="-1">Mind map</button>
             <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1">Canvas board</button>
+            <button type="button" role="tab" id="v-t4" aria-controls="v-p4" aria-selected="false" tabindex="-1">Whiteboard</button>
           </div>
           <span class="pill">Optional modules &middot; off by default</span>
         </div>
 
-        <!-- Sub-panel 1: Five Interactive Field Diagrams -->
         <div class="vis-sub" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
           <DomainDiagrams />
         </div>
 
-        <!-- Sub-panel 2: Interactive Mind map generated live from notes -->
         <div class="vis-sub" role="tabpanel" id="v-p2" aria-labelledby="v-t2" hidden tabindex="0">
           <div class="vis-sub-bar">
             <div class="seg disk-seg" role="group" aria-label="Select source note for mind map">
-              <button type="button" class="mode-btn" data-mm-set="Weekly Plan|Q1 Milestones|Budget Review|Lecture &amp; Energy|Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." aria-pressed="true">Weekly-Plan.md</button>
-              <button type="button" class="mode-btn" data-mm-set="Microgrid PV|PV Array 120 kWp|BESS 240 kWh|Load &amp; Grid Cap|Microgrid-PV.md (H1) — sizing assumptions synced with dispatch diagram." aria-pressed="false">Microgrid-PV.md</button>
-              <button type="button" class="mode-btn" data-mm-set="PID Tuning|Plant Model|Controller Gains|Bench Tests|PID-Tuning.md (H1) — root heading with 3 sections from actuator lab." aria-pressed="false">PID-Tuning.md</button>
+              <button type="button" class="mode-btn" data-say="mm-root=Weekly Plan||mm-b1=Q1 Milestones||mm-b2=Budget Review||mm-b3=Lecture &amp; Energy||mm-info=Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." aria-pressed="true">Weekly-Plan.md</button>
+              <button type="button" class="mode-btn" data-say="mm-root=Microgrid PV||mm-b1=PV Array 120 kWp||mm-b2=BESS 240 kWh||mm-b3=Load &amp; Grid Cap||mm-info=Microgrid-PV.md (H1) — sizing assumptions synced with dispatch diagram." aria-pressed="false">Microgrid-PV.md</button>
+              <button type="button" class="mode-btn" data-say="mm-root=PID Tuning||mm-b1=Plant Model||mm-b2=Controller Gains||mm-b3=Bench Tests||mm-info=PID-Tuning.md (H1) — root heading with 3 sections from actuator lab." aria-pressed="false">PID-Tuning.md</button>
             </div>
-            <button type="button" class="fmt-toggle" id="mm-fold" aria-pressed="false">Collapse branches</button>
+            <button type="button" class="fmt-toggle" id="mm-fold" aria-pressed="false" data-tog="pressed" data-cls="mm-tree:collapsed" data-on="mm-fold=Expand branches" data-off="mm-fold=Collapse branches">Collapse branches</button>
           </div>
           <div class="mm-layout">
             <div class="mm-tree" id="mm-tree">
-              <button type="button" class="mm-node root active" data-mm="Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." id="mm-root">Weekly Plan</button>
+              <button type="button" class="mm-node root active" data-mm data-pick="[data-mm]" data-say="mm-info=Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." id="mm-root">Weekly Plan</button>
               <div class="mm-branches" id="mm-branches">
-                <button type="button" class="mm-node" data-mm="## Milestones — 3 tasks tracked from Personal/Weekly-Plan.md" id="mm-b1">Q1 Milestones</button>
-                <button type="button" class="mm-node" data-mm="## Budget Review — linked to Economics/Unit-Economics.md (€96k BE)" id="mm-b2">Budget Review</button>
-                <button type="button" class="mm-node" data-mm="## Energy Check — embedded Microgrid-Dispatch.ink.svg (108 kW PV)" id="mm-b3">Lecture &amp; Energy</button>
+                <button type="button" class="mm-node" data-mm data-pick="[data-mm]" data-say="mm-info=## Milestones — 3 tasks tracked from Personal/Weekly-Plan.md" id="mm-b1">Q1 Milestones</button>
+                <button type="button" class="mm-node" data-mm data-pick="[data-mm]" data-say="mm-info=## Budget Review — linked to Economics/Unit-Economics.md (€96k BE)" id="mm-b2">Budget Review</button>
+                <button type="button" class="mm-node" data-mm data-pick="[data-mm]" data-say="mm-info=## Energy Check — embedded Microgrid-Dispatch.ink.svg (108 kW PV)" id="mm-b3">Lecture &amp; Energy</button>
               </div>
             </div>
             <p class="vis-readout" id="mm-info" aria-live="polite">Weekly-Plan.md (H1) &mdash; root heading with 3 sections. Click any node or switch note.</p>
@@ -316,33 +377,32 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
           </div>
         </div>
 
-        <!-- Sub-panel 3: Interactive JSON Canvas board across domains -->
         <div class="vis-sub" role="tabpanel" id="v-p3" aria-labelledby="v-t3" hidden tabindex="0">
           <div class="vis-sub-bar">
             <div class="seg disk-seg" role="group" aria-label="Filter canvas cards">
-              <button type="button" class="mode-btn" data-cv-filter="all" aria-pressed="true">All cards</button>
-              <button type="button" class="mode-btn" data-cv-filter="note" aria-pressed="false">Notes</button>
-              <button type="button" class="mode-btn" data-cv-filter="ink" aria-pressed="false">Diagrams</button>
-              <button type="button" class="mode-btn" data-cv-filter="econ" aria-pressed="false">Economics</button>
+              <button type="button" class="mode-btn" data-attr="cv-board:data-f:all" aria-pressed="true">All cards</button>
+              <button type="button" class="mode-btn" data-attr="cv-board:data-f:note" aria-pressed="false">Notes</button>
+              <button type="button" class="mode-btn" data-attr="cv-board:data-f:ink" aria-pressed="false">Diagrams</button>
+              <button type="button" class="mode-btn" data-attr="cv-board:data-f:econ" aria-pressed="false">Economics</button>
             </div>
           </div>
-          <div class="cv-board">
-            <button type="button" class="cv-card" data-cv-type="note" data-cv="Weekly-Plan.md — connects milestones, lecture notes, and unit economics.">
+          <div class="cv-board" id="cv-board" data-f="all">
+            <button type="button" class="cv-card" data-cv-type="note" data-cv data-pick="[data-cv]" data-say="cv-info=Weekly-Plan.md — connects milestones, lecture notes, and unit economics.">
               <strong>Weekly-Plan.md</strong>
               <span>3 tasks &middot; 2 links</span>
             </button>
             <span class="cv-arrow" aria-hidden="true">&rarr;</span>
-            <button type="button" class="cv-card" data-cv-type="ink" data-cv="Microgrid-Dispatch.ink.svg — 120 kWp PV + 240 kWh BESS peak shaving.">
+            <button type="button" class="cv-card" data-cv-type="ink" data-cv data-pick="[data-cv]" data-say="cv-info=Microgrid-Dispatch.ink.svg — 120 kWp PV + 240 kWh BESS peak shaving.">
               <strong>Microgrid.ink.svg</strong>
               <span>PV 108 kW &middot; cap 62 kW</span>
             </button>
             <span class="cv-arrow" aria-hidden="true">&rarr;</span>
-            <button type="button" class="cv-card active" data-cv-type="ink" data-cv="Beam-SFD-BMD.ink.svg — simply supported span L = 6 m bending moment.">
+            <button type="button" class="cv-card active" data-cv-type="ink" data-cv data-pick="[data-cv]" data-say="cv-info=Beam-SFD-BMD.ink.svg — simply supported span L = 6 m bending moment.">
               <strong>Beam-SFD-BMD.ink.svg</strong>
               <span>Mmax = 54 &rarr; 90 kN&middot;m</span>
             </button>
             <span class="cv-arrow" aria-hidden="true">&rarr;</span>
-            <button type="button" class="cv-card" data-cv-type="econ" data-cv="Market-BreakEven.ink.svg — CVP break-even at Q = 800 units (€96k).">
+            <button type="button" class="cv-card" data-cv-type="econ" data-cv data-pick="[data-cv]" data-say="cv-info=Market-BreakEven.ink.svg — CVP break-even at Q = 800 units (€96k).">
               <strong>Market-BreakEven.ink</strong>
               <span>Q_BE = 800 &rarr; 661 u</span>
             </button>
@@ -353,8 +413,37 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
             <span>Filter by type or click any card</span>
           </div>
         </div>
+
+        <div class="vis-sub" role="tabpanel" id="v-p4" aria-labelledby="v-t4" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <span class="small-hint">Stroke palette:</span>
+            <div class="eng-toolbar" role="group" aria-label="Whiteboard stroke colour">
+              <button type="button" class="fmt-toggle" data-attr="wb-target:data-c:ocean" data-say="wb-out=Updated stroke colour (Ocean) on Architecture board scene." aria-pressed="true">Ocean</button>
+              <button type="button" class="fmt-toggle" data-attr="wb-target:data-c:amber" data-say="wb-out=Updated stroke colour (Amber) on Architecture board scene." aria-pressed="false">Amber</button>
+              <button type="button" class="fmt-toggle" data-attr="wb-target:data-c:green" data-say="wb-out=Updated stroke colour (Green) on Architecture board scene." aria-pressed="false">Green</button>
+            </div>
+          </div>
+          <div class="wb-stage">
+            <div class="wb-flow">
+              <div class="wb-box"><strong>Notes Folder</strong><span>.md &middot; .ink.svg</span></div>
+              <span class="cv-arrow" aria-hidden="true">&rarr;</span>
+              <div class="wb-box wb-target" id="wb-target">
+                <strong>Rust Index (FTS5)</strong>
+                <span>Atomic saves &middot; search</span>
+                <button type="button" class="note-link-btn" data-go="h-t1" data-note="weekly">[[Weekly-Plan]]</button>
+              </div>
+              <span class="cv-arrow" aria-hidden="true">&rarr;</span>
+              <div class="wb-box"><strong>Optional Modules</strong><span>Loaded on toggle</span></div>
+            </div>
+            <p class="vis-readout" id="wb-out">Offline whiteboard island saving bundled-font vector scenes beside your notes.</p>
+          </div>
+          <div class="editor-foot">
+            <span>{gates.appNames ? 'Architecture.excalidraw' : 'System-Architecture board'} &mdash; offline vector scene with note links</span>
+            <span>Zero network requests</span>
+          </div>
+        </div>
       </Shot>
     </div>
   </div>
-  {drawn && <figcaption class="cap-under">Interactive workspace preview &mdash; try any tab, field diagram, task checkbox, or focus timer. Real captures replace it before launch.</figcaption>}
+  {drawn && <figcaption class="cap-under">Interactive workspace preview &mdash; press <kbd>&#8984;K</kbd> Commands, Focus, domain diagrams, tags, or focus timer. Real captures replace it before launch.</figcaption>}
 </figure>

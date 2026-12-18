@@ -1,361 +1,199 @@
-// Site interactivity (budget: <= 5 kB gzip, BRIEF.md §4). Zero external requests, cookies, or storage.
+// Site interactivity (<= 5 kB gzip, BRIEF.md §4). Zero external requests, cookies, or storage.
 
-const doc = document;
-const root = doc.documentElement;
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const darkQ = matchMedia('(prefers-color-scheme: dark)');
-const byId = (s: string) => doc.getElementById(s);
-const all = (s: string, r: ParentNode = doc) => [...r.querySelectorAll<HTMLElement>(s)];
-const flip = (el: Element | null, attr = 'aria-pressed') => {
-  if (!el) return false;
-  const v = el.getAttribute(attr) !== 'true';
-  el.setAttribute(attr, String(v));
-  return v;
-};
-const pressGrp = (els: HTMLElement[], active: Element) => els.forEach((x) => x.setAttribute('aria-pressed', String(x === active)));
-const pickCls = (sel: string, outId: string, key: string) => {
-  const out = byId(outId);
-  all(sel).forEach((el) => el.addEventListener('click', () => {
-    all(sel).forEach((x) => x.classList.toggle('active', x === el));
-    if (out && el.dataset[key]) out.textContent = el.dataset[key]!;
-  }));
-};
+const d = document, root = d.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), dq = matchMedia('(prefers-color-scheme: dark)');
+const byId = (s: string) => d.getElementById(s), q = (s: string, r: ParentNode = d) => r.querySelector<HTMLElement>(s), all = (s: string, r: ParentNode = d) => [...r.querySelectorAll<HTMLElement>(s)];
+const ga = (el: Element | null, a: string) => el?.getAttribute(a), sa = (el: Element | null, a: string, v: string) => el?.setAttribute(a, v);
+const cls = (el: Element | null, c: string, f?: boolean) => el?.classList.toggle(c, f), on = (t: EventTarget | null, ev: string, fn: any, o?: any) => t?.addEventListener(ev, fn, o);
+const flip = (el: Element | null, a = 'aria-pressed') => { if (!el) return false; const v = ga(el, a) !== 'true'; sa(el, a, '' + v); return v; };
 
-// Theme toggle (page view only + smooth .theming transition)
-const themeBtn = byId('theme-btn');
-if (themeBtn) {
-  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQ.matches);
-  const show = () => {
-    const d = isDark();
-    themeBtn.setAttribute('aria-pressed', String(d));
-    themeBtn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
-  };
-  show();
-  darkQ.addEventListener('change', show);
-  themeBtn.addEventListener('click', () => {
-    if (!calm.matches) { root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 400); }
-    root.dataset.theme = isDark() ? 'light' : 'dark';
-    show();
-  });
+// 1. Scroll progress, reveals & cursor spotlights
+if (calm.matches || !('IntersectionObserver' in window)) {
+  all('[data-reveal]').forEach((el) => cls(el, 'in', true));
+} else {
+  const obs = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (cls(x.target, 'in', true), obs.unobserve(x.target))), { rootMargin: '0px 0px -28px' });
+  all('[data-reveal]').forEach((el) => obs.observe(el));
+  const sc = () => { const h = root.scrollHeight - innerHeight; root.style.setProperty('--sc', h > 0 ? '' + Math.min(1, Math.max(0, scrollY / h)) : '0'); };
+  on(window, 'scroll', sc, { passive: true }); sc();
+  const hero = q('.hero-ambient'), xy = (el: HTMLElement | null, ev: PointerEvent, px: string, py: string) => { if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty(px, `${ev.clientX - r.left}px`); el.style.setProperty(py, `${ev.clientY - r.top}px`); };
+  let raf = 0, le: PointerEvent | null = null;
+  on(d, 'pointermove', (e: PointerEvent) => { if (e.pointerType !== 'touch') { le = e; raf ||= requestAnimationFrame(() => { raf = 0; xy(hero, le!, '--hx', '--hy'); xy((le!.target as Element | null)?.closest('.spot') as HTMLElement | null, le!, '--mx', '--my'); }); } }, { passive: true });
 }
 
-// Generic WAI-ARIA tabs + #hash deep links
+// 2. Theme toggle + OS download links
+const tBtn = byId('theme-btn');
+if (tBtn) {
+  const isD = () => (root.dataset.theme ? root.dataset.theme === 'dark' : dq.matches);
+  const show = () => { sa(tBtn, 'aria-pressed', '' + isD()); sa(tBtn, 'aria-label', `Switch to ${isD() ? 'light' : 'dark'} theme`); };
+  show(); on(dq, 'change', show);
+  on(tBtn, 'click', () => { if (!calm.matches) { cls(root, 'theming', true); setTimeout(() => cls(root, 'theming', false), 400); } root.dataset.theme = isD() ? 'light' : 'dark'; show(); });
+}
+const ua = navigator.userAgent, os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|Mac/i.test(ua) ? 'Apple' : /Win/i.test(ua) ? 'Windows' : /Linux|X11/i.test(ua) ? 'Linux' : '', lo = os.toLowerCase();
+all('[data-dl]').forEach((b) => { if (os && os !== 'Apple' && (b.dataset.dl || '').includes(lo)) { b.textContent = `Download for ${os}`; (b as HTMLAnchorElement).href = `/download#${lo}`; } });
+if (lo) cls(byId(lo), 'here', true);
+
+// 3. WAI-ARIA tabs + #hash deep link
 all('[role="tablist"]').forEach((list) => {
   const tabs = all('[role="tab"]', list);
-  const select = (tab: HTMLElement, focus: boolean | null) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = byId(t.getAttribute('aria-controls') || '');
-      if (panel) panel.hidden = !on;
-      if (panel && on && focus !== null) panel.classList.add('rise');
-    });
-    if (focus) tab.focus();
+  const sel = (tab: HTMLElement, f: boolean | null) => {
+    tabs.forEach((t) => { const v = t === tab; sa(t, 'aria-selected', '' + v); t.tabIndex = v ? 0 : -1; const p = byId(ga(t, 'aria-controls') || ''); if (p) { p.hidden = !v; if (v && f !== null) cls(p, 'rise', true); } });
+    if (f) tab.focus();
     list.dispatchEvent(new CustomEvent('tabchange', { detail: tab }));
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t, false));
-    t.addEventListener('keydown', (e) => {
-      const n = tabs.length;
-      const to = ({ ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
-      if (to !== undefined) { e.preventDefault(); select(tabs[to], true); }
-    });
+    on(t, 'click', () => sel(t, false));
+    on(t, 'keydown', (e: KeyboardEvent) => { const n = tabs.length, k = e.key, to = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1; if (to >= 0) { e.preventDefault(); sel(tabs[to], true); } });
   });
-  const wanted = tabs.find((t) => t.dataset.key && `#${t.dataset.key}` === location.hash);
-  if (wanted) select(wanted, null);
+  const w = tabs.find((t) => location.hash === `#${t.dataset.key}`);
+  if (w) sel(w, null);
 });
 
-// OS-aware download buttons
-const ua = navigator.userAgent;
-const os = /Android/i.test(ua) ? 'android' : /iPhone|iPad|Macintosh/i.test(ua) ? 'apple'
-  : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) ? 'linux' : '';
-const osNames: Record<string, string> = { android: 'Android', linux: 'Linux', windows: 'Windows' };
-all('[data-dl]').forEach((b) => {
-  if (os && osNames[os] && (b.dataset.dl || '').split(' ').includes(os)) {
-    b.textContent = `Download for ${osNames[os]}`;
-    (b as HTMLAnchorElement).href = `/download#${os}`;
-  }
-});
-if (os) byId(os)?.classList.add('here');
-
-// Hero Tab 1: folder filter, notes switcher, formatting actions, Preview/Source, task sync & live diff
-const winPath = byId('win-path'), winEd = byId('win-editor');
-const sideBtns = all('.side-btn[data-note]'), sideGroups = all('.side-group[data-group]'), notePanels = all('[data-note-panel]');
+// 4. Hero Notes, Command Palette, Synced Tasks, Timer, Diagrams & Rank setup
+const winPath = byId('win-path'), sideBtns = all('.side-btn[data-path]'), notePanels = all('[data-note-panel]');
 const openNote = (n: string) => {
-  sideBtns.forEach((b) => {
-    const on = b.dataset.note === n;
-    b.classList.toggle('active', on);
-    if (on && winPath && b.dataset.path) winPath.textContent = b.dataset.path;
-  });
-  notePanels.forEach((p) => { p.hidden = p.dataset.notePanel !== n; });
+  sideBtns.forEach((b) => { const v = b.dataset.note === n; cls(b, 'active', v); if (v && winPath && b.dataset.path) winPath.textContent = b.dataset.path; });
+  notePanels.forEach((p) => (p.hidden = p.dataset.notePanel !== n));
 };
-sideBtns.forEach((b) => b.addEventListener('click', () => openNote(b.dataset.note || 'weekly')));
+const cmdDraw = byId('cmd-drawer'), cmdBtn = byId('cmd-btn'), cmdIn = byId('cmd-input') as HTMLInputElement | null;
+const setCmd = (v: boolean) => { if (!cmdDraw || !cmdBtn) return; cmdDraw.hidden = !v; sa(cmdBtn, 'aria-expanded', '' + v); if (v && cmdIn) { cmdIn.value = ''; all('[data-cmd-row]').forEach((r) => (r.hidden = false)); cmdIn.focus(); } };
 
-const sideFilter = byId('side-filter') as HTMLInputElement | null, sideEmpty = byId('side-empty');
-sideFilter?.addEventListener('input', () => {
-  const q = sideFilter.value.trim().toLowerCase();
-  let shown = 0;
-  sideBtns.forEach((b) => {
-    const m = !q || `${b.textContent} ${b.dataset.search || ''}`.toLowerCase().includes(q);
-    b.hidden = !m;
-    if (m) shown += 1;
-  });
-  sideGroups.forEach((g) => {
-    let nxt = g.nextElementSibling as HTMLElement | null, vis = false;
-    while (nxt && !nxt.classList.contains('side-group') && !nxt.classList.contains('side-empty')) {
-      if (nxt.classList.contains('side-btn') && !nxt.hidden) vis = true;
-      nxt = nxt.nextElementSibling as HTMLElement | null;
-    }
-    g.hidden = !vis;
-  });
-  if (sideEmpty) sideEmpty.hidden = shown > 0;
+on(byId('side-filter'), 'input', (e: Event) => {
+  const s = (e.target as HTMLInputElement).value.trim().toLowerCase(); let n = 0;
+  sideBtns.forEach((b) => { const m = !s || `${b.textContent} ${b.dataset.search || ''}`.toLowerCase().includes(s); b.hidden = !m; if (m) n++; });
+  all('.side-group[data-group]').forEach((g) => { let x = g.nextElementSibling as HTMLElement | null, v = false; while (x?.matches('.side-btn')) { v ||= !x.hidden; x = x.nextElementSibling as HTMLElement | null; } g.hidden = !v; });
+  const emp = byId('side-empty'); if (emp) emp.hidden = n > 0;
+});
+on(cmdIn, 'input', () => { const s = cmdIn!.value.trim().toLowerCase(); all('[data-cmd-row]').forEach((r) => (r.hidden = !!s && !(r.dataset.cmdQ || r.textContent || '').toLowerCase().includes(s))); });
+on(d, 'keydown', (e: KeyboardEvent) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && cmdDraw) { e.preventDefault(); setCmd(cmdDraw.hidden); }
+  if (e.key === 'Escape' && cmdDraw && !cmdDraw.hidden) setCmd(false);
+  if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement | null)?.hasAttribute('data-gnode')) { e.preventDefault(); (e.target as HTMLElement).click(); }
 });
 
-all('[data-open-tab],[data-open-note],[data-open-subtab],[data-open-diag]').forEach((b) => b.addEventListener('click', () => {
-  ['openTab', 'openSubtab', 'openDiag'].forEach((k) => { if (b.dataset[k]) byId(b.dataset[k]!)?.click(); });
-  if (b.dataset.openNote) openNote(b.dataset.openNote);
-  if (b.dataset.scroll) byId(b.dataset.scroll)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
-}));
-
-const modeBtns = all('[data-note-mode]');
-modeBtns.forEach((b) => b.addEventListener('click', () => {
-  pressGrp(modeBtns, b);
-  notePanels.forEach((p) => all('[data-view]', p).forEach((v) => { v.hidden = v.dataset.view !== b.dataset.noteMode; }));
-}));
-
-const heroBoxes = all('.hero-cb') as HTMLInputElement[];
-const heroCount = byId('hero-count'), tasksCount = byId('tasks-count'), extraTask = byId('ws-extra-task');
-const hDiffCh = byId('hero-diff-ch'), hDiffMsg = byId('hero-diff-msg');
-const updateCounts = () => {
-  const nIds = extraTask && !extraTask.hidden ? ['0', '1', '2', '4'] : ['0', '1', '2'];
-  const cnt = (ids: string[]) => ids.filter((k) => (doc.querySelector(`.hero-cb[data-task="${k}"]`) as HTMLInputElement | null)?.checked).length;
-  if (heroCount) heroCount.textContent = `${cnt(nIds)} of ${nIds.length} tasks done`;
-  if (tasksCount) tasksCount.textContent = `${cnt(['0', '1', '2', '3'])} of 4 tasks done`;
+const hBoxes = all('.hero-cb') as HTMLInputElement[], hCnt = byId('hero-count'), tCnt = byId('tasks-count'), extra = byId('ws-extra-task');
+const updCnt = () => {
+  const c = (s: string) => [...s].filter((i) => hBoxes.some((b) => b.checked && b.dataset.task === i)).length, hs = extra && !extra.hidden ? '0124' : '012';
+  if (hCnt) hCnt.textContent = `${c(hs)} of ${hs.length} tasks done`;
+  if (tCnt) tCnt.textContent = `${c('0123')} of 4 tasks done`;
 };
-heroBoxes.forEach((cb) => cb.addEventListener('change', () => {
-  const t = cb.dataset.task;
-  heroBoxes.forEach((x) => { if (x.dataset.task === t) x.checked = cb.checked; });
-  all(`[data-src-task="${t}"]`).forEach((el) => { el.textContent = cb.checked ? 'x' : '\u00a0'; el.classList.add('changed'); });
-  if (t === '1' && hDiffCh && hDiffMsg) {
-    hDiffCh.textContent = cb.checked ? 'x' : '\u00a0';
-    hDiffCh.classList.add('changed');
-    hDiffMsg.textContent = `Updated line: ${cb.checked ? 'space became x' : 'x became space'} — rest untouched.`;
-  }
-  updateCounts();
-}));
-all('[data-act]').forEach((b) => b.addEventListener('click', () => {
-  const on = flip(b), act = b.dataset.act;
-  if (act === 'task' && extraTask) { openNote('weekly'); extraTask.hidden = !on; updateCounts(); }
-  if (act === 'callout') winEd?.classList.toggle('show-callout', on);
-  if (act === 'math') winEd?.classList.toggle('hl-math', on);
-}));
+const syncTask = (t: string | undefined, chk: boolean, tok?: string) => {
+  hBoxes.forEach((x) => { if (x.dataset.task === t) x.checked = chk; });
+  all(`[data-src-task="${t}"]`).forEach((el) => { el.textContent = tok || (chk ? 'x' : '\u00a0'); cls(el, 'changed', true); });
+  const hc = byId('hero-diff-ch'), hm = byId('hero-diff-msg');
+  if (t === '1' && hc && hm) { hc.textContent = chk ? 'x' : '\u00a0'; cls(hc, 'changed', true); hm.textContent = `Updated [${chk ? 'x' : ' '}] (rest untouched).`; }
+  updCnt();
+};
+hBoxes.forEach((cb) => on(cb, 'change', () => syncTask(cb.dataset.task, cb.checked)));
 
-// Hero Tab 2: Day Queue focus/reorder, Timer, Reset, Heatmap & Time log
-const focusTask = byId('ws-focus-task'), qList = byId('q-list');
-all('.q-item .q-btn').forEach((b) => b.addEventListener('click', () => {
-  const r = b.closest('.q-item') as HTMLElement | null;
-  if (!r) return;
-  all('.q-item').forEach((x) => x.classList.toggle('now', x === r));
-  if (focusTask && r.dataset.qtitle) focusTask.textContent = r.dataset.qtitle;
-}));
-all('[data-qmove]').forEach((b) => b.addEventListener('click', () => {
-  const r = b.closest('.q-item');
-  if (r && qList) b.dataset.qmove === '-1' ? r.previousElementSibling && qList.insertBefore(r, r.previousElementSibling)
-    : r.nextElementSibling && qList.insertBefore(r.nextElementSibling, r);
-}));
+const pfCb = byId('pf-cb') as HTMLInputElement | null, pfCh = byId('pf-ch'), pfDue = byId('pf-due'), pfSt = byId('pf-status');
+const syncPf = () => { if (pfSt) pfSt.textContent = `Line 5: [${pfCb?.checked ? 'x' : ' '}] @due(${pfDue?.textContent}) — rest untouched.`; };
+on(pfCb, 'change', () => { if (pfCh) { pfCh.textContent = pfCb!.checked ? 'x' : '\u00a0'; cls(pfCh, 'changed', true); } syncPf(); });
 
-const clock = byId('ws-clock'), ring = byId('ws-ring'), togBtn = byId('ws-toggle'), modeLbl = byId('ws-mode-label'), p2 = byId('h-p2');
-if (clock && ring && togBtn && modeLbl && p2) {
+const clock = byId('ws-clock'), ring = byId('ws-ring'), togBtn = byId('ws-toggle'), mLbl = byId('ws-mode-label'), p2 = byId('h-p2'), pFocus = byId('ws-focus-task');
+if (clock && ring && togBtn && mLbl && p2) {
   let full = 1500, left = 1122, sw = false, run = false, tm = 0, logged = 0;
-  const draw = () => {
-    clock.firstChild!.nodeValue = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
-    ring.style.strokeDashoffset = String(326.7 * (1 - (sw ? (left % 60) / 60 : left / full)));
-  };
+  const draw = () => { clock.firstChild!.nodeValue = `${String(left / 60 | 0).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; ring.style.strokeDashoffset = '' + 326.7 * (1 - (sw ? (left % 60) / 60 : left / full)); };
   const stop = () => { clearInterval(tm); tm = 0; run = false; togBtn.textContent = 'Start'; };
-  const tick = () => { if (!doc.hidden && !p2.hidden) { left = sw ? left + 1 : Math.max(0, left - 1); draw(); if (!sw && left <= 0) stop(); } };
-  togBtn.addEventListener('click', () => {
-    if (run) { stop(); return; }
-    run = true; togBtn.textContent = 'Pause';
-    if (!calm.matches) tm = setInterval(tick, 1000);
-  });
-  byId('ws-reset')?.addEventListener('click', () => { stop(); left = sw ? 0 : full; draw(); });
-  const pBtns = all('[data-preset]');
-  pBtns.forEach((b) => b.addEventListener('click', () => {
-    stop(); pressGrp(pBtns, b);
-    const p = b.dataset.preset;
-    sw = p === 'sw'; full = p === '90' ? 5400 : p === '50' ? 3000 : 1500; left = sw ? 0 : full;
-    modeLbl.textContent = sw ? 'Stopwatch' : 'Pomodoro'; draw();
-  }));
-  byId('h-t1')?.parentElement?.addEventListener('tabchange', () => { if (p2.hidden && run) stop(); });
-
-  const wsLog = byId('ws-log'), dList = byId('daily-log-list'), dRaw = byId('daily-log-raw');
-  const hToday = byId('ws-heat-today'), hOut = byId('ws-heat-out');
-  all('.heat-cell').forEach((c) => c.addEventListener('click', () => {
-    if (hOut) hOut.textContent = `${c.dataset.day}: ${c.dataset.mins}m logged · calm pace`;
-  }));
-  byId('ws-log-btn')?.addEventListener('click', () => {
-    logged += 1;
-    const m0 = 15 + (logged - 1) * 25, m1 = 15 + logged * 25;
-    const fmt = (m: number) => `${String(10 + Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    const span = `${fmt(m0)}\u2013${fmt(m1)}`, task = (focusTask?.textContent || 'Focus session').slice(0, 34);
-    const line = `\n- ${span} Note: ${task}`;
-    if (wsLog) wsLog.textContent += line;
-    if (dList) { const li = doc.createElement('li'); li.innerHTML = `<code>${span}</code> Note: `; li.append(doc.createTextNode(task)); dList.appendChild(li); }
-    if (dRaw) dRaw.textContent += line;
-    if (hToday && hOut) {
-      const mins = Number(hToday.dataset.mins || 85) + 25;
-      hToday.dataset.mins = String(mins);
-      hToday.classList.remove('lvl-0', 'lvl-1', 'lvl-2', 'lvl-3');
-      hToday.classList.add(mins >= 90 ? 'lvl-3' : 'lvl-2');
-      hOut.textContent = `Thu (today): ${mins}m logged · calm pace`;
-    }
+  const tick = () => { if (!d.hidden && !p2.hidden) { left = sw ? left + 1 : Math.max(0, left - 1); draw(); if (!sw && left <= 0) stop(); } };
+  on(togBtn, 'click', () => { if (run) return stop(); run = true; togBtn.textContent = 'Pause'; if (!calm.matches) tm = setInterval(tick, 1000); });
+  on(byId('ws-reset'), 'click', () => { stop(); left = sw ? 0 : full; draw(); });
+  all('[data-preset]').forEach((b) => on(b, 'click', () => { stop(); const p = b.dataset.preset; sw = p === 'sw'; full = p === '90' ? 5400 : p === '50' ? 3000 : 1500; left = sw ? 0 : full; mLbl.textContent = sw ? 'Stopwatch' : 'Pomodoro'; draw(); }));
+  on(byId('h-t1')?.parentElement || null, 'tabchange', () => { if (p2.hidden && run) stop(); });
+  on(byId('ws-log-btn'), 'click', () => {
+    logged++; const fmt = (m: number) => `${10 + (m / 60 | 0)}:${String(m % 60).padStart(2, '0')}`;
+    const span = `${fmt(15 + (logged - 1) * 25)}\u2013${fmt(15 + logged * 25)}`, task = (pFocus?.textContent || 'Focus').slice(0, 34), line = `\n- ${span} Note: ${task}`;
+    const wl = byId('ws-log'), dl = byId('daily-log-list'), dr = byId('daily-log-raw'), ht = byId('ws-heat-today'), ho = byId('ws-heat-out'), qe = byId('ws-quest');
+    [wl, dr].forEach((x) => x && (x.textContent += line));
+    if (dl) { const li = d.createElement('li'); li.innerHTML = `<code>${span}</code> Note: `; li.append(task); dl.append(li); }
+    if (ht && ho) { const m = Number(ht.dataset.mins || 85) + 25, msg = `Thu (today): ${m}m logged \u00b7 calm pace`; ht.dataset.mins = '' + m; ht.className = `heat-cell today ${m >= 90 ? 'lvl-3' : 'lvl-2'}`; ht.dataset.say = `ws-heat-out=${msg}`; ho.textContent = msg; }
+    if (qe) { const nh = Math.min(5, +(Number(qe.dataset.hrs || 3.5) + 0.4).toFixed(1)); qe.dataset.hrs = '' + nh; const qt = byId('ws-quest-txt'), qf = byId('ws-quest-fill'); if (qt) qt.textContent = `Quest: Deep work \u00b7 ${nh.toFixed(1)} / 5.0 h`; if (qf) qf.style.width = `${(nh / 5) * 100}%`; }
   });
 }
 
-// Hero Tab 3: Multi-domain diagrams, Mind map, Canvas
-const dStage = byId('diag-stage'), dCmp = byId('diag-cmp'), dFile = byId('diag-file'), dStatus = byId('diag-status');
-const diagSeg = doc.querySelector<HTMLElement>('.domain-seg');
+const dSt = byId('diag-stage'), dCmp = byId('diag-cmp'), dFile = byId('diag-file'), dStat = byId('diag-status'), diagSeg = q('.domain-seg');
 const syncDiag = () => {
-  const t = diagSeg?.querySelector<HTMLElement>('[aria-selected="true"]');
-  if (!t) return;
+  const t = diagSeg?.querySelector<HTMLElement>('[aria-selected="true"]'); if (!t) return;
   if (dCmp && t.dataset.cmpLabel) dCmp.textContent = t.dataset.cmpLabel;
   if (dFile && t.dataset.file) dFile.textContent = t.dataset.file;
-  if (dStatus) dStatus.textContent = (dCmp?.getAttribute('aria-pressed') === 'true' ? t.dataset.stCmp : t.dataset.stBase) || '';
+  if (dStat) dStat.textContent = (ga(dCmp, 'aria-pressed') === 'true' ? t.dataset.stCmp : t.dataset.stBase) || '';
 };
-diagSeg?.addEventListener('tabchange', syncDiag);
-dCmp?.addEventListener('click', () => { dStage?.classList.toggle('show-cmp', flip(dCmp)); syncDiag(); });
-byId('diag-ann')?.addEventListener('click', (e) => dStage?.classList.toggle('no-ann', !flip(e.currentTarget as Element)));
-byId('diag-grid')?.addEventListener('click', (e) => dStage?.classList.toggle('no-grid', !flip(e.currentTarget as Element)));
+on(diagSeg, 'tabchange', syncDiag);
 
-const mmInfo = byId('mm-info'), mmTree = byId('mm-tree'), mmBtns = all('[data-mm-set]');
-mmBtns.forEach((b) => b.addEventListener('click', () => {
-  pressGrp(mmBtns, b);
-  const parts = (b.dataset.mmSet || '').split('|');
-  ['mm-root', 'mm-b1', 'mm-b2', 'mm-b3'].forEach((id, i) => { const el = byId(id); if (el && parts[i]) el.textContent = parts[i]; });
-  if (mmInfo && parts[4]) mmInfo.textContent = parts[4];
-}));
-byId('mm-fold')?.addEventListener('click', (e) => {
-  const btn = e.currentTarget as HTMLElement, on = flip(btn);
-  mmTree?.classList.toggle('collapsed', on);
-  btn.textContent = on ? 'Expand branches' : 'Collapse branches';
-});
-pickCls('[data-mm]', 'mm-info', 'mm');
-pickCls('[data-cv]', 'cv-info', 'cv');
-const cvFilters = all('[data-cv-filter]');
-cvFilters.forEach((b) => b.addEventListener('click', () => {
-  pressGrp(cvFilters, b);
-  const f = b.dataset.cvFilter || 'all';
-  all('.cv-card').forEach((c) => c.classList.toggle('is-dim', f !== 'all' && c.dataset.cvType !== f));
-}));
-
-// Section 2: Module switches + live sidebar preview
-const switches = all('[role="switch"][data-mod]'), modStatus = byId('mod-status');
-if (switches.length && modStatus) {
-  switches.forEach((sw) => sw.addEventListener('click', () => {
-    const on = flip(sw, 'aria-checked');
-    const pill = doc.querySelector<HTMLElement>(`[data-mp="${sw.dataset.mod}"]`);
-    if (pill) pill.hidden = !on;
-    const active = switches.filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => s.dataset.mod);
-    modStatus.textContent = active.length
-      ? `Active now: Notes & tasks, ${active.join(', ')}. Rest stays hidden.`
-      : 'Active now: Notes & tasks only. Off modules stay hidden from menus and load nothing at start.';
-  }));
-}
-
-// Section 4: Plain-file checkbox & due-date diff
-const pfCb = byId('pf-cb') as HTMLInputElement | null, pfCh = byId('pf-ch');
-const pfDueBtn = byId('pf-due-btn'), pfDue = byId('pf-due'), pfStatus = byId('pf-status');
-const syncPf = () => { if (pfStatus) pfStatus.textContent = `Weekly-Plan.md line 5: [${pfCb?.checked ? 'x' : ' '}] @due(${pfDue?.textContent}). Other lines untouched.`; };
-pfCb?.addEventListener('change', () => { if (pfCh) { pfCh.textContent = pfCb.checked ? 'x' : '\u00a0'; pfCh.classList.add('changed'); } syncPf(); });
-pfDueBtn?.addEventListener('click', () => {
-  const fri = flip(pfDueBtn); pfDueBtn.textContent = fri ? 'Fri' : 'Today';
-  if (pfDue) { pfDue.textContent = fri ? '2026-12-19' : '2026-12-17'; pfDue.classList.add('changed'); }
-  syncPf();
-});
-
-// FeatureTabs interactive widgets
-all('[data-ft-read]').forEach((b) => b.addEventListener('click', () => {
-  const box = b.closest('.mini')!, ro = b.dataset.ftRead === 'read';
-  box.classList.toggle('is-read', ro);
-  pressGrp(all('[data-ft-read]', box), b);
-  const out = box.querySelector('[data-hint-out]');
-  if (out) out.textContent = ro ? 'Reading View active: links stay clickable without edits.' : 'Edit view active: live Markdown in plain files.';
-}));
-all('[data-hint]').forEach((btn) => btn.addEventListener('click', () => {
-  const box = btn.closest('.mini')!;
-  all('[data-hint]', box).forEach((b) => b.classList.toggle('active', b === btn));
-  const out = box.querySelector('[data-hint-out]');
-  if (out && btn.dataset.hint) out.textContent = btn.dataset.hint;
-}));
-
-const colOrder = ['next', 'doing', 'done'];
-const bindKb = (card: HTMLElement) => card.addEventListener('click', () => {
-  const col = card.closest('[data-col]') as HTMLElement | null, box = card.closest('.mini');
-  if (!col || !box) return;
-  const nxt = colOrder[(colOrder.indexOf(col.dataset.col || 'next') + 1) % 3];
-  box.querySelector(`[data-col="${nxt}"]`)?.appendChild(card);
-  card.classList.toggle('struck', nxt === 'done');
-  all('[data-col]', box).forEach((c) => { const k = c.querySelector('[data-col-count]'); if (k) k.textContent = String(all('[data-kb]', c).length); });
-  const out = box.querySelector('[data-kb-out]');
-  if (out) out.textContent = `Moved "${card.textContent}" to #status/${nxt}.`;
-});
-all('[data-kb]').forEach(bindKb);
-all('[data-kb-add]').forEach((btn) => {
-  let i = 0;
-  const items = ['Verify OEE targets', 'Send invoice draft', 'Check rotor balance'];
-  btn.addEventListener('click', () => {
-    const box = btn.closest('.mini')!, nextCol = box.querySelector<HTMLElement>('[data-col="next"]');
-    if (!nextCol) return;
-    const c = doc.createElement('button'); c.type = 'button'; c.className = 'kb-card'; c.dataset.kb = '';
-    c.textContent = items[i++ % 3]; bindKb(c); nextCol.appendChild(c);
-    const k = nextCol.querySelector('[data-col-count]'); if (k) k.textContent = String(all('[data-kb]', nextCol).length);
-    const out = box.querySelector('[data-kb-out]'); if (out) out.textContent = `Added "${c.textContent}" to #status/next.`;
-  });
-});
-all('[data-ft-view]').forEach((b) => b.addEventListener('click', () => {
-  const box = b.closest('.mini')!, v = b.dataset.ftView || 'kanban';
-  pressGrp(all('[data-ft-view]', box), b);
-  all('[data-task-pane]', box).forEach((p) => { p.hidden = p.dataset.taskPane !== v; });
-  const add = box.querySelector<HTMLElement>('[data-kb-add]');
-  if (add) add.hidden = v !== 'kanban';
-}));
-all('[data-eisen]').forEach((q) => q.addEventListener('click', () => {
-  const done = q.classList.toggle('done'), out = q.closest('.mini')?.querySelector('[data-kb-out]');
-  if (out) out.textContent = `${q.querySelector('strong')?.textContent}: ${q.querySelector('span')?.textContent} (${done ? 'done' : 'open'}).`;
-}));
-
-const pickG = (n: HTMLElement) => {
-  const box = n.closest('.mini')!, g = n.dataset.gnode || '';
-  all('[data-gnode]', box).forEach((x) => x.classList.toggle('active', x === n));
-  box.querySelectorAll<SVGElement>('[data-pair]').forEach((e) => e.classList.toggle('on', (e.dataset.pair || '').split(',').includes(g)));
-  const out = box.querySelector('[data-graph-out]');
-  if (out && n.dataset.ginfo) out.textContent = n.dataset.ginfo;
+let rIdx = 0, kbIdx = 0;
+const ra0 = byId('rank-ta')?.innerHTML || '', rb0 = byId('rank-tb')?.innerHTML || '';
+const pairs = (byId('lab-p-rank')?.dataset.pairs || '').split(';').map((s) => s.split('|'));
+const setRank = () => {
+  const p = pairs[rIdx], ra = byId('rank-a'), rb = byId('rank-b'), rs = byId('rank-step'), ro = byId('rank-out');
+  if (ra && rb && rs) p ? (rs.textContent = `Pair ${rIdx + 1}/${pairs.length} — Pick priority`, ra.textContent = p[0], rb.textContent = p[1]) : (rs.textContent = 'Ranking complete — Tiers saved', ro && (ro.textContent = 'Ordered inside order file.'));
 };
-all('[data-gnode]').forEach((n) => {
-  n.addEventListener('click', () => pickG(n));
-  n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickG(n); } });
-});
-all('[data-gdepth]').forEach((b) => b.addEventListener('click', () => {
-  const box = b.closest('.mini')!, d1 = b.dataset.gdepth === '1';
-  box.classList.toggle('depth-1', d1);
-  pressGrp(all('[data-gdepth]', box), b);
-  const out = box.querySelector('[data-graph-out]');
-  if (out) out.textContent = d1 ? 'Depth 1: direct links only.' : 'Depth 2: includes neighbour notes.';
-}));
 
-all('[data-ft-mod]').forEach((sw) => sw.addEventListener('click', () => {
-  flip(sw, 'aria-checked');
-  const box = sw.closest('.mini')!, list = all('[data-ft-mod]', box);
-  const on = list.filter((x) => x.getAttribute('aria-checked') === 'true').map((x) => x.dataset.ftMod);
-  const out = box.querySelector('[data-ft-mod-out]');
-  if (out) out.textContent = on.length ? `Active: ${on.join(', ')} (${list.length - on.length} off · 0 index tables).` : 'All optional modules off · 0 index tables.';
-}));
-all('[data-atomic-btn]').forEach((b) => {
-  let s = 0;
-  const msgs = ['1/4: Write .tmp (original untouched)', '2/4: Flush & fsync() buffer', '3/4: Atomic rename .tmp -> .md', '4/4: File intact (0 torn writes).'];
-  b.addEventListener('click', () => {
-    const out = b.closest('.mini')?.querySelector('[data-atomic-out]');
-    if (out) out.textContent = msgs[s++ % 4];
-  });
+// 5. Unified Click Delegation: Declarative Runner + Algorithmic Handlers
+on(d, 'click', (e: Event) => {
+  const el = (e.target as Element | null)?.closest<HTMLElement>('button, [data-gnode]');
+  if (!el) return;
+  const ds = el.dataset, scope = el.closest<HTMLElement>('.mini'), sc = scope || d, has = (a: string) => el.hasAttribute(a);
+  const res = (s: string) => (s === '.mini' ? scope : s[0] === '[' || s[0] === '.' ? q(s, sc) : byId(s));
+  const setKV = (s: string, fn: (t: HTMLElement, v: string) => void) => s.split('||').forEach((kv) => { const i = kv.indexOf('='), t = res(kv.slice(0, i)); if (t) fn(t, kv.slice(i + 1)); });
+  const doIds = (s: string | undefined, fn: (x: any) => void) => s?.split(',').forEach((i) => { const x = byId(i); if (x) fn(x); });
+
+  const grp = el.closest('[role="group"]');
+  if (grp && !has('data-tog')) all('button', grp).forEach((x) => sa(x, 'aria-pressed', '' + (x === el)));
+
+  let onv = false;
+  if (ds.tog) {
+    onv = flip(el, ds.tog === 'checked' ? 'aria-checked' : 'aria-pressed');
+    const s = onv ? ds.on : ds.off; if (s) setKV(s, (t, v) => (t.textContent = v));
+  }
+  if (ds.cls) { const [t, c, m] = ds.cls.split(':'); cls(res(t), c, m === '1' ? true : m === '0' ? false : m === 'inv' ? !onv : onv); }
+  if (ds.attr) { const [t, a, v] = ds.attr.split(':'); sa(res(t), a, v); }
+  if (ds.panes) { const [a, v] = ds.panes.split(':'); all(`[${a}]`, sc).forEach((p) => (p.hidden = ga(p, a) !== v)); }
+  if (ds.pick) all(ds.pick, sc).forEach((x) => cls(x, 'active', x === el));
+  if (ds.say) setKV(ds.say, (t, v) => (t.textContent = v));
+  if (ds.val) setKV(ds.val, (t, v) => ((t as HTMLInputElement).value = v));
+  if (ds.cyc) { const ps = ds.cyc.split('|'), t = res(ps[0]), i = Number(ds.cyci || 0); ds.cyci = '' + (i + 1); if (t) t.textContent = ps[1 + (i % (ps.length - 1))]; }
+  doIds(ds.en, (x) => (x.disabled = false));
+  doIds(ds.dis, (x) => (x.disabled = true));
+  if (ds.hide && byId(ds.hide)) byId(ds.hide)!.hidden = true;
+  if (ds.cmd) setCmd(ds.cmd === 't' ? (cmdDraw?.hidden ?? true) : false);
+  doIds(ds.go, (x) => x.click());
+  if (ds.note) openNote(ds.note);
+  if (ds.scroll) byId(ds.scroll)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+  if (has('data-cmd-row')) setCmd(false);
+
+  if (ds.act === 'task' && extra) { openNote('weekly'); extra.hidden = !flip(el); updCnt(); }
+  else if (has('data-task-state')) {
+    const s = (Number(ds.taskState) + 1) % 4, t = ' /x-'[s];
+    ds.taskState = '' + s; ds.state = t.trim() || 'open';
+    el.textContent = `[${t}] ${'Open,In progress,Done,Dropped'.split(',')[s]}`;
+    syncTask('2', s > 1, t);
+  } else if (el.classList.contains('q-btn')) {
+    const r = el.closest<HTMLElement>('.q-item');
+    if (r) { all('.q-item').forEach((x) => cls(x, 'now', x === r)); if (pFocus && r.dataset.qtitle) pFocus.textContent = r.dataset.qtitle; }
+  } else if (ds.qmove) {
+    const r = el.closest('.q-item'), qL = byId('q-list'), sib = ds.qmove < '0' ? r?.previousElementSibling : r?.nextElementSibling;
+    if (r && qL && sib) ds.qmove < '0' ? qL.insertBefore(r, sib) : qL.insertBefore(sib, r);
+  } else if (el.id === 'diag-cmp') { cls(dSt, 'show-cmp', flip(el)); syncDiag(); }
+  else if (ds.mod) {
+    const g = flip(el, 'aria-checked'), p = q(`[data-mp="${ds.mod}"]`), box = scope || el.closest('.modules-box')!;
+    if (p) p.hidden = !g;
+    const sw = all('[data-mod]', box), a = sw.filter((x) => ga(x, 'aria-checked') === 'true').map((x) => x.dataset.mod), o = q('[data-mod-out]', box);
+    if (o) o.textContent = a.length ? `Active: ${a.join(', ')} (${sw.length - a.length} off).` : 'Active: Notes & tasks only (optional modules off).';
+  } else if (el.id === 'pf-due-btn') {
+    const f = flip(el); el.textContent = f ? 'Fri' : 'Today'; if (pfDue) { pfDue.textContent = f ? '2026-12-19' : '2026-12-17'; cls(pfDue, 'changed', true); } syncPf();
+  } else if ((has('data-kb') || ds.kbAdd) && scope) {
+    const ord = ['next', 'doing', 'done'], nxt = has('data-kb') ? ord[(ord.indexOf(el.closest<HTMLElement>('[data-col]')?.dataset.col || '') + 1) % 3] : 'next', nc = q(`[data-col="${nxt}"]`, scope);
+    let card = el;
+    if (ds.kbAdd) { const it = ds.kbAdd.split('|'); card = d.createElement('button'); card.type = 'button'; card.className = 'kb-card'; card.dataset.kb = ''; card.textContent = it[kbIdx++ % it.length]; }
+    if (nc) { nc.append(card); cls(card, 'struck', nxt === 'done'); all('[data-col]', scope).forEach((c) => { const k = q('[data-col-count]', c); if (k) k.textContent = '' + all('[data-kb]', c).length; }); const o = q('[data-kb-out]', scope); if (o) o.textContent = ds.kbAdd ? `Added "${card.textContent}".` : `Moved "${card.textContent}" -> #status/${nxt}.`; }
+  } else if (has('data-eisen')) { const done = cls(el, 'done'), o = q('[data-kb-out]', sc); if (o) o.textContent = `${q('strong', el)?.textContent}: ${q('span', el)?.textContent} (${done ? 'done' : 'open'}).`; }
+  else if (has('data-gnode')) { const g = ds.gnode || ''; sc.querySelectorAll<SVGElement>('[data-pair]').forEach((ed) => cls(ed, 'on', (ed.dataset.pair || '').split(',').includes(g))); }
+  else if (ds.rankPick) {
+    const p = pairs[rIdx], s = ds.rankPick, add = (id: string, tx: string) => { const x = d.createElement('span'); x.className = 'kb-card'; x.textContent = tx; byId(id)?.append(x); };
+    if (p) { add(s === 'b' ? 'rank-tb' : 'rank-ta', p[0]); add(s === 'a' ? 'rank-tb' : 'rank-ta', p[1]); rIdx++; setRank(); }
+  } else if (el.id === 'rank-reset') {
+    rIdx = 0; const ta = byId('rank-ta'), tb = byId('rank-tb'); if (ta) ta.innerHTML = ra0; if (tb) tb.innerHTML = rb0; setRank();
+  } else if (el.id === 'typ-export') {
+    const ts = byId('typ-status'), fn = (byId('typ-file')?.textContent || 'Doc.typ').split(' ')[0].replace('.typ', '.pdf'); if (ts) ts.textContent = `Exported ${fn} offline via Typst.`;
+  } else if (ds.pdfHl && !el.classList.contains('is-hl')) {
+    cls(el, 'is-hl', true); const pn = byId('pdf-notes'); if (pn) pn.textContent += `\n- "${ds.pdfHl}" ![[Inverter-Datasheet.pdf#page=3]]`;
+  } else if (el.id === 'qc-add') { const qi = byId('qc-input') as HTMLInputElement | null, ql = byId('qc-log'), v = qi?.value.trim(); if (ql && v) { ql.textContent += `\n- 22:45 ${v}`; if (qi) qi.value = ''; } }
 });

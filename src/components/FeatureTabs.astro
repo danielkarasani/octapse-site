@@ -41,8 +41,8 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
             <div class="mini-top">
               <span class="tree-h">Project &amp; site summary</span>
               <div class="mode-seg" role="group" aria-label="Editor or reading mode">
-                <button type="button" class="mode-btn" data-ft-read="preview" aria-pressed="true">Edit</button>
-                <button type="button" class="mode-btn" data-ft-read="read" aria-pressed="false">Read-only</button>
+                <button type="button" class="mode-btn" data-cls=".mini:is-read:0" data-say="[data-hint-out]=Edit view active: live Markdown in plain files." aria-pressed="true">Edit</button>
+                <button type="button" class="mode-btn" data-cls=".mini:is-read:1" data-say="[data-hint-out]=Reading View active: links stay clickable." aria-pressed="false">Read-only</button>
               </div>
             </div>
             <div class="callout"><b>Note</b><p>Energy and quarterly break-even figures verified offline.</p></div>
@@ -52,22 +52,22 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
               <tr><td>Break-even</td><td><mark>800 u</mark></td><td>Economics</td></tr>
             </table>
             <div class="hints" role="group" aria-label="Keyboard hints demo">
-              <button type="button" class="hint-btn" data-hint="Open note: Microgrid-PV.md"><span>a</span> Open</button>
-              <button type="button" class="hint-btn" data-hint="Split pane beside Weekly-Plan.md"><span>s</span> Split</button>
-              <button type="button" class="hint-btn" data-hint="Insert link [[Unit-Economics]]"><span>d</span> Link</button>
-              <button type="button" class="hint-btn" data-hint="Search 100,000 notes as you type"><span>f</span> Search</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Open note: Microgrid-PV.md"><span>a</span> Open</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Split pane beside Weekly-Plan.md"><span>s</span> Split</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Insert link [[Unit-Economics]]"><span>d</span> Link</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Search 100,000 notes as you type"><span>f</span> Search</button>
             </div>
             <p class="mini-status" data-hint-out aria-live="polite">Click a key hint for Ctrl+J navigation, or switch to Read-only mode.</p>
           </div>
         )}
         {f.id === 'tasks' && (
-          <div class="mini" data-tasks-card>
+          <div class="mini" data-tasks-card data-v="kanban">
             <div class="mini-top">
               <div class="mode-seg" role="group" aria-label="Task view switcher">
-                <button type="button" class="mode-btn" data-ft-view="kanban" aria-pressed="true">Kanban #status/</button>
-                <button type="button" class="mode-btn" data-ft-view="eisen" aria-pressed="false">Eisenhower</button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:kanban" data-attr=".mini:data-v:kanban" aria-pressed="true">Kanban #status/</button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:eisen" data-attr=".mini:data-v:eisen" aria-pressed="false">Eisenhower</button>
               </div>
-              <button type="button" class="fmt-chip fmt-btn" data-kb-add>+ Add card</button>
+              <button type="button" class="fmt-chip fmt-btn" data-kb-add="Verify OEE targets|Send invoice draft|Check rotor balance">+ Add card</button>
             </div>
 
             <div class="mini-kanban" data-task-pane="kanban">
@@ -101,8 +101,8 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
             <div class="mini-top">
               <span class="tree-h">Local link graph</span>
               <div class="mode-seg" role="group" aria-label="Graph depth toggle">
-                <button type="button" class="mode-btn" data-gdepth="1" aria-pressed="false">1 link</button>
-                <button type="button" class="mode-btn" data-gdepth="2" aria-pressed="true">2 links</button>
+                <button type="button" class="mode-btn" data-cls=".mini:depth-1:1" data-say="[data-graph-out]=Depth 1: direct links only." aria-pressed="false">1 link</button>
+                <button type="button" class="mode-btn" data-cls=".mini:depth-1:0" data-say="[data-graph-out]=Depth 2: includes neighbour notes." aria-pressed="true">2 links</button>
               </div>
             </div>
             <svg viewBox="0 0 260 156" role="img" aria-label="Interactive cross-domain link graph">
@@ -115,12 +115,12 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
                 <line class="g-d2" data-pair="beam,econ" x1="206" y1="34" x2="206" y2="116"/>
               </g>
               <g class="g-nodes">
-                <g class="g-node active" tabindex="0" role="button" data-gnode="weekly" data-ginfo="Weekly-Plan.md · central hub linking 4 domains"><circle cx="130" cy="74" r="11"/><text x="130" y="99">Weekly-Plan</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="energy" data-ginfo="Microgrid-PV.md · 2 links · 120 kWp dispatch"><circle cx="54" cy="34" r="8"/><text x="54" y="18">Microgrid-PV</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="beam" data-ginfo="Beam-Calc.md · 2 links · SFD &amp; BMD load case"><circle cx="206" cy="34" r="8"/><text x="206" y="18">Beam-Calc</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="econ" data-ginfo="Unit-Economics.md · 2 links · break-even model"><circle cx="206" cy="116" r="7"/><text x="206" y="139">Unit-Econ</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="ind" data-ginfo="Assembly-VSM.md · 1 link · 45 s takt line"><circle cx="62" cy="122" r="7"/><text x="62" y="145">Line-Balance</text></g>
-                <g class="g-node g-d2" tabindex="0" role="button" data-gnode="daily" data-ginfo="2026-12-17.md · 1 link · depth 2 daily log"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Daily</text></g>
+                <g class="g-node active" tabindex="0" role="button" data-gnode="weekly" data-pick="[data-gnode]" data-say="[data-graph-out]=Weekly-Plan.md · central hub linking 4 domains"><circle cx="130" cy="74" r="11"/><text x="130" y="99">Weekly-Plan</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="energy" data-pick="[data-gnode]" data-say="[data-graph-out]=Microgrid-PV.md · 2 links · 120 kWp dispatch"><circle cx="54" cy="34" r="8"/><text x="54" y="18">Microgrid-PV</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="beam" data-pick="[data-gnode]" data-say="[data-graph-out]=Beam-Calc.md · 2 links · SFD &amp; BMD load case"><circle cx="206" cy="34" r="8"/><text x="206" y="18">Beam-Calc</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="econ" data-pick="[data-gnode]" data-say="[data-graph-out]=Unit-Economics.md · 2 links · break-even model"><circle cx="206" cy="116" r="7"/><text x="206" y="139">Unit-Econ</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="ind" data-pick="[data-gnode]" data-say="[data-graph-out]=Assembly-VSM.md · 1 link · 45 s takt line"><circle cx="62" cy="122" r="7"/><text x="62" y="145">Line-Balance</text></g>
+                <g class="g-node g-d2" tabindex="0" role="button" data-gnode="daily" data-pick="[data-gnode]" data-say="[data-graph-out]=2026-12-17.md · 1 link · depth 2 daily log"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Daily</text></g>
               </g>
             </svg>
             <p class="mini-status" data-graph-out aria-live="polite">Weekly-Plan.md &middot; click a node or toggle 1-link / 2-link depth.</p>
@@ -130,15 +130,16 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
           <div class="mini mini-modules">
             <div class="mini-top">
               <span class="tree-h">Settings &rsaquo; Modules</span>
-              <button type="button" class="fmt-chip fmt-btn" data-atomic-btn>Simulate save</button>
+              <button type="button" class="fmt-chip fmt-btn" data-atomic-btn
+                data-cyc="[data-atomic-out]|1/4: Write .tmp (original untouched)|2/4: Flush &amp; fsync() buffer|3/4: Atomic rename .tmp -&gt; .md|4/4: File intact (0 partial writes).">Simulate save</button>
             </div>
-            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Planner"><span>Planner</span><span class="toggle-track" aria-hidden="true"></span></button>
-            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Ink"><span>Ink</span><span class="toggle-track" aria-hidden="true"></span></button>
-            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Whiteboard"><span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span></button>
-            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Graph"><span>Graph</span><span class="toggle-track" aria-hidden="true"></span></button>
-            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Typst PDF"><span>Typst PDF <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>
-            {gates.syncBeta && <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Sync"><span>Sync <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>}
-            <p class="mini-status" data-ft-mod-out aria-live="polite">Active: Planner, Ink &middot; off modules create zero index tables.</p>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-mod="Planner"><span>Planner</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-mod="Ink"><span>Ink</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Whiteboard"><span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Graph"><span>Graph</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Typst PDF"><span>Typst PDF <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>
+            {gates.syncBeta && <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Sync"><span>Sync <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>}
+            <p class="mini-status" data-mod-out aria-live="polite">Active: Planner, Ink &middot; off modules create zero index tables.</p>
             <p class="atomic-bar" data-atomic-out aria-live="polite">Atomic write ready: temp file &rarr; fsync &rarr; rename.</p>
           </div>
         )}
