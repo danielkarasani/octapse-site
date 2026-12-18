@@ -1,0 +1,86 @@
+---
+// Real app screenshot placeholder gallery (Desktop, Tablet + Stylus, Phone).
+// Swap in final PNG/WebP captures by setting gallery-desktop, gallery-tablet, and gallery-phone in src/data/shots.ts.
+import Shot from './Shot.astro';
+---
+<div class="shot-grid" data-reveal>
+  <figure class="shot-card">
+    <Shot id="gallery-desktop">
+      <div class="shot-ph shot-ph-desktop" role="img" aria-label="Placeholder frame for a real Linux desktop screenshot of Octapse">
+        <div class="ph-chrome">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="ph-layout">
+          <div class="ph-side">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="ph-main">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <span>Desktop screenshot slot</span>
+            </div>
+            <p class="ph-note">Linux (Fedora KDE) · Light &amp; dark</p>
+          </div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>Desktop · Linux</strong>
+      <span>File tree, calm note editor, tasks, and optional panels once the final UI ships.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot-card">
+    <Shot id="gallery-tablet">
+      <div class="shot-ph shot-ph-tablet" role="img" aria-label="Placeholder frame for a real Android tablet screenshot showing notes and stylus ink">
+        <div class="ph-chrome ph-chrome-center">
+          <span class="ph-cam"></span>
+        </div>
+        <div class="ph-layout ph-layout-split">
+          <div class="ph-main">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              <span>Tablet photo slot</span>
+            </div>
+            <p class="ph-note">Android tablet · Notes &amp; stylus ink</p>
+          </div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>Tablet · Android &amp; Stylus</strong>
+      <span>Side-by-side notes, reading view, and pressure-sensitive ink notebooks.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot-card">
+    <Shot id="gallery-phone">
+      <div class="shot-ph shot-ph-phone" role="img" aria-label="Placeholder frame for a real Android phone screenshot of Octapse">
+        <div class="ph-phone-shell">
+          <div class="ph-notch"></div>
+          <div class="ph-phone-body">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+              <span>Phone slot</span>
+            </div>
+            <p class="ph-note">Android · Quick notes</p>
+          </div>
+          <div class="ph-phone-bar"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>Phone · Android</strong>
+      <span>One-thumb capture, Today checklists, and calm offline reading.</span>
+    </figcaption>
+  </figure>
+</div>
+
+<div class="spec-status" data-reveal>
+  <p><strong>Design in progress:</strong> Features from the Tier 1, Tier 2, and Tier 3 specifications are still being integrated, and the final app interface is being refined. Real screenshots replace these placeholders directly in <code>src/data/shots.ts</code>.</p>
+  <div class="spec-links">
+    <a href="/roadmap">View roadmap &rarr;</a>
+    <a href="/features">Explore features &rarr;</a>
+    <a href="/migrate">Switch your folder &rarr;</a>
+  </div>
+</div>

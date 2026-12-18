@@ -1,6 +1,5 @@
 ---
-// Full-bleed kinetic closing frame on / (concentric orbital medallion + 4-item checked guarantee rail)
-// and a unified compact band for primary subpages (/features, /demo, /download, /migrate, /roadmap, /guides).
+// Grounded editorial closing band on / and compact version for subpages (/features, /demo, /download, /migrate, /roadmap, /guides).
 import Logo from './Logo.astro';
 import ActionPair from './ActionPair.astro';
 import { gates } from '../config/site';
@@ -19,29 +18,24 @@ interface Props {
 const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
 const {
   compact = false,
-  headline = 'One folder. Plain files. Built to stay yours.',
+  headline = 'Your notes, in your folder, built to stay yours.',
   sub = compact
     ? ''
-    : `Pick any folder on ${platforms}, write in plain Markdown, and turn on extra tools only when a project needs them.`,
+    : `Pick any folder on ${platforms}, write calmly, and switch on extra tools only when a project needs them.`,
   primaryHref = '/download',
   primaryLabel = 'Download',
-  secondaryHref = '/features',
-  secondaryLabel = 'Explore all features',
+  secondaryHref = '/demo',
+  secondaryLabel = 'Try interactive demo',
   showMeta = true,
 } = Astro.props;
 ---
-<section class:list={['endframe', 'spot', { 'endframe-compact': compact }]} aria-labelledby="end-h">
+<section class:list={['endframe', { 'endframe-compact': compact }]} aria-labelledby="end-h">
   <div class="wrap">
     <div class="endframe-inner" data-reveal>
       {!compact && (
         <>
-          <div class="endframe-stage" aria-hidden="true">
-            <span class="orbit-ring orbit-3"><span class="orbit-spin orbit-ccw"><span class="orbit-dot dot-spark"></span></span></span>
-            <span class="orbit-ring orbit-2"><span class="orbit-spin orbit-cw"><span class="orbit-dot dot-accent"></span></span></span>
-            <span class="orbit-ring orbit-1"></span>
-            <div class="endframe-emblem" data-mag>
-              <Logo class="endframe-logo" />
-            </div>
+          <div class="endframe-mark" aria-hidden="true">
+            <Logo class="endframe-logo" />
           </div>
           <p class="kicker">Available for {platforms}</p>
         </>
@@ -57,10 +51,10 @@ const {
       />
       {!compact && (
         <ul class="endframe-rail" aria-label="Core guarantees">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Plain .md &amp; .ink.svg</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Offline by default</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or telemetry</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Native Rust core</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Plain files you own</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or tracking</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{platforms}</span></li>
         </ul>
       )}
     </div>

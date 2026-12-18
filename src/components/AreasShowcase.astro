@@ -1,0 +1,192 @@
+---
+// Calm single-panel Areas of Application showcase (9 tabs across Everyday, Education, Literature,
+// Design & Art, Music, Creative & Media, Business & Careers, Software & CS, and Engineering).
+// Shows one spacious panel at a time so non-technical visitors never face a chaotic wall of cards.
+import { areas } from '../data/usecases';
+---
+<div class="areas-wrap" id="areas-wrap" data-reveal>
+  <div class="areas-tabs" role="tablist" aria-label="Areas of application">
+    {areas.map((a, i) => (
+      <button
+        type="button"
+        role="tab"
+        data-key={a.id}
+        id={`area-t-${a.id}`}
+        aria-controls={`area-p-${a.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? undefined : -1}
+      >{a.tabLabel}</button>
+    ))}
+  </div>
+
+  {areas.map((a, i) => (
+    <div class="area-box" role="tabpanel" id={`area-p-${a.id}`} aria-labelledby={`area-t-${a.id}`} hidden={i !== 0} tabindex="0">
+      <div class="area-copy">
+        <p class="panel-label">{a.eyebrow}</p>
+        <h3>{a.headline}</h3>
+        <p class="area-desc">{a.simpleDesc}</p>
+        <p class="area-expert only-expert"><b>Technical note:</b> {a.expertNote}</p>
+
+        <ul class="area-list">
+          {a.examples.map((ex) => (
+            <li>
+              <div>
+                <strong>{ex.title}</strong>
+                <span>{ex.desc}</span>
+              </div>
+              <code>{ex.file}</code>
+            </li>
+          ))}
+        </ul>
+
+        <div class="area-links">
+          {a.demoLinks.map((l, li) => (
+            <a class:list={['btn-sm', { 'btn-sm-primary': li === 0 }]} href={l.href}>{l.label} &rarr;</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="area-visual" aria-hidden="true">
+        <div class="av-head">
+          <span class="av-dot"></span>
+          <span>{a.tabLabel} folder</span>
+        </div>
+        {a.id === 'everyday' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="20" y="20" width="240" height="160" rx="12" class="av-card"/>
+            <rect x="40" y="44" width="110" height="10" rx="5" class="av-ink"/>
+            <rect x="40" y="72" width="16" height="16" rx="4" class="av-ok"/>
+            <path d="m44 80 3 3 5-6" class="av-tick"/>
+            <rect x="68" y="75" width="142" height="9" rx="4.5" class="av-bar-dim"/>
+            <rect x="40" y="102" width="16" height="16" rx="4" class="av-box"/>
+            <rect x="68" y="105" width="120" height="9" rx="4.5" class="av-bar"/>
+            <rect x="200" y="101" width="42" height="18" rx="9" class="av-spark"/>
+            <rect x="40" y="132" width="16" height="16" rx="4" class="av-box"/>
+            <rect x="68" y="135" width="154" height="9" rx="4.5" class="av-bar"/>
+          </svg>
+        )}
+        {a.id === 'education' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="18" y="22" width="116" height="156" rx="10" class="av-card"/>
+            <rect x="34" y="42" width="76" height="9" rx="4.5" class="av-ink"/>
+            <rect x="34" y="64" width="84" height="7" rx="3.5" class="av-bar"/>
+            <rect x="34" y="80" width="68" height="7" rx="3.5" class="av-bar"/>
+            <rect x="34" y="106" width="80" height="28" rx="6" class="av-soft"/>
+            <text x="48" y="124" class="av-txt-acc">a + b = c</text>
+            <rect x="148" y="22" width="114" height="156" rx="10" class="av-card"/>
+            <path d="M168 128 C184 74, 212 146, 242 66" class="av-stroke-acc"/>
+            <line x1="166" y1="142" x2="244" y2="142" class="av-axis"/>
+            <line x1="166" y1="62" x2="166" y2="142" class="av-axis"/>
+            <rect x="166" y="42" width="54" height="8" rx="4" class="av-bar-dim"/>
+          </svg>
+        )}
+        {a.id === 'literature' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="24" y="24" width="232" height="152" rx="10" class="av-card"/>
+            <line x1="140" y1="36" x2="140" y2="164" class="av-axis"/>
+            <rect x="44" y="46" width="72" height="9" rx="4.5" class="av-ink"/>
+            <rect x="44" y="68" width="78" height="6" rx="3" class="av-bar"/>
+            <rect x="44" y="82" width="70" height="6" rx="3" class="av-bar"/>
+            <rect x="44" y="98" width="74" height="24" rx="5" class="av-mark"/>
+            <rect x="44" y="136" width="56" height="6" rx="3" class="av-bar"/>
+            <rect x="160" y="46" width="60" height="8" rx="4" class="av-soft"/>
+            <rect x="160" y="68" width="76" height="6" rx="3" class="av-bar"/>
+            <rect x="160" y="82" width="64" height="6" rx="3" class="av-bar"/>
+            <rect x="160" y="106" width="72" height="6" rx="3" class="av-bar-acc"/>
+            <rect x="160" y="124" width="58" height="6" rx="3" class="av-bar"/>
+          </svg>
+        )}
+        {a.id === 'design' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="20" y="22" width="110" height="90" rx="10" class="av-soft"/>
+            <circle cx="75" cy="67" r="24" class="av-stroke-acc"/>
+            <rect x="144" y="22" width="116" height="58" rx="10" class="av-card"/>
+            <circle cx="168" cy="51" r="11" class="av-swatch-1"/>
+            <circle cx="198" cy="51" r="11" class="av-swatch-2"/>
+            <circle cx="228" cy="51" r="11" class="av-swatch-3"/>
+            <rect x="20" y="126" width="110" height="52" rx="10" class="av-card"/>
+            <rect x="36" y="144" width="66" height="8" rx="4" class="av-ink"/>
+            <rect x="36" y="159" width="48" height="6" rx="3" class="av-bar"/>
+            <rect x="144" y="94" width="116" height="84" rx="10" class="av-card"/>
+            <path d="M162 152 Q196 106 242 146" class="av-stroke-acc"/>
+          </svg>
+        )}
+        {a.id === 'music' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="24" y="22" width="232" height="156" rx="12" class="av-card"/>
+            <rect x="44" y="42" width="90" height="9" rx="4.5" class="av-ink"/>
+            <rect x="196" y="39" width="42" height="16" rx="8" class="av-soft"/>
+            <text x="205" y="51" class="av-txt-acc">96 bpm</text>
+            <line x1="44" y1="78" x2="236" y2="78" class="av-axis"/>
+            <line x1="44" y1="92" x2="236" y2="92" class="av-axis"/>
+            <line x1="44" y1="106" x2="236" y2="106" class="av-axis"/>
+            <line x1="44" y1="120" x2="236" y2="120" class="av-axis"/>
+            <circle cx="84" cy="106" r="6" class="av-swatch-1"/>
+            <line x1="89" y1="106" x2="89" y2="72" class="av-stroke-acc"/>
+            <circle cx="132" cy="92" r="6" class="av-swatch-1"/>
+            <line x1="137" y1="92" x2="137" y2="62" class="av-stroke-acc"/>
+            <circle cx="182" cy="84" r="6" class="av-swatch-2"/>
+            <line x1="187" y1="84" x2="187" y2="58" class="av-stroke-acc"/>
+            <rect x="44" y="142" width="60" height="16" rx="6" class="av-soft"/>
+            <rect x="114" y="142" width="60" height="16" rx="6" class="av-box"/>
+            <rect x="184" y="142" width="52" height="16" rx="6" class="av-box"/>
+          </svg>
+        )}
+        {a.id === 'creative' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="20" y="24" width="74" height="152" rx="10" class="av-card"/>
+            <rect x="103" y="24" width="74" height="152" rx="10" class="av-card"/>
+            <rect x="186" y="24" width="74" height="152" rx="10" class="av-card"/>
+            <rect x="30" y="38" width="42" height="7" rx="3.5" class="av-ink"/>
+            <rect x="113" y="38" width="48" height="7" rx="3.5" class="av-ink"/>
+            <rect x="196" y="38" width="36" height="7" rx="3.5" class="av-ok"/>
+            <rect x="30" y="58" width="54" height="34" rx="6" class="av-soft"/>
+            <rect x="30" y="102" width="54" height="34" rx="6" class="av-box"/>
+            <rect x="113" y="58" width="54" height="44" rx="6" class="av-spark"/>
+            <rect x="196" y="58" width="54" height="34" rx="6" class="av-ok-box"/>
+            <rect x="196" y="102" width="54" height="28" rx="6" class="av-ok-box"/>
+          </svg>
+        )}
+        {a.id === 'business' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="22" y="24" width="236" height="152" rx="12" class="av-card"/>
+            <rect x="42" y="42" width="96" height="9" rx="4.5" class="av-ink"/>
+            <line x1="42" y1="150" x2="236" y2="150" class="av-axis"/>
+            <rect x="56" y="114" width="22" height="36" rx="4" class="av-box"/>
+            <rect x="94" y="96" width="22" height="54" rx="4" class="av-soft"/>
+            <rect x="132" y="80" width="22" height="70" rx="4" class="av-soft"/>
+            <rect x="170" y="64" width="22" height="86" rx="4" class="av-swatch-1"/>
+            <rect x="208" y="54" width="22" height="96" rx="4" class="av-ok"/>
+            <path d="M56 118 L144 82 L222 50" class="av-stroke-acc"/>
+          </svg>
+        )}
+        {a.id === 'software' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="22" y="24" width="236" height="152" rx="12" class="av-card"/>
+            <rect x="42" y="42" width="76" height="44" rx="8" class="av-soft"/>
+            <rect x="162" y="42" width="76" height="44" rx="8" class="av-box"/>
+            <rect x="102" y="118" width="76" height="40" rx="8" class="av-ok-box"/>
+            <path d="M118 64 L162 64" class="av-stroke-acc"/>
+            <path d="M80 86 L124 118" class="av-axis"/>
+            <path d="M200 86 L156 118" class="av-axis"/>
+            <text x="56" y="68" class="av-txt-acc">Core</text>
+            <text x="180" y="68" class="av-txt">Docs</text>
+            <text x="119" y="142" class="av-txt">Notes</text>
+          </svg>
+        )}
+        {a.id === 'engineering' && (
+          <svg viewBox="0 0 280 200" class="av-svg">
+            <rect x="20" y="22" width="240" height="156" rx="12" class="av-card"/>
+            <line x1="42" y1="142" x2="240" y2="142" class="av-axis"/>
+            <line x1="42" y1="42" x2="42" y2="142" class="av-axis"/>
+            <path d="M44 140 Q94 140 120 74 Q142 42 164 74 Q190 140 238 140" class="av-stroke-acc"/>
+            <path d="M44 114 L156 114 L190 88 L238 106" class="av-stroke-spark"/>
+            <rect x="48" y="46" width="66" height="18" rx="5" class="av-soft"/>
+            <text x="56" y="59" class="av-txt-acc">PV + BESS</text>
+            <text x="164" y="160" class="av-txt-sm">PID / SFD / VSM</text>
+          </svg>
+        )}
+      </div>
+    </div>
+  ))}
+</div>

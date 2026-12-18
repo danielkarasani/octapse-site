@@ -1,0 +1,108 @@
+---
+// Calm, jargonless interactive preview shown on / in Simple mode.
+// Wrapped in <Shot id="hero-simple" eager> so a real app capture swaps in cleanly once finalized.
+// Three plain-English tabs: Write & Check Off, Sketch & Draw, and Your Folder.
+import Shot from './Shot.astro';
+import { shots } from '../data/shots';
+
+const drawn = !shots['hero-simple'];
+---
+<figure class="simple-demo-wrap" aria-label="Simple interactive preview of Octapse">
+  <div class="sd-card" id="sd-card">
+    {drawn && (
+      <div class="sd-head">
+        <div class="seg sd-tabs" id="sd-tabs" role="tablist" aria-label="Try three everyday actions">
+          <button type="button" role="tab" id="sd-t-write" aria-controls="sd-p-write" aria-selected="true">Write &amp; Check Off</button>
+          <button type="button" role="tab" id="sd-t-sketch" aria-controls="sd-p-sketch" aria-selected="false" tabindex="-1">Sketch &amp; Draw</button>
+          <button type="button" role="tab" id="sd-t-folder" aria-controls="sd-p-folder" aria-selected="false" tabindex="-1">Your Folder</button>
+        </div>
+      </div>
+    )}
+
+    <Shot id="hero-simple" eager>
+      <div class="sd-body">
+        <!-- Tab 1: Everyday note -> live Today count -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-write" aria-labelledby="sd-t-write">
+          <div class="sd-split">
+            <div class="sd-note">
+              <p class="sd-lbl">Your note</p>
+              <p class="sd-title">Weekend Trip &amp; Reading List</p>
+              <p class="sd-copy">Write naturally and add a simple checkbox whenever something needs doing.</p>
+              <ul class="task-list">
+                <li class="task-row">
+                  <label><input type="checkbox" id="sd-cb-1"><span class="task-text">Pack rain jacket and trail map</span></label>
+                </li>
+                <li class="task-row">
+                  <label><input type="checkbox" id="sd-cb-2"><span class="task-text">Read Chapter 4 of Invisible Cities</span></label>
+                </li>
+              </ul>
+              <button type="button" class="sd-peek-btn" id="sd-peek-btn" aria-expanded="false" aria-controls="sd-peek-box">Peek at the saved file</button>
+              <pre class="raw-lines sd-peek-box" id="sd-peek-box" hidden><code id="sd-peek-code"># Weekend Trip &amp; Reading List
+
+- [ ] Pack rain jacket and trail map
+- [ ] Read Chapter 4 of Invisible Cities</code></pre>
+            </div>
+            <div class="sd-today">
+              <p class="sd-lbl">Automatic Today list</p>
+              <p class="sd-count" id="sd-count" aria-live="polite">2 items left for today</p>
+              <ul class="sd-mini-list" id="sd-mini-list">
+                <li id="sd-m-1">Pack rain jacket and trail map</li>
+                <li id="sd-m-2">Read Chapter 4 of Invisible Cities</li>
+              </ul>
+              <p class="sd-foot-note">No separate to-do app needed. Tick an item in the note and your list updates right away.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Simple drawing pad -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-sketch" aria-labelledby="sd-t-sketch" hidden tabindex="0">
+          <div class="sd-sketch-split">
+            <div>
+              <p class="sd-lbl">Open drawing pad</p>
+              <p class="sd-title">Sketch ideas right beside your words.</p>
+              <p class="sd-copy">Use a mouse, finger, or tablet stylus to draw a rough room plan, diagram, or quick doodle. Every sketch saves as a standard image file that opens in any browser.</p>
+              <button type="button" class="btn-sm" id="sd-ink-clear" hidden>Clear drawing</button>
+            </div>
+            <div class="sd-pad-wrap">
+              <svg id="sd-ink-svg" viewBox="0 0 320 150" role="img" aria-label="Interactive drawing pad; drag to sketch">
+                <path class="sd-guide" d="M36 108 C86 64, 152 128, 224 52" />
+                <text class="sd-guide-txt" x="18" y="24">Draw anywhere here</text>
+                <g id="sd-ink-user"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Plain folder visual -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-folder" aria-labelledby="sd-t-folder" hidden tabindex="0">
+          <div class="sd-folder-grid">
+            <div>
+              <p class="sd-lbl">One ordinary folder</p>
+              <p class="sd-title">Your work stays right on your device.</p>
+              <p class="sd-copy">Octapse does not lock notes inside a hidden cloud account. Pick a folder on your computer or phone — every note, sketch, and photo lives there as a normal file.</p>
+              <ul class="sd-bullets">
+                <li>Saved on your own device</li>
+                <li>Opens in any plain text editor</li>
+                <li>Never locked behind an account</li>
+              </ul>
+            </div>
+            <svg viewBox="0 0 280 170" class="sd-folder-svg" role="img" aria-label="Diagram showing My Notes folder holding Trip-Plan.md, Reading-List.md, Sketch.svg, and Photos">
+              <rect x="14" y="20" width="252" height="132" rx="14" class="fv-shell"/>
+              <path d="M14 34a14 14 0 0 1 14-14h58l14 16h166v14H14Z" class="fv-tab"/>
+              <text x="32" y="42" class="fv-head">My Notes /</text>
+              <rect x="30" y="64" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="42" y="84" class="fv-lbl">Trip-Plan.md</text>
+              <rect x="146" y="64" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="158" y="84" class="fv-lbl">Reading.md</text>
+              <rect x="30" y="106" width="104" height="32" rx="8" class="fv-file fv-svg"/>
+              <text x="42" y="126" class="fv-lbl-acc">Sketch.svg</text>
+              <rect x="146" y="106" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="158" y="126" class="fv-lbl">Photos /</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </Shot>
+  </div>
+  {drawn && <figcaption class="sd-cap">Interactive preview &mdash; try checking a task, peeking at the saved file, or sketching above.</figcaption>}
+</figure>

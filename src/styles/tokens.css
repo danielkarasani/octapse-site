@@ -31,14 +31,9 @@
   --link: light-dark(#0B69D4, #38BDF8);
   --unresolved: light-dark(#64748B, #94A3B8);
 
-  /* Semantic, lighting, and orbital accents */
+  /* Semantic accents */
   --spark-bg: light-dark(#FFF3ED, #2D1B14);
   --spark-fg: light-dark(#C2410C, #FB923C);
-  --accent-glow: light-dark(rgba(11, 105, 212, 0.13), rgba(56, 189, 248, 0.18));
-  --accent-edge: light-dark(rgba(11, 105, 212, 0.42), rgba(56, 189, 248, 0.50));
-  --spark-glow: light-dark(rgba(194, 65, 12, 0.08), rgba(251, 146, 60, 0.12));
-  --orbit-line: light-dark(rgba(11, 105, 212, 0.22), rgba(56, 189, 248, 0.26));
-  --orbit-outer: light-dark(rgba(11, 105, 212, 0.12), rgba(56, 189, 248, 0.14));
   --ok: light-dark(#15803D, #4ADE80);
   --ok-soft: light-dark(#ECFDF5, #0F291E);
   --warn: light-dark(#B45309, #FBBF24);

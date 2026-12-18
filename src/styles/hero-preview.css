@@ -91,17 +91,6 @@
 .hero-stage.dev-phone .hp-main { padding: 1rem; }
 .hero-stage.dev-phone .hp-phone-bar { display: flex; }
 
-@media (hover: hover) and (pointer: fine) {
-  .hero-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
-    pointer-events: none;
-    z-index: 3;
-    background: radial-gradient(280px circle at var(--mx, -999px) 0px, var(--accent), transparent 72%);
-  }
-}
 
 .hp-head {
   display: grid;

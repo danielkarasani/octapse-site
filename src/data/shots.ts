@@ -1,9 +1,9 @@
-// Screenshot and video slots. Each slot shows its drawn illustration until a real capture from the
-// showcase vault (owner decision O-40) is set here. Put files in public/shots/ and give the exact pixel size,
-// so the layout never jumps. Rules: DESIGN_SYSTEM.md §7.
+// Screenshot and video slots. Each slot shows its placeholder or drawn preview until a real capture
+// from the showcase vault (owner decision O-40) is set here. Put files in public/shots/ and give the exact
+// pixel size, so the layout never jumps. Rules: DESIGN_SYSTEM.md §7.
 
 export type Shot = {
-  src: string; // e.g. '/shots/hero-notes-light.webp'
+  src: string; // e.g. '/shots/gallery-desktop-light.webp'
   srcDark?: string; // optional dark-theme capture, shown when the page is dark
   width: number;
   height: number;
@@ -20,11 +20,17 @@ export type Video = {
 };
 
 export const shots: Record<string, Shot | null> = {
-  // Home page workspace switcher (hero), one per tab.
+  // Homepage hero previews (Simple and Expert modes).
+  'hero-simple': null,
+  'hero-expert': null,
+  // Real app screenshot placeholder gallery on /.
+  'gallery-desktop': null,
+  'gallery-tablet': null,
+  'gallery-phone': null,
+  // Legacy hero / feature tabs slots on /features and /demo.
   'hero-notes': null,
   'hero-planner': null,
   'hero-visual': null,
-  // Feature tabs on / and /features.
   'feature-notes': null,
   'feature-tasks': null,
   'feature-visual': null,

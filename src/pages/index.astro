@@ -1,11 +1,16 @@
 ---
-// Homepage: cohesive 8-section experience featuring an interactive HeroPreview, philosophy pillars,
-// 12-folder ProjectShowcase across 4 disciplines, live plain-file diff, modular preset preview,
-// destination cards, 8 FAQs, and kinetic orbital Endframe.
+// Homepage v9: Calm 5-band experience with a stateless Simple (default) <-> Technical & Power Users toggle.
+// 1. Hero + SimpleHeroDemo (or full HeroPreview in Expert mode)
+// 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
+// 3. 9 Areas of Application (Engineering tab retains all 4 engineering diagrams + specs)
+// 4. Real App Screenshot Placeholder Gallery (Desktop, Tablet + Stylus, Phone)
+// 5. Common Questions (6 everyday + 2 Expert) + Grounded Endframe
 import Base from '../layouts/Base.astro';
 import ActionPair from '../components/ActionPair.astro';
+import SimpleHeroDemo from '../components/SimpleHeroDemo.astro';
 import HeroPreview from '../components/HeroPreview.astro';
-import ProjectShowcase from '../components/ProjectShowcase.astro';
+import AreasShowcase from '../components/AreasShowcase.astro';
+import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import Endframe from '../components/Endframe.astro';
 import '../styles/home.css';
 import { gates } from '../config/site';
@@ -16,166 +21,197 @@ const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Andr
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
-  title="Octapse | Notes, tasks, and ideas in plain files"
-  description={`Write calmly, keep tasks inside any note, and switch on planning, sketching, or maths only when you need them. Built for ${platforms}.`}
+  title="Octapse | Calm notes, checklists, and ideas in plain files"
+  description={`A quiet notes and checklists app kept in a normal folder on ${platforms}. Switch to Technical & Power Users mode for PKM, Kanban, Eisenhower, maths, and engineering tools.`}
   jsonLd
 >
-  <!-- 1. Hero with Interactive App Preview -->
-  <section class="hero hero-ambient hero-showcase-band" aria-labelledby="hero-h">
+  <!-- 1. Hero with Simple / Technical & Power Users toggle -->
+  <section class="hero" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 id="hero-h">Your notes, tasks, and ideas, in plain files you own.</h1>
-      <p class="hero-sub">Write calmly, keep tasks inside any note, and switch on planning, sketching, or maths only when a project needs them. Built for {platforms}.</p>
-      <ActionPair secondaryHref="/demo" secondaryLabel="Try full demo" />
+      <div class="mode-switch hero-mode" role="group" aria-label="Choose page explanation depth">
+        <button type="button" data-mode-btn="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-mode-btn="expert" aria-pressed="false">Technical &amp; Power Users</button>
+      </div>
+
+      <h1 id="hero-h" class="only-simple">A quiet place for your notes, checklists, and ideas.</h1>
+      <p class="hero-sub only-simple">Write naturally, keep sketches beside your text, and find every note offline in a normal folder on {platforms}.</p>
+
+      <h1 class="only-expert">Local-first PKM, tasks, and visual thinking in plain files.</h1>
+      <p class="hero-sub only-expert">Markdown notes, inline tasks, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), stylus <code>.ink.svg</code>, and <code>.canvas</code> boards on a native Rust core with SQLite FTS5 search across 100,000 notes.</p>
+
+      <p class="mode-hint" id="mode-hint" aria-live="polite">Showing plain-English explanations, clear visuals, and everyday examples.</p>
+
+      <div class="only-simple">
+        <ActionPair secondaryHref="/demo" secondaryLabel="Try interactive demo" />
+      </div>
+      <div class="only-expert">
+        <ActionPair secondaryHref="/demo" secondaryLabel="Open full workbench" />
+      </div>
     </div>
-    <HeroPreview />
-  </section>
 
-  <!-- 2. Core Philosophy Pillars -->
-  <section class="band band-top-line" id="philosophy" aria-labelledby="phil-h">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="phil-h">Built around four simple rules.</h2>
-        <p class="section-sub">Octapse puts data safety and speed ahead of everything else. It opens as a calm editor and grows only when you switch modules on.</p>
-      </div>
-
-      <div class="pillars-4">
-        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:0ms">
-          <div class="pillar-top">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
-            </div>
-            <span class="pillar-num">01</span>
-          </div>
-          <h3>Plain files you own</h3>
-          <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> in your folder. Octapse edits only what you change and keeps formatting intact.</p>
-        </article>
-
-        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:60ms">
-          <div class="pillar-top">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-            </div>
-            <span class="pillar-num">02</span>
-          </div>
-          <h3>Tasks inside your notes</h3>
-          <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> on any page to gather actions in Today, Kanban, or a day queue without a separate database.</p>
-        </article>
-
-        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:120ms">
-          <div class="pillar-top">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
-            </div>
-            <span class="pillar-num">03</span>
-          </div>
-          <h3>Fast native Rust core</h3>
-          <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview without a bundled browser.</p>
-        </article>
-
-        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:180ms">
-          <div class="pillar-top">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-            <span class="pillar-num">04</span>
-          </div>
-          <h3>Calm by default</h3>
-          <p>No streaks, red counters, or nag notifications. Stylus ink, whiteboards, mind maps, and link graphs start off and load nothing until switched on.</p>
-        </article>
-      </div>
+    <div class="only-simple">
+      <SimpleHeroDemo />
+    </div>
+    <div class="only-expert">
+      <HeroPreview />
     </div>
   </section>
 
-  <!-- 3. Broad Multi-Domain Folders & Projects (12 Real Examples) -->
-  <section class="band band-alt" id="use-cases" aria-labelledby="uc-h">
+  <!-- 2. How It Works (Simple: 3 calm editorial rows | Expert: 4-area suite + byte-diff proof) -->
+  <section class="band band-alt" id="how-it-works" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="uc-h">One folder, shaped to your work.</h2>
-        <p class="section-sub">From weekly planning and lecture sketches to book drafts, software docs, and engineering notebooks&mdash;every project lives as plain files.</p>
+      <div class="section-head only-simple" data-reveal>
+        <h2 id="how-h">How it works, in three plain steps.</h2>
+        <p class="section-sub">No confusing setup, no cloud account, and no hidden format. Everything stays calm until you ask for more.</p>
       </div>
 
-      <ProjectShowcase />
-
-      <p class="fields-more"><a class="link-arrow" href="/demo#fields">Explore live folders, diagrams, and 6 workflow tools in the full demo &rarr;</a></p>
-    </div>
-  </section>
-
-  <!-- 4. Plain-Files Guarantee & Live Byte Diff -->
-  <section class="band" id="plain-files" aria-labelledby="pf-h">
-    <div class="wrap">
-      <div class="split-2">
-        <div data-reveal>
-          <h2 id="pf-h">Check it on your own files.</h2>
-          <p class="section-sub">Pick any folder on your computer or phone. Every note stays a standard Markdown file and every drawing stays a standard SVG.</p>
-          <ul class="checks">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account, no sign-in.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No analytics, no ads, no crash reports. Nothing leaves your device{gates.syncBeta && <> unless you turn on sync, and then only to the server you entered</>}.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline, always.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Your notes stay Markdown: open the same folder in any editor.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Opens an existing folder of Markdown notes{gates.appNames && <>, such as an Obsidian vault,</>} without changing a file.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Octapse never reformats your notes: an edit changes only what you changed.</span></li>
-            {gates.downloadSizes && sizes.length > 0 && (
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Download size: {sizes.map((p) => `${p.files.find((f) => f.size)?.size} on ${p.name}`).join(', ')}.</span></li>
-            )}
-          </ul>
-          <a class="link-arrow" href="/features">See all features &rarr;</a>
+      <div class="simple-rows only-simple">
+        <div class="simple-row" data-reveal>
+          <div class="sr-copy">
+            <span class="sr-num">Step 01</span>
+            <h3>Your notes stay in a normal folder.</h3>
+            <p>Pick any folder on your computer or phone. Every note saves as a readable text file and every sketch saves as a standard image file that opens in any browser.</p>
+          </div>
+          <div class="sr-vis" aria-hidden="true">
+            <svg viewBox="0 0 320 130" class="sr-svg">
+              <rect x="12" y="18" width="96" height="94" rx="10" class="sr-box-acc"/>
+              <text x="26" y="42" class="sr-txt-acc">My Notes</text>
+              <text x="26" y="62" class="sr-mono">Laptop</text>
+              <text x="26" y="79" class="sr-mono">&amp; Phone</text>
+              <path d="M114 65 L146 65" class="sr-line-acc"/>
+              <path d="M146 34 L162 34 M146 65 L162 65 M146 96 L162 96" class="sr-line-acc"/>
+              <path d="M146 34 L146 96" class="sr-line-acc"/>
+              <rect x="166" y="18" width="142" height="28" rx="7" class="sr-box-bg"/>
+              <text x="179" y="36" class="sr-mono">Trip-Plan.md</text>
+              <rect x="166" y="51" width="142" height="28" rx="7" class="sr-box-bg"/>
+              <text x="179" y="69" class="sr-mono">Reading-Notes.md</text>
+              <rect x="166" y="84" width="142" height="28" rx="7" class="sr-box-bg"/>
+              <text x="179" y="102" class="sr-mono">Room-Sketch.svg</text>
+            </svg>
+          </div>
         </div>
 
-        <div class="disk-card spot spot-edge" data-reveal style="--d:80ms">
-          <div class="disk-bar">
-            <span class="disk-name">Weekly-Plan.md</span>
-            <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
-              <button type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true">How you write it</button>
-              <button type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1">What saves to disk</button>
+        <div class="simple-row simple-row-flip" data-reveal>
+          <div class="sr-copy">
+            <span class="sr-num">Step 02</span>
+            <h3>Tasks gather themselves onto one quiet list.</h3>
+            <p>Add a simple checkbox inside any meeting note, recipe, or reading list. Octapse collects open tasks in Today so you never have to copy them twice.</p>
+          </div>
+          <div class="sr-vis">
+            <div class="simple-check-wrap">
+              <ul class="task-list">
+                <li class="task-row"><label><input type="checkbox" id="s2-cb-1"><span class="task-text">Call dentist before Friday</span></label></li>
+                <li class="task-row"><label><input type="checkbox" id="s2-cb-2"><span class="task-text">Send draft essay to Anna</span></label></li>
+              </ul>
+              <div class="simple-today-bar">
+                <span>Today list</span>
+                <span id="s2-count" aria-live="polite">2 open tasks</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="disk-body" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
-            <p class="disk-note-h">Weekly priorities</p>
-            <p class="disk-note-p">Cross-check notes in <span class="note-link">Project-Brief</span> before Friday review.</p>
-            <ul class="task-list">
-              <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Outline Q1 milestones</span><span class="pill pill-ok">Done</span></label></li>
-              <li class="task-row">
-                <label><input type="checkbox" id="pf-cb"><span class="task-text">Review weekly budget and groceries</span></label>
-                <button type="button" class="pill-btn" id="pf-due-btn" aria-pressed="false" title="Click to toggle due date">Today</button>
-              </li>
+        <div class="simple-row" data-reveal>
+          <div class="sr-copy">
+            <span class="sr-num">Step 03</span>
+            <h3>Starts clean. Extra tools stay off until you want them.</h3>
+            <p>First launch gives you calm writing and checklists. Toggle on a daily planner, tablet sketchbook, pinboard, or maths view whenever a project calls for it.</p>
+          </div>
+          <div class="sr-vis">
+            <div class="simple-mod-grid" role="group" aria-label="Try optional everyday tools">
+              <button type="button" class="simple-mod-btn" data-sm-tool="Daily Planner" aria-pressed="false"><span class="sm-dot"></span>Daily Planner</button>
+              <button type="button" class="simple-mod-btn" data-sm-tool="Tablet Sketchbook" aria-pressed="false"><span class="sm-dot"></span>Tablet Sketchbook</button>
+              <button type="button" class="simple-mod-btn" data-sm-tool="Visual Pinboard" aria-pressed="false"><span class="sm-dot"></span>Visual Pinboard</button>
+              <button type="button" class="simple-mod-btn" data-sm-tool="Maths &amp; Diagrams" aria-pressed="false"><span class="sm-dot"></span>Maths &amp; Diagrams</button>
+            </div>
+            <div class="mod-preview" id="sm-list" aria-label="Active tools preview">
+              <span class="mp-label">Shown in app:</span>
+              <span class="mp-chip core">Notes</span>
+              <span class="mp-chip core">Checklists</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expert view: full PKM, productivity suites, Kanban, Eisenhower, Tier 1-3 specs & byte diff -->
+      <div class="only-expert">
+        <div class="section-head" data-reveal>
+          <h2>Productivity suite, PKM core, and byte-safe storage.</h2>
+          <p class="section-sub">Every optional module stays off until enabled, loading zero code and creating zero index tables while disabled. Specifications span Tier 1, Tier 2, and Tier 3 modules.</p>
+        </div>
+
+        <div class="expert-grid" data-reveal>
+          <article class="expert-card">
+            <h3>PKM &amp; Fast Editor</h3>
+            <p>Live preview or raw Markdown with CodeMirror 6, bidirectional <code>[[wikilinks]]</code>, embeds, backlinks, unlinked-mention promotion, rename with minimal link updates, GFM tables, footnotes, and <code>Ctrl+J</code> keyboard hint mode.</p>
+            <div class="expert-tags"><code>SQLite FTS5 (100k notes)</code><code>Reading View</code><code>Pop-out panes</code></div>
+          </article>
+
+          <article class="expert-card">
+            <h3>Tasks, Calendar, Kanban &amp; Eisenhower</h3>
+            <p>Parses <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> with <code>@due(...)</code>, <code>@pri(...)</code>, and recurrence directly from plain notes into Today, manual-order Day Queue, Focus timer (Stopwatch / Pomodoro), <code>#status/</code> Kanban columns, and 2&times;2 Eisenhower views.</p>
+            <div class="expert-tags"><code>## Time log</code><code>Quests &amp; heatmap</code><code>Weekly review</code></div>
+          </article>
+
+          <article class="expert-card">
+            <h3>Visual Thinking &amp; Scientific Specs</h3>
+            <p>Endless pressure-sensitive <code>.ink.svg</code> stylus canvas, <code>.canvas</code> 1.0 boards, offline whiteboard island, tidy-tree mind maps (OPML / <code>.mm</code>), background Rust link graph, lazy KaTeX, and native Rust Typst preview / PDF export (Beta).</p>
+            <div class="expert-tags"><code>Tier 2–3 modules</code><code>Zero idle CPU</code><code>Open formats</code></div>
+          </article>
+
+          <article class="expert-card">
+            <h3>Crash-Safe Architecture &amp; Local Privacy</h3>
+            <p>Native Rust core + system webview (Tauri v2). Atomic temp-and-rename writes, <code>.trash/</code> recovery, pre-operation undo snapshots, EXIF stripping, scheduled local <code>.zip</code> backups, and opt-in WebDAV sync with preconditions (planned Beta).</p>
+            <div class="expert-tags"><code>Byte-preserving</code><code>Zero telemetry</code><code>Works offline</code></div>
+          </article>
+        </div>
+
+        <div class="split-2">
+          <div data-reveal>
+            <h3>Check it on your own files.</h3>
+            <p class="section-sub">Toggle a checkbox or due date on the right, then inspect the exact bytes saved to disk.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account, no analytics, no crash reports{gates.syncBeta && <> (sync sends notes only to your server)</>}.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Opens an existing Markdown folder{gates.appNames && <>, such as an Obsidian vault,</>} without changing a file.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Never reformats untouched lines, endings, or spacing.</span></li>
+              {gates.downloadSizes && sizes.length > 0 && (
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Download size: {sizes.map((p) => `${p.files.find((f) => f.size)?.size} on ${p.name}`).join(', ')}.</span></li>
+              )}
             </ul>
-            <p class="disk-try" id="pf-hint">Tick the checkbox or click &ldquo;Today&rdquo;, then switch to &ldquo;What saves to disk&rdquo;.</p>
+            <a class="link-arrow" href="/features">Inspect full feature breakdown &amp; comparison &rarr;</a>
           </div>
 
-          <div class="disk-body" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden tabindex="0">
-            <pre class="raw-lines"><code><span class="raw-dim">## Weekly priorities</span>
+          <div class="disk-card" data-reveal>
+            <div class="disk-bar">
+              <span class="disk-name">Weekly-Plan.md</span>
+              <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
+                <button type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true">How you write it</button>
+                <button type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1">What saves to disk</button>
+              </div>
+            </div>
+            <div class="disk-body" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
+              <p class="disk-note-h">Weekly priorities</p>
+              <p class="disk-note-p">Cross-check notes in <span class="note-link">Project-Brief</span> before Friday review.</p>
+              <ul class="task-list">
+                <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Outline Q1 milestones</span><span class="pill pill-ok">Done</span></label></li>
+                <li class="task-row">
+                  <label><input type="checkbox" id="pf-cb"><span class="task-text">Review weekly budget and groceries</span></label>
+                  <button type="button" class="pill-btn" id="pf-due-btn" aria-pressed="false" title="Click to toggle due date">Today</button>
+                </li>
+              </ul>
+              <p class="disk-try" id="pf-hint">Tick the checkbox or click &ldquo;Today&rdquo;, then switch to &ldquo;What saves to disk&rdquo;.</p>
+            </div>
+            <div class="disk-body" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden tabindex="0">
+              <pre class="raw-lines"><code><span class="raw-dim">## Weekly priorities</span>
 Cross-check notes in [[Project-Brief]] before Friday review.
 
 <span class="raw-dim">- [x]</span> Outline Q1 milestones <span class="raw-dim">@due(2026-12-15)</span>
 - [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Review weekly budget and groceries <span class="raw-dim">@due(</span><span class="raw-hl" id="pf-due">2026-12-18</span><span class="raw-dim">)</span></code></pre>
-            <p class="disk-status" id="pf-status" aria-live="polite">Plain text file on disk. Change a task or date and only those characters update.</p>
+              <p class="disk-status" id="pf-status" aria-live="polite">Plain text file on disk. Only changed characters update.</p>
+            </div>
           </div>
         </div>
       </div>
-
-      <ol class="safety-flow" aria-label="How Octapse protects your files">
-        <li class="safety-step spot spot-edge" data-reveal style="--d:0ms">
-          <div class="safety-top"><span class="safety-num">01</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
-          <p class="safety-title">Plain files on disk</p>
-          <p class="safety-desc">Every note stays a standard <code>.md</code> file and every sketch stays an open <code>.ink.svg</code> in your folder.</p>
-        </li>
-        <li class="safety-step spot spot-edge" data-reveal style="--d:50ms">
-          <div class="safety-top"><span class="safety-num">02</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
-          <p class="safety-title">Atomic minimal save</p>
-          <p class="safety-desc">Edits write to a temp file and swap cleanly; untouched lines keep their exact bytes.</p>
-        </li>
-        <li class="safety-step spot spot-edge" data-reveal style="--d:100ms">
-          <div class="safety-top"><span class="safety-num">03</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
-          <p class="safety-title">Snapshots &amp; backups</p>
-          <p class="safety-desc">Bulk link renames save a one-click undo snapshot while scheduled <code>.zip</code> backups stay local.</p>
-        </li>
-        <li class="safety-step spot spot-edge" data-reveal style="--d:150ms">
-          <div class="safety-top"><span class="safety-num">04</span></div>
-          <p class="safety-title">Offline by default</p>
-          <p class="safety-desc">Everything works offline with zero telemetry. Sync runs only if you switch it on or sync folders yourself.</p>
-        </li>
-      </ol>
 
       {gates.trailer && trailer && (
         <div class="section-head" style="margin-top: var(--space-7); margin-bottom: 0;">
@@ -192,123 +228,183 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     </div>
   </section>
 
-  <!-- 5. Interactive Modular Calm Preset Strip -->
-  <section class="band band-alt" id="modular" aria-labelledby="mod-h">
+  <!-- 3. Areas of Application (9 tabs; Engineering keeps full engineering range) -->
+  <section class="band" id="applications" aria-labelledby="app-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="mod-h">Starts uncluttered. Adds tools only when you ask.</h2>
-        <p class="section-sub">Choose how much workspace you want visible. Every module you leave off takes zero startup time and creates no index tables.</p>
+        <h2 id="app-h">Made for whatever you work on.</h2>
+        <p class="section-sub">Pick a field below to see how one plain folder adapts &mdash; from literature, design, and music to business and full engineering notebooks.</p>
       </div>
-
-      <div class="mod-strip spot spot-edge" data-reveal>
-        <p class="modules-title">Try a workspace setup</p>
-        <div class="mod-preset-row" role="group" aria-label="Workspace module presets">
-          <button type="button" class="mod-preset-btn" data-mod-preset="" data-mod-msg="Minimal Notes: Notes &amp; tasks only. Everything else stays off with zero startup cost." aria-pressed="true">Minimal Notes</button>
-          <button type="button" class="mod-preset-btn" data-mod-preset="Stylus ink,Canvas,Typst PDF" data-mod-msg="Student &amp; Tablet: Adds pressure-sensitive .ink.svg sketching, spatial boards, and Typst briefs." aria-pressed="false">Student &amp; Tablet</button>
-          <button type="button" class="mod-preset-btn" data-mod-preset="Day planner,Kanban,Eisenhower" data-mod-msg="Calm Planner: Adds day queue, focus timer, and task boards driven by tags in your notes." aria-pressed="false">Calm Planner</button>
-          <button type="button" class="mod-preset-btn" data-mod-preset="Stylus ink,Whiteboard,Mind maps,Link graph" data-mod-msg="Technical Lab: Enables diagrams, offline whiteboards, tidy mind maps, and link graphs." aria-pressed="false">Technical Lab</button>
-        </div>
-
-        <div class="mod-preview" id="mod-sim-list" aria-label="Simulated active sidebar views">
-          <span class="mp-label">Visible in sidebar:</span>
-          <span class="mp-chip core">Notes</span>
-          <span class="mp-chip core">Tasks</span>
-        </div>
-        <p class="modules-status" id="mod-sim-status" aria-live="polite">Minimal Notes: Notes &amp; tasks only. Everything else stays off with zero startup cost.</p>
-        <p><a class="link-arrow" href="/demo#modules">Customise every module switch in the demo &rarr;</a></p>
-      </div>
+      <AreasShowcase />
     </div>
   </section>
 
-  <!-- 6. Explore Details -->
-  <section class="band" id="explore" aria-labelledby="explore-h">
+  <!-- 4. Real App Screenshot Placeholder Gallery -->
+  <section class="band band-alt" id="screenshots" aria-labelledby="shot-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="explore-h">Explore the details</h2>
-        <p class="section-sub">Open any topic below for full walkthroughs, interactive tools, and downloads.</p>
+        <h2 id="shot-h">Real app screenshots, arriving with the final design.</h2>
+        <p class="section-sub">These slots are reserved for genuine captures from Linux and Android once the interface design is locked.</p>
       </div>
-
-      <div class="dest-grid">
-        <a class="dest-card spot spot-edge" data-tilt href="/demo" data-reveal style="--d:0ms">
-          <span class="card-label">Hands-on</span>
-          <h3>Interactive Demo</h3>
-          <p>Try the full workbench, Command Palette, Focus timer, 5 technical diagrams, module switches, and 6 workflow tools in your browser.</p>
-          <span class="dest-more">Open demo &rarr;</span>
-        </a>
-
-        <a class="dest-card spot spot-edge" data-tilt href="/features" data-reveal style="--d:50ms">
-          <span class="card-label">Deep dive</span>
-          <h3>Features &amp; Comparison</h3>
-          <p>Full breakdown of Notes, Tasks, Visual thinking, Offline safety, and how Octapse compares with other apps.</p>
-          <span class="dest-more">View features &rarr;</span>
-        </a>
-
-        <a class="dest-card spot spot-edge" data-tilt href="/download" data-reveal style="--d:100ms">
-          <span class="card-label">Platforms</span>
-          <h3>Linux &amp; Android</h3>
-          <p>Packages for Linux (.rpm, .deb, AppImage) and Android phones or stylus tablets, with SHA-256 checksums.</p>
-          <span class="dest-more">View downloads &rarr;</span>
-        </a>
-
-        <a class="dest-card spot spot-edge" data-tilt href="/migrate" data-reveal style="--d:150ms">
-          <span class="card-label">Existing notes</span>
-          <h3>Switch Without Converting</h3>
-          <p>Point Octapse at any existing Markdown folder in place, or bring exports from another app safely.</p>
-          <span class="dest-more">How to switch &rarr;</span>
-        </a>
-      </div>
+      <ScreenshotGallery />
     </div>
   </section>
 
-  <!-- 7. All 8 Questions -->
-  <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+  <!-- 5. Common Questions (6 plain + 2 Expert) -->
+  <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">Common questions</h2>
         <div class="faq-list">
           <details>
             <summary>Where are my notes stored?</summary>
-            <p>In a folder you choose on your computer or phone, called a vault, as plain Markdown files, one file per note. Octapse keeps its search index in an app cache folder you can delete at any time without losing a note.</p>
+            <p>In a folder you choose on your computer or phone, called a vault, as plain text files. Octapse keeps a search cache separately, so deleting the cache never loses a note.</p>
           </details>
           <details>
-            <summary>Do I need to know Markdown syntax to use Octapse?</summary>
-            <p>No. Format headings, insert tables or maths, check off tasks, and pick due dates with toolbar buttons and menus. Plain-text shortcuts also work whenever you want them.</p>
+            <summary>Do I need to be technical or know Markdown?</summary>
+            <p>No. You can type normally, tick checkboxes, insert tables, and pick dates with buttons and menus. Plain-text shortcuts are optional.</p>
           </details>
           <details>
             <summary>Can I open my existing notes folder without converting it?</summary>
-            <p>Yes. Pick the folder on the Welcome screen; Octapse leaves your files untouched until you edit one. <a href="/migrate">How to switch</a>.</p>
+            <p>Yes. Choose the folder on the Welcome screen; Octapse leaves your existing files untouched until you edit one. <a href="/migrate">How to switch</a>.</p>
           </details>
           <details>
-            <summary>Do optional modules slow it down or clutter the interface?</summary>
-            <p>No. Every optional module starts switched off, loads its screens only when opened, and creates no index tables while off.</p>
+            <summary>Do extra tools clutter the app or slow it down?</summary>
+            <p>No. Optional tools such as the planner, sketchbook, pinboard, and diagrams start switched off and load nothing until you turn them on.</p>
           </details>
           <details>
-            <summary>Does it sync without an Octapse account?</summary>
-            <p>Your notes are ordinary files, so {gates.appNames ? 'Syncthing, Git or any folder sync' : 'any folder sync'} works today.{gates.syncBeta ? <> You can also switch on the built-in WebDAV sync, off by default, to your own server{gates.appNames && ', such as Nextcloud'}.</> : ' An optional built-in WebDAV sync to your own server is also on the way.'}</p>
-          </details>
-          <details>
-            <summary>Why Rust and Tauri instead of a bundled browser?</summary>
-            <p>Rust handles Markdown parsing, SQLite FTS5 indexing, graph layout and atomic saves outside the webview. Octapse uses your system webview instead of bundling Chromium and Node.</p>
+            <summary>Does it work offline and sync without an account?</summary>
+            <p>Everything works offline with no account. Because your notes are ordinary files, {gates.appNames ? 'Syncthing, Git or any folder sync' : 'any folder sync'} works today.{gates.syncBeta ? <> Built-in WebDAV sync is also available as Beta.</> : ' An optional built-in WebDAV sync is planned too.'}</p>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
             <p>Linux and Android, phones and tablets.{gates.windows && ' Windows 10 and 11.'} macOS, iPhone and iPad are planned, with no date yet. <a href="/download">Download</a>.</p>
           </details>
-          <details>
-            <summary>What does Octapse know about me? How do I report a bug?</summary>
-            <p>Nothing: there is no account, no analytics and no crash reporting{gates.syncBeta && ' (sync sends notes only to the server you enter)'}. Read the <a href="/privacy">privacy page</a>, or write through <a href="/support">support</a>.</p>
+          <details class="only-expert">
+            <summary>Why Rust and Tauri instead of a bundled browser?</summary>
+            <p>Markdown parsing, SQLite FTS5 indexing across 100,000 notes, graph layout, and atomic writes run in native Rust outside the system webview, avoiding bundled Chromium and Node overhead.</p>
+          </details>
+          <details class="only-expert">
+            <summary>How are Tier 1, Tier 2, and Tier 3 features organized?</summary>
+            <p>Tier 1 covers core local-first files, editor, and search; Tier 2 adds planner, Kanban, Eisenhower, Typst, PDF, and sync; Tier 3 houses visual thinking like ink, whiteboard, and mind maps behind optional modules. See <a href="/roadmap">Roadmap</a>.</p>
           </details>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Kinetic Orbital Endframe -->
-  <Endframe secondaryHref="/demo" secondaryLabel="Try full demo" />
+  <Endframe secondaryHref="/demo" secondaryLabel="Try interactive demo" />
 
   <script>
     const d = document;
     const g = (id: string) => d.getElementById(id);
+
+    // Helper: freehand SVG sketchpad binder (shared by Simple tab and Expert Study tab)
+    const bindSketch = (svgId: string, layerId: string, clearId: string, cls: string, onEnd?: (dAttr: string) => void, onClear?: () => void) => {
+      const svg = g(svgId) as SVGSVGElement | null;
+      const layer = g(layerId);
+      const clr = g(clearId);
+      if (!svg || !layer) return;
+      const vb = (svg.getAttribute('viewBox') || '0 0 220 105').split(' ').map(Number);
+      let drawing = false;
+      let pts: number[][] = [];
+      let stroke: SVGPathElement | null = null;
+      const toPt = (ev: PointerEvent) => {
+        const r = svg.getBoundingClientRect();
+        return [
+          Math.max(4, Math.min(vb[2] - 4, Math.round(((ev.clientX - r.left) / r.width) * vb[2]))),
+          Math.max(4, Math.min(vb[3] - 4, Math.round(((ev.clientY - r.top) / r.height) * vb[3]))),
+        ];
+      };
+      const finish = () => {
+        if (!drawing) return;
+        drawing = false;
+        if (!stroke) return;
+        if (pts.length === 1) stroke.setAttribute('d', `M${pts[0][0]} ${pts[0][1]} l2 0`);
+        if (clr) clr.hidden = false;
+        onEnd?.(stroke.getAttribute('d') || '');
+      };
+      svg.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        svg.setPointerCapture?.(ev.pointerId);
+        drawing = true;
+        const p = toPt(ev);
+        pts = [p];
+        stroke = d.createElementNS('http://www.w3.org/2000/svg', 'path');
+        stroke.setAttribute('class', cls);
+        stroke.setAttribute('d', `M${p[0]} ${p[1]}`);
+        layer.append(stroke);
+      });
+      svg.addEventListener('pointermove', (ev) => {
+        if (!drawing || !stroke || pts.length >= 42) return;
+        const p = toPt(ev);
+        const last = pts[pts.length - 1];
+        if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
+        pts.push(p);
+        stroke.setAttribute('d', pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]} ${q[1]}`).join(' '));
+      });
+      svg.addEventListener('pointerup', finish);
+      svg.addEventListener('pointercancel', finish);
+      clr?.addEventListener('click', () => {
+        layer.textContent = '';
+        clr.hidden = true;
+        onClear?.();
+      });
+    };
+
+    // Simple hero demo: live Today count + peek saved file + sketchpad
+    const syncSimple = () => {
+      const c1 = (g('sd-cb-1') as HTMLInputElement | null)?.checked ?? false;
+      const c2 = (g('sd-cb-2') as HTMLInputElement | null)?.checked ?? false;
+      const left = (c1 ? 0 : 1) + (c2 ? 0 : 1);
+      g('sd-m-1')?.classList.toggle('is-done', c1);
+      g('sd-m-2')?.classList.toggle('is-done', c2);
+      const cnt = g('sd-count');
+      if (cnt) cnt.textContent = left === 0 ? 'All caught up for today' : `${left} item${left === 1 ? '' : 's'} left for today`;
+      const pc = g('sd-peek-code');
+      if (pc) pc.textContent = `# Weekend Trip & Reading List\n\n- [${c1 ? 'x' : ' '}] Pack rain jacket and trail map\n- [${c2 ? 'x' : ' '}] Read Chapter 4 of Invisible Cities`;
+    };
+    g('sd-cb-1')?.addEventListener('change', syncSimple);
+    g('sd-cb-2')?.addEventListener('change', syncSimple);
+    const peekBtn = g('sd-peek-btn');
+    const peekBox = g('sd-peek-box');
+    peekBtn?.addEventListener('click', () => {
+      const open = peekBtn.getAttribute('aria-expanded') !== 'true';
+      peekBtn.setAttribute('aria-expanded', String(open));
+      peekBtn.textContent = open ? 'Hide saved file' : 'Peek at the saved file';
+      if (peekBox) peekBox.hidden = !open;
+    });
+    bindSketch('sd-ink-svg', 'sd-ink-user', 'sd-ink-clear', 'sd-user-stroke');
+
+    // Simple Band 2: Step 02 Today bar + Step 03 optional tool switches
+    const syncS2 = () => {
+      const left =
+        ((g('s2-cb-1') as HTMLInputElement | null)?.checked ? 0 : 1) +
+        ((g('s2-cb-2') as HTMLInputElement | null)?.checked ? 0 : 1);
+      const out = g('s2-count');
+      if (out) out.textContent = left === 0 ? 'All done' : `${left} open task${left === 1 ? '' : 's'}`;
+    };
+    g('s2-cb-1')?.addEventListener('change', syncS2);
+    g('s2-cb-2')?.addEventListener('change', syncS2);
+    const smBtns = [...d.querySelectorAll<HTMLElement>('[data-sm-tool]')];
+    const smList = g('sm-list');
+    smBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+        if (!smList) return;
+        smList.querySelectorAll('.mp-chip:not(.core)').forEach((c) => c.remove());
+        smBtns.forEach((x) => {
+          if (x.getAttribute('aria-pressed') === 'true') {
+            const s = d.createElement('span');
+            s.className = 'mp-chip';
+            s.textContent = x.dataset.smTool || '';
+            smList.append(s);
+          }
+        });
+      }),
+    );
+
+    // Expert HeroPreview controls
     const stage = g('hero-stage');
     const hpTabs = g('hp-tabs');
     const hpPath = g('hp-path');
@@ -318,7 +414,6 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     const navBtns = [...d.querySelectorAll<HTMLElement>('.hp-nav-btn')];
     const pnavBtns = [...d.querySelectorAll<HTMLElement>('.hp-pnav')];
     const devBtns = [...d.querySelectorAll<HTMLElement>('.hp-dev-btn')];
-
     devBtns.forEach((btn) =>
       btn.addEventListener('click', () => {
         const mode = btn.dataset.dev || 'desktop';
@@ -327,7 +422,6 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         stage?.classList.toggle('dev-phone', mode === 'phone');
       }),
     );
-
     hpTabs?.addEventListener('tabchange', () => {
       const sel = hpTabs.querySelector<HTMLElement>('[aria-selected="true"]');
       if (sel?.dataset.path && hpPath) hpPath.textContent = sel.dataset.path;
@@ -345,7 +439,6 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         }
       }),
     );
-
     hpMode?.addEventListener('click', () => {
       const raw = stage?.classList.toggle('is-raw') ?? false;
       hpMode.setAttribute('aria-pressed', String(raw));
@@ -355,41 +448,21 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       const foc = stage?.classList.toggle('is-focus') ?? false;
       hpFocus.setAttribute('aria-pressed', String(foc));
     });
-
-    const syncHeroTask = (boxId: string, rawId: string) => {
-      const box = g(boxId) as HTMLInputElement | null;
-      const raw = g(rawId);
-      box?.addEventListener('change', () => {
+    const syncTask = (boxId: string, rawId: string) =>
+      g(boxId)?.addEventListener('change', () => {
+        const raw = g(rawId);
         if (raw) {
-          raw.textContent = box.checked ? 'x' : '\u00a0';
+          raw.textContent = (g(boxId) as HTMLInputElement).checked ? 'x' : '\u00a0';
           raw.classList.add('changed');
         }
-        if (boxId !== 'hp-cb-study') {
-          const done = 1 + ((g('hp-cb-1') as HTMLInputElement | null)?.checked ? 1 : 0) + ((g('hp-cb-2') as HTMLInputElement | null)?.checked ? 1 : 0);
-          const msg = `${done} of 3 tasks done · Minimal byte-preserving edits`;
-          const evTab = g('hp-t-everyday');
-          if (evTab) evTab.dataset.status = msg;
-          if (hpFoot) hpFoot.textContent = msg;
-        }
       });
-    };
-    syncHeroTask('hp-cb-1', 'hp-raw-cb1');
-    syncHeroTask('hp-cb-2', 'hp-raw-cb2');
-    syncHeroTask('hp-cb-study', 'hp-raw-study');
-
-    const liveIn = g('hp-live-in') as HTMLInputElement | null;
-    const rawLive = g('hp-raw-live');
-    liveIn?.addEventListener('input', () => {
-      if (rawLive) {
-        rawLive.textContent = liveIn.value || ' ';
-        rawLive.classList.add('changed');
-      }
-      const msg = 'Line 6 updated live · Only changed bytes rewritten';
-      const evTab = g('hp-t-everyday');
-      if (evTab) evTab.dataset.status = msg;
-      if (hpFoot) hpFoot.textContent = msg;
+    syncTask('hp-cb-1', 'hp-raw-cb1');
+    syncTask('hp-cb-2', 'hp-raw-cb2');
+    syncTask('hp-cb-study', 'hp-raw-study');
+    g('hp-live-in')?.addEventListener('input', (ev) => {
+      const raw = g('hp-raw-live');
+      if (raw) { raw.textContent = (ev.target as HTMLInputElement).value || ' '; raw.classList.add('changed'); }
     });
-
     const hpDue = g('hp-due-btn');
     hpDue?.addEventListener('click', () => {
       const fri = hpDue.getAttribute('aria-pressed') !== 'true';
@@ -398,7 +471,6 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       const raw = g('hp-raw-due');
       if (raw) { raw.textContent = fri ? '2026-12-20' : '2026-12-18'; raw.classList.add('changed'); }
     });
-
     const hpSt = g('hp-status-btn');
     const sts = ['next', 'doing', 'done'];
     hpSt?.addEventListener('click', () => {
@@ -408,77 +480,25 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       const raw = g('hp-raw-status');
       if (raw) { raw.textContent = `#status/${next}`; raw.classList.add('changed'); }
     });
+    bindSketch(
+      'hp-ink-svg',
+      'hp-ink-user',
+      'hp-ink-clear',
+      'hp-svg-user',
+      (code) => {
+        const w = g('hp-raw-ink-wrap');
+        const r = g('hp-raw-ink');
+        if (w && r) { r.textContent = `<!-- Lecture-Sketch.ink.svg -->\n<path d="${code}"/>`; r.classList.add('changed'); w.hidden = false; }
+      },
+      () => {
+        const w = g('hp-raw-ink-wrap');
+        const r = g('hp-raw-ink');
+        if (w) w.hidden = true;
+        if (r) { r.textContent = ''; r.classList.remove('changed'); }
+      },
+    );
 
-    // Interactive freehand .ink.svg drawing inside Study tab
-    const inkSvg = g('hp-ink-svg') as SVGSVGElement | null;
-    const inkUser = g('hp-ink-user');
-    const inkClear = g('hp-ink-clear');
-    const rawInkWrap = g('hp-raw-ink-wrap');
-    const rawInk = g('hp-raw-ink');
-    if (inkSvg && inkUser) {
-      let drawing = false;
-      let pts: number[][] = [];
-      let stroke: SVGPathElement | null = null;
-      const toPt = (ev: PointerEvent) => {
-        const r = inkSvg.getBoundingClientRect();
-        return [
-          Math.max(4, Math.min(216, Math.round(((ev.clientX - r.left) / r.width) * 220))),
-          Math.max(4, Math.min(101, Math.round(((ev.clientY - r.top) / r.height) * 105))),
-        ];
-      };
-      const endStroke = () => {
-        if (!drawing) return;
-        drawing = false;
-        stage?.classList.remove('is-drawing');
-        if (!stroke) return;
-        if (pts.length === 1) stroke.setAttribute('d', `M${pts[0][0]} ${pts[0][1]} l2 0`);
-        const code = stroke.getAttribute('d') || '';
-        if (rawInk && rawInkWrap) {
-          rawInk.textContent = `<!-- Lecture-Sketch.ink.svg -->\n<path d="${code}"/>`;
-          rawInk.classList.add('changed');
-          rawInkWrap.hidden = false;
-        }
-        if (inkClear) inkClear.hidden = false;
-        const msg = 'Stroke saved as open <path d=...> inside Lecture-Sketch.ink.svg';
-        const stTab = g('hp-t-study');
-        if (stTab) stTab.dataset.status = msg;
-        if (hpFoot) hpFoot.textContent = msg;
-      };
-      inkSvg.addEventListener('pointerdown', (ev) => {
-        ev.preventDefault();
-        inkSvg.setPointerCapture?.(ev.pointerId);
-        drawing = true;
-        stage?.classList.add('is-drawing');
-        const p = toPt(ev);
-        pts = [p];
-        stroke = d.createElementNS('http://www.w3.org/2000/svg', 'path');
-        stroke.setAttribute('class', 'hp-svg-user');
-        stroke.setAttribute('d', `M${p[0]} ${p[1]}`);
-        inkUser.append(stroke);
-      });
-      inkSvg.addEventListener('pointermove', (ev) => {
-        if (!drawing || !stroke || pts.length >= 36) return;
-        const p = toPt(ev);
-        const last = pts[pts.length - 1];
-        if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
-        pts.push(p);
-        stroke.setAttribute('d', pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]} ${q[1]}`).join(' '));
-      });
-      inkSvg.addEventListener('pointerup', endStroke);
-      inkSvg.addEventListener('pointercancel', endStroke);
-      inkClear?.addEventListener('click', () => {
-        inkUser.textContent = '';
-        if (rawInkWrap) rawInkWrap.hidden = true;
-        if (rawInk) { rawInk.textContent = ''; rawInk.classList.remove('changed'); }
-        inkClear.hidden = true;
-        const msg = 'Inline KaTeX + open Lecture-Sketch.ink.svg';
-        const stTab = g('hp-t-study');
-        if (stTab) stTab.dataset.status = msg;
-        if (hpFoot) hpFoot.textContent = msg;
-      });
-    }
-
-    // Weekly-Plan plain-file diff card
+    // Expert Weekly-Plan byte-diff card
     const cb = g('pf-cb') as HTMLInputElement | null;
     const dueBtn = g('pf-due-btn');
     const due = g('pf-due');
@@ -497,54 +517,6 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       dueBtn.textContent = fri ? 'Fri' : 'Today';
       if (due) { due.textContent = fri ? '2026-12-20' : '2026-12-18'; due.classList.add('changed'); }
       syncDisk();
-    });
-
-    // Modular preset preview
-    const modBtns = [...d.querySelectorAll<HTMLElement>('[data-mod-preset]')];
-    const modList = g('mod-sim-list');
-    const modStatus = g('mod-sim-status');
-    modBtns.forEach((btn) =>
-      btn.addEventListener('click', () => {
-        modBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        if (modList) {
-          modList.querySelectorAll('.mp-chip:not(.core)').forEach((c) => c.remove());
-          (btn.dataset.modPreset || '')
-            .split(',')
-            .filter(Boolean)
-            .forEach((name) => {
-              const s = d.createElement('span');
-              s.className = 'mp-chip';
-              s.textContent = name;
-              modList.append(s);
-            });
-        }
-        if (modStatus && btn.dataset.modMsg) modStatus.textContent = btn.dataset.modMsg;
-      }),
-    );
-
-    // Cross-category filter across all 12 ProjectShowcase folders
-    const ucWrap = g('uc-wrap');
-    const ucFilter = g('uc-filter') as HTMLInputElement | null;
-    const ucEmpty = g('uc-empty');
-    const ucPanels = [...d.querySelectorAll<HTMLElement>('#uc-wrap .uc-panel')];
-    const ucCards = [...d.querySelectorAll<HTMLElement>('#uc-wrap .case-card')];
-    const applyUcFilter = (q = '') => {
-      let shown = 0;
-      ucWrap?.classList.toggle('is-filtering', !!q);
-      ucPanels.forEach((p) => (p.hidden = q ? false : g(p.getAttribute('aria-labelledby') || '')?.getAttribute('aria-selected') !== 'true'));
-      ucCards.forEach((c) => {
-        const ok = !q || (c.dataset.ucQ || '').includes(q);
-        c.hidden = !ok;
-        if (ok) shown++;
-      });
-      if (ucEmpty) ucEmpty.hidden = !q || shown > 0;
-    };
-    ucFilter?.addEventListener('input', () => applyUcFilter(ucFilter.value.trim().toLowerCase()));
-    ucWrap?.querySelector('.showcase-tabs')?.addEventListener('tabchange', () => {
-      if (ucFilter?.value) {
-        ucFilter.value = '';
-        applyUcFilter();
-      }
     });
   </script>
 </Base>
