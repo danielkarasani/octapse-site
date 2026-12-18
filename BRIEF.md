@@ -13,16 +13,16 @@ When this brief and those files disagree, follow the current live site rules and
 
 - **The one job:** a visitor understands in five seconds what Octapse is and gets to a download.
 - **Who it is for:**
-  - students and researchers: plain notes, tasks, maths and tablet ink in one app;
-  - developers: a native Rust core, plain files, crash-safe saves;
-  - calm-software users: no account, no streaks, no tracking.
-- **Headline:** "Simple notes and tasks, saved right on your device." (plain-English v2 homepage headline; O-13 covers final launch wording).
+  - everyday productivity, projects, and meetings: plain notes, daily time logs, and calm planning;
+  - engineers and economists (energy, mechanical, industrial, control systems, economics): maths, tables, open `.ink.svg` diagrams, and cross-linked specs;
+  - students, researchers, and calm-software users: a native Rust core, plain files, crash-safe saves, no account, no streaks, no tracking.
+- **Headline:** "Your notes, tasks, and diagrams — saved right on your device." (plain-English universal v3 homepage headline; O-13 covers final launch wording).
 
 ## 2. Pages
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | Six sections: hero + interactive workspace, four pillars + module switches, interactive feature explorer, plain-file proof + diff demo, platforms + comparison table, 7 FAQs + closing card | `src/pages/index.astro` |
+| `/` | Six sections: hero + multi-domain interactive workspace + 3-step overview, four pillars + 6-field explorer + live sidebar builder, interactive feature explorer, plain-file proof + live diff card, platforms + comparison table, 8 FAQs + closing card | `src/pages/index.astro` |
 | `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") | `src/pages/features.astro`, `src/data/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "Planned, no date yet" | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |

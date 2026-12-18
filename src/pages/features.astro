@@ -23,7 +23,7 @@ import { gates } from '../config/site';
         <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">Bundled-browser note apps</th></tr></thead>
         <tbody>
           <tr><th scope="row">Files and ownership</th><td>Plain <code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{gates.appNames && <>, <code>.excalidraw</code></>} in your folder</td><td>A cloud database; exports lose detail</td><td>Plain <code>.md</code>, often with plugin state beside it</td></tr>
-          <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled browser and runtime per app</td></tr>
+          <tr><th scope="row">Runtime</th><td>Native Rust core and the system webview (Tauri)</td><td>A browser app or a bundled web shell, plus cloud sync</td><td>A bundled Chromium and Node runtime per app</td></tr>
           <tr><th scope="row">Start-up and modules</th><td>Modules that are off load nothing at start</td><td>Large web application bundles</td><td>Several bundles plus installed plugins</td></tr>
           <tr><th scope="row">Tasks and visuals</th><td>Tasks built in; optional planner, Kanban, canvas, mind map, ink, graph</td><td>Cloud databases; little offline drawing</td><td>Assembled from many plugins</td></tr>
           <tr><th scope="row">Edit safety</th><td>Atomic saves, byte-preserving edits, snapshots before bulk changes</td><td>Server and cache reconciliation</td><td>Varies by plugin; whole-file rewrites are common</td></tr>

@@ -1,0 +1,122 @@
+---
+// Six-field workflow explorer showing how everyday productivity, energy, mechanical, industrial,
+// control systems, and economics teams organise plain files inside their Octapse folder.
+const fields = [
+  {
+    id: 'prod',
+    tabLabel: 'Productivity',
+    label: 'Productivity & Everyday',
+    title: 'Plan your week, projects, and meetings without fighting bloated menus.',
+    desc: 'Write meeting notes, lecture summaries, and checklists in plain Markdown. Check off a task inside any note and it syncs to your Today queue and daily ## Time log automatically.',
+    files: ['Weekly-Plan.md', 'Project-Brief.md', 'Daily/2026-12-17.md'],
+    modules: ['Core Notes & Tasks', 'Day planner', 'Focus timer'],
+    cta: 'Open Weekly-Plan.md in preview',
+    tab: 'h-t1',
+    note: 'weekly',
+  },
+  {
+    id: 'energy',
+    tabLabel: 'Energy Engineering',
+    label: 'Energy Engineering',
+    title: 'Size microgrids, track inverter efficiency, and sketch load curves beside specs.',
+    desc: 'Keep capacity tables, equations, commissioning checklists, and 24-hour PV plus battery dispatch diagrams together as ordinary text and SVG files.',
+    files: ['Microgrid-PV.md', 'Inverter-Specs.md', 'Microgrid-Dispatch.ink.svg'],
+    modules: ['Core Notes + Maths', 'Stylus ink', 'Canvas'],
+    cta: 'Open Microgrid-Dispatch.ink.svg',
+    tab: 'h-t3',
+    subtab: 'v-t1',
+    diag: 'd-t-energy',
+  },
+  {
+    id: 'mech',
+    tabLabel: 'Mechanical Engineering',
+    label: 'Mechanical Engineering',
+    title: 'Combine beam load sketches, tolerance tables, and BOM tasks in one folder.',
+    desc: 'Embed vector shear and bending-moment diagrams directly beside design notes and material test logs, knowing everything stays readable in ten years.',
+    files: ['Beam-Calc.md', 'BOM-RevC.md', 'Beam-SFD-BMD.ink.svg'],
+    modules: ['Core Notes + Maths', 'Stylus ink', 'PDF export (Beta)'],
+    cta: 'Open Beam-SFD-BMD.ink.svg',
+    tab: 'h-t3',
+    subtab: 'v-t1',
+    diag: 'd-t-mech',
+  },
+  {
+    id: 'ind',
+    tabLabel: 'Industrial Engineering',
+    label: 'Industrial Engineering',
+    title: 'Track takt time, bottleneck stations, and Kaizen actions cleanly.',
+    desc: 'Capture shop-floor observations, move Kaizen tasks across Kanban columns built from #status/ tags, and inspect line balance targets side by side.',
+    files: ['Assembly-VSM.md', 'Kaizen-Board.md', 'Line-Balance-VSM.ink.svg'],
+    modules: ['Kanban boards', 'Mind maps', 'Day planner'],
+    cta: 'Open Line-Balance-VSM.ink.svg',
+    tab: 'h-t3',
+    subtab: 'v-t1',
+    diag: 'd-t-ind',
+  },
+  {
+    id: 'ctrl',
+    tabLabel: 'Control Systems',
+    label: 'Systems & Control',
+    title: 'Keep transfer functions, PID loop sketches, and lab benches together.',
+    desc: 'Write differential equations with inline KaTeX, sketch closed-loop block diagrams in open .ink.svg, and log damping trials right inside your lab folder.',
+    files: ['PID-Tuning.md', 'Plant-Model.md', 'PID-Loop.ink.svg'],
+    modules: ['Core Notes + Maths', 'Stylus ink', 'Local graph'],
+    cta: 'Open PID-Loop.ink.svg',
+    tab: 'h-t3',
+    subtab: 'v-t1',
+    diag: 'd-t-control',
+  },
+  {
+    id: 'econ',
+    tabLabel: 'Economics & Finance',
+    label: 'Economics & Finance',
+    title: 'Link quarterly assumptions, break-even charts, and research memos offline.',
+    desc: 'Cross-link sources with [[wikilinks]], model break-even sensitivity, outline articles in Mind map view, and export clean client reports offline.',
+    files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.ink.svg'],
+    modules: ['Core Wikilinks', 'Mind maps', 'Typst PDF (Beta)'],
+    cta: 'Open Market-BreakEven.ink.svg',
+    tab: 'h-t3',
+    subtab: 'v-t1',
+    diag: 'd-t-econ',
+  },
+];
+---
+<div class="field-box" aria-labelledby="fe-h">
+  <div class="field-head">
+    <h3 id="fe-h">Works for everyday planning, engineering, economics, and research</h3>
+    <p class="small">Pick a field to see what stays in its folder and test it directly in the live preview above.</p>
+  </div>
+
+  <div class="tablist field-tabs" role="tablist" aria-label="Use cases by field">
+    {fields.map((f, i) => (
+      <button type="button" role="tab" id={`fe-t-${f.id}`} aria-controls={`fe-p-${f.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{f.tabLabel}</button>
+    ))}
+  </div>
+
+  {fields.map((f, i) => (
+    <div class="field-panel" role="tabpanel" id={`fe-p-${f.id}`} aria-labelledby={`fe-t-${f.id}`} hidden={i !== 0} tabindex="0">
+      <div class="field-copy">
+        <p class="panel-label">{f.label}</p>
+        <h4>{f.title}</h4>
+        <p>{f.desc}</p>
+        <button type="button" class="btn-sm btn-sm-primary field-jump"
+          data-open-tab={f.tab}
+          data-open-subtab={f.subtab}
+          data-open-note={f.note}
+          data-open-diag={f.diag}
+          data-scroll="workspace">{f.cta} &uarr;</button>
+      </div>
+      <div class="field-meta">
+        <div>
+          <p class="tree-h">Files in folder</p>
+          <div class="chip-row">{f.files.map((file) => <code class="os-chip">{file}</code>)}</div>
+        </div>
+        <div>
+          <p class="tree-h">Tools used</p>
+          <div class="chip-row">{f.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
