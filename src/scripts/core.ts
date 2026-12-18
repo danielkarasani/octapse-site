@@ -33,7 +33,7 @@ if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => io.observe(el));
 }
 
-// 3. Stateless Simple <-> Technical & Power Users mode switch (syncs header + hero)
+// 3. Stateless Simple <-> Expert mode switch (header buttons; the hero hint names the current view)
 const modeBtns = all<HTMLButtonElement>('[data-mode-btn]');
 const modeHint = byId('mode-hint');
 const setMode = (mode: 'simple' | 'expert') => {
@@ -42,8 +42,8 @@ const setMode = (mode: 'simple' | 'expert') => {
   if (modeHint) {
     modeHint.textContent =
       mode === 'expert'
-        ? 'Showing technical specifications, PKM, Kanban, Eisenhower, and byte-level file details.'
-        : 'Showing plain-English explanations, clear visuals, and everyday examples.';
+        ? 'Expert view: specifications, PKM, Kanban, Eisenhower, and byte-level file details. Switch to Simple at the top for plain English.'
+        : 'Plain-English view. For the technical details, switch to Expert at the top of the page.';
   }
   all(`[data-reveal].only-${mode}, .only-${mode} [data-reveal]`).forEach((el) => el.classList.add('in'));
 };

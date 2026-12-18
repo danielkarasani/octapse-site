@@ -1,5 +1,5 @@
 ---
-// Homepage v10: calm bands with ambient motion and a stateless Simple (default) <-> Technical & Power Users toggle.
+// Homepage v10: calm bands with ambient motion. Simple (default) or Expert is chosen with the header switch only.
 // 1. Hero (ambient aurora) + SimpleHeroDemo (or full HeroPreview in Expert mode)
 // 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
 // 3. Folder ideas: 21 example folders in 5 groups, filtered with pure CSS (src/data/folders.ts)
@@ -24,25 +24,20 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
   title="Octapse | Calm notes, checklists, and ideas in plain files"
-  description={`A quiet notes and checklists app kept in a normal folder on ${platforms}. Switch to Technical & Power Users mode for PKM, Kanban, Eisenhower, maths, and engineering tools.`}
+  description={`A quiet notes and checklists app kept in a normal folder on ${platforms}. Switch to Expert mode for PKM, Kanban, Eisenhower, maths, and engineering tools.`}
   jsonLd
 >
-  <!-- 1. Hero with Simple / Technical & Power Users toggle -->
+  <!-- 1. Hero: Simple and Expert headlines; the mode switch lives in the header -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-aura" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="hero-copy">
-      <div class="mode-switch hero-mode" role="group" aria-label="Choose page explanation depth">
-        <button type="button" data-mode-btn="simple" aria-pressed="true">Simple</button>
-        <button type="button" data-mode-btn="expert" aria-pressed="false">Technical &amp; Power Users</button>
-      </div>
-
       <h1 id="hero-h" class="only-simple">Your tasks live inside your notes, and Octapse finds them.</h1>
       <p class="hero-sub only-simple">Write notes, tick off checklists and plan your week. Everything is saved as ordinary files on your phone or computer, and works offline.</p>
 
       <h1 class="only-expert">Local-first PKM, tasks, and visual thinking in plain files.</h1>
       <p class="hero-sub only-expert">Markdown notes, inline tasks, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), stylus <code>.ink.svg</code>, and <code>.canvas</code> boards on a native Rust core with SQLite FTS5 full-text search.</p>
 
-      <p class="mode-hint" id="mode-hint" aria-live="polite">Showing plain-English explanations, clear visuals, and everyday examples.</p>
+      <p class="mode-hint" id="mode-hint" aria-live="polite">Plain-English view. For the technical details, switch to Expert at the top of the page.</p>
 
       <div class="only-simple">
         <ActionPair secondaryHref="/demo" secondaryLabel="Try interactive demo" />
