@@ -163,18 +163,10 @@ Each redesign keeps the version before it, so it can be viewed or restored later
 |---|---|---|---|
 | v1 | tag `v1-claude-backup` | `61e356c` | later redesigns |
 | v7 | tag `archive/v7` | `63a81c0` | v8 (PR #8) |
-| v9 | commit only (tag `archive/v9` still to be created, see below) | `ea0bf4d` | v10 (PR #11, 18 Dec 2026) |
+| v9 | branch `redesign/v9-clarity-modes` | `d0833ea` (same files as `ea0bf4d` on `main`) | v10 (PR #11, 18 Dec 2026) |
 
-- **Look at an old version** without changing anything: `git checkout ea0bf4d`, then `npm install` and `npm run dev`. Return with `git checkout main`.
-- **Name the v9 commit** (an AI session could not push tags): on github.com › **Releases** › **Draft a new release** › *Choose a tag* › type `archive/v9`, target commit `ea0bf4d`; or in a terminal:
-
-```bash
-git tag -a archive/v9 ea0bf4d -m "Archive of Octapse website v9 before the v10 redesign"
-```
-
-```bash
-git push origin archive/v9
-```
+- **Look at an old version** without changing anything: `git checkout redesign/v9-clarity-modes` (or a tag above), then `npm install` and `npm run dev`. Return with `git checkout main`.
+- Keep these branches and tags; deleting one deletes the easy way back to that version.
 
 ### Take the site offline for a while
 Use **Workers & Pages** › **octapse-site** › **Settings** › **Domains & Routes**, and disable the `workers.dev` address. Re-enable it in the same place.

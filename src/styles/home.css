@@ -236,6 +236,7 @@
   border: var(--hairline); border-radius: var(--radius-lg); background: var(--bg-elev);
   overflow: hidden; box-shadow: var(--shadow-card);
 }
+.shot-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-lg); }
 .shot-card figcaption { padding: 0.95rem 1.1rem; border-top: var(--hairline); margin-top: auto; }
 .shot-card figcaption strong { display: block; font-size: 0.95rem; color: var(--fg); }
 .shot-card figcaption span { display: block; font-size: 0.84375rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.45; }
@@ -306,8 +307,17 @@
   .simple-row-flip .sr-vis { order: 2; }
 }
 @media (max-width: 640px) {
-  .shot-grid { grid-template-columns: 1fr; }
+  /* Phones: the three screenshot frames form one row you swipe sideways (next frame peeks in). */
+  .shot-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter)); padding: var(--space-1) var(--gutter) var(--space-3);
+    scroll-padding-inline: var(--gutter);
+  }
+  .shot-card { scroll-snap-align: start; }
   .shot-card:last-child { grid-column: auto; }
+  /* Inside a sideways scroller, view() would track the row, not the page, and could leave frames tilted. */
+  .shot-ph { animation: none; }
   .areas-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.25rem; }
   .areas-tabs::-webkit-scrollbar { display: none; }
   .areas-tabs [role="tab"] { flex: none; min-height: var(--target); }

@@ -62,7 +62,9 @@ html:not(.no-js) .ef-scene:not(.in) .ef-graph path { stroke-dashoffset: 1; }
 /* Scroll-driven: the message settles into place as the band rises into view. */
 @supports (animation-timeline: view()) {
   .endframe:has(.ef-scene) .endframe-inner {
-    animation: ef-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+    /* Longhands on purpose: a shorthand gets animation-timeline folded into it by the minifier (invalid). */
+    animation-name: ef-settle; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: view(); animation-range: entry 0% cover 45%;
   }
   @keyframes ef-settle { from { scale: 0.94; } }
 }

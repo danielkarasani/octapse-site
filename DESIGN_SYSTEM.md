@@ -174,13 +174,14 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 ## 10. Never
 
 - Forms, e-mail sign-ups, cookies, `localStorage`, `sessionStorage`, analytics, or third-party requests.
-- Carousels, auto-advancing tabs, modals, pop-ups, fake quotes, user counts, or ratings.
+- Carousels (arrows, dots, auto-advance), auto-advancing tabs, modals, pop-ups, fake quotes, user counts, or ratings. Allowed since v10: on phones only, a card grid may become one row you swipe sideways (native scroll and snap, the next card peeking in, nothing auto-moving); desktop keeps the grid (`.fi-grid`, `.shot-grid`).
 - Headings (`h1`–`h6`), `article`, `aside`, or landmarks inside app drawings.
 - Notebook lines, scribbles, Roman numerals, purple accents, or emoji decoration. Glow gradients only in `ambient.css` and `endframe.css`, built from tokens.
 
 ## 11. Before you push
 
 1. `npm run build` must pass (checks HTML+CSS ≤ 50 kB and JS ≤ 5 kB gzip per page, and zero foreign host requests).
+   - Minifier traps (both shipped broken once): it keeps only the last of `-webkit-backdrop-filter`/`backdrop-filter`, so write the standard one last; and it folds `animation-timeline` into the `animation` shorthand, which browsers reject, so write scroll-driven animations as longhands (`animation-name`, `animation-timing-function`, `animation-fill-mode`, `animation-timeline`).
 2. Run `npm run preview` and inspect desktop (`1440px`) and phone (`390px`) in light and dark themes with zero horizontal scroll.
 3. Verify keyboard navigation (`Tab`, arrow keys on tabs, visible focus rings).
 4. Verify copy against §8 and BRIEF.md §4.
