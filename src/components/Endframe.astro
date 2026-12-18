@@ -1,6 +1,6 @@
 ---
 // Full-bleed aesthetic closing frame on / (with concentric emblem + 4-item rail)
-// and a unified compact band for primary subpages (/features, /download, /migrate, /roadmap, /guides).
+// and a unified compact band for primary subpages (/features, /demo, /download, /migrate, /roadmap, /guides).
 import Logo from './Logo.astro';
 import ActionPair from './ActionPair.astro';
 import { gates } from '../config/site';
@@ -9,8 +9,11 @@ interface Props {
   compact?: boolean;
   headline?: string;
   sub?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  showMeta?: boolean;
 }
 
 const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
@@ -20,8 +23,11 @@ const {
   sub = compact
     ? ''
     : `Open any folder on ${platforms}, write in plain Markdown, and turn on extra modules only when a project needs them.`,
+  primaryHref = '/download',
+  primaryLabel = 'Download',
   secondaryHref = '/features',
   secondaryLabel = 'Explore all features',
+  showMeta = true,
 } = Astro.props;
 ---
 <section class:list={['endframe', 'spot', { 'endframe-compact': compact }]} aria-labelledby="end-h">
@@ -37,7 +43,13 @@ const {
       )}
       <h2 id="end-h">{headline}</h2>
       {sub && <p class="endframe-sub">{sub}</p>}
-      <ActionPair secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} />
+      <ActionPair
+        primaryHref={primaryHref}
+        primaryLabel={primaryLabel}
+        secondaryHref={secondaryHref}
+        secondaryLabel={secondaryLabel}
+        showMeta={showMeta}
+      />
       {!compact && (
         <ul class="endframe-rail" aria-label="Core guarantees">
           <li>Plain .md and .ink.svg</li>
