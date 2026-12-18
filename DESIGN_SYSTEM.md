@@ -110,7 +110,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
   4. `#screenshots`: 3-slot real screenshot placeholder gallery (`<ScreenshotGallery />`: `Desktop · Linux`, `Tablet · Android & Stylus`, `Phone · Android`) backed by `src/data/shots.ts`, plus honest Tier 1–3 integration note.
   5. `#faq` + grounded `<Endframe />`: 6 plain-English FAQs + 2 `.only-expert` technical FAQs, followed by a calm static logo tile, `<ActionPair />`, and 4-item inline checkmark rail.
 - **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
-- **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe />` (since v10 every Endframe carries the note graph; pages differ only in headline, sub-line and links).
+- **Features (`/features`):** `.page-jump` strip, `<FeatureTabs />` (each tab has a Simple voice from `features.ts` → `simple` and the Expert list; jargon labels in the previews come in `.only-simple`/`.only-expert` pairs), a plain `.compare` table in Simple and the full one in Expert, bridge banner to `/demo`, and `<Endframe />` (since v10 every Endframe carries the note graph; pages differ only in headline, sub-line and links).
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.
 - **FAQ:** `<details>` with sans `<summary>` question (≤ 12 words) and one answer paragraph (≤ 50 words).

@@ -1,5 +1,6 @@
 ---
-// Feature specification page (/features): deep-dive feature tabs + side-by-side comparison + link to /demo.
+// Features page (/features): four feature tabs + comparison + link to /demo. Every block has a Simple voice
+// (plain words, the default) and an Expert voice (full technical detail), switched in the header (core.ts §3).
 import Base from '../layouts/Base.astro';
 import FeatureTabs from '../components/FeatureTabs.astro';
 import Endframe from '../components/Endframe.astro';
@@ -10,7 +11,8 @@ import { gates } from '../config/site';
   <section class="page-head">
     <p class="kicker">Features</p>
     <h1>Everything lives in your notes folder.</h1>
-    <p class="lede">Four areas, one rule: your notes stay plain files. Optional modules start switched off and load nothing until you turn them on.</p>
+    <p class="lede only-simple">Notes, to-do lists, planning and drawing in one calm app. Everything is saved as ordinary files in a folder you choose, and extras stay off until you want them.</p>
+    <p class="lede only-expert">Four areas, one rule: your notes stay plain files. Optional modules start switched off and load nothing until you turn them on.</p>
     <nav class="page-jump" aria-label="Jump to feature section">
       <a href="#areas">Core areas</a>
       <a href="#compare">Comparison</a>
@@ -20,16 +22,28 @@ import { gates } from '../config/site';
 
   <section id="areas" aria-labelledby="areas-h">
     <h2 id="areas-h" class="sr-only">Feature areas</h2>
-    <p class="notice only-simple">New to apps like this? Start with the short summary in each tab below, or switch to <strong>Expert</strong> in the top bar for technical terms and specifications.</p>
-    <FeatureTabs full idPrefix="fp" />
+    <p class="notice only-simple">This is the plain-English view. For file formats, shortcuts and specifications, switch to <strong>Expert</strong> at the top of the page.</p>
+    <FeatureTabs idPrefix="fp" />
   </section>
 
   <section id="compare" aria-labelledby="cmp-h">
     <div class="section-head">
-      <h2 id="cmp-h">How Octapse compares</h2>
-      <p class="section-sub">Next to cloud-only note suites and {gates.appNames ? 'Electron' : 'bundled-browser'} desktop apps.</p>
+      <h2 id="cmp-h"><span class="only-simple">How Octapse is different</span><span class="only-expert">How Octapse compares</span></h2>
+      <p class="section-sub only-simple">Compared with note apps that keep your notes on their own servers.</p>
+      <p class="section-sub only-expert">Next to cloud-only note suites and {gates.appNames ? 'Electron' : 'bundled-browser'} desktop apps.</p>
     </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+    <div class="table-wrap only-simple" tabindex="0" role="region" aria-label="Plain comparison table, scrolls sideways on small screens">
+      <table class="compare">
+        <thead><tr><th scope="col">Question</th><th scope="col">Octapse</th><th scope="col">Apps that keep notes on their servers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where are my notes?</th><td>In a folder on your device, as ordinary files</td><td>In a database on the company’s servers</td></tr>
+          <tr><th scope="row">Do I need internet?</th><td>No, everything works offline</td><td>Often; only part of it works offline</td></tr>
+          <tr><th scope="row">Do I need an account?</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">What if I stop using it?</th><td>Your files stay readable in any text editor</td><td>You export them first, and some detail is often lost</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap only-expert" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
       <table class="compare">
         <thead><tr><th scope="col">Dimension</th><th scope="col">Octapse</th><th scope="col">Cloud-only note suites</th><th scope="col">{gates.appNames ? 'Electron note apps' : 'Bundled-browser note apps'}</th></tr></thead>
         <tbody>
@@ -46,7 +60,8 @@ import { gates } from '../config/site';
     <div class="explore-bar" data-reveal>
       <div>
         <strong>Try every interactive tool in your browser</strong>
-        <span>Test the live workspace, domain diagrams, module switches, and 6 workflow tools without installing anything.</span>
+        <span class="only-simple">Click through a sample notes folder and switch the extras on and off, without installing anything.</span>
+        <span class="only-expert">Test the live workspace, domain diagrams, module switches, and 6 workflow tools without installing anything.</span>
       </div>
       <a class="btn btn-quiet" href="/demo">Open interactive demo &rarr;</a>
     </div>
