@@ -73,6 +73,7 @@ doc.addEventListener('click', (ev: Event) => {
     );
   } else if (('kb' in ds || ds.kbAdd) && mini) {
     const cols = ['next', 'doing', 'done'];
+    const names: Record<string, string> = { next: 'To do', doing: 'Doing', done: 'Done' };
     const cur = el.closest<HTMLElement>('[data-col]')?.dataset.col || '';
     const next = 'kb' in ds ? cols[(cols.indexOf(cur) + 1) % 3] : 'next';
     const colEl = qs(`[data-col="${next}"]`, mini);
@@ -83,7 +84,7 @@ doc.addEventListener('click', (ev: Event) => {
       colEl.append(card);
       card.classList.toggle('struck', next === 'done');
       all('[data-col]', mini).forEach((c) => setText(qs('[data-col-count]', c), String(all('[data-kb]', c).length)));
-      setText(qs('[data-kb-out]', mini), ds.kbAdd ? `Added "${card.textContent}".` : `Moved "${card.textContent}" -> #status/${next}.`);
+      setText(qs('[data-kb-out]', mini), ds.kbAdd ? `Added "${card.textContent}".` : `Moved "${card.textContent}" to ${names[next]}.`);
     }
   } else if ('eisen' in ds) {
     const done = el.classList.toggle('done');

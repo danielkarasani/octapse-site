@@ -1,13 +1,15 @@
 ---
-// The four feature tabs shared by / (headline, intro, four bullets) and /features (full list).
-// Each tab's preview wraps a Shot slot (real captures replace the interactive widget before launch).
+// The four feature tabs on /features. Each tab has a Simple text (plain words, .only-simple) and an Expert
+// text (the full technical list, .only-expert); the header's Simple/Expert switch shows one (core.ts §3).
+// Preview labels with jargon come in pairs the same way. Each preview wraps a Shot slot (real captures
+// replace the interactive widget before launch). Widget behaviour: src/scripts/features.ts.
 import Shot from './Shot.astro';
 import { features, type Line } from '../data/features';
 import { gates } from '../config/site';
 import '../styles/illustrations.css';
 
-interface Props { full?: boolean; idPrefix?: string; }
-const { full = false, idPrefix = 'f' } = Astro.props;
+interface Props { idPrefix?: string; }
+const { idPrefix = 'f' } = Astro.props;
 const visible = (l: Line) => !l.gate || gates[l.gate];
 const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
 ---
@@ -21,67 +23,87 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
   <div class="panel" role="tabpanel" id={`${idPrefix}-p-${f.id}`} aria-labelledby={`${idPrefix}-t-${f.id}`} hidden={i !== 0} tabindex="0">
     <div>
       <p class="panel-label">{f.label}</p>
-      <h3>{f.headline}</h3>
-      <p set:html={f.intro} />
-      <ul class="ticks">
-        {[...f.bullets, ...(full ? f.more : [])].filter(visible).map((l) => (
-          <li>
-            <span set:html={text(l)} />
-            {l.tag && <> <span class="module-tag">{l.tag}, off by default</span></>}
-            {l.beta && <> <span class="module-tag beta">Beta</span></>}
-          </li>
-        ))}
-      </ul>
-      {!full && <p><a class="link-arrow" href={`/features#${f.id}`}>More about {f.label.toLowerCase()} &rarr;</a></p>}
+      <div class="only-simple">
+        <h3>{f.simple.headline}</h3>
+        <p set:html={f.simple.intro} />
+        <ul class="ticks">
+          {f.simple.bullets.filter(visible).map((l) => (
+            <li>
+              <span set:html={text(l)} />
+              {l.tag && <> <span class="module-tag">{l.tag}</span></>}
+              {l.beta && <> <span class="module-tag beta">Beta</span></>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="only-expert">
+        <h3>{f.headline}</h3>
+        <p set:html={f.intro} />
+        <ul class="ticks">
+          {[...f.bullets, ...f.more].filter(visible).map((l) => (
+            <li>
+              <span set:html={text(l)} />
+              {l.tag && <> <span class="module-tag">{l.tag}, off by default</span></>}
+              {l.beta && <> <span class="module-tag beta">Beta</span></>}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
     <Shot id={`feature-${f.id}`}>
       <div>
         {f.id === 'notes' && (
           <div class="mini" data-notes-card>
             <div class="mini-top">
-              <span class="tree-h">Project &amp; site summary</span>
+              <span class="tree-h"><span class="only-simple">Weekend in Lisbon</span><span class="only-expert">Project &amp; site summary</span></span>
               <div class="mode-seg" role="group" aria-label="Editor or reading mode">
                 <button type="button" class="mode-btn" data-cls=".mini:is-read:0" data-say="[data-hint-out]=Edit view active: live Markdown in plain files." aria-pressed="true">Edit</button>
                 <button type="button" class="mode-btn" data-cls=".mini:is-read:1" data-say="[data-hint-out]=Reading View active: links stay clickable." aria-pressed="false">Read-only</button>
               </div>
             </div>
-            <div class="callout"><b>Note</b><p>Energy and quarterly break-even figures verified offline.</p></div>
-            <table>
+            <div class="callout only-simple"><b>Note</b><p>Train tickets booked; the hotel still needs confirming.</p></div>
+            <table class="only-simple">
+              <tr><th>Item</th><th>Cost</th><th>Status</th></tr>
+              <tr><td>Train</td><td>64 €</td><td>Booked</td></tr>
+              <tr><td>Hotel</td><td><mark>2 nights</mark></td><td>To confirm</td></tr>
+            </table>
+            <div class="callout only-expert"><b>Note</b><p>Energy and quarterly break-even figures verified offline.</p></div>
+            <table class="only-expert">
               <tr><th>Metric</th><th>Value</th><th>Field</th></tr>
               <tr><td>PV Peak</td><td>108 kW</td><td>Energy</td></tr>
               <tr><td>Break-even</td><td><mark>800 u</mark></td><td>Economics</td></tr>
             </table>
             <div class="hints" role="group" aria-label="Keyboard hints demo">
-              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Open note: Microgrid-PV.md"><span>a</span> Open</button>
-              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Split pane beside Weekly-Plan.md"><span>s</span> Split</button>
-              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Insert link [[Unit-Economics]]"><span>d</span> Link</button>
-              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Search 100,000 notes as you type"><span>f</span> Search</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Opened a note from the list."><span>a</span> Open</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Opened a second note side by side."><span>s</span> Split</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Inserted a link to another note."><span>d</span> Link</button>
+              <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say="[data-hint-out]=Search every note as you type"><span>f</span> Search</button>
             </div>
-            <p class="mini-status" data-hint-out aria-live="polite">Click a key hint for Ctrl+J navigation, or switch to Read-only mode.</p>
+            <p class="mini-status" data-hint-out aria-live="polite"><span class="only-simple">Click a letter to jump straight to an action, or switch to Read-only.</span><span class="only-expert">Click a key hint for Ctrl+J navigation, or switch to Read-only mode.</span></p>
           </div>
         )}
         {f.id === 'tasks' && (
           <div class="mini" data-tasks-card data-v="kanban">
             <div class="mini-top">
               <div class="mode-seg" role="group" aria-label="Task view switcher">
-                <button type="button" class="mode-btn" data-panes="data-task-pane:kanban" data-attr=".mini:data-v:kanban" aria-pressed="true">Kanban #status/</button>
-                <button type="button" class="mode-btn" data-panes="data-task-pane:eisen" data-attr=".mini:data-v:eisen" aria-pressed="false">Eisenhower</button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:kanban" data-attr=".mini:data-v:kanban" aria-pressed="true"><span class="only-simple">Board</span><span class="only-expert">Kanban #status/</span></button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:eisen" data-attr=".mini:data-v:eisen" aria-pressed="false"><span class="only-simple">Priorities</span><span class="only-expert">Eisenhower</span></button>
               </div>
               <button type="button" class="fmt-chip fmt-btn" data-kb-add="Verify OEE targets|Send invoice draft|Check rotor balance">+ Add card</button>
             </div>
 
             <div class="mini-kanban" data-task-pane="kanban">
               <div data-col="next">
-                <p class="kb-head"><b>#status/next</b><span data-col-count>2</span></p>
+                <p class="kb-head"><b><span class="only-simple">To do</span><span class="only-expert">#status/next</span></b><span data-col-count>2</span></p>
                 <button type="button" class="kb-card" data-kb>Review budget</button>
                 <button type="button" class="kb-card" data-kb>Microgrid curve</button>
               </div>
               <div data-col="doing">
-                <p class="kb-head"><b>#status/doing</b><span data-col-count>1</span></p>
+                <p class="kb-head"><b><span class="only-simple">Doing</span><span class="only-expert">#status/doing</span></b><span data-col-count>1</span></p>
                 <button type="button" class="kb-card" data-kb>Beam calc check</button>
               </div>
               <div data-col="done">
-                <p class="kb-head"><b>#status/done</b><span data-col-count>1</span></p>
+                <p class="kb-head"><b><span class="only-simple">Done</span><span class="only-expert">#status/done</span></b><span data-col-count>1</span></p>
                 <button type="button" class="kb-card struck" data-kb>Q1 milestones</button>
               </div>
             </div>
@@ -93,13 +115,13 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
               <button type="button" class="eisen-q" data-eisen><strong>Later</strong><span>Archive old quotes</span></button>
             </div>
 
-            <p class="mini-status" data-kb-out aria-live="polite">Click any card to advance its column, or switch to Eisenhower.</p>
+            <p class="mini-status" data-kb-out aria-live="polite"><span class="only-simple">Click a card to move it along, or switch to Priorities.</span><span class="only-expert">Click any card to advance its column, or switch to Eisenhower.</span></p>
           </div>
         )}
         {f.id === 'visual' && (
           <div class="mini mini-graph">
             <div class="mini-top">
-              <span class="tree-h">Local link graph</span>
+              <span class="tree-h"><span class="only-simple">Linked notes</span><span class="only-expert">Local link graph</span></span>
               <div class="mode-seg" role="group" aria-label="Graph depth toggle">
                 <button type="button" class="mode-btn" data-cls=".mini:depth-1:1" data-say="[data-graph-out]=Depth 1: direct links only." aria-pressed="false">1 link</button>
                 <button type="button" class="mode-btn" data-cls=".mini:depth-1:0" data-say="[data-graph-out]=Depth 2: includes neighbour notes." aria-pressed="true">2 links</button>
@@ -123,14 +145,14 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
                 <g class="g-node g-d2" tabindex="0" role="button" data-gnode="daily" data-pick="[data-gnode]" data-say="[data-graph-out]=2026-12-17.md · 1 link · depth 2 daily log"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Daily</text></g>
               </g>
             </svg>
-            <p class="mini-status" data-graph-out aria-live="polite">Weekly-Plan.md &middot; click a node or toggle 1-link / 2-link depth.</p>
+            <p class="mini-status" data-graph-out aria-live="polite"><span class="only-simple">Click a note to see what it links to.</span><span class="only-expert">Weekly-Plan.md &middot; click a node or toggle 1-link / 2-link depth.</span></p>
           </div>
         )}
         {f.id === 'local' && (
           <div class="mini mini-modules">
             <div class="mini-top">
-              <span class="tree-h">Settings &rsaquo; Modules</span>
-              <button type="button" class="fmt-chip fmt-btn" data-atomic-btn
+              <span class="tree-h">Settings &rsaquo; <span class="only-simple">Extras</span><span class="only-expert">Modules</span></span>
+              <button type="button" class="fmt-chip fmt-btn only-expert" data-atomic-btn
                 data-cyc="[data-atomic-out]|1/4: Write .tmp (original untouched)|2/4: Flush &amp; fsync() buffer|3/4: Atomic rename .tmp -&gt; .md|4/4: File intact (0 partial writes).">Simulate save</button>
             </div>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-mod="Planner"><span>Planner</span><span class="toggle-track" aria-hidden="true"></span></button>
@@ -139,8 +161,8 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
             <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Graph"><span>Graph</span><span class="toggle-track" aria-hidden="true"></span></button>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Typst PDF"><span>Typst PDF <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>
             {gates.syncBeta && <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-mod="Sync"><span>Sync <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>}
-            <p class="mini-status" data-mod-out aria-live="polite">Active: Planner, Ink &middot; off modules create zero index tables.</p>
-            <p class="atomic-bar" data-atomic-out aria-live="polite">Atomic write ready: temp file &rarr; fsync &rarr; rename.</p>
+            <p class="mini-status" data-mod-out aria-live="polite"><span class="only-simple">On: Planner and Ink. Tap a switch to turn an extra on or off.</span><span class="only-expert">Active: Planner, Ink &middot; off modules create zero index tables.</span></p>
+            <p class="atomic-bar only-expert" data-atomic-out aria-live="polite">Atomic write ready: temp file &rarr; fsync &rarr; rename.</p>
           </div>
         )}
         <p class="mini-cap">Interactive preview. Real captures replace this before launch.</p>

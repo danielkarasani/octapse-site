@@ -26,7 +26,7 @@ When this brief and those files disagree, follow the current live site rules and
 |---|---|---|
 | `/` | 5-band homepage with `Simple` ↔ `Technical & Power Users` toggle: Hero (`<SimpleHeroDemo />` or `<HeroPreview />`), How It Works (3 plain rows or 4-area suite + byte diff), 9 Areas of Application (`<AreasShowcase />`), 3-slot real screenshot gallery (`<ScreenshotGallery />`), 6+2 FAQs, and grounded `<Endframe />` | `src/pages/index.astro` |
 | `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + note-graph Endframe | `src/pages/demo.astro` |
-| `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") and link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
+| `/features` | The four feature tabs and the comparison table, each in two voices: Simple (plain words, a four-question table "How Octapse is different") and Expert (the full technical list and "How Octapse compares"), plus a link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
