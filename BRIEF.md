@@ -5,7 +5,7 @@ What this site is for, what it may say, and the limits it must stay inside. The 
 Sources (in the app repository `danielkarasani/octapse`, which is private):
 - `docs/marketing/WEBSITE_COPY_UNIFIED.md`: the text of every page.
 - `docs/marketing/WEBSITE.md`: the plan (hosting, budgets, legal duties, launch).
-- Redesign v8 (2026-12-18): preserves Ocean Blue Native Clarity (`#0B69D4` / `#38BDF8`) and restrained amber sparks, restores a compact interactive `<HeroPreview />` and 12-folder `<ProjectShowcase />` (Everyday, Study, Work & Writing, Software & Engineering) onto `/`, adds cursor surface+edge lighting, gentle 3D tilt, magnetic CTAs, and a kinetic 3-ring orbital `<Endframe />`, while rebalancing `/demo` across all disciplines.
+- Redesign v9 (2026-12-18): removes cursor spotlights, 3D tilt, magnetic buttons, and spinning orbital medallions for a calm editorial layout; adds a stateless **Simple (default) ↔ Technical & Power Users** toggle (header + hero, zero storage); restructures `/` into 5 clear bands featuring `<SimpleHeroDemo />`, 3 plain-English steps (or 4-area PKM/Kanban/Eisenhower suite + byte-diff in Expert mode), **9 Areas of Application** (retaining full engineering depth in the `Engineering` tab), and a **3-slot real screenshot placeholder gallery** (`gallery-desktop`, `gallery-tablet`, `gallery-phone`).
 
 When this brief and those files disagree, follow the current live site rules and sync the docs in `danielkarasani/octapse` afterwards.
 
@@ -14,16 +14,16 @@ When this brief and those files disagree, follow the current live site rules and
 - **The one job:** a visitor understands in five seconds what Octapse is and gets to a download.
 - **Who it is for:**
   - everyday planning, personal projects, recipes, trips, and reading notes;
-  - students, writers, and researchers: lecture equations, tablet `.ink.svg` sketches, thesis outlines, and calm focus;
-  - software developers, engineers, and economists: architecture docs, maths, tables, microgrids, structural checks, and open vector diagrams;
-  - calm-software users: a native Rust core, plain files, crash-safe saves, no account, no streaks, no tracking.
-- **Headline:** "Your notes, tasks, and ideas, in plain files you own." (plain-English universal homepage headline; O-13 covers final launch wording).
+  - education, literature, design & art, music, creative & social media, and humanities readers;
+  - business, careers, economics, software developers, and engineers (full engineering depth lives in the dedicated `Engineering` tab and Expert mode);
+  - calm-software users: plain files, no account, no streaks, no tracking.
+- **Headline (Simple default):** "A quiet place for your notes, checklists, and ideas." (**Expert mode:** "Local-first PKM, tasks, and visual thinking in plain files." — O-13 covers final launch wording.)
 
 ## 2. Pages
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | 8-section homepage: interactive `<HeroPreview />`, 4 philosophy pillar cards, 12-folder `<ProjectShowcase />`, plain-file diff proof card, modular preset preview, 2x2 Explore cards, 8 FAQs, and kinetic orbital `<Endframe />` | `src/pages/index.astro` |
+| `/` | 5-band homepage with `Simple` ↔ `Technical & Power Users` toggle: Hero (`<SimpleHeroDemo />` or `<HeroPreview />`), How It Works (3 plain rows or 4-area suite + byte diff), 9 Areas of Application (`<AreasShowcase />`), 3-slot real screenshot gallery (`<ScreenshotGallery />`), 6+2 FAQs, and grounded `<Endframe />` | `src/pages/index.astro` |
 | `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + compact Endframe | `src/pages/demo.astro` |
 | `/features` | The four feature deep-dive tabs plus the comparison table ("How Octapse compares") and link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live | `src/pages/download.astro`, `src/data/releases.json` |

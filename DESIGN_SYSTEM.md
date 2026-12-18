@@ -94,20 +94,18 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Radii:** `--radius-sm` (`6px`), `--radius-md` (`10px`), `--radius-lg` (`14px`), `--radius-xl` (`16px`), `--radius-pill` (`999px`).
 - **Borders:** `--hairline` between sections and cards; `--border-strong` for window frames and interactive buttons/controls.
 - **Shadow:** `--shadow-hero` and `--shadow-window` on interactive app frames; `--shadow-card` and `--shadow-lift` on cards and screenshots (`light-dark()` wraps only `<color>` inside each shadow).
-- **Motion:** refined ambient radial hero wash, pointer-following `.spot` card sheen and `.spot-edge` 1 px border glow, unified `--fx`/`--fy` restrained 3D tilt (`[data-tilt]`) and magnetic CTAs (`[data-mag]`) on hover desktops only, sticky glass header elevation, scroll reading progress hairline, progressive `[data-scroll-lift]` view settle, slow orbital Endframe medallion with CSS cursor parallax, and staggered `[data-reveal]` entrances. All ambient motion, cursor lighting, tilt, orbitals, and scroll transforms stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation of content/tabs, parallax page hijacking, or blocking pop-ups.
+- **Motion:** subtle scroll reading progress hairline, calm entrance reveals (`opacity` + short `translateY`), and clean theme transitions. Zero cursor spotlights, 3D tilt, magnetic buttons, or spinning orbital rings. All transitions and progress bars stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation of content/tabs, parallax page hijacking, or blocking pop-ups.
 
 ## 6. Components and their patterns
 
-- **Unified CTA (`<ActionPair />`):** two even 48px magnetic buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
-- **Homepage (`/`):** cohesive 8-section overview:
-  1. `.hero.hero-ambient.hero-showcase-band`: crisp headline, 2-line subtitle, `<ActionPair />`, and interactive `<HeroPreview />` (`Desktop`/`Tablet`/`Phone` switcher, `Everyday` · `Study` · `Writing` · `Engineering` tabs, live editable line 6, freehand `.ink.svg` sketching canvas, `Plain .md` flip, and `Focus` sidebar toggle; chrome gated cleanly behind `{drawn}`).
-  2. `#philosophy`: 4 numbered `.pillar-card` blocks (`Plain files you own`, `Tasks inside your notes`, `Fast native Rust core`, `Calm by default`).
-  3. `#use-cases`: 4-category × 3-folder `<ProjectShowcase />` (12 real-world folders across Everyday, Study, Work & Writing, Software & Engineering) with distinct `/demo#...` deep links.
-  4. `#plain-files`: checkmarks + interactive `Weekly-Plan.md` disk-diff card + 4-step `.safety-flow` file protection pipeline.
-  5. `#modular`: interactive preset preview (`Minimal Notes`, `Student & Tablet`, `Calm Planner`, `Technical Lab`) + link to `/demo#modules`.
-  6. `#explore`: 2×2 `.dest-grid` cards linking to `/demo`, `/features`, `/download`, `/migrate`.
-  7. `#faq`: centered 8 `<details>` questions.
-  8. `<Endframe />`: full-bleed kinetic closing section (`One folder. Plain files. Built to stay yours.`, 3-ring orbital medallion emblem, `<ActionPair />`, 4-item checked guarantee rail). Main subpages (`/features`, `/demo`, `/download`, `/migrate`, `/roadmap`, `/guides`) end with `<Endframe compact />`; `/support` never does.
+- **Audience Mode toggle (`.mode-switch`):** stateless in-memory switch (`html[data-mode="simple" | "expert"]`, defaulting to `simple`) synced across the sticky header and hero. Zero cookies or storage.
+- **Unified CTA (`<ActionPair />`):** two even 48px buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
+- **Homepage (`/`):** calm 5-band overview:
+  1. `.hero`: `Simple` ↔ `Technical & Power Users` toggle, clear headline/sub-line, `<ActionPair />`, and `<SimpleHeroDemo />` (`Write & Check Off`, `Sketch & Draw`, `Your Folder`) or `<HeroPreview />` in Expert mode.
+  2. `#how-it-works`: 3 airy plain-English visual rows in Simple mode (folder diagram, live Today checkboxes, 4 everyday tool toggles); 4-area PKM/Kanban/Eisenhower/Tier 1–3 suite grid + interactive `Weekly-Plan.md` byte-diff card in Expert mode.
+  3. `#applications`: single-panel 9-tab `<AreasShowcase />` (`Everyday`, `Education`, `Literature`, `Design & Art`, `Music`, `Creative & Media`, `Business & Careers`, `Software & CS`, `Engineering`) with bespoke SVG vignettes.
+  4. `#screenshots`: 3-slot real screenshot placeholder gallery (`<ScreenshotGallery />`: `Desktop · Linux`, `Tablet · Android & Stylus`, `Phone · Android`) backed by `src/data/shots.ts`, plus honest Tier 1–3 integration note.
+  5. `#faq` + grounded `<Endframe />`: 6 plain-English FAQs + 2 `.only-expert` technical FAQs, followed by a calm static logo tile, `<ActionPair />`, and 4-item inline checkmark rail.
 - **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
 - **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe compact />`.
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.

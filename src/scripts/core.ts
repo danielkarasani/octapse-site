@@ -1,5 +1,5 @@
-// Shared runtime: scroll progress, header elevation, staggered reveals, cursor spotlights + 1px edge glow,
-// unified --fx/--fy 3D tilt & magnetic buttons, theme toggle, OS download links, and WAI-ARIA tabs.
+// Shared lean runtime: scroll progress, header elevation, calm reveals, stateless Simple/Expert toggle,
+// session-only theme switch, OS download links, and WAI-ARIA tabs with #hash activation.
 
 const doc = document;
 const root = doc.documentElement;
@@ -8,13 +8,6 @@ const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
 const byId = (id: string) => doc.getElementById(id);
 const all = <T extends Element>(s: string, p: ParentNode = doc) => [...p.querySelectorAll<T>(s)];
-const rect = (el: Element) => el.getBoundingClientRect();
-const sxy = (el: HTMLElement | null, k: string, a: string, b: string) => {
-  if (el) {
-    el.style.setProperty(`--${k}x`, a);
-    el.style.setProperty(`--${k}y`, b);
-  }
-};
 
 // 1. Scroll progress + sticky header state
 const head = byId('top');
@@ -26,60 +19,35 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// 2. Scroll reveals + smooth pointer lighting, 3D tilt & magnetics
-const reveals = all('[data-reveal],[data-scroll-lift]');
+// 2. Calm scroll reveals
+const reveals = all('[data-reveal]');
 if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => el.classList.add('in'));
 } else {
   const io = new IntersectionObserver(
     (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
-    { rootMargin: '0px 0px -28px' },
+    { rootMargin: '0px 0px -24px' },
   );
   reveals.forEach((el) => io.observe(el));
-
-  const hero = doc.querySelector<HTMLElement>('.hero-ambient');
-  let prevFx: HTMLElement | null = null;
-  let raf = 0;
-  let last: PointerEvent | null = null;
-
-  const setPx = (el: HTMLElement | null, k: string, ev: PointerEvent) => {
-    if (!el) return;
-    const r = rect(el);
-    sxy(el, k, `${ev.clientX - r.left}px`, `${ev.clientY - r.top}px`);
-  };
-  const clearFx = () => {
-    sxy(prevFx, 'f', '0', '0');
-    prevFx = null;
-  };
-
-  doc.addEventListener(
-    'pointermove',
-    (ev: PointerEvent) => {
-      if (ev.pointerType === 'touch') return;
-      last = ev;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!last) return;
-        const t = last.target as Element | null;
-        if (hero && scrollY < innerHeight * 1.4) setPx(hero, 'h', last);
-        setPx(t?.closest<HTMLElement>('.spot') ?? null, 'm', last);
-        const fx = t?.closest<HTMLElement>('[data-tilt],[data-mag]') ?? null;
-        if (prevFx && prevFx !== fx) clearFx();
-        if (fx) {
-          const r = rect(fx);
-          sxy(fx, 'f', ((last.clientX - r.left) / r.width - 0.5).toFixed(3), ((last.clientY - r.top) / r.height - 0.5).toFixed(3));
-        }
-        prevFx = fx;
-      });
-    },
-    { passive: true },
-  );
-  doc.addEventListener('pointerleave', clearFx);
-  addEventListener('blur', clearFx);
 }
 
-// 3. Session-only theme toggle and detected OS download links
+// 3. Stateless Simple <-> Technical & Power Users mode switch (syncs header + hero)
+const modeBtns = all<HTMLButtonElement>('[data-mode-btn]');
+const modeHint = byId('mode-hint');
+const setMode = (mode: 'simple' | 'expert') => {
+  root.dataset.mode = mode;
+  modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode)));
+  if (modeHint) {
+    modeHint.textContent =
+      mode === 'expert'
+        ? 'Showing technical specifications, PKM, Kanban, Eisenhower, and byte-level file details.'
+        : 'Showing plain-English explanations, clear visuals, and everyday examples.';
+  }
+  all(`[data-reveal].only-${mode}, .only-${mode} [data-reveal]`).forEach((el) => el.classList.add('in'));
+};
+modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeBtn === 'expert' ? 'expert' : 'simple')));
+
+// 4. Session-only theme toggle and detected OS download links
 const themeBtn = byId('theme-btn');
 if (themeBtn) {
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
@@ -92,7 +60,7 @@ if (themeBtn) {
   themeBtn.addEventListener('click', () => {
     if (!reduced) {
       root.classList.add('theming');
-      setTimeout(() => root.classList.remove('theming'), 400);
+      setTimeout(() => root.classList.remove('theming'), 350);
     }
     root.dataset.theme = isDark() ? 'light' : 'dark';
     syncTheme();
@@ -110,7 +78,7 @@ all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
 });
 if (osLow) byId(osLow)?.classList.add('here');
 
-// 4. Accessible WAI-ARIA tabs + deep-link #hash activation (/demo#study, /demo#lab-safe, /demo#planner, /features#visual)
+// 5. Accessible WAI-ARIA tabs + deep-link #hash activation
 const selectTab = (list: Element, tab: HTMLElement, focus: boolean | null) => {
   all<HTMLElement>('[role="tab"]', list).forEach((item) => {
     const on = item === tab;
@@ -142,8 +110,9 @@ all('[role="tablist"]').forEach((list) => {
 });
 
 const onHash = () => {
-  const key = location.hash.slice(1).replace(/^(mech|ind|ctrl)$/, 'energy');
-  if (!key) return;
+  const raw = location.hash.slice(1);
+  if (!raw) return;
+  const key = raw.replace(/^(mech|ind|ctrl)$/, 'energy');
   const tab = all<HTMLElement>('[role="tab"][data-key]').find((t) => t.dataset.key === key);
   const list = tab?.closest('[role="tablist"]');
   if (tab && list) {
