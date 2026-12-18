@@ -61,7 +61,7 @@ export const useCaseFolders: UseCaseFolder[] = [
     desc: 'Store route plans, renovation tasks, and packing lists with EXIF-cleaned photos offline.',
     files: ['Trips/Dolomites-Hike.md', 'Home-Renovation.md', 'Packing.md'],
     tools: 'Core + Photo privacy',
-    demoHash: '/demo#prod',
+    demoHash: '/demo#lab-safe',
     icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/>',
   },
   {
@@ -71,7 +71,7 @@ export const useCaseFolders: UseCaseFolder[] = [
     desc: 'Build a personal library of book notes, recipes, and linked ideas without lock-in.',
     files: ['Library/Book-Notes.md', 'Quotes.md', 'Recipes.md'],
     tools: 'Core wikilinks & tags',
-    demoHash: '/demo#prod',
+    demoHash: '/demo#lab-quick',
     icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
   },
 
@@ -93,7 +93,7 @@ export const useCaseFolders: UseCaseFolder[] = [
     desc: 'Organise citations on spatial canvas boards and draft clean Typst briefs offline.',
     files: ['Thesis/Outline.md', 'Sources.md', 'Literature-Map.canvas'],
     tools: 'Canvas + Typst PDF (Beta)',
-    demoHash: '/demo#study',
+    demoHash: '/demo#lab-typst',
     icon: '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 11v2h11v-2"/>',
   },
   {
@@ -103,7 +103,7 @@ export const useCaseFolders: UseCaseFolder[] = [
     desc: 'Turn syllabus checklists into focused study sessions with quiet time logs and weekly goals.',
     files: ['Courses/Exam-Sprint.md', 'Formula-Sheet.md', 'Review-Log.md'],
     tools: 'Core + Focus timer',
-    demoHash: '/demo#study',
+    demoHash: '/demo#planner',
     icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 3h6"/>',
   },
 
@@ -125,7 +125,7 @@ export const useCaseFolders: UseCaseFolder[] = [
     desc: 'Outline articles or books in Mind Map view and switch on Focus mode to write calmly.',
     files: ['Writing/Book-Draft.md', 'Chapters.md', 'Story-Board.canvas'],
     tools: 'Focus mode + Mind maps',
-    demoHash: '/demo#writing',
+    demoHash: '/demo#mindmap',
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
   },
   {

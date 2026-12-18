@@ -48,7 +48,7 @@
 }
 .side-filter::placeholder { color: var(--muted); }
 .side-group { font-size: 0.7rem; font-weight: 700; color: var(--muted); padding: 0.45rem 0.65rem 0.15rem; }
-.side-group[hidden], .side-btn[hidden], .side-empty[hidden] { display: none; }
+.side-group[hidden], .side-group:has(+ .side-btn[hidden]), .side-btn[hidden], .side-empty[hidden] { display: none; }
 .side-btn {
   display: flex; align-items: center; width: 100%; min-height: 34px; padding: 0.25rem 0.7rem;
   border: 0; border-radius: 8px; background: transparent; color: var(--fg-secondary);

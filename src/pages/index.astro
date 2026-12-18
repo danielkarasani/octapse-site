@@ -7,6 +7,7 @@ import ActionPair from '../components/ActionPair.astro';
 import HeroPreview from '../components/HeroPreview.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import Endframe from '../components/Endframe.astro';
+import '../styles/home.css';
 import { gates } from '../config/site';
 import { trailer } from '../data/shots';
 import releases from '../data/releases.json';
@@ -153,6 +154,29 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         </div>
       </div>
 
+      <ol class="safety-flow" aria-label="How Octapse protects your files">
+        <li class="safety-step spot spot-edge" data-reveal style="--d:0ms">
+          <div class="safety-top"><span class="safety-num">01</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
+          <p class="safety-title">Plain files on disk</p>
+          <p class="safety-desc">Every note stays a standard <code>.md</code> file and every sketch stays an open <code>.ink.svg</code> in your folder.</p>
+        </li>
+        <li class="safety-step spot spot-edge" data-reveal style="--d:50ms">
+          <div class="safety-top"><span class="safety-num">02</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
+          <p class="safety-title">Atomic minimal save</p>
+          <p class="safety-desc">Edits write to a temp file and swap cleanly; untouched lines keep their exact bytes.</p>
+        </li>
+        <li class="safety-step spot spot-edge" data-reveal style="--d:100ms">
+          <div class="safety-top"><span class="safety-num">03</span><span class="safety-arrow" aria-hidden="true">&rarr;</span></div>
+          <p class="safety-title">Snapshots &amp; backups</p>
+          <p class="safety-desc">Bulk link renames save a one-click undo snapshot while scheduled <code>.zip</code> backups stay local.</p>
+        </li>
+        <li class="safety-step spot spot-edge" data-reveal style="--d:150ms">
+          <div class="safety-top"><span class="safety-num">04</span></div>
+          <p class="safety-title">Offline by default</p>
+          <p class="safety-desc">Everything works offline with zero telemetry. Sync runs only if you switch it on or sync folders yourself.</p>
+        </li>
+      </ol>
+
       {gates.trailer && trailer && (
         <div class="section-head" style="margin-top: var(--space-7); margin-bottom: 0;">
           <h3>See it in two minutes</h3>
@@ -290,14 +314,37 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     const hpPath = g('hp-path');
     const hpMode = g('hp-mode-btn');
     const hpFocus = g('hp-focus-btn');
+    const hpFoot = g('hp-foot-status');
     const navBtns = [...d.querySelectorAll<HTMLElement>('.hp-nav-btn')];
+    const pnavBtns = [...d.querySelectorAll<HTMLElement>('.hp-pnav')];
+    const devBtns = [...d.querySelectorAll<HTMLElement>('.hp-dev-btn')];
+
+    devBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.dev || 'desktop';
+        devBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        stage?.classList.toggle('dev-tablet', mode === 'tablet');
+        stage?.classList.toggle('dev-phone', mode === 'phone');
+      }),
+    );
 
     hpTabs?.addEventListener('tabchange', () => {
       const sel = hpTabs.querySelector<HTMLElement>('[aria-selected="true"]');
       if (sel?.dataset.path && hpPath) hpPath.textContent = sel.dataset.path;
+      if (sel?.dataset.status && hpFoot) hpFoot.textContent = sel.dataset.status;
       navBtns.forEach((b) => b.classList.toggle('active', b.dataset.hpGo === sel?.id));
+      pnavBtns.forEach((b) => b.classList.toggle('active', b.dataset.hpGo === sel?.id && !b.dataset.hpCap));
     });
     navBtns.forEach((b) => b.addEventListener('click', () => g(b.dataset.hpGo || '')?.click()));
+    pnavBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        g(b.dataset.hpGo || '')?.click();
+        if (b.dataset.hpCap) {
+          if (stage?.classList.contains('is-raw')) hpMode?.click();
+          g('hp-live-in')?.focus();
+        }
+      }),
+    );
 
     hpMode?.addEventListener('click', () => {
       const raw = stage?.classList.toggle('is-raw') ?? false;
@@ -319,14 +366,29 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         }
         if (boxId !== 'hp-cb-study') {
           const done = 1 + ((g('hp-cb-1') as HTMLInputElement | null)?.checked ? 1 : 0) + ((g('hp-cb-2') as HTMLInputElement | null)?.checked ? 1 : 0);
-          const out = g('hp-foot-status');
-          if (out) out.textContent = `${done} of 3 tasks done · Minimal byte-preserving edits`;
+          const msg = `${done} of 3 tasks done · Minimal byte-preserving edits`;
+          const evTab = g('hp-t-everyday');
+          if (evTab) evTab.dataset.status = msg;
+          if (hpFoot) hpFoot.textContent = msg;
         }
       });
     };
     syncHeroTask('hp-cb-1', 'hp-raw-cb1');
     syncHeroTask('hp-cb-2', 'hp-raw-cb2');
     syncHeroTask('hp-cb-study', 'hp-raw-study');
+
+    const liveIn = g('hp-live-in') as HTMLInputElement | null;
+    const rawLive = g('hp-raw-live');
+    liveIn?.addEventListener('input', () => {
+      if (rawLive) {
+        rawLive.textContent = liveIn.value || ' ';
+        rawLive.classList.add('changed');
+      }
+      const msg = 'Line 6 updated live · Only changed bytes rewritten';
+      const evTab = g('hp-t-everyday');
+      if (evTab) evTab.dataset.status = msg;
+      if (hpFoot) hpFoot.textContent = msg;
+    });
 
     const hpDue = g('hp-due-btn');
     hpDue?.addEventListener('click', () => {
@@ -346,6 +408,75 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       const raw = g('hp-raw-status');
       if (raw) { raw.textContent = `#status/${next}`; raw.classList.add('changed'); }
     });
+
+    // Interactive freehand .ink.svg drawing inside Study tab
+    const inkSvg = g('hp-ink-svg') as SVGSVGElement | null;
+    const inkUser = g('hp-ink-user');
+    const inkClear = g('hp-ink-clear');
+    const rawInkWrap = g('hp-raw-ink-wrap');
+    const rawInk = g('hp-raw-ink');
+    if (inkSvg && inkUser) {
+      let drawing = false;
+      let pts: number[][] = [];
+      let stroke: SVGPathElement | null = null;
+      const toPt = (ev: PointerEvent) => {
+        const r = inkSvg.getBoundingClientRect();
+        return [
+          Math.max(4, Math.min(216, Math.round(((ev.clientX - r.left) / r.width) * 220))),
+          Math.max(4, Math.min(101, Math.round(((ev.clientY - r.top) / r.height) * 105))),
+        ];
+      };
+      const endStroke = () => {
+        if (!drawing) return;
+        drawing = false;
+        stage?.classList.remove('is-drawing');
+        if (!stroke) return;
+        if (pts.length === 1) stroke.setAttribute('d', `M${pts[0][0]} ${pts[0][1]} l2 0`);
+        const code = stroke.getAttribute('d') || '';
+        if (rawInk && rawInkWrap) {
+          rawInk.textContent = `<!-- Lecture-Sketch.ink.svg -->\n<path d="${code}"/>`;
+          rawInk.classList.add('changed');
+          rawInkWrap.hidden = false;
+        }
+        if (inkClear) inkClear.hidden = false;
+        const msg = 'Stroke saved as open <path d=...> inside Lecture-Sketch.ink.svg';
+        const stTab = g('hp-t-study');
+        if (stTab) stTab.dataset.status = msg;
+        if (hpFoot) hpFoot.textContent = msg;
+      };
+      inkSvg.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        inkSvg.setPointerCapture?.(ev.pointerId);
+        drawing = true;
+        stage?.classList.add('is-drawing');
+        const p = toPt(ev);
+        pts = [p];
+        stroke = d.createElementNS('http://www.w3.org/2000/svg', 'path');
+        stroke.setAttribute('class', 'hp-svg-user');
+        stroke.setAttribute('d', `M${p[0]} ${p[1]}`);
+        inkUser.append(stroke);
+      });
+      inkSvg.addEventListener('pointermove', (ev) => {
+        if (!drawing || !stroke || pts.length >= 36) return;
+        const p = toPt(ev);
+        const last = pts[pts.length - 1];
+        if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
+        pts.push(p);
+        stroke.setAttribute('d', pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]} ${q[1]}`).join(' '));
+      });
+      inkSvg.addEventListener('pointerup', endStroke);
+      inkSvg.addEventListener('pointercancel', endStroke);
+      inkClear?.addEventListener('click', () => {
+        inkUser.textContent = '';
+        if (rawInkWrap) rawInkWrap.hidden = true;
+        if (rawInk) { rawInk.textContent = ''; rawInk.classList.remove('changed'); }
+        inkClear.hidden = true;
+        const msg = 'Inline KaTeX + open Lecture-Sketch.ink.svg';
+        const stTab = g('hp-t-study');
+        if (stTab) stTab.dataset.status = msg;
+        if (hpFoot) hpFoot.textContent = msg;
+      });
+    }
 
     // Weekly-Plan plain-file diff card
     const cb = g('pf-cb') as HTMLInputElement | null;
@@ -390,5 +521,30 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         if (modStatus && btn.dataset.modMsg) modStatus.textContent = btn.dataset.modMsg;
       }),
     );
+
+    // Cross-category filter across all 12 ProjectShowcase folders
+    const ucWrap = g('uc-wrap');
+    const ucFilter = g('uc-filter') as HTMLInputElement | null;
+    const ucEmpty = g('uc-empty');
+    const ucPanels = [...d.querySelectorAll<HTMLElement>('#uc-wrap .uc-panel')];
+    const ucCards = [...d.querySelectorAll<HTMLElement>('#uc-wrap .case-card')];
+    const applyUcFilter = (q = '') => {
+      let shown = 0;
+      ucWrap?.classList.toggle('is-filtering', !!q);
+      ucPanels.forEach((p) => (p.hidden = q ? false : g(p.getAttribute('aria-labelledby') || '')?.getAttribute('aria-selected') !== 'true'));
+      ucCards.forEach((c) => {
+        const ok = !q || (c.dataset.ucQ || '').includes(q);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (ucEmpty) ucEmpty.hidden = !q || shown > 0;
+    };
+    ucFilter?.addEventListener('input', () => applyUcFilter(ucFilter.value.trim().toLowerCase()));
+    ucWrap?.querySelector('.showcase-tabs')?.addEventListener('tabchange', () => {
+      if (ucFilter?.value) {
+        ucFilter.value = '';
+        applyUcFilter();
+      }
+    });
   </script>
 </Base>
