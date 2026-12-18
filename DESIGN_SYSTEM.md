@@ -94,12 +94,12 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 ## 6. Components and their patterns
 
 - **Homepage (`/`):** 6 focused sections:
-  1. `.hero` + `<Workspace />` (`Notes & links` | `Planner & focus` | `Ink, maps & canvas`, including realistic PID schematic & step-response curves).
-  2. `#workflows` (4 pillars in owner W1 order + interactive `[role="switch"]` optional module strip).
-  3. `#features` (`<FeatureTabs />` with interactive hints, Kanban, Graph, and Modules previews).
-  4. `#plain-files` (full-bleed `.band-alt` split with 6 checkable proofs + interactive `"How you write it"` / `"What saves to disk"` card).
+  1. `.hero` + `<Workspace />` (`Notes & links` | `Planner & focus` | `Ink, maps & canvas`, with 5-domain `<DomainDiagrams />`) + `.how-strip`.
+  2. `#workflows` (4 pillars + 6-field `<FieldExplorer />` + interactive `[role="switch"]` module builder with live sidebar preview).
+  3. `#features` (`<FeatureTabs />` with Reading View, Hints, Kanban + Eisenhower, Graph depth 1/2, Modules + atomic save stepper).
+  4. `#plain-files` (full-bleed `.band-alt` split with 6 checkable proofs + interactive task & due-date byte diff card).
   5. `#platforms` (`.two-cards` + `.compare` table).
-  6. `#faq` (7 `<details>` questions + `.closing-card` CTA).
+  6. `#faq` (8 `<details>` questions + `.closing-card` CTA).
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 tabs. Without JavaScript every panel shows stacked. `src/scripts/site.ts` handles every tablist on the page (`data-key` opens `/features#key`).
 - **Comparison table:** lives on `/features` below the deep-dive tabs (`.table-wrap` > `.compare`).
 - **Download cards:** generated from `releases.json`; never hand-write one.

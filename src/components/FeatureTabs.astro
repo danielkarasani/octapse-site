@@ -37,73 +37,109 @@ const text = (l: Line) => (gates.appNames && l.named ? l.named : l.html);
     <Shot id={`feature-${f.id}`}>
       <div>
         {f.id === 'notes' && (
-          <div class="mini">
-            <div class="callout"><b>Note</b><p>Verify encoder zero before step test.</p></div>
+          <div class="mini" data-notes-card>
+            <div class="mini-top">
+              <span class="tree-h">Project &amp; site summary</span>
+              <div class="mode-seg" role="group" aria-label="Editor or reading mode">
+                <button type="button" class="mode-btn" data-ft-read="preview" aria-pressed="true">Edit</button>
+                <button type="button" class="mode-btn" data-ft-read="read" aria-pressed="false">Read-only</button>
+              </div>
+            </div>
+            <div class="callout"><b>Note</b><p>Energy and quarterly break-even figures verified offline.</p></div>
             <table>
-              <tr><th>Param</th><th>Value</th><th>Unit</th></tr>
-              <tr><td>Inertia J</td><td>0.014</td><td>kg&middot;m&sup2;</td></tr>
-              <tr><td>Damping b</td><td><mark>0.08</mark></td><td>N&middot;m&middot;s</td></tr>
+              <tr><th>Metric</th><th>Value</th><th>Field</th></tr>
+              <tr><td>PV Peak</td><td>108 kW</td><td>Energy</td></tr>
+              <tr><td>Break-even</td><td><mark>800 u</mark></td><td>Economics</td></tr>
             </table>
             <div class="hints" role="group" aria-label="Keyboard hints demo">
-              <button type="button" class="hint-btn" data-hint="Open linked note: Plant-Model.md"><span>a</span> Open</button>
-              <button type="button" class="hint-btn" data-hint="Split pane beside PID-Tuning.md"><span>s</span> Split</button>
-              <button type="button" class="hint-btn" data-hint="Insert link [[Plant-Model]]"><span>d</span> Link</button>
+              <button type="button" class="hint-btn" data-hint="Open note: Microgrid-PV.md"><span>a</span> Open</button>
+              <button type="button" class="hint-btn" data-hint="Split pane beside Weekly-Plan.md"><span>s</span> Split</button>
+              <button type="button" class="hint-btn" data-hint="Insert link [[Unit-Economics]]"><span>d</span> Link</button>
+              <button type="button" class="hint-btn" data-hint="Search 100,000 notes as you type"><span>f</span> Search</button>
             </div>
-            <p class="mini-status" data-hint-out aria-live="polite">Click a key hint to preview Ctrl+J navigation.</p>
+            <p class="mini-status" data-hint-out aria-live="polite">Click a key hint for Ctrl+J navigation, or switch to Read-only mode.</p>
           </div>
         )}
         {f.id === 'tasks' && (
-          <div class="mini">
-            <div class="mini-kanban">
+          <div class="mini" data-tasks-card>
+            <div class="mini-top">
+              <div class="mode-seg" role="group" aria-label="Task view switcher">
+                <button type="button" class="mode-btn" data-ft-view="kanban" aria-pressed="true">Kanban #status/</button>
+                <button type="button" class="mode-btn" data-ft-view="eisen" aria-pressed="false">Eisenhower</button>
+              </div>
+              <button type="button" class="fmt-chip fmt-btn" data-kb-add>+ Add card</button>
+            </div>
+
+            <div class="mini-kanban" data-task-pane="kanban">
               <div data-col="next">
                 <p class="kb-head"><b>#status/next</b><span data-col-count>2</span></p>
-                <button type="button" class="kb-card" data-kb>Step-response test</button>
-                <button type="button" class="kb-card" data-kb>Calibration PDF</button>
+                <button type="button" class="kb-card" data-kb>Review budget</button>
+                <button type="button" class="kb-card" data-kb>Microgrid curve</button>
               </div>
               <div data-col="doing">
                 <p class="kb-head"><b>#status/doing</b><span data-col-count>1</span></p>
-                <button type="button" class="kb-card" data-kb>Plant model check</button>
+                <button type="button" class="kb-card" data-kb>Beam calc check</button>
               </div>
               <div data-col="done">
                 <p class="kb-head"><b>#status/done</b><span data-col-count>1</span></p>
-                <button type="button" class="kb-card struck" data-kb>Rotor inertia J</button>
+                <button type="button" class="kb-card struck" data-kb>Q1 milestones</button>
               </div>
             </div>
-            <p class="mini-status" data-kb-out aria-live="polite">Click any card to move it across columns.</p>
+
+            <div class="eisen-grid" data-task-pane="eisen" hidden>
+              <button type="button" class="eisen-q urgent" data-eisen><strong>Do first</strong><span>Review weekly budget</span></button>
+              <button type="button" class="eisen-q" data-eisen><strong>Schedule</strong><span>BESS peak simulation</span></button>
+              <button type="button" class="eisen-q" data-eisen><strong>Delegate</strong><span>Station S3 stopwatch log</span></button>
+              <button type="button" class="eisen-q" data-eisen><strong>Later</strong><span>Archive old quotes</span></button>
+            </div>
+
+            <p class="mini-status" data-kb-out aria-live="polite">Click any card to advance its column, or switch to Eisenhower.</p>
           </div>
         )}
         {f.id === 'visual' && (
           <div class="mini mini-graph">
-            <svg viewBox="0 0 260 156" role="img" aria-label="Interactive local link graph">
+            <div class="mini-top">
+              <span class="tree-h">Local link graph</span>
+              <div class="mode-seg" role="group" aria-label="Graph depth toggle">
+                <button type="button" class="mode-btn" data-gdepth="1" aria-pressed="false">1 link</button>
+                <button type="button" class="mode-btn" data-gdepth="2" aria-pressed="true">2 links</button>
+              </div>
+            </div>
+            <svg viewBox="0 0 260 156" role="img" aria-label="Interactive cross-domain link graph">
               <g class="g-edges">
-                <line data-pair="pid,plant" x1="130" y1="74" x2="54" y2="34"/>
-                <line data-pair="pid,loop" x1="130" y1="74" x2="206" y2="34"/>
-                <line data-pair="pid,bench" x1="130" y1="74" x2="206" y2="116"/>
-                <line data-pair="pid,daily" x1="130" y1="74" x2="62" y2="122"/>
-                <line data-pair="plant,read" x1="54" y1="34" x2="26" y2="82"/>
-                <line data-pair="loop,bench" x1="206" y1="34" x2="206" y2="116"/>
+                <line data-pair="weekly,energy" x1="130" y1="74" x2="54" y2="34"/>
+                <line data-pair="weekly,beam" x1="130" y1="74" x2="206" y2="34"/>
+                <line data-pair="weekly,econ" x1="130" y1="74" x2="206" y2="116"/>
+                <line data-pair="weekly,ind" x1="130" y1="74" x2="62" y2="122"/>
+                <line class="g-d2" data-pair="energy,daily" x1="54" y1="34" x2="26" y2="82"/>
+                <line class="g-d2" data-pair="beam,econ" x1="206" y1="34" x2="206" y2="116"/>
               </g>
               <g class="g-nodes">
-                <g class="g-node active" tabindex="0" role="button" data-gnode="pid" data-ginfo="PID-Tuning.md · 4 links · central note"><circle cx="130" cy="74" r="11"/><text x="130" y="99">PID-Tuning</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="plant" data-ginfo="Plant-Model.md · 2 links · linked from PID-Tuning"><circle cx="54" cy="34" r="8"/><text x="54" y="18">Plant-Model</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="loop" data-ginfo="PID-Loop.ink.svg · 2 links · embedded schematic"><circle cx="206" cy="34" r="8"/><text x="206" y="18">PID-Loop.ink</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="bench" data-ginfo="Bench-Log.md · 2 links · step test measurements"><circle cx="206" cy="116" r="7"/><text x="206" y="139">Bench-Log</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="daily" data-ginfo="2026-12-17.md · 1 link · time log entry"><circle cx="62" cy="122" r="7"/><text x="62" y="145">Daily</text></g>
-                <g class="g-node" tabindex="0" role="button" data-gnode="read" data-ginfo="Reading-List.md · 1 link · depth 2 neighbour"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Refs</text></g>
+                <g class="g-node active" tabindex="0" role="button" data-gnode="weekly" data-ginfo="Weekly-Plan.md · central hub linking 4 domains"><circle cx="130" cy="74" r="11"/><text x="130" y="99">Weekly-Plan</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="energy" data-ginfo="Microgrid-PV.md · 2 links · 120 kWp dispatch"><circle cx="54" cy="34" r="8"/><text x="54" y="18">Microgrid-PV</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="beam" data-ginfo="Beam-Calc.md · 2 links · SFD &amp; BMD load case"><circle cx="206" cy="34" r="8"/><text x="206" y="18">Beam-Calc</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="econ" data-ginfo="Unit-Economics.md · 2 links · break-even model"><circle cx="206" cy="116" r="7"/><text x="206" y="139">Unit-Econ</text></g>
+                <g class="g-node" tabindex="0" role="button" data-gnode="ind" data-ginfo="Assembly-VSM.md · 1 link · 45 s takt line"><circle cx="62" cy="122" r="7"/><text x="62" y="145">Line-Balance</text></g>
+                <g class="g-node g-d2" tabindex="0" role="button" data-gnode="daily" data-ginfo="2026-12-17.md · 1 link · depth 2 daily log"><circle cx="26" cy="82" r="6"/><text x="26" y="102">Daily</text></g>
               </g>
             </svg>
-            <p class="mini-status" data-graph-out aria-live="polite">PID-Tuning.md &middot; 4 links &middot; click a node to inspect.</p>
+            <p class="mini-status" data-graph-out aria-live="polite">Weekly-Plan.md &middot; click a node or toggle 1-link / 2-link depth.</p>
           </div>
         )}
         {f.id === 'local' && (
           <div class="mini mini-modules">
-            <p class="tree-h">Settings &rsaquo; Modules</p>
+            <div class="mini-top">
+              <span class="tree-h">Settings &rsaquo; Modules</span>
+              <button type="button" class="fmt-chip fmt-btn" data-atomic-btn>Simulate save</button>
+            </div>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Planner"><span>Planner</span><span class="toggle-track" aria-hidden="true"></span></button>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="true" data-ft-mod="Ink"><span>Ink</span><span class="toggle-track" aria-hidden="true"></span></button>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Whiteboard"><span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span></button>
             <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Graph"><span>Graph</span><span class="toggle-track" aria-hidden="true"></span></button>
+            <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Typst PDF"><span>Typst PDF <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>
             {gates.syncBeta && <button type="button" class="mini-sw-row" role="switch" aria-checked="false" data-ft-mod="Sync"><span>Sync <em>Beta</em></span><span class="toggle-track" aria-hidden="true"></span></button>}
             <p class="mini-status" data-ft-mod-out aria-live="polite">Active: Planner, Ink &middot; off modules create zero index tables.</p>
+            <p class="atomic-bar" data-atomic-out aria-live="polite">Atomic write ready: temp file &rarr; fsync &rarr; rename.</p>
           </div>
         )}
         <p class="mini-cap">Interactive preview &mdash; replaced by real captures before launch.</p>

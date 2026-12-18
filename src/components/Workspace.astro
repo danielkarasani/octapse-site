@@ -1,17 +1,19 @@
 ---
 // Hero workspace preview: three interactive tabs (Notes & links, Planner & focus, Ink/maps/canvas).
-// Each tab wraps a Shot slot so real captures from src/data/shots.ts drop in seamlessly before launch.
+// Default note (Weekly-Plan.md) is clear on first visit for everyone, with instant folder access across
+// Productivity, Energy, Engineering, and Economics. Shot slots drop in real captures before launch.
 import Shot from './Shot.astro';
+import DomainDiagrams from './DomainDiagrams.astro';
 import { shots } from '../data/shots';
 import '../styles/illustrations.css';
 const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
 ---
-<figure class="app-showcase" aria-label="Interactive preview of Octapse">
+<figure class="app-showcase" id="workspace" aria-label="Interactive preview of Octapse">
   <div class="app-frame">
     <div class="win-header">
       <div class="win-loc">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <span id="win-path">Actuator-Lab / PID-Tuning.md</span>
+        <span id="win-path">Personal / Weekly-Plan.md</span>
       </div>
       <div class="seg" role="tablist" aria-label="App view switcher">
         <button type="button" role="tab" id="h-t1" aria-controls="h-p1" aria-selected="true">Notes &amp; links</button>
@@ -21,25 +23,32 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
       <span class="win-badge">Folder on device</span>
     </div>
 
-    <!-- Tab 1: Interactive vault sidebar, Preview/Source switch, wikilinks, equation, and synced tasks -->
+    <!-- Tab 1: Multi-folder search filter, interactive formatting bar, Preview/Plain .md, and live file diff -->
     <div class="win-panel" role="tabpanel" id="h-p1" aria-labelledby="h-t1">
       <Shot id="hero-notes" eager>
         <div class="notes-split">
           <div class="win-sidebar" aria-label="Notes folder">
-            <p class="side-group">Actuator-Lab</p>
-            <button type="button" class="side-btn active" data-note="pid" data-path="Actuator-Lab / PID-Tuning.md">PID-Tuning.md</button>
-            <button type="button" class="side-btn" data-note="plant" data-path="Actuator-Lab / Plant-Model.md">Plant-Model.md</button>
-            <button type="button" class="side-btn" data-note="daily" data-path="Actuator-Lab / Daily-2026-12-17.md">Daily-2026-12-17.md</button>
+            <input type="search" id="side-filter" class="side-filter" placeholder="Filter notes..." aria-label="Filter notes in folder">
+            <p class="side-group" data-group="Personal">Personal</p>
+            <button type="button" class="side-btn active" data-note="weekly" data-path="Personal / Weekly-Plan.md" data-search="weekly plan budget lecture milestones">Weekly-Plan.md</button>
+            <p class="side-group" data-group="Energy">Energy</p>
+            <button type="button" class="side-btn" data-note="energy" data-path="Energy / Microgrid-PV.md" data-search="microgrid pv solar battery bess energy">Microgrid-PV.md</button>
+            <p class="side-group" data-group="Engineering">Engineering</p>
+            <button type="button" class="side-btn" data-note="pid" data-path="Engineering / PID-Tuning.md" data-search="pid tuning control mechanical beam actuator">PID-Tuning.md</button>
+            <p class="side-group" data-group="Economics">Economics</p>
+            <button type="button" class="side-btn" data-note="econ" data-path="Economics / Unit-Economics.md" data-search="unit economics break even cost margin revenue">Unit-Economics.md</button>
+            <p class="side-group" data-group="Daily">Daily</p>
+            <button type="button" class="side-btn" data-note="daily" data-path="Daily / 2026-12-17.md" data-search="daily time log journal focus session">2026-12-17.md</button>
+            <p class="side-empty" id="side-empty" hidden>No matching notes.</p>
           </div>
 
-          <div class="win-editor">
+          <div class="win-editor" id="win-editor">
             <div class="format-bar">
-              <div class="fmt-group" aria-hidden="true">
-                <span class="fmt-chip">B</span>
-                <span class="fmt-chip"><em>I</em></span>
-                <span class="fmt-chip">Link</span>
-                <span class="fmt-chip">Task</span>
-                <span class="fmt-chip">&sum; Maths</span>
+              <div class="fmt-group">
+                <button type="button" class="fmt-chip fmt-btn" data-act="task" aria-pressed="false">+ Task</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="callout" aria-pressed="false">Callout</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="math" aria-pressed="false">&sum; Maths</button>
+                <span class="fmt-chip" aria-hidden="true">Link</span>
               </div>
               <div class="mode-seg" role="group" aria-label="Note view mode">
                 <button type="button" class="mode-btn" data-note-mode="preview" aria-pressed="true">Preview</button>
@@ -47,73 +56,120 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
               </div>
             </div>
 
-            <!-- Note 1: PID-Tuning.md -->
-            <div class="note-pane" data-note-panel="pid">
+            <!-- Note 1 (Default): Weekly-Plan.md (universally understandable) -->
+            <div class="note-pane" data-note-panel="weekly">
               <div data-view="preview">
-                <p class="note-title">PID Tuning &mdash; Rotary Actuator</p>
-                <p class="note-body">Closed-loop bench verification against <button type="button" class="note-link-btn" data-open-note="plant">Plant-Model</button> and the control schematic in <button type="button" class="note-link-btn" data-open-tab="h-t3">PID-Loop.ink.svg</button>.</p>
+                <p class="note-title">Weekly Plan &mdash; Product &amp; Study</p>
+                <p class="note-body">Keep milestones, budgets, and diagrams in plain files. Review <button type="button" class="note-link-btn" data-open-note="econ">Unit-Economics</button> or open <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-energy">Microgrid-Dispatch.ink.svg</button>.</p>
+                <div class="callout dyn-callout"><b>Tip</b><p>Check off any box below &mdash; only one character changes in the <code>.md</code> file.</p></div>
+                <ul class="task-list">
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">Outline Q1 project milestones</span><span class="pill pill-ok">Done</span></label></li>
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">Review weekly budget with team</span><span class="pill pill-today">Today</span></label></li>
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Prepare Friday lecture notes</span><span class="pill">Fri</span></label></li>
+                  <li class="task-row dyn-task" id="ws-extra-task" hidden><label><input type="checkbox" class="hero-cb" data-task="4"><span class="task-text">Draft supplier capacity table</span><span class="pill pill-today">Added</span></label></li>
+                </ul>
+                <div class="hero-diff-bar" id="hero-diff-bar">
+                  <code class="hero-diff-line">- [<span class="raw-hl" id="hero-diff-ch">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)</code>
+                  <span class="hero-diff-msg" id="hero-diff-msg" aria-live="polite">Tick &ldquo;Review weekly budget with team&rdquo;: only 1 character changes in Weekly-Plan.md.</span>
+                </div>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code><span class="raw-dim"># Weekly Plan - Product &amp; Study</span>
+Keep milestones, budgets, and diagrams in plain files.
+Review [[Unit-Economics]] or [[Microgrid-Dispatch.ink.svg]].
+
+- [<span class="raw-hl" data-src-task="0">x</span>] Outline Q1 project milestones @due(2026-12-15)
+- [<span class="raw-hl" data-src-task="1">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)
+- [<span class="raw-hl" data-src-task="2">&nbsp;</span>] Prepare Friday lecture notes @due(2026-12-19)</code></pre>
+              </div>
+            </div>
+
+            <!-- Note 2: Energy/Microgrid-PV.md -->
+            <div class="note-pane" data-note-panel="energy" hidden>
+              <div data-view="preview">
+                <p class="note-title">Microgrid PV &amp; BESS Sizing</p>
+                <p class="note-body">Evaluate battery peak shaving against <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-energy">Microgrid-Dispatch.ink.svg</button> and cost targets in <button type="button" class="note-link-btn" data-open-note="econ">Unit-Economics</button>.</p>
+                <div class="callout dyn-callout"><b>Commissioning note</b><p>Inverter efficiency curve measured at 400 V AC three-phase bus.</p></div>
+                <div class="eq-box" aria-label="Microgrid power balance">
+                  <code>P<sub>bat</sub>(t) = P<sub>PV</sub>(t) &minus; P<sub>load</sub>(t) &minus; P<sub>grid</sub>(t)</code>
+                </div>
+                <table class="mini-param">
+                  <tr><th>Asset</th><th>Rating</th><th>Note</th></tr>
+                  <tr><td>PV Array</td><td>120 kWp</td><td>Peak 108 kW at 12:30</td></tr>
+                  <tr><td>BESS Bank</td><td>240 kWh / 80 kW</td><td>Caps grid peak at 62 kW</td></tr>
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code><span class="raw-dim"># Microgrid PV &amp; BESS Sizing</span>
+Dispatch schematic: ![[Microgrid-Dispatch.ink.svg]]
+$$P_&#123;bat&#125;(t) = P_&#123;PV&#125;(t) - P_&#123;load&#125;(t) - P_&#123;grid&#125;(t)$$
+| Asset | Rating | Note |
+| PV Array | 120 kWp | Peak 108 kW at 12:30 |
+| BESS Bank | 240 kWh / 80 kW | Caps grid peak at 62 kW |</code></pre>
+              </div>
+            </div>
+
+            <!-- Note 3: Engineering/PID-Tuning.md -->
+            <div class="note-pane" data-note-panel="pid" hidden>
+              <div data-view="preview">
+                <p class="note-title">PID Tuning &amp; Beam Bench</p>
+                <p class="note-body">Closed-loop parameters for <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-control">PID-Loop.ink.svg</button>. Structural frame checks link to <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-mech">Beam-SFD-BMD.ink.svg</button>.</p>
+                <div class="callout dyn-callout"><b>Safety limit</b><p>Verify encoder zero before running the step-response test.</p></div>
                 <div class="eq-box" aria-label="PID control law">
                   <code>u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> &int; e(&tau;) d&tau; + K<sub>d</sub> &#279;(t)</code>
                 </div>
                 <ul class="task-list">
-                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">Measure rotor inertia J and friction b</span><span class="pill pill-ok">Done</span></label></li>
-                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">Run step-response test at &zeta; = 0.70</span><span class="pill pill-today">Today</span></label></li>
-                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">Export calibration table to PDF</span><span class="pill">Thu</span></label></li>
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="3"><span class="task-text">Run step-response test at &zeta; = 0.70</span><span class="pill pill-today">Today</span></label></li>
                 </ul>
               </div>
               <div data-view="source" hidden>
-                <pre class="raw-lines"><code><span class="raw-dim"># PID Tuning &mdash; Rotary Actuator</span>
-Closed-loop bench verification against [[Plant-Model]] and ![[PID-Loop.ink.svg]].
-
-<span class="raw-dim">$$u(t) = K_p e(t) + K_i \int e(\tau)\,d\tau + K_d \dot&#123;e&#125;(t)$$</span>
-
-- [<span class="raw-hl" data-src-task="0">x</span>] Measure rotor inertia J and friction b <span class="raw-dim">@due(2026-12-15)</span>
-- [<span class="raw-hl" data-src-task="1">&nbsp;</span>] Run step-response test at &zeta; = 0.70 <span class="raw-dim">@due(2026-12-17)</span>
-- [<span class="raw-hl" data-src-task="2">&nbsp;</span>] Export calibration table to PDF <span class="raw-dim">@due(2026-12-20)</span></code></pre>
+                <pre class="raw-lines"><code><span class="raw-dim"># PID Tuning &amp; Beam Bench</span>
+Control loop: ![[PID-Loop.ink.svg]]
+Beam check: ![[Beam-SFD-BMD.ink.svg]]
+$$u(t) = K_p e(t) + K_i \int e(\tau)\,d\tau + K_d \dot&#123;e&#125;(t)$$
+- [<span class="raw-hl" data-src-task="3">&nbsp;</span>] Run step-response test at zeta = 0.70 @due(2026-12-17)</code></pre>
               </div>
             </div>
 
-            <!-- Note 2: Plant-Model.md -->
-            <div class="note-pane" data-note-panel="plant" hidden>
+            <!-- Note 4: Economics/Unit-Economics.md -->
+            <div class="note-pane" data-note-panel="econ" hidden>
               <div data-view="preview">
-                <p class="note-title">Plant Model &mdash; Second-Order Actuator</p>
-                <div class="eq-box"><code>G(s) = 1 / (J s&sup2; + b s + k)</code></div>
+                <p class="note-title">Unit Economics &amp; Break-Even</p>
+                <p class="note-body">Quarterly model plotted in <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-econ">Market-BreakEven.ink.svg</button>; assembly throughput tracked in <button type="button" class="note-link-btn" data-open-tab="h-t3" data-open-diag="d-t-ind">Line-Balance-VSM.ink.svg</button>.</p>
+                <div class="callout dyn-callout"><b>Sensitivity</b><p>Reducing variable unit cost by 15% lowers break-even volume from 800 to 661 units.</p></div>
+                <div class="eq-box" aria-label="Break-even quantity formula">
+                  <code>Q<sub>BE</sub> = F / (P &minus; V) = 40,000 / (120 &minus; 70) = 800 units</code>
+                </div>
                 <table class="mini-param">
-                  <tr><th>Parameter</th><th>Value</th><th>Unit</th></tr>
-                  <tr><td>Rotor inertia J</td><td>0.014</td><td>kg&middot;m&sup2;</td></tr>
-                  <tr><td>Viscous damping b</td><td>0.08</td><td>N&middot;m&middot;s/rad</td></tr>
-                  <tr><td>Torsional stiffness k</td><td>1.20</td><td>N&middot;m/rad</td></tr>
-                  <tr><td>Natural frequency &omega;<sub>n</sub></td><td>2.50</td><td>rad/s</td></tr>
+                  <tr><th>Scenario</th><th>Var. Cost</th><th>Break-Even Q</th></tr>
+                  <tr><td>Baseline</td><td>&euro;70 / u</td><td>800 units (&euro;96k)</td></tr>
+                  <tr><td>Kaizen (&minus;15% V)</td><td>&euro;59.5 / u</td><td>661 units (&euro;79.3k)</td></tr>
                 </table>
-                <p class="backlinks-row"><span>Backlinks (1):</span> <button type="button" class="note-link-btn" data-open-note="pid">&larr; PID-Tuning</button></p>
               </div>
               <div data-view="source" hidden>
-                <pre class="raw-lines"><code><span class="raw-dim"># Plant Model &mdash; Second-Order Actuator</span>
-<span class="raw-dim">$$G(s) = \frac&#123;1&#125;&#123;J s^2 + b s + k&#125;$$</span>
-
-| Parameter | Value | Unit |
-|---|---|---|
-| Rotor inertia J | 0.014 | kg m^2 |
-| Viscous damping b | 0.08 | N m s/rad |
-| Torsional stiffness k | 1.20 | N m/rad |</code></pre>
+                <pre class="raw-lines"><code><span class="raw-dim"># Unit Economics &amp; Break-Even</span>
+Chart: ![[Market-BreakEven.ink.svg]]
+$$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&#125;$$
+- Baseline: V = 70 EUR/u -&gt; 800 units
+- Improved: V = 59.5 EUR/u -&gt; 661 units</code></pre>
               </div>
             </div>
 
-            <!-- Note 3: Daily-2026-12-17.md -->
+            <!-- Note 5: Daily/2026-12-17.md -->
             <div class="note-pane" data-note-panel="daily" hidden>
               <div data-view="preview">
                 <p class="note-title">Daily note &mdash; 2026-12-17</p>
-                <p class="note-body">Time logs recorded from Focus mode append directly under <code>## Time log</code> as plain text lines.</p>
+                <p class="note-body">Focus sessions append directly under <code>## Time log</code> as plain Markdown lines.</p>
                 <ul class="daily-log" id="daily-log-list">
-                  <li><code>08:40&ndash;09:25</code> Actuator: Measure inertia J</li>
-                  <li><code>09:35&ndash;10:15</code> Actuator: Plant model G(s)</li>
+                  <li><code>08:40&ndash;09:25</code> Weekly-Plan: Q1 milestones</li>
+                  <li><code>09:35&ndash;10:15</code> Microgrid-PV: Dispatch curve check</li>
                 </ul>
               </div>
               <div data-view="source" hidden>
                 <pre class="raw-lines"><code id="daily-log-raw"><span class="raw-dim"># 2026-12-17</span>
 <span class="raw-dim">## Time log</span>
-- 08:40&ndash;09:25 Actuator: Measure inertia J
-- 09:35&ndash;10:15 Actuator: Plant model G(s)</code></pre>
+- 08:40&ndash;09:25 Weekly-Plan: Q1 milestones
+- 09:35&ndash;10:15 Microgrid-PV: Dispatch curve check</code></pre>
               </div>
             </div>
 
@@ -126,40 +182,59 @@ Closed-loop bench verification against [[Plant-Model]] and ![[PID-Loop.ink.svg]]
       </Shot>
     </div>
 
-    <!-- Tab 2: Interactive Planner day queue, live Pomodoro/Stopwatch ring, and plain-text Time log -->
+    <!-- Tab 2: Today queue (collected from notes + reorder), Focus Timer + Calm 7-day heatmap -->
     <div class="win-panel" role="tabpanel" id="h-p2" aria-labelledby="h-t2" hidden tabindex="0">
       <Shot id="hero-planner">
         <div class="ws-plan">
           <div class="queue">
             <div class="queue-head">
-              <p class="tree-h">Today &middot; day queue</p>
-              <span class="small-hint">Click a row to focus</span>
+              <div>
+                <p class="tree-h">Today &middot; day queue</p>
+                <p class="small-hint">Collected automatically from notes &mdash; click to focus or reorder</p>
+              </div>
             </div>
-            <ol class="q-list">
-              <li class="q-item now" data-qtitle="Run step-response test at ζ = 0.70">
-                <input type="checkbox" class="hero-cb" data-task="1" aria-label="Run step-response test at ζ = 0.70">
-                <button type="button" class="q-btn"><span class="q-title">Run step-response test at &zeta; = 0.70</span><small>PID-Tuning &middot; @est(90m)</small></button>
+            <ol class="q-list" id="q-list">
+              <li class="q-item now" data-qtitle="Review weekly budget with team">
+                <input type="checkbox" class="hero-cb" data-task="1" aria-label="Review weekly budget with team">
+                <button type="button" class="q-btn"><span class="q-title">Review weekly budget with team</span><small>Weekly-Plan &middot; @est(45m)</small></button>
+                <span class="q-move">
+                  <button type="button" class="q-arr" data-qmove="-1" aria-label="Move up">&#8593;</button>
+                  <button type="button" class="q-arr" data-qmove="1" aria-label="Move down">&#8595;</button>
+                </span>
               </li>
-              <li class="q-item" data-qtitle="Export calibration table to PDF">
-                <input type="checkbox" class="hero-cb" data-task="2" aria-label="Export calibration table to PDF">
-                <button type="button" class="q-btn"><span class="q-title">Export calibration table to PDF</span><small>PID-Tuning &middot; @est(25m)</small></button>
+              <li class="q-item" data-qtitle="Prepare Friday lecture notes">
+                <input type="checkbox" class="hero-cb" data-task="2" aria-label="Prepare Friday lecture notes">
+                <button type="button" class="q-btn"><span class="q-title">Prepare Friday lecture notes</span><small>Weekly-Plan &middot; @est(30m)</small></button>
+                <span class="q-move">
+                  <button type="button" class="q-arr" data-qmove="-1" aria-label="Move up">&#8593;</button>
+                  <button type="button" class="q-arr" data-qmove="1" aria-label="Move down">&#8595;</button>
+                </span>
               </li>
-              <li class="q-item" data-qtitle="Review damping overshoot bounds">
-                <input type="checkbox" class="hero-cb" data-task="3" aria-label="Review damping overshoot bounds">
-                <button type="button" class="q-btn"><span class="q-title">Review damping overshoot bounds</span><small>Plant-Model &middot; @est(40m)</small></button>
+              <li class="q-item" data-qtitle="Run step-response test at ζ = 0.70">
+                <input type="checkbox" class="hero-cb" data-task="3" aria-label="Run step-response test at ζ = 0.70">
+                <button type="button" class="q-btn"><span class="q-title">Run step-response test at &zeta; = 0.70</span><small>PID-Tuning &middot; @est(60m)</small></button>
+                <span class="q-move">
+                  <button type="button" class="q-arr" data-qmove="-1" aria-label="Move up">&#8593;</button>
+                  <button type="button" class="q-arr" data-qmove="1" aria-label="Move down">&#8595;</button>
+                </span>
               </li>
-              <li class="q-item done" data-qtitle="Measure rotor inertia J and friction b">
-                <input type="checkbox" class="hero-cb" data-task="0" checked aria-label="Measure rotor inertia J and friction b">
-                <button type="button" class="q-btn"><span class="q-title">Measure rotor inertia J and friction b</span><small>done</small></button>
+              <li class="q-item done" data-qtitle="Outline Q1 project milestones">
+                <input type="checkbox" class="hero-cb" data-task="0" checked aria-label="Outline Q1 project milestones">
+                <button type="button" class="q-btn"><span class="q-title">Outline Q1 project milestones</span><small>Weekly-Plan &middot; done</small></button>
+                <span class="q-move">
+                  <button type="button" class="q-arr" data-qmove="-1" aria-label="Move up">&#8593;</button>
+                  <button type="button" class="q-arr" data-qmove="1" aria-label="Move down">&#8595;</button>
+                </span>
               </li>
             </ol>
-            <p class="queue-foot" id="tasks-count">1 of 3 tasks done</p>
+            <p class="queue-foot" id="tasks-count">1 of 4 tasks done</p>
           </div>
 
           <div class="focus">
             <div class="mode-seg" role="group" aria-label="Timer preset">
               <button type="button" class="mode-btn" data-preset="25" aria-pressed="true">25 / 5</button>
               <button type="button" class="mode-btn" data-preset="50" aria-pressed="false">50 / 10</button>
+              <button type="button" class="mode-btn" data-preset="90" aria-pressed="false">90 / 20</button>
               <button type="button" class="mode-btn" data-preset="sw" aria-pressed="false">Stopwatch</button>
             </div>
             <div class="dial">
@@ -169,180 +244,117 @@ Closed-loop bench verification against [[Plant-Model]] and ![[PID-Loop.ink.svg]]
               </svg>
               <p class="clock" id="ws-clock">18:42<small id="ws-mode-label">Pomodoro</small></p>
             </div>
-            <p class="focus-task" id="ws-focus-task">Run step-response test at &zeta; = 0.70</p>
+            <p class="focus-task" id="ws-focus-task">Review weekly budget with team</p>
             <div class="focus-actions">
               <button type="button" class="btn-sm btn-sm-primary" id="ws-toggle">Start</button>
+              <button type="button" class="btn-sm" id="ws-reset">Reset</button>
               <button type="button" class="btn-sm" id="ws-log-btn">Log session</button>
             </div>
+
+            <div class="ws-heat-wrap" aria-label="Calm 7-day focus activity">
+              <div class="ws-heat" id="ws-heat">
+                <button type="button" class="heat-cell lvl-2" data-day="Mon" data-mins="50">M</button>
+                <button type="button" class="heat-cell lvl-1" data-day="Tue" data-mins="25">T</button>
+                <button type="button" class="heat-cell lvl-3" data-day="Wed" data-mins="95">W</button>
+                <button type="button" class="heat-cell lvl-2 today" id="ws-heat-today" data-day="Thu (today)" data-mins="85">T</button>
+                <button type="button" class="heat-cell lvl-0" data-day="Fri" data-mins="0">F</button>
+                <button type="button" class="heat-cell lvl-1" data-day="Sat" data-mins="30">S</button>
+                <button type="button" class="heat-cell lvl-0" data-day="Sun" data-mins="0">S</button>
+              </div>
+              <p class="small-hint" id="ws-heat-out" aria-live="polite">Thu (today): 85m logged &middot; calm pace, no streaks</p>
+            </div>
+
             <pre class="log"><code id="ws-log">## Time log
-- 08:40&ndash;09:25 Actuator: Measure inertia J
-- 09:35&ndash;10:15 Actuator: Plant model G(s)</code></pre>
+- 08:40&ndash;09:25 Weekly-Plan: Q1 milestones
+- 09:35&ndash;10:15 Microgrid-PV: Dispatch curve check</code></pre>
           </div>
         </div>
       </Shot>
     </div>
 
-    <!-- Tab 3: Engineering PID control loop & step response, interactive Mind map, and Canvas board -->
+    <!-- Tab 3: Multi-domain interactive .ink.svg diagrams, Mind map, and Canvas board -->
     <div class="win-panel sketch-panel" role="tabpanel" id="h-p3" aria-labelledby="h-t3" hidden tabindex="0">
       <Shot id="hero-visual">
         <div class="vis-bar">
-          <div class="seg disk-seg" role="tablist" aria-label="Visual tools">
-            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true">PID-Loop.ink.svg</button>
+          <div class="seg disk-seg" role="tablist" aria-label="Visual tool selector">
+            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true">Diagrams .ink.svg</button>
             <button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false" tabindex="-1">Mind map</button>
             <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1">Canvas board</button>
           </div>
           <span class="pill">Optional modules &middot; off by default</span>
         </div>
 
-        <!-- Sub-panel 1: Realistic Engineering Control Loop + Exact Step Response -->
+        <!-- Sub-panel 1: Five Interactive Field Diagrams -->
         <div class="vis-sub" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
-          <div class="eng-toolbar">
-            <button type="button" class="fmt-toggle" id="sk-cmp" aria-pressed="false">Compare &zeta; = 0.70</button>
-            <button type="button" class="fmt-toggle" id="sk-ann" aria-pressed="true">Annotations</button>
-            <button type="button" class="fmt-toggle" id="sk-grid" aria-pressed="true">Grid</button>
-            <span class="eng-meta">Second-order plant &middot; &omega;<sub>n</sub> = 2.5 rad/s</span>
-          </div>
-          <div class="sketch-canvas" id="sk-canvas">
-            <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label="Closed-loop PID control block diagram and exact second-order step-response curves">
-              <defs>
-                <marker id="eng-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
-                </marker>
-              </defs>
-
-              <!-- Top half: Closed-loop PID block diagram -->
-              <text class="eng-sym" x="24" y="47">r(t)</text>
-              <line class="eng-wire" x1="22" y1="56" x2="98" y2="56" marker-end="url(#eng-arr)"/>
-              <circle class="eng-sum" cx="114" cy="56" r="13"/>
-              <text class="eng-sign" x="92" y="49">+</text>
-              <text class="eng-sign" x="102" y="81">&minus;</text>
-              <text class="eng-sym" x="145" y="46" text-anchor="middle">e(t)</text>
-              <line class="eng-wire" x1="127" y1="56" x2="163" y2="56" marker-end="url(#eng-arr)"/>
-
-              <rect class="eng-box eng-box-accent" x="166" y="34" width="154" height="44" rx="6"/>
-              <text class="eng-box-t" x="243" y="52">PID Controller</text>
-              <text class="eng-box-sub" x="243" y="68">Kp + Ki/s + Kd&middot;s</text>
-
-              <text class="eng-sym" x="345" y="46" text-anchor="middle">u(t)</text>
-              <line class="eng-wire" x1="320" y1="56" x2="369" y2="56" marker-end="url(#eng-arr)"/>
-
-              <rect class="eng-box" x="372" y="34" width="166" height="44" rx="6"/>
-              <text class="eng-box-t" x="455" y="52">Plant G(s)</text>
-              <text class="eng-box-sub" x="455" y="68">1 / (J s&sup2; + b s + k)</text>
-
-              <line class="eng-wire" x1="538" y1="56" x2="634" y2="56" marker-end="url(#eng-arr)"/>
-              <text class="eng-sym" x="646" y="60">y(t)</text>
-              <circle class="eng-node" cx="588" cy="56" r="3.5"/>
-
-              <polyline class="eng-wire" points="588,56 588,113 433,113" marker-end="url(#eng-arr)"/>
-              <rect class="eng-box" x="298" y="96" width="132" height="34" rx="6"/>
-              <text class="eng-box-t" x="364" y="117">Encoder H(s) = 1</text>
-              <polyline class="eng-wire" points="298,113 114,113 114,72" marker-end="url(#eng-arr)"/>
-
-              <!-- Divider and plot header -->
-              <line class="eng-div" x1="20" y1="142" x2="660" y2="142"/>
-              <text class="eng-plot-h" x="68" y="160">Step Response (&omega;n = 2.5 rad/s)</text>
-
-              <!-- Legend -->
-              <line class="eng-curve" x1="382" y1="156" x2="404" y2="156"/>
-              <text class="eng-leg" x="410" y="160">&zeta; = 0.35 (baseline)</text>
-              <g class="eng-cmp">
-                <line class="eng-curve-cmp" x1="542" y1="156" x2="564" y2="156"/>
-                <text class="eng-leg-cmp" x="570" y="160">&zeta; = 0.70</text>
-              </g>
-
-              <!-- Plot axes -->
-              <line class="eng-axis" x1="68" y1="168" x2="68" y2="266"/>
-              <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
-              <text class="eng-ax-t" x="30" y="218">y(t)</text>
-              <text class="eng-tick" x="60" y="199" text-anchor="end">1.0</text>
-              <text class="eng-tick" x="60" y="234" text-anchor="end">0.5</text>
-              <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
-              <text class="eng-tick" x="68" y="282" text-anchor="middle">0</text>
-              <text class="eng-tick" x="161.3" y="282" text-anchor="middle">1</text>
-              <text class="eng-tick" x="254.7" y="282" text-anchor="middle">2</text>
-              <text class="eng-tick" x="348" y="282" text-anchor="middle">3</text>
-              <text class="eng-tick" x="441.3" y="282" text-anchor="middle">4</text>
-              <text class="eng-tick" x="534.7" y="282" text-anchor="middle">5</text>
-              <text class="eng-tick" x="628" y="282" text-anchor="middle">6</text>
-              <text class="eng-ax-t" x="644" y="270">t [s]</text>
-
-              <!-- Setpoint r(t) = 1.0 -->
-              <line class="eng-ref" x1="68" y1="196" x2="628" y2="196"/>
-
-              <!-- Toggleable engineering annotations -->
-              <g class="eng-ann">
-                <rect class="eng-band" x="68" y="193.5" width="560" height="5"/>
-                <text class="eng-ann-t" x="572" y="188">&plusmn;2% band</text>
-                <line class="eng-dash" x1="193.2" y1="174.4" x2="193.2" y2="196"/>
-                <circle class="eng-peak" cx="193.2" cy="174.4" r="3.5"/>
-                <text class="eng-ann-t" x="202" y="175">Mp = 30.9% (tp = 1.34 s)</text>
-                <line class="eng-dash" x1="494.5" y1="196" x2="494.5" y2="266"/>
-                <text class="eng-ann-t" x="499" y="257">ts(2%) = 4.57 s</text>
-              </g>
-
-              <!-- Exact mathematical step response: zeta = 0.35 -->
-              <path class="eng-curve" d="M68.0,266.0 L77.3,263.9 L86.7,258.3 L96.0,250.1 L105.3,240.1 L114.7,229.1 L124.0,218.1 L133.3,207.5 L142.7,198.0 L152.0,189.9 L161.3,183.5 L170.7,178.8 L180.0,175.8 L189.3,174.5 L198.7,174.6 L208.0,175.9 L217.3,178.1 L226.7,181.0 L236.0,184.3 L245.3,187.8 L254.7,191.1 L264.0,194.2 L273.3,196.9 L282.7,199.1 L292.0,200.8 L301.3,201.9 L310.7,202.5 L320.0,202.7 L329.3,202.4 L338.7,201.8 L348.0,201.0 L357.3,200.0 L366.7,199.0 L376.0,197.9 L385.3,196.9 L394.7,196.1 L404.0,195.3 L413.3,194.7 L422.7,194.3 L432.0,194.0 L441.3,193.9 L450.7,194.0 L460.0,194.1 L469.3,194.3 L478.7,194.6 L488.0,194.9 L497.3,195.3 L506.7,195.6 L516.0,195.9 L525.3,196.1 L534.7,196.3 L544.0,196.5 L553.3,196.6 L562.7,196.6 L572.0,196.6 L581.3,196.6 L590.7,196.5 L600.0,196.5 L609.3,196.4 L618.7,196.3 L628.0,196.2"/>
-
-              <!-- Exact mathematical step response comparison: zeta = 0.70 -->
-              <g class="eng-cmp">
-                <path class="eng-curve-cmp" d="M68.0,266.0 L77.3,264.1 L86.7,259.1 L96.0,252.3 L105.3,244.6 L114.7,236.6 L124.0,228.8 L133.3,221.6 L142.7,215.2 L152.0,209.7 L161.3,205.1 L170.7,201.3 L180.0,198.4 L189.3,196.3 L198.7,194.7 L208.0,193.7 L217.3,193.1 L226.7,192.8 L236.0,192.8 L245.3,192.9 L254.7,193.2 L264.0,193.6 L273.3,193.9 L282.7,194.3 L292.0,194.6 L301.3,194.9 L310.7,195.2 L320.0,195.5 L329.3,195.7 L338.7,195.8 L348.0,195.9 L357.3,196.0 L366.7,196.1 L376.0,196.1 L385.3,196.1 L394.7,196.1 L404.0,196.1 L413.3,196.1 L422.7,196.1 L432.0,196.1 L441.3,196.1 L450.7,196.1 L460.0,196.1 L469.3,196.0 L478.7,196.0 L488.0,196.0 L497.3,196.0 L506.7,196.0 L516.0,196.0 L525.3,196.0 L534.7,196.0 L544.0,196.0 L553.3,196.0 L562.7,196.0 L572.0,196.0 L581.3,196.0 L590.7,196.0 L600.0,196.0 L609.3,196.0 L618.7,196.0 L628.0,196.0"/>
-                <circle class="eng-peak-cmp" cx="232.2" cy="192.8" r="3.5"/>
-                <text class="eng-ann-cmp" x="234" y="220">&zeta; = 0.70: Mp = 4.6% &middot; ts = 2.29 s</text>
-              </g>
-            </svg>
-          </div>
-          <div class="editor-foot">
-            <span>PID-Loop.ink.svg &mdash; standard SVG saved beside your note</span>
-            <span id="sk-status">Showing baseline &zeta; = 0.35</span>
-          </div>
+          <DomainDiagrams />
         </div>
 
-        <!-- Sub-panel 2: Interactive Mind map generated live from PID-Tuning.md -->
+        <!-- Sub-panel 2: Interactive Mind map generated live from notes -->
         <div class="vis-sub" role="tabpanel" id="v-p2" aria-labelledby="v-t2" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <div class="seg disk-seg" role="group" aria-label="Select source note for mind map">
+              <button type="button" class="mode-btn" data-mm-set="Weekly Plan|Q1 Milestones|Budget Review|Lecture &amp; Energy|Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." aria-pressed="true">Weekly-Plan.md</button>
+              <button type="button" class="mode-btn" data-mm-set="Microgrid PV|PV Array 120 kWp|BESS 240 kWh|Load &amp; Grid Cap|Microgrid-PV.md (H1) — sizing assumptions synced with dispatch diagram." aria-pressed="false">Microgrid-PV.md</button>
+              <button type="button" class="mode-btn" data-mm-set="PID Tuning|Plant Model|Controller Gains|Bench Tests|PID-Tuning.md (H1) — root heading with 3 sections from actuator lab." aria-pressed="false">PID-Tuning.md</button>
+            </div>
+            <button type="button" class="fmt-toggle" id="mm-fold" aria-pressed="false">Collapse branches</button>
+          </div>
           <div class="mm-layout">
-            <div class="mm-tree">
-              <button type="button" class="mm-node root active" data-mm="PID-Tuning.md (H1) &mdash; root heading with 3 child sections">PID Tuning</button>
-              <div class="mm-branches">
-                <button type="button" class="mm-node" data-mm="## Plant Model &mdash; J = 0.014 kg&middot;m&sup2;, b = 0.08 N&middot;m&middot;s/rad, k = 1.20 N&middot;m/rad">Plant Model</button>
-                <button type="button" class="mm-node" data-mm="## Controller Gains &mdash; Kp = 4.2, Ki = 1.8, Kd = 0.55 (&zeta; = 0.70 target)">Controller Gains</button>
-                <button type="button" class="mm-node" data-mm="## Bench Tests &mdash; 3 tasks tracked from PID-Tuning.md">Bench Tests</button>
+            <div class="mm-tree" id="mm-tree">
+              <button type="button" class="mm-node root active" data-mm="Weekly-Plan.md (H1) — root heading with 3 sections; exportable to OPML." id="mm-root">Weekly Plan</button>
+              <div class="mm-branches" id="mm-branches">
+                <button type="button" class="mm-node" data-mm="## Milestones — 3 tasks tracked from Personal/Weekly-Plan.md" id="mm-b1">Q1 Milestones</button>
+                <button type="button" class="mm-node" data-mm="## Budget Review — linked to Economics/Unit-Economics.md (€96k BE)" id="mm-b2">Budget Review</button>
+                <button type="button" class="mm-node" data-mm="## Energy Check — embedded Microgrid-Dispatch.ink.svg (108 kW PV)" id="mm-b3">Lecture &amp; Energy</button>
               </div>
             </div>
-            <p class="vis-readout" id="mm-info" aria-live="polite">PID-Tuning.md (H1) &mdash; root heading with 3 child sections. Click any node or export to OPML.</p>
+            <p class="vis-readout" id="mm-info" aria-live="polite">Weekly-Plan.md (H1) &mdash; root heading with 3 sections. Click any node or switch note.</p>
           </div>
           <div class="editor-foot">
-            <span>Mind map generated live from headings in PID-Tuning.md</span>
+            <span>Mind map generated live from headings in your note</span>
             <span>OPML import &amp; export</span>
           </div>
         </div>
 
-        <!-- Sub-panel 3: Interactive JSON Canvas board -->
+        <!-- Sub-panel 3: Interactive JSON Canvas board across domains -->
         <div class="vis-sub" role="tabpanel" id="v-p3" aria-labelledby="v-t3" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <div class="seg disk-seg" role="group" aria-label="Filter canvas cards">
+              <button type="button" class="mode-btn" data-cv-filter="all" aria-pressed="true">All cards</button>
+              <button type="button" class="mode-btn" data-cv-filter="note" aria-pressed="false">Notes</button>
+              <button type="button" class="mode-btn" data-cv-filter="ink" aria-pressed="false">Diagrams</button>
+              <button type="button" class="mode-btn" data-cv-filter="econ" aria-pressed="false">Economics</button>
+            </div>
+          </div>
           <div class="cv-board">
-            <button type="button" class="cv-card active" data-cv="Plant-Model.md &mdash; links to PID-Loop.ink.svg and Bench-Results.md">
-              <strong>Plant-Model.md</strong>
-              <span>G(s) = 1 / (J s&sup2; + b s + k)</span>
+            <button type="button" class="cv-card" data-cv-type="note" data-cv="Weekly-Plan.md — connects milestones, lecture notes, and unit economics.">
+              <strong>Weekly-Plan.md</strong>
+              <span>3 tasks &middot; 2 links</span>
             </button>
             <span class="cv-arrow" aria-hidden="true">&rarr;</span>
-            <button type="button" class="cv-card" data-cv="PID-Loop.ink.svg &mdash; closed-loop schematic &amp; step response">
-              <strong>PID-Loop.ink.svg</strong>
-              <span>Step response (&zeta; = 0.70)</span>
+            <button type="button" class="cv-card" data-cv-type="ink" data-cv="Microgrid-Dispatch.ink.svg — 120 kWp PV + 240 kWh BESS peak shaving.">
+              <strong>Microgrid.ink.svg</strong>
+              <span>PV 108 kW &middot; cap 62 kW</span>
             </button>
             <span class="cv-arrow" aria-hidden="true">&rarr;</span>
-            <button type="button" class="cv-card" data-cv="Bench-Results.md &mdash; logged runs from 2026-12-17">
-              <strong>Bench-Results.md</strong>
-              <span>Mp = 4.6% &middot; ts = 2.29 s</span>
+            <button type="button" class="cv-card active" data-cv-type="ink" data-cv="Beam-SFD-BMD.ink.svg — simply supported span L = 6 m bending moment.">
+              <strong>Beam-SFD-BMD.ink.svg</strong>
+              <span>Mmax = 54 &rarr; 90 kN&middot;m</span>
+            </button>
+            <span class="cv-arrow" aria-hidden="true">&rarr;</span>
+            <button type="button" class="cv-card" data-cv-type="econ" data-cv="Market-BreakEven.ink.svg — CVP break-even at Q = 800 units (€96k).">
+              <strong>Market-BreakEven.ink</strong>
+              <span>Q_BE = 800 &rarr; 661 u</span>
             </button>
           </div>
-          <p class="vis-readout" id="cv-info" aria-live="polite">Plant-Model.md &mdash; links to PID-Loop.ink.svg and Bench-Results.md.</p>
+          <p class="vis-readout" id="cv-info" aria-live="polite">Beam-SFD-BMD.ink.svg &mdash; simply supported span L = 6 m bending moment.</p>
           <div class="editor-foot">
-            <span>Actuator-Lab.canvas &mdash; plain JSON Canvas 1.0 file</span>
-            <span>Click any card to inspect links</span>
+            <span>Workspace.canvas &mdash; plain JSON Canvas 1.0 file</span>
+            <span>Filter by type or click any card</span>
           </div>
         </div>
       </Shot>
     </div>
   </div>
-  {drawn && <figcaption class="cap-under">Interactive workspace preview. Real Linux and Android captures replace it before launch.</figcaption>}
+  {drawn && <figcaption class="cap-under">Interactive workspace preview &mdash; try any tab, field diagram, task checkbox, or focus timer. Real captures replace it before launch.</figcaption>}
 </figure>
