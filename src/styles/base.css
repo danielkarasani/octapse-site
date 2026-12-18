@@ -183,10 +183,12 @@ html:not(.no-js) [data-reveal].in { opacity: 1; transform: none; }
 @media (max-width: 640px) {
   .head-inner { flex-wrap: wrap; gap: 0.1rem 0.6rem; padding: 0.4rem var(--gutter); }
   .site-head nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
-  .site-head ul { gap: 0.45rem; justify-content: space-between; }
-  .site-head nav a { font-size: 0.84rem; padding: 0 0.1rem; }
+  .site-head ul { gap: 0.35rem; justify-content: space-between; }
+  .site-head nav a { font-size: 0.84rem; padding: 0 0.2rem; min-width: var(--target); justify-content: center; }
   .theme-btn { margin-left: auto; }
   .cta-row .btn { width: 100%; max-width: 280px; }
+  .cta-sub { flex-direction: column; gap: 0.05rem; }
+  .cta-sub [aria-hidden="true"] { display: none; }
   .cta-sub a { min-height: var(--target); padding: 0 0.35rem; }
 }
 

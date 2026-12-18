@@ -105,12 +105,6 @@
 .mini-param th, .mini-param td { border: var(--hairline); padding: 0.35rem 0.6rem; text-align: left; }
 .mini-param th { background: var(--bg-subtle); font-weight: 600; color: var(--muted); }
 .daily-log { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.4rem; font-size: 0.88rem; color: var(--fg-secondary); }
-.hero-diff-bar {
-  margin-top: 0.75rem; padding: 0.55rem 0.8rem; border-radius: 8px;
-  border: var(--hairline); background: var(--bg-subtle); display: grid; gap: 0.25rem;
-}
-.hero-diff-line { background: none; padding: 0; font-size: 0.76rem; color: var(--fg); overflow-wrap: anywhere; }
-.hero-diff-msg { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
 .editor-foot {
   margin-top: auto; padding-top: 0.8rem; font-size: 0.8rem; color: var(--muted);
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.75rem;
@@ -434,12 +428,13 @@ mark { background: var(--mark); color: var(--fg); padding: 0 0.2em; border-radiu
 @media (max-width: 640px) {
   .win-editor, .queue, .focus, .sketch-panel { padding: 1rem 1rem 1.2rem; }
   .win-loc { display: none; }
-  .win-header { grid-template-columns: 1fr; justify-items: center; }
+  .win-header { grid-template-columns: 1fr; justify-items: stretch; }
+  .win-header .seg { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
   .win-controls { justify-self: center; }
   .sb-tabs, .side-filter { display: none; }
   .sb-pane[data-sb-pane="files"] { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.15rem; }
-  .seg [role="tab"], .side-btn, .fmt-btn, .mode-btn, .hdr-btn, .pill-btn, .task-row label { min-height: var(--target); }
+  .seg [role="tab"], .side-btn, .fmt-btn, .mode-btn, .hdr-btn, .pill-btn, .hint-btn, .task-row label { min-height: var(--target); }
   .q-arr { min-width: var(--target); min-height: var(--target); }
-  .seg [role="tab"] { padding: 0 0.6rem; font-size: 0.78rem; }
+  .seg [role="tab"] { padding: 0 0.45rem; font-size: 0.8125rem; }
   .cv-arrow { display: none; }
 }

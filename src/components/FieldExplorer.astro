@@ -85,7 +85,7 @@ const fields = [
 
   <div class="tablist field-tabs" role="tablist" aria-label="Use cases by field">
     {fields.map((f, i) => (
-      <button type="button" role="tab" id={`fe-t-${f.id}`} aria-controls={`fe-p-${f.id}`}
+      <button type="button" role="tab" data-key={f.id} id={`fe-t-${f.id}`} aria-controls={`fe-p-${f.id}`}
         aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{f.tabLabel}</button>
     ))}
   </div>

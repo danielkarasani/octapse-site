@@ -26,5 +26,14 @@ const where = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android'
       {releases.releaseNotes && <p><a href={releases.releaseNotes}>Release notes{releases.releaseTag && ` for ${releases.releaseTag}`}</a></p>}
     </div>
   </section>
-  <Endframe compact headline="Already have Markdown notes?" sub="Point Octapse at any existing folder without converting or importing files." secondaryHref="/migrate" secondaryLabel="How to switch" />
+  <Endframe
+    compact
+    headline="Already have Markdown notes?"
+    sub="Point Octapse at any existing folder without converting or importing files."
+    primaryHref="/demo"
+    primaryLabel="Try live demo"
+    secondaryHref="/migrate"
+    secondaryLabel="How to switch"
+    showMeta={false}
+  />
 </Base>

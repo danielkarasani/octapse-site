@@ -24,7 +24,8 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | `src/styles/base.css` | Elements, sticky header, footer, buttons, full-bleed bands and sections | Uses tokens only |
 | `src/styles/components.css` | Hero header, workflows, module switches, plain-file card, platform cards, FAQ, tabs, downloads, roadmap, prose | Uses tokens only |
 | `src/styles/illustrations.css` | Hero app showcase and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
-| `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached `/icon.svg?v=2` instead of per-page inline SVG gradients |
+| `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached transparent `/mark.svg?v=2` and loads lean `core.ts` |
+| `src/scripts/core.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.3 kB gzip) on all pages; interactive `demo.ts` on `/demo` & `/features` only | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
 | `src/data/*.ts`, `releases.json` | Text and links that change often | Edit data, not markup |
 
