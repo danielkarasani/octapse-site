@@ -89,14 +89,14 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Radii:** `--radius-sm` (`6px`), `--radius-md` (`10px`), `--radius-lg` (`14px`), `--radius-xl` (`16px`), `--radius-pill` (`999px`).
 - **Borders:** `--hairline` between sections and cards; `--border-strong` for window frames and interactive buttons/controls.
 - **Shadow:** `--shadow-window` on the hero app frame; `--shadow-card` on elevated cards and screenshots.
-- **Motion:** subtle transitions (`0.15s–0.2s`), snappy segmented tabs (`color` transition only), and `4px` rise on `/features` tab changes. All motion stops under `prefers-reduced-motion`. **Never:** auto-rotation, parallax, scroll-triggered animation, or looping motion.
+- **Motion:** refined ambient radial hero wash, subtle pointer-following `.spot` card sheen and top window hairline (hover desktops only), scroll reading progress hairline, and staggered `[data-reveal]` entrances. All ambient motion, cursor lighting, and scroll transforms stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation, parallax, or blocking pop-ups.
 
 ## 6. Components and their patterns
 
 - **Homepage (`/`):** 6 focused sections:
-  1. `.hero` + `<Workspace />` (`Notes & links` | `Planner & focus` | `Ink, maps & canvas`, with 5-domain `<DomainDiagrams />`) + `.how-strip`.
+  1. `.hero.hero-ambient` + `<Workspace />` (`Notes & links` with `Files/Tags/Links` & Command Palette/Focus | `Planner & focus` with Quest & Heatmap | `Ink, maps & canvas` with 5-domain `<DomainDiagrams />` & Whiteboard) + `.how-strip`.
   2. `#workflows` (4 pillars + 6-field `<FieldExplorer />` + interactive `[role="switch"]` module builder with live sidebar preview).
-  3. `#features` (`<FeatureTabs />` with Reading View, Hints, Kanban + Eisenhower, Graph depth 1/2, Modules + atomic save stepper).
+  3. `#features` (`<FeatureTabs />` + `<AppToolsLab />` interactive Pairwise Ranking, Typst PDF, PDF Highlights, Safe Rename/Replace, EXIF & Backups, and Quick Capture).
   4. `#plain-files` (full-bleed `.band-alt` split with 6 checkable proofs + interactive task & due-date byte diff card).
   5. `#platforms` (`.two-cards` + `.compare` table).
   6. `#faq` (8 `<details>` questions + `.closing-card` CTA).

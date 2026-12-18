@@ -81,7 +81,7 @@ const fields = [
   },
 ];
 ---
-<div class="field-box" aria-labelledby="fe-h">
+<div class="field-box spot" aria-labelledby="fe-h" data-reveal>
   <div class="field-head">
     <h3 id="fe-h">Works for everyday planning, engineering, economics, and research</h3>
     <p class="small">Pick a field to see what stays in its folder and test it directly in the live preview above.</p>
@@ -101,10 +101,8 @@ const fields = [
         <h4>{f.title}</h4>
         <p>{f.desc}</p>
         <button type="button" class="btn-sm btn-sm-primary field-jump"
-          data-open-tab={f.tab}
-          data-open-subtab={f.subtab}
-          data-open-note={f.note}
-          data-open-diag={f.diag}
+          data-go={[f.tab, f.subtab, f.diag].filter(Boolean).join(',')}
+          data-note={f.note}
           data-scroll="workspace">{f.cta} &uarr;</button>
       </div>
       <div class="field-meta">

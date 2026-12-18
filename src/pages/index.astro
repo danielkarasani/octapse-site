@@ -1,10 +1,11 @@
 ---
-// Homepage: clear on first glance for everyone, rich multi-field interactive demos, and every
-// detail from v1 + v2 preserved cleanly behind existing gates.
+// Homepage: universal clarity on first glance, ambient + cursor-following effects,
+// interactive 6-domain examples, FeatureTabs, and Built-in AppToolsLab.
 import Base from '../layouts/Base.astro';
 import Workspace from '../components/Workspace.astro';
 import FieldExplorer from '../components/FieldExplorer.astro';
 import FeatureTabs from '../components/FeatureTabs.astro';
+import AppToolsLab from '../components/AppToolsLab.astro';
 import Logo from '../components/Logo.astro';
 import { gates } from '../config/site';
 import { trailer } from '../data/shots';
@@ -20,7 +21,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
   jsonLd
 >
   <!-- 1. Hero & Interactive Multi-Field Workspace -->
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="hero hero-ambient" aria-labelledby="hero-h">
     <div class="hero-copy">
       <p class="kicker">Notes &middot; Tasks &middot; Visual thinking &middot; Plain files</p>
       <h1 id="hero-h">Your notes, tasks, and diagrams &mdash; saved right on your device.</h1>
@@ -36,21 +37,21 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
     <Workspace />
 
     <div class="how-strip" aria-label="How Octapse works in three steps">
-      <div class="how-step">
+      <div class="how-step spot" data-reveal style="--d:0ms">
         <span class="how-num">1</span>
         <div>
           <strong>Open any folder</strong>
           <p>Point Octapse at existing notes or start a new vault; files stay readable Markdown.</p>
         </div>
       </div>
-      <div class="how-step">
+      <div class="how-step spot" data-reveal style="--d:70ms">
         <span class="how-num">2</span>
         <div>
           <strong>Tasks collect themselves</strong>
           <p>Write <code>- [ ]</code> anywhere and work from one calm Today queue, Kanban, or timer.</p>
         </div>
       </div>
-      <div class="how-step">
+      <div class="how-step spot" data-reveal style="--d:140ms">
         <span class="how-num">3</span>
         <div>
           <strong>Switch on visuals when ready</strong>
@@ -63,34 +64,34 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
   <!-- 2. Four Value Pillars, 6-Field Switcher, and Interactive Workspace Builder -->
   <section class="band band-top-line" id="workflows" aria-labelledby="wf-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2 id="wf-h">Simple at first glance. Capable across your whole work.</h2>
         <p class="section-sub">Open Octapse and you have a fast, quiet place to write. Extra planning, maths, and engineering tools stay hidden until you turn them on.</p>
       </div>
 
       <div class="pillars-4">
-        <article class="pillar">
+        <article class="pillar spot" data-reveal style="--d:0ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
           </div>
           <h3>Plain files you own</h3>
           <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> file in your folder. Octapse edits only what you change and keeps formatting intact. Maths written as <code>$&hellip;$</code> renders in place.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar spot" data-reveal style="--d:60ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
           </div>
           <h3>Tasks inside your notes</h3>
           <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> anywhere to collect tasks in Today, Kanban, Eisenhower, or a day queue. Time logs append readable lines to your daily note.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar spot" data-reveal style="--d:120ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
           <h3>Visual tools, off until wanted</h3>
           <p>Whiteboard, stylus ink, canvas, mind maps, and link graphs live in separate modules. Any module you leave off loads nothing at start and creates zero index tables.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar spot" data-reveal style="--d:180ms">
           <div class="pillar-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
           </div>
@@ -101,7 +102,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 
       <FieldExplorer />
 
-      <div class="modules-box">
+      <div class="modules-box spot" data-reveal>
         <div class="modules-head">
           <div>
             <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
@@ -140,19 +141,20 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
           <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
           <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
         </div>
-        <p class="modules-status" id="mod-status" aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
+        <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. Interactive Feature Explorer -->
+  <!-- 3. Interactive Feature Explorer + Built-in Tools Lab -->
   <section class="band band-top-line" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2 id="features-h">What it does</h2>
-        <p class="section-sub">Explore the core Markdown editor, calm task planning, optional visual modules, and local-first safety.</p>
+        <p class="section-sub">Explore the core Markdown editor, calm task planning, optional visual modules, local-first safety, and built-in productivity tools.</p>
       </div>
       <FeatureTabs idPrefix="home-f" />
+      <AppToolsLab />
     </div>
   </section>
 
@@ -160,7 +162,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
   <section class="band band-alt" id="plain-files" aria-labelledby="pf-h">
     <div class="wrap">
       <div class="split-2">
-        <div>
+        <div data-reveal>
           <h2 id="pf-h">What you can check on your own files.</h2>
           <p class="section-sub">Pick any folder on your computer or phone. Every note stays a standard Markdown file and every drawing stays a standard SVG.</p>
           <ul class="checks">
@@ -177,7 +179,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
           <a class="link-arrow" href="/features">See all features &rarr;</a>
         </div>
 
-        <div class="disk-card">
+        <div class="disk-card spot" data-reveal style="--d:80ms">
           <div class="disk-bar">
             <span class="disk-name">Weekly-Plan.md</span>
             <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
@@ -229,7 +231,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
   <section class="band" id="platforms" aria-labelledby="pl-h">
     <div class="wrap">
       <div class="two-cards">
-        <article class="info-card">
+        <article class="info-card spot" data-reveal>
           <span class="card-label">Platforms</span>
           <h3 id="pl-h">{gates.windows ? 'Linux, Android and Windows' : 'Linux and Android first'}</h3>
           <p>One workspace across Linux desktops{gates.windows ? ', Windows 10 and 11,' : ''} and Android phones and tablets, including stylus tablets. {!gates.windows && 'Windows, '}macOS, iPhone, and iPad are planned later.</p>
@@ -243,7 +245,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
           </div>
         </article>
 
-        <article class="info-card">
+        <article class="info-card spot" data-reveal style="--d:70ms">
           <span class="card-label">Existing notes</span>
           <h3>Bring your folder. Keep your files.</h3>
           <p>Open an existing Markdown notes folder without converting it, or bring Markdown exports from another app.{gates.appNames && <> Guides cover Obsidian, Logseq, Joplin, UpNote, Bear and Apple Notes.</>}</p>
@@ -258,7 +260,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
         </article>
       </div>
 
-      <div class="cmp-block" aria-labelledby="cmp-h">
+      <div class="cmp-block" aria-labelledby="cmp-h" data-reveal>
         <div class="section-head">
           <h2 id="cmp-h">Next to cloud-only and {gates.appNames ? 'Electron' : 'bundled-browser'} note apps</h2>
           <p class="section-sub">How Octapse compares on file ownership, runtime overhead, optional modules, and offline privacy.</p>
@@ -283,7 +285,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
   <!-- 6. All 8 Questions & Closing CTA -->
   <section class="band band-top-line" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
-      <div class="faq-wrap">
+      <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">Questions</h2>
         <div class="faq-list">
           <details>
@@ -321,7 +323,7 @@ Cross-check assumptions with [[Unit-Economics]] before release.
         </div>
       </div>
 
-      <div class="closing-card">
+      <div class="closing-card spot" data-reveal>
         <Logo class="closing-icon" />
         <h2>Your notes, as files, on your devices. Nothing else.</h2>
         <p>Start with a calm place to write. Add tasks, planning, maths, and visual diagrams whenever your work calls for them.</p>
