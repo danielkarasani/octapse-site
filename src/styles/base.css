@@ -65,7 +65,7 @@ kbd {
 .site-head {
   position: sticky; top: 0; z-index: 20;
   background: var(--bg-glass);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); /* standard form last: the minifier keeps only the last of the pair */
   border-bottom: var(--hairline);
   transition: box-shadow var(--dur) ease, border-color var(--dur) ease, background-color var(--dur) ease;
 }
