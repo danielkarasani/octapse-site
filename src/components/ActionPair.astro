@@ -22,8 +22,8 @@ const dlFor = gates.windows ? 'linux android windows' : 'linux android';
 ---
 <div class="cta-group">
   <div class="cta-row">
-    <a class="btn btn-primary" href={primaryHref} data-dl={primaryHref === '/download' ? dlFor : undefined}>{primaryLabel}</a>
-    <a class="btn btn-quiet" href={secondaryHref}>{secondaryLabel}</a>
+    <a class="btn btn-primary" data-mag href={primaryHref} data-dl={primaryHref === '/download' ? dlFor : undefined}>{primaryLabel}</a>
+    <a class="btn btn-quiet" data-mag href={secondaryHref}>{secondaryLabel}</a>
   </div>
   {showMeta && (
     <p class="cta-sub">

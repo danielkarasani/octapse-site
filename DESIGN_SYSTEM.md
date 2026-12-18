@@ -20,14 +20,15 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 
 | File | Holds | Rule |
 |---|---|---|
-| `src/styles/tokens.css` | Every colour, font, size, space, radius, border and motion value | The **only** place a hex code or a raw size may appear |
-| `src/styles/base.css` | Elements, sticky header, footer, buttons, full-bleed bands and sections | Uses tokens only |
-| `src/styles/components.css` | Hero header, workflows, module switches, plain-file card, platform cards, FAQ, tabs, downloads, roadmap, prose | Uses tokens only |
-| `src/styles/illustrations.css` | Hero app showcase and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
+| `src/styles/tokens.css` | Every colour, font, size, space, radius, border, glow, and motion value | The **only** place a hex code or a raw `rgba()` colour may appear |
+| `src/styles/base.css` | Elements, sticky glass header, footer, buttons, full-bleed bands, `.spot` / `.spot-edge`, `[data-tilt]`, `[data-mag]`, `[data-scroll-lift]` | Uses tokens only |
+| `src/styles/components.css` | Hero wash, philosophy pillar cards, 12-folder showcase, modular preset bar, plain-file card, kinetic orbital Endframe, tabs, downloads, roadmap, prose | Uses tokens only |
+| `src/styles/hero-preview.css` | Interactive homepage HeroPreview frame styles (loaded only on `/`) | Uses tokens only |
+| `src/styles/illustrations.css` | Interactive `/demo` workspace, diagrams, and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
 | `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached transparent `/mark.svg?v=2` and loads lean `core.ts` |
-| `src/scripts/core.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.3 kB gzip) on all pages; interactive `demo.ts` on `/demo` & `/features` only | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` |
+| `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` or `/features` |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
-| `src/data/*.ts`, `releases.json` | Text and links that change often | Edit data, not markup |
+| `src/data/*.ts`, `releases.json` | Use cases (`usecases.ts`), features, switching apps, release links, shots | Edit data, not markup |
 
 **Never add:**
 - a CSS framework (Tailwind, Bootstrap), a UI kit or a client framework (React, Vue, Svelte runtime);
@@ -61,7 +62,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 
 **Don't:**
 - Beige/cream paper backgrounds, terracotta accents, serif headings, notebook rule overlays, or Roman numerals.
-- Gradients on buttons/headings, glows, neon, purple, blur blobs, or glass cards (only the sticky header uses subtle backdrop blur).
+- Gradients on buttons/headings, loud neon/purple blur blobs, or glass cards (only the sticky header uses subtle backdrop blur).
 - Hard-code `#fff` or `#000` in a component: use `--on-accent`, `--fg`, `--bg`.
 
 **Theme:**
@@ -89,21 +90,22 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Spacing:** `--space-section` vertically and `--gutter` horizontally; content max width `--max-width` (`1120px`).
 - **Radii:** `--radius-sm` (`6px`), `--radius-md` (`10px`), `--radius-lg` (`14px`), `--radius-xl` (`16px`), `--radius-pill` (`999px`).
 - **Borders:** `--hairline` between sections and cards; `--border-strong` for window frames and interactive buttons/controls.
-- **Shadow:** `--shadow-window` on the hero/demo app frame; `--shadow-card` on elevated cards and screenshots (`light-dark()` wraps only `<color>` inside each shadow).
-- **Motion:** refined ambient radial hero wash, subtle pointer-following `.spot` card sheen and top window hairline (hover desktops only), scroll reading progress hairline, and staggered `[data-reveal]` entrances. All ambient motion, cursor lighting, and scroll transforms stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation, parallax, or blocking pop-ups.
+- **Shadow:** `--shadow-hero` and `--shadow-window` on interactive app frames; `--shadow-card` and `--shadow-lift` on cards and screenshots (`light-dark()` wraps only `<color>` inside each shadow).
+- **Motion:** refined ambient radial hero wash, pointer-following `.spot` card sheen and `.spot-edge` 1 px border glow, unified `--fx`/`--fy` restrained 3D tilt (`[data-tilt]`) and magnetic CTAs (`[data-mag]`) on hover desktops only, sticky glass header elevation, scroll reading progress hairline, progressive `[data-scroll-lift]` view settle, slow orbital Endframe medallion with CSS cursor parallax, and staggered `[data-reveal]` entrances. All ambient motion, cursor lighting, tilt, orbitals, and scroll transforms stop under `prefers-reduced-motion` and `.no-js`. **Never:** auto-rotation of content/tabs, parallax page hijacking, or blocking pop-ups.
 
 ## 6. Components and their patterns
 
-- **Unified CTA (`<ActionPair />`):** two even 48px buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
-- **Homepage (`/`):** concise 7-section overview with zero collapsible drawers:
-  1. `.hero.hero-ambient.hero-overview`: crisp headline, 2-line subtitle, and `<ActionPair />`.
-  2. `#overview`: 4 airy `.pillars-4` blocks.
-  3. `#fields`: 6-item `.field-summary-grid` + link to `/demo#fields`.
+- **Unified CTA (`<ActionPair />`):** two even 48px magnetic buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
+- **Homepage (`/`):** cohesive 8-section overview:
+  1. `.hero.hero-ambient.hero-showcase-band`: crisp headline, 2-line subtitle, `<ActionPair />`, and interactive `<HeroPreview />` (`Everyday` · `Study` · `Writing` · `Engineering` with live `Plain .md` flip and `Focus` sidebar toggle).
+  2. `#philosophy`: 4 numbered `.pillar-card` blocks (`Plain files you own`, `Tasks inside your notes`, `Fast native Rust core`, `Calm by default`).
+  3. `#use-cases`: 4-category × 3-folder `<ProjectShowcase />` (12 real-world folders across Everyday, Study, Work & Writing, Software & Engineering) + link to `/demo#fields`.
   4. `#plain-files`: checkmarks + interactive `Weekly-Plan.md` disk-diff card.
-  5. `#explore`: 2×2 `.dest-grid` cards linking to `/demo`, `/features`, `/download`, `/migrate`.
-  6. `#faq`: centered 8 `<details>` questions.
-  7. `<Endframe />`: full-bleed closing section (`Start with one folder.`, concentric medallion emblem, `<ActionPair />`, 4-item plain guarantee rail). Main subpages (`/features`, `/demo`, `/download`, `/migrate`, `/roadmap`, `/guides`) end with `<Endframe compact />`; `/support` never does.
-- **Interactive Demo (`/demo`):** `.page-jump` strip, `<Workspace />`, `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
+  5. `#modular`: interactive preset preview (`Minimal Notes`, `Student & Tablet`, `Calm Planner`, `Technical Lab`) + link to `/demo#modules`.
+  6. `#explore`: 2×2 `.dest-grid` cards linking to `/demo`, `/features`, `/download`, `/migrate`.
+  7. `#faq`: centered 8 `<details>` questions.
+  8. `<Endframe />`: full-bleed kinetic closing section (`One folder. Plain files. Built to stay yours.`, 3-ring orbital medallion emblem, `<ActionPair />`, 4-item checked guarantee rail). Main subpages (`/features`, `/demo`, `/download`, `/migrate`, `/roadmap`, `/guides`) end with `<Endframe compact />`; `/support` never does.
+- **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`.
 - **Features (`/features`):** `.page-jump` strip, `<FeatureTabs full />`, `.compare` table, bridge banner to `/demo`, and `<Endframe compact />`.
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.

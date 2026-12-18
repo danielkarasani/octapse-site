@@ -34,7 +34,10 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
         <button type="button" class="hdr-btn" data-cmd="0">Close</button>
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Quick switcher and commands">
-        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="weekly plan budget" data-go="h-t1" data-note="weekly"><span>Personal / Weekly-Plan.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="weekly plan budget personal" data-go="h-t1" data-note="weekly"><span>Personal / Weekly-Plan.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="study thermodynamics lecture carnot ink" data-go="h-t1" data-note="study"><span>Study / Thermodynamics-L04.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="writing book outline chapters draft" data-go="h-t1" data-note="writing"><span>Writing / Book-Outline.md</span><small>Open note</small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q="dev software api architecture rfc" data-go="h-t1" data-note="dev"><span>Dev / API-Architecture.md</span><small>Open note</small></button>
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="microgrid pv energy solar" data-go="h-t1" data-note="energy"><span>Energy / Microgrid-PV.md</span><small>Open note</small></button>
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="pid tuning control beam" data-go="h-t1" data-note="pid"><span>Engineering / PID-Tuning.md</span><small>Open note</small></button>
         <button type="button" class="cmd-row" data-cmd-row data-cmd-q="unit economics break even" data-go="h-t1" data-note="econ"><span>Economics / Unit-Economics.md</span><small>Open note</small></button>
@@ -60,6 +63,12 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
               <input type="search" id="side-filter" class="side-filter" placeholder="Filter notes..." aria-label="Filter notes in folder">
               <p class="side-group" data-group="Personal">Personal</p>
               <button type="button" class="side-btn active" data-note="weekly" data-path="Personal / Weekly-Plan.md" data-search="weekly plan budget lecture milestones">Weekly-Plan.md</button>
+              <p class="side-group" data-group="Study">Study</p>
+              <button type="button" class="side-btn" data-note="study" data-path="Study / Thermodynamics-L04.md" data-search="study thermodynamics carnot lecture ink exam">Thermodynamics-L04.md</button>
+              <p class="side-group" data-group="Writing">Writing</p>
+              <button type="button" class="side-btn" data-note="writing" data-path="Writing / Book-Outline.md" data-search="writing book outline chapters draft launch">Book-Outline.md</button>
+              <p class="side-group" data-group="Dev">Software</p>
+              <button type="button" class="side-btn" data-note="dev" data-path="Dev / API-Architecture.md" data-search="software dev api architecture rfc runbook">API-Architecture.md</button>
               <p class="side-group" data-group="Energy">Energy</p>
               <button type="button" class="side-btn" data-note="energy" data-path="Energy / Microgrid-PV.md" data-search="microgrid pv solar battery bess energy">Microgrid-PV.md</button>
               <p class="side-group" data-group="Engineering">Engineering</p>
@@ -74,6 +83,9 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
             <div class="sb-pane" data-sb-pane="tags" hidden>
               <p class="side-group">Tag tree</p>
               <button type="button" class="side-btn" data-tag-note="weekly" data-note="weekly" data-pick="[data-tag-note]" data-say="tag-out=#project/q1 (2)">#project/q1 <em>2</em></button>
+              <button type="button" class="side-btn" data-tag-note="study" data-note="study" data-pick="[data-tag-note]" data-say="tag-out=#course/thermo (1)">#course/thermo <em>1</em></button>
+              <button type="button" class="side-btn" data-tag-note="writing" data-note="writing" data-pick="[data-tag-note]" data-say="tag-out=#draft/chapters (3)">#draft/chapters <em>3</em></button>
+              <button type="button" class="side-btn" data-tag-note="dev" data-note="dev" data-pick="[data-tag-note]" data-say="tag-out=#rfc/local-api (1)">#rfc/local-api <em>1</em></button>
               <button type="button" class="side-btn" data-tag-note="energy" data-note="energy" data-pick="[data-tag-note]" data-say="tag-out=#field/energy (1)">#field/energy <em>1</em></button>
               <button type="button" class="side-btn" data-tag-note="pid" data-note="pid" data-pick="[data-tag-note]" data-say="tag-out=#field/control (1)">#field/control <em>1</em></button>
               <button type="button" class="side-btn" data-tag-note="econ" data-note="econ" data-pick="[data-tag-note]" data-say="tag-out=#field/econ (1)">#field/econ <em>1</em></button>
@@ -134,6 +146,70 @@ Review <span id="weekly-ul-src">Unit economics</span> or [[Microgrid-Dispatch.in
 - [<span class="raw-hl" data-src-task="0">x</span>] Outline Q1 project milestones @due(2026-12-15)
 - [<span class="raw-hl" data-src-task="1">&nbsp;</span>] Review weekly budget with team @due(2026-12-17)
 - [<span class="raw-hl" data-src-task="2">&nbsp;</span>] Prepare Friday lecture notes @due(2026-12-19)</code></pre>
+              </div>
+            </div>
+
+            <!-- Note 1b: Study/Thermodynamics-L04.md -->
+            <div class="note-pane" data-note-panel="study" hidden>
+              <div data-view="preview">
+                <p class="note-title">Thermodynamics &mdash; Lecture 04</p>
+                <p class="note-body">Lecture summary beside <span class="note-link">Lecture-Sketch.ink.svg</span> and homework actions linked from <button type="button" class="note-link-btn" data-note="weekly">Weekly-Plan</button>.</p>
+                <div class="callout dyn-callout"><b>Exam note</b><p>Carnot efficiency depends solely on absolute reservoir temperatures.</p></div>
+                <div class="eq-box" aria-label="Carnot efficiency formula">
+                  <code>&eta;<sub>Carnot</sub> = 1 &minus; T<sub>C</sub> / T<sub>H</sub> = 1 &minus; 293 / 566 = 48.2%</code>
+                </div>
+                <table class="mini-param">
+                  <tr><th>Stage</th><th>Process</th><th>Note</th></tr>
+                  <tr><td>1 &rarr; 2</td><td>Isothermal expansion</td><td>Heat Q_H absorbed at T_H</td></tr>
+                  <tr><td>3 &rarr; 4</td><td>Isothermal compression</td><td>Heat Q_C rejected at T_C</td></tr>
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code><span class="raw-dim"># Thermodynamics - Lecture 04</span>
+Sketch: ![[Lecture-Sketch.ink.svg]]
+$$\eta_&#123;Carnot&#125; = 1 - \frac&#123;T_C&#125;&#123;T_H&#125;$$
+- [ ] Derive entropy balance for Problem Set 3 @due(2026-12-21)</code></pre>
+              </div>
+            </div>
+
+            <!-- Note 1c: Writing/Book-Outline.md -->
+            <div class="note-pane" data-note-panel="writing" hidden>
+              <div data-view="preview">
+                <p class="note-title">Book Outline &amp; Editorial Notes</p>
+                <p class="note-body">Long-form draft structured with headings for Mind map view and linked to <button type="button" class="note-link-btn" data-note="weekly">Weekly-Plan</button>.</p>
+                <div class="callout dyn-callout"><b>Focus tip</b><p>Press Focus above to collapse sidebars and write without distractions.</p></div>
+                <table class="mini-param">
+                  <tr><th>Chapter</th><th>Status</th><th>Words</th></tr>
+                  <tr><td>Ch. 1 &mdash; Plain Files</td><td><span class="pill pill-ok">Done</span></td><td>2,480</td></tr>
+                  <tr><td>Ch. 2 &mdash; Calm Planning</td><td><span class="pill pill-today">Draft</span></td><td>1,640</td></tr>
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code><span class="raw-dim"># Book Outline &amp; Editorial Notes</span>
+## Ch. 1 - Plain Files #status/done
+## Ch. 2 - Calm Planning #status/doing
+- [ ] Review opening paragraphs with editor</code></pre>
+              </div>
+            </div>
+
+            <!-- Note 1d: Dev/API-Architecture.md -->
+            <div class="note-pane" data-note-panel="dev" hidden>
+              <div data-view="preview">
+                <p class="note-title">API &amp; Local Sync Architecture</p>
+                <p class="note-body">System specification linked with <button type="button" class="note-link-btn" data-go="h-t3,v-t4">System-Architecture board</button>. Every folder stays plain text on disk.</p>
+                <div class="callout dyn-callout"><b>ADR-0006</b><p>Frontend and Rust core meet solely at the generated contract interface.</p></div>
+                <div class="eq-box" aria-label="Atomic write flow">
+                  <code>write(.tmp) &rarr; flush + fsync() &rarr; atomic rename() &rarr; index update</code>
+                </div>
+                <p class="note-body">Zero network calls in core; optional WebDAV sync uses HTTP preconditions to keep conflict copies safe.</p>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code><span class="raw-dim"># API &amp; Local Sync Architecture</span>
+Board: [[System-Architecture]]
+```text
+write(.tmp) -&gt; flush + fsync() -&gt; atomic rename()
+```
+- [x] Verify atomic rename under process kill</code></pre>
               </div>
             </div>
 

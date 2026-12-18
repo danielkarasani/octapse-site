@@ -14,12 +14,12 @@ import { apps, trademarkNotice } from '../data/apps';
   <section aria-labelledby="paths-h">
     <h2 id="paths-h" class="sr-only">Two ways in</h2>
     <div class="two-cards">
-      <div class="info-card">
+      <div class="info-card spot spot-edge" data-reveal>
         <span class="card-label">Option 1</span>
         <h3>You already have Markdown files</h3>
         <p>Pick the folder on the Welcome screen. Octapse changes no file until you edit one, and then only what you changed.</p>
       </div>
-      <div class="info-card">
+      <div class="info-card spot spot-edge" data-reveal style="--d:60ms">
         <span class="card-label">Option 2</span>
         <h3>Your notes are in another app</h3>
         <p>Export them as Markdown into an empty folder, then open that folder. Folders stay folders; links and attachments keep working where the export keeps them.</p>
@@ -31,7 +31,7 @@ import { apps, trademarkNotice } from '../data/apps';
       <div class="section-head"><h2 id="apps-h">Coming from another app</h2><p>Short guides, each checked against the current release.</p></div>
       <div class="cards">
         {apps.map((a) => (
-          <a class="card" href={`/guides/coming-from/${a.slug}`}>
+          <a class="card spot spot-edge" data-reveal href={`/guides/coming-from/${a.slug}`}>
             <h3>{a.name}</h3>
             <p>{a.summary}</p>
             <span class="more">Read the guide →</span>

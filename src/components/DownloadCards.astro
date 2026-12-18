@@ -15,7 +15,7 @@ const label: Record<string, string> = { available: 'Available', later: 'Later', 
   {releases.platforms.map((p) => {
     const status = statusOf(p);
     return (
-      <article class:list={['dl', { lead: p.lead, muted: status !== 'available' }]} id={p.id} aria-labelledby={`dl-${p.id}`}>
+      <article class:list={['dl', 'spot', 'spot-edge', { lead: p.lead, muted: status !== 'available' }]} data-reveal id={p.id} aria-labelledby={`dl-${p.id}`}>
         <div class="dl-top">
           <span class="dl-icon" aria-hidden="true">
             {p.id === 'linux' && <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2.5L7 15"/><path d="M12 15h5"/></svg>}

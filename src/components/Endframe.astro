@@ -1,5 +1,5 @@
 ---
-// Full-bleed aesthetic closing frame on / (with concentric emblem + 4-item rail)
+// Full-bleed kinetic closing frame on / (concentric orbital medallion + 4-item checked guarantee rail)
 // and a unified compact band for primary subpages (/features, /demo, /download, /migrate, /roadmap, /guides).
 import Logo from './Logo.astro';
 import ActionPair from './ActionPair.astro';
@@ -19,10 +19,10 @@ interface Props {
 const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
 const {
   compact = false,
-  headline = 'Start with one folder.',
+  headline = 'One folder. Plain files. Built to stay yours.',
   sub = compact
     ? ''
-    : `Open any folder on ${platforms}, write in plain Markdown, and turn on extra modules only when a project needs them.`,
+    : `Pick any folder on ${platforms}, write in plain Markdown, and turn on extra tools only when a project needs them.`,
   primaryHref = '/download',
   primaryLabel = 'Download',
   secondaryHref = '/features',
@@ -35,8 +35,13 @@ const {
     <div class="endframe-inner" data-reveal>
       {!compact && (
         <>
-          <div class="endframe-emblem" aria-hidden="true">
-            <Logo class="endframe-logo" />
+          <div class="endframe-stage" aria-hidden="true">
+            <span class="orbit-ring orbit-3"><span class="orbit-spin orbit-ccw"><span class="orbit-dot dot-spark"></span></span></span>
+            <span class="orbit-ring orbit-2"><span class="orbit-spin orbit-cw"><span class="orbit-dot dot-accent"></span></span></span>
+            <span class="orbit-ring orbit-1"></span>
+            <div class="endframe-emblem" data-mag>
+              <Logo class="endframe-logo" />
+            </div>
           </div>
           <p class="kicker">Available for {platforms}</p>
         </>
@@ -52,10 +57,10 @@ const {
       />
       {!compact && (
         <ul class="endframe-rail" aria-label="Core guarantees">
-          <li>Plain .md and .ink.svg</li>
-          <li>Offline by default</li>
-          <li>No account or telemetry</li>
-          <li>Native Rust core</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Plain .md &amp; .ink.svg</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Offline by default</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or telemetry</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Native Rust core</span></li>
         </ul>
       )}
     </div>

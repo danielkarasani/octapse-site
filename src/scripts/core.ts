@@ -1,5 +1,5 @@
-// Shared page runtime (scroll progress, reveals, cursor glow, theme toggle, OS download links, WAI-ARIA tabs, disk proof).
-// Heavy /demo and /features playground handlers live in src/scripts/demo.ts so / stays lean.
+// Shared runtime: scroll progress, header elevation, staggered reveals, cursor spotlights + 1px edge glow,
+// unified --fx/--fy 3D tilt & magnetic buttons, theme toggle, OS download links, and WAI-ARIA tabs.
 
 const doc = document;
 const root = doc.documentElement;
@@ -8,130 +8,149 @@ const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
 const byId = (id: string) => doc.getElementById(id);
 const all = <T extends Element>(sel: string, parent: ParentNode = doc) => [...parent.querySelectorAll<T>(sel)];
+const setXY = (el: HTMLElement | null, a: string, va: string, b: string, vb: string) => {
+  if (el) {
+    el.style.setProperty(a, va);
+    el.style.setProperty(b, vb);
+  }
+};
 
-// 1. Scroll progress, staggered reveals, and subtle cursor spotlights
+// 1. Scroll progress + sticky header state
+const head = byId('top');
+const onScroll = () => {
+  head?.classList.toggle('scrolled', scrollY > 8);
+  const max = root.scrollHeight - innerHeight;
+  root.style.setProperty('--sc', max > 0 ? String(Math.min(1, Math.max(0, scrollY / max))) : '0');
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// 2. Scroll reveals + smooth pointer lighting, 3D tilt & magnetics
 if (reducedMotion.matches || !('IntersectionObserver' in window)) {
   all('[data-reveal]').forEach((el) => el.classList.add('in'));
 } else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
     { rootMargin: '0px 0px -28px' },
   );
-  all('[data-reveal]').forEach((el) => observer.observe(el));
-
-  const updateScroll = () => {
-    const maxScroll = root.scrollHeight - innerHeight;
-    root.style.setProperty('--sc', maxScroll > 0 ? String(Math.min(1, Math.max(0, scrollY / maxScroll))) : '0');
-  };
-  addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
+  all('[data-reveal]').forEach((el) => io.observe(el));
 
   const hero = doc.querySelector<HTMLElement>('.hero-ambient');
-  const setPos = (el: HTMLElement | null, ev: PointerEvent, key: string) => {
+  let prevFx: HTMLElement | null = null;
+  let raf = 0;
+  let last: PointerEvent | null = null;
+
+  const setPx = (el: HTMLElement | null, k: string, ev: PointerEvent) => {
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty(`--${key}x`, `${ev.clientX - rect.left}px`);
-    el.style.setProperty(`--${key}y`, `${ev.clientY - rect.top}px`);
+    const r = el.getBoundingClientRect();
+    setXY(el, `--${k}x`, `${ev.clientX - r.left}px`, `--${k}y`, `${ev.clientY - r.top}px`);
   };
-  let rafId = 0;
-  let lastEv: PointerEvent | null = null;
+  const clearFx = () => {
+    if (prevFx) {
+      setXY(prevFx, '--fx', '0', '--fy', '0');
+      prevFx = null;
+    }
+  };
+
   doc.addEventListener(
     'pointermove',
     (ev: PointerEvent) => {
       if (ev.pointerType === 'touch') return;
-      lastEv = ev;
-      if (!rafId) {
-        rafId = requestAnimationFrame(() => {
-          rafId = 0;
-          if (!lastEv) return;
-          setPos(hero, lastEv, 'h');
-          setPos((lastEv.target as Element | null)?.closest<HTMLElement>('.spot') ?? null, lastEv, 'm');
-        });
-      }
+      last = ev;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!last) return;
+        const t = last.target as Element | null;
+        setPx(hero, 'h', last);
+        setPx(t?.closest<HTMLElement>('.spot') ?? null, 'm', last);
+        const fx = t?.closest<HTMLElement>('[data-tilt],[data-mag]') ?? null;
+        if (prevFx && prevFx !== fx) clearFx();
+        if (fx) {
+          const r = fx.getBoundingClientRect();
+          setXY(fx, '--fx', ((last.clientX - r.left) / r.width - 0.5).toFixed(3), '--fy', ((last.clientY - r.top) / r.height - 0.5).toFixed(3));
+        }
+        prevFx = fx;
+      });
     },
     { passive: true },
   );
+  doc.addEventListener('pointerleave', clearFx);
+  addEventListener('blur', clearFx);
 }
 
-// 2. Session-only theme toggle and detected OS download links
+// 3. Session-only theme toggle and detected OS download links
 const themeBtn = byId('theme-btn');
 if (themeBtn) {
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
-  const syncThemeBtn = () => {
+  const syncTheme = () => {
     themeBtn.setAttribute('aria-pressed', String(isDark()));
     themeBtn.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`);
   };
-  syncThemeBtn();
-  darkQuery.addEventListener('change', syncThemeBtn);
+  syncTheme();
+  darkQuery.addEventListener('change', syncTheme);
   themeBtn.addEventListener('click', () => {
     if (!reducedMotion.matches) {
       root.classList.add('theming');
       setTimeout(() => root.classList.remove('theming'), 400);
     }
     root.dataset.theme = isDark() ? 'light' : 'dark';
-    syncThemeBtn();
+    syncTheme();
   });
 }
 
-const ua = navigator.userAgent;
-const os = /Android/i.test(ua) ? 'Android' : /Win/i.test(ua) ? 'Windows' : /Linux|X11/i.test(ua) ? 'Linux' : '';
-const osLower = os.toLowerCase();
+const os = /Android/i.test(navigator.userAgent) ? 'Android' : /Win/i.test(navigator.userAgent) ? 'Windows' : /Linux|X11/i.test(navigator.userAgent) ? 'Linux' : '';
+const osLow = os.toLowerCase();
 all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
-  if (os && (link.dataset.dl || '').includes(osLower)) {
+  if (os && (link.dataset.dl || '').includes(osLow)) {
     link.textContent = `Download for ${os}`;
-    link.href = `/download#${osLower}`;
+    link.href = `/download#${osLow}`;
   }
 });
-if (osLower) byId(osLower)?.classList.add('here');
+if (osLow) byId(osLow)?.classList.add('here');
 
-// 3. Accessible WAI-ARIA tabs + deep-link #hash activation (/demo#energy, /features#visual)
-const selectTabByList = (list: Element, tab: HTMLElement, focusTab: boolean | null) => {
-  const tabs = all<HTMLElement>('[role="tab"]', list);
-  tabs.forEach((item) => {
-    const active = item === tab;
-    item.setAttribute('aria-selected', String(active));
-    item.tabIndex = active ? 0 : -1;
+// 4. Accessible WAI-ARIA tabs + deep-link #hash activation (/demo#study, /demo#mech, /features#visual)
+const selectTab = (list: Element, tab: HTMLElement, focus: boolean | null) => {
+  all<HTMLElement>('[role="tab"]', list).forEach((item) => {
+    const on = item === tab;
+    item.setAttribute('aria-selected', String(on));
+    item.tabIndex = on ? 0 : -1;
     const panel = byId(item.getAttribute('aria-controls') || '');
     if (panel) {
-      panel.hidden = !active;
-      if (active && focusTab !== null) panel.classList.add('rise');
+      panel.hidden = !on;
+      if (on && focus !== null) panel.classList.add('rise');
     }
   });
-  if (focusTab) tab.focus();
+  if (focus) tab.focus();
   list.dispatchEvent(new Event('tabchange'));
 };
 
 all('[role="tablist"]').forEach((list) => {
   const tabs = all<HTMLElement>('[role="tab"]', list);
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTabByList(list, tab, false));
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(list, tab, false));
     tab.addEventListener('keydown', (ev: KeyboardEvent) => {
-      const count = tabs.length;
-      const next = ({ ArrowRight: index + 1, ArrowLeft: index - 1 + count, Home: 0, End: count - 1 } as Record<string, number>)[ev.key];
+      const n = tabs.length;
+      const next = ({ ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 } as Record<string, number>)[ev.key];
       if (next >= 0) {
         ev.preventDefault();
-        selectTabByList(list, tabs[next % count], true);
+        selectTab(list, tabs[next % n], true);
       }
     });
   });
 });
 
-const activateHashTab = () => {
-  const key = location.hash.slice(1);
-  if (!key) return;
-  const target = all<HTMLElement>('[role="tab"][data-key]').find((tab) => tab.dataset.key === key);
-  const list = target?.closest('[role="tablist"]');
-  if (!target || !list) return;
-  selectTabByList(list, target, null);
-  const section = target.closest('section');
-  if (section && section !== doc.querySelector('main > section')) section.scrollIntoView();
+const onHash = () => {
+  const raw = location.hash.slice(1);
+  if (!raw) return;
+  const key = ({ mech: 'energy', ind: 'energy', ctrl: 'energy' } as Record<string, string>)[raw] || raw;
+  const tab = all<HTMLElement>('[role="tab"][data-key]').find((t) => t.dataset.key === key);
+  const list = tab?.closest('[role="tablist"]');
+  if (tab && list) {
+    selectTab(list, tab, null);
+    const sec = tab.closest('section');
+    if (sec && sec !== doc.querySelector('main > section')) sec.scrollIntoView();
+  }
 };
-activateHashTab();
-addEventListener('hashchange', activateHashTab);
+onHash();
+addEventListener('hashchange', onHash);

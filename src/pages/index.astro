@@ -1,8 +1,11 @@
 ---
-// Homepage: concise, unambiguous 7-section overview modeled on calm icon-led rhythm.
-// Full interactive workspace, domain diagrams, and tools lab live cleanly on /demo.
+// Homepage: cohesive 8-section experience featuring an interactive HeroPreview, philosophy pillars,
+// 12-folder ProjectShowcase across 4 disciplines, live plain-file diff, modular preset preview,
+// destination cards, 8 FAQs, and kinetic orbital Endframe.
 import Base from '../layouts/Base.astro';
 import ActionPair from '../components/ActionPair.astro';
+import HeroPreview from '../components/HeroPreview.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
 import { trailer } from '../data/shots';
@@ -12,143 +15,87 @@ const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Andr
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 ---
 <Base
-  title="Octapse | Notes, tasks, and diagrams on your device"
-  description={`Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them. Built for ${platforms}.`}
+  title="Octapse | Notes, tasks, and ideas in plain files"
+  description={`Write calmly, keep tasks inside any note, and switch on planning, sketching, or maths only when you need them. Built for ${platforms}.`}
   jsonLd
 >
-  <!-- 1. Crisp Hero Overview -->
-  <section class="hero hero-ambient hero-overview" aria-labelledby="hero-h">
+  <!-- 1. Hero with Interactive App Preview -->
+  <section class="hero hero-ambient hero-showcase-band" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 id="hero-h">Your notes, tasks, and diagrams, saved on your device.</h1>
-      <p class="hero-sub">Write everyday notes, track tasks inside any page, and turn on maths, sketching, or boards only when you need them.</p>
-      <ActionPair secondaryHref="/demo" secondaryLabel="Try live demo" />
+      <h1 id="hero-h">Your notes, tasks, and ideas, in plain files you own.</h1>
+      <p class="hero-sub">Write calmly, keep tasks inside any note, and switch on planning, sketching, or maths only when a project needs them. Built for {platforms}.</p>
+      <ActionPair secondaryHref="/demo" secondaryLabel="Try full demo" />
     </div>
+    <HeroPreview />
   </section>
 
-  <!-- 2. Core Pillars (airy, readable intro) -->
-  <section class="band band-top-line" id="overview" aria-labelledby="wf-h">
+  <!-- 2. Core Philosophy Pillars -->
+  <section class="band band-top-line" id="philosophy" aria-labelledby="phil-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="wf-h">Starts simple, grows with your work.</h2>
-        <p class="section-sub">Open Octapse and you get a fast editor with nothing in the way. Planning views, maths, and engineering tools stay hidden until you turn them on.</p>
+        <h2 id="phil-h">Built around four simple rules.</h2>
+        <p class="section-sub">Octapse puts data safety and speed ahead of everything else. It opens as a calm editor and grows only when you switch modules on.</p>
       </div>
 
       <div class="pillars-4">
-        <article class="pillar" data-reveal style="--d:0ms">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:0ms">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+            </div>
+            <span class="pillar-num">01</span>
           </div>
           <h3>Plain files you own</h3>
-          <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> file in your folder. Octapse edits only what you change and keeps formatting intact. Maths written as <code>$&hellip;$</code> renders in place.</p>
+          <p>Every note is an ordinary <code>.md</code> file and every sketch an open <code>.ink.svg</code> in your folder. Octapse edits only what you change and keeps formatting intact.</p>
         </article>
-        <article class="pillar" data-reveal style="--d:60ms">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+
+        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:60ms">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            </div>
+            <span class="pillar-num">02</span>
           </div>
           <h3>Tasks inside your notes</h3>
-          <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> anywhere to collect tasks in Today, Kanban, Eisenhower, or a day queue. Time logs append readable lines to your daily note.</p>
+          <p>Write <code>- [ ]</code> and <code>@due(2026-12-20)</code> on any page to gather actions in Today, Kanban, or a day queue without a separate database.</p>
         </article>
-        <article class="pillar" data-reveal style="--d:120ms">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          </div>
-          <h3>Visual tools, off until wanted</h3>
-          <p>Whiteboard, stylus ink, canvas, mind maps, and link graphs live in separate modules. Any module you leave off loads nothing at start and creates zero index tables.</p>
-        </article>
-        <article class="pillar" data-reveal style="--d:180ms">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+
+        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:120ms">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+            </div>
+            <span class="pillar-num">03</span>
           </div>
           <h3>Fast native Rust core</h3>
-          <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview, leaving out bundled Chromium or Node runtimes.</p>
+          <p>Parsing, SQLite FTS5 search across 100,000 notes, and crash-safe atomic saves run in Rust under your system webview without a bundled browser.</p>
+        </article>
+
+        <article class="pillar-card spot spot-edge" data-tilt data-reveal style="--d:180ms">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <span class="pillar-num">04</span>
+          </div>
+          <h3>Calm by default</h3>
+          <p>No streaks, red counters, or nag notifications. Stylus ink, whiteboards, mind maps, and link graphs start off and load nothing until switched on.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. Built for Everyday & Technical Work -->
-  <section class="band band-alt" id="fields" aria-labelledby="fields-h">
+  <!-- 3. Broad Multi-Domain Folders & Projects (12 Real Examples) -->
+  <section class="band band-alt" id="use-cases" aria-labelledby="uc-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="fields-h">One folder, any field.</h2>
-        <p class="section-sub">Keep notes, checklists, maths, and diagrams together whether you are planning a week or engineering a system.</p>
+        <h2 id="uc-h">One folder, shaped to your work.</h2>
+        <p class="section-sub">From weekly planning and lecture sketches to book drafts, software docs, and engineering notebooks&mdash;every project lives as plain files.</p>
       </div>
 
-      <div class="field-summary-grid">
-        <a class="field-summary-card spot" href="/demo#prod" data-reveal style="--d:0ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 10h16"/></svg>
-            </div>
-            <h3>Productivity &amp; Everyday</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Organise weekly plans, meeting notes, and daily time logs in plain Markdown.</p>
-          <code class="field-file">Weekly-Plan.md</code>
-        </a>
+      <ProjectShowcase />
 
-        <a class="field-summary-card spot" href="/demo#energy" data-reveal style="--d:40ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
-            </div>
-            <h3>Energy Engineering</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Size PV arrays and battery peak shaving beside commissioning specs.</p>
-          <code class="field-file">Microgrid-Dispatch.ink.svg</code>
-        </a>
-
-        <a class="field-summary-card spot" href="/demo#mech" data-reveal style="--d:80ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M6 12v6"/><path d="M18 12v6"/><path d="M12 6v6"/></svg>
-            </div>
-            <h3>Mechanical Engineering</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Combine shear and moment diagrams, tolerance tables, and BOM checklists.</p>
-          <code class="field-file">Beam-SFD-BMD.ink.svg</code>
-        </a>
-
-        <a class="field-summary-card spot" href="/demo#ind" data-reveal style="--d:120ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
-            </div>
-            <h3>Industrial Engineering</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Track station takt time, bottlenecks, and Kaizen columns built from tags.</p>
-          <code class="field-file">Line-Balance-VSM.ink.svg</code>
-        </a>
-
-        <a class="field-summary-card spot" href="/demo#ctrl" data-reveal style="--d:160ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>
-            </div>
-            <h3>Control Systems</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Write transfer functions in KaTeX beside closed-loop PID diagrams.</p>
-          <code class="field-file">PID-Loop.ink.svg</code>
-        </a>
-
-        <a class="field-summary-card spot" href="/demo#econ" data-reveal style="--d:200ms">
-          <div class="field-card-top">
-            <div class="field-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 4 2 5-6"/></svg>
-            </div>
-            <h3>Economics &amp; Finance</h3>
-            <span class="field-go" aria-hidden="true">&rarr;</span>
-          </div>
-          <p>Link quarterly break-even models, assumptions, and client reports offline.</p>
-          <code class="field-file">Unit-Economics.md</code>
-        </a>
-      </div>
-
-      <p class="fields-more"><a class="link-arrow" href="/demo#fields">Explore all 6 folders in the interactive demo &rarr;</a></p>
+      <p class="fields-more"><a class="link-arrow" href="/demo#fields">Explore live folders, diagrams, and 6 workflow tools in the full demo &rarr;</a></p>
     </div>
   </section>
 
@@ -173,7 +120,7 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
           <a class="link-arrow" href="/features">See all features &rarr;</a>
         </div>
 
-        <div class="disk-card spot" data-reveal style="--d:80ms">
+        <div class="disk-card spot spot-edge" data-reveal style="--d:80ms">
           <div class="disk-bar">
             <span class="disk-name">Weekly-Plan.md</span>
             <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
@@ -184,11 +131,11 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 
           <div class="disk-body" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
             <p class="disk-note-h">Weekly priorities</p>
-            <p class="disk-note-p">Cross-check assumptions with <span class="note-link">Unit-Economics</span> before release.</p>
+            <p class="disk-note-p">Cross-check notes in <span class="note-link">Project-Brief</span> before Friday review.</p>
             <ul class="task-list">
-              <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Outline Q1 project milestones</span><span class="pill pill-ok">Done</span></label></li>
+              <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Outline Q1 milestones</span><span class="pill pill-ok">Done</span></label></li>
               <li class="task-row">
-                <label><input type="checkbox" id="pf-cb"><span class="task-text">Review weekly budget with team</span></label>
+                <label><input type="checkbox" id="pf-cb"><span class="task-text">Review weekly budget and groceries</span></label>
                 <button type="button" class="pill-btn" id="pf-due-btn" aria-pressed="false" title="Click to toggle due date">Today</button>
               </li>
             </ul>
@@ -197,10 +144,10 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 
           <div class="disk-body" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden tabindex="0">
             <pre class="raw-lines"><code><span class="raw-dim">## Weekly priorities</span>
-Cross-check assumptions with [[Unit-Economics]] before release.
+Cross-check notes in [[Project-Brief]] before Friday review.
 
-<span class="raw-dim">- [x]</span> Outline Q1 project milestones <span class="raw-dim">@due(2026-12-15)</span>
-- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Review weekly budget with team <span class="raw-dim">@due(</span><span class="raw-hl" id="pf-due">2026-12-17</span><span class="raw-dim">)</span></code></pre>
+<span class="raw-dim">- [x]</span> Outline Q1 milestones <span class="raw-dim">@due(2026-12-15)</span>
+- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Review weekly budget and groceries <span class="raw-dim">@due(</span><span class="raw-hl" id="pf-due">2026-12-18</span><span class="raw-dim">)</span></code></pre>
             <p class="disk-status" id="pf-status" aria-live="polite">Plain text file on disk. Change a task or date and only those characters update.</p>
           </div>
         </div>
@@ -221,8 +168,36 @@ Cross-check assumptions with [[Unit-Economics]] before release.
     </div>
   </section>
 
-  <!-- 5. Explore Details (clean links to dedicated pages) -->
-  <section class="band band-alt" id="explore" aria-labelledby="explore-h">
+  <!-- 5. Interactive Modular Calm Preset Strip -->
+  <section class="band band-alt" id="modular" aria-labelledby="mod-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="mod-h">Starts uncluttered. Adds tools only when you ask.</h2>
+        <p class="section-sub">Choose how much workspace you want visible. Every module you leave off takes zero startup time and creates no index tables.</p>
+      </div>
+
+      <div class="mod-strip spot spot-edge" data-reveal>
+        <p class="modules-title">Try a workspace setup</p>
+        <div class="mod-preset-row" role="group" aria-label="Workspace module presets">
+          <button type="button" class="mod-preset-btn" data-mod-preset="" data-mod-msg="Minimal Notes: Notes &amp; tasks only. Everything else stays off with zero startup cost." aria-pressed="true">Minimal Notes</button>
+          <button type="button" class="mod-preset-btn" data-mod-preset="Stylus ink,Canvas,Typst PDF" data-mod-msg="Student &amp; Tablet: Adds pressure-sensitive .ink.svg sketching, spatial boards, and Typst briefs." aria-pressed="false">Student &amp; Tablet</button>
+          <button type="button" class="mod-preset-btn" data-mod-preset="Day planner,Kanban,Eisenhower" data-mod-msg="Calm Planner: Adds day queue, focus timer, and task boards driven by tags in your notes." aria-pressed="false">Calm Planner</button>
+          <button type="button" class="mod-preset-btn" data-mod-preset="Stylus ink,Whiteboard,Mind maps,Link graph" data-mod-msg="Technical Lab: Enables diagrams, offline whiteboards, tidy mind maps, and link graphs." aria-pressed="false">Technical Lab</button>
+        </div>
+
+        <div class="mod-preview" id="mod-sim-list" aria-label="Simulated active sidebar views">
+          <span class="mp-label">Visible in sidebar:</span>
+          <span class="mp-chip core">Notes</span>
+          <span class="mp-chip core">Tasks</span>
+        </div>
+        <p class="modules-status" id="mod-sim-status" aria-live="polite">Minimal Notes: Notes &amp; tasks only. Everything else stays off with zero startup cost.</p>
+        <p><a class="link-arrow" href="/demo#modules">Customise every module switch in the demo &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Explore Details -->
+  <section class="band" id="explore" aria-labelledby="explore-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="explore-h">Explore the details</h2>
@@ -230,28 +205,28 @@ Cross-check assumptions with [[Unit-Economics]] before release.
       </div>
 
       <div class="dest-grid">
-        <a class="dest-card spot" href="/demo" data-reveal style="--d:0ms">
+        <a class="dest-card spot spot-edge" data-tilt href="/demo" data-reveal style="--d:0ms">
           <span class="card-label">Hands-on</span>
           <h3>Interactive Demo</h3>
-          <p>Try the live workspace, 5 engineering diagrams, focus timer, module switches, and 6 workflow tools in your browser.</p>
+          <p>Try the full workbench, Command Palette, Focus timer, 5 technical diagrams, module switches, and 6 workflow tools in your browser.</p>
           <span class="dest-more">Open demo &rarr;</span>
         </a>
 
-        <a class="dest-card spot" href="/features" data-reveal style="--d:50ms">
+        <a class="dest-card spot spot-edge" data-tilt href="/features" data-reveal style="--d:50ms">
           <span class="card-label">Deep dive</span>
           <h3>Features &amp; Comparison</h3>
           <p>Full breakdown of Notes, Tasks, Visual thinking, Offline safety, and how Octapse compares with other apps.</p>
           <span class="dest-more">View features &rarr;</span>
         </a>
 
-        <a class="dest-card spot" href="/download" data-reveal style="--d:100ms">
+        <a class="dest-card spot spot-edge" data-tilt href="/download" data-reveal style="--d:100ms">
           <span class="card-label">Platforms</span>
           <h3>Linux &amp; Android</h3>
           <p>Packages for Linux (.rpm, .deb, AppImage) and Android phones or stylus tablets, with SHA-256 checksums.</p>
           <span class="dest-more">View downloads &rarr;</span>
         </a>
 
-        <a class="dest-card spot" href="/migrate" data-reveal style="--d:150ms">
+        <a class="dest-card spot spot-edge" data-tilt href="/migrate" data-reveal style="--d:150ms">
           <span class="card-label">Existing notes</span>
           <h3>Switch Without Converting</h3>
           <p>Point Octapse at any existing Markdown folder in place, or bring exports from another app safely.</p>
@@ -261,8 +236,8 @@ Cross-check assumptions with [[Unit-Economics]] before release.
     </div>
   </section>
 
-  <!-- 6. All 8 Questions -->
-  <section class="band" id="faq" aria-labelledby="faq-h">
+  <!-- 7. All 8 Questions -->
+  <section class="band band-alt" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">Common questions</h2>
@@ -304,29 +279,116 @@ Cross-check assumptions with [[Unit-Economics]] before release.
     </div>
   </section>
 
-  <!-- 7. Studio-grade full-bleed Endframe -->
-  <Endframe secondaryHref="/demo" secondaryLabel="Try live demo" />
+  <!-- 8. Kinetic Orbital Endframe -->
+  <Endframe secondaryHref="/demo" secondaryLabel="Try full demo" />
 
   <script>
-    const byId = (id: string) => document.getElementById(id);
-    const cb = byId('pf-cb') as HTMLInputElement | null;
-    const dueBtn = byId('pf-due-btn');
-    const due = byId('pf-due');
-    const sync = () => {
-      const out = byId('pf-status');
+    const d = document;
+    const g = (id: string) => d.getElementById(id);
+    const stage = g('hero-stage');
+    const hpTabs = g('hp-tabs');
+    const hpPath = g('hp-path');
+    const hpMode = g('hp-mode-btn');
+    const hpFocus = g('hp-focus-btn');
+    const navBtns = [...d.querySelectorAll<HTMLElement>('.hp-nav-btn')];
+
+    hpTabs?.addEventListener('tabchange', () => {
+      const sel = hpTabs.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (sel?.dataset.path && hpPath) hpPath.textContent = sel.dataset.path;
+      navBtns.forEach((b) => b.classList.toggle('active', b.dataset.hpGo === sel?.id));
+    });
+    navBtns.forEach((b) => b.addEventListener('click', () => g(b.dataset.hpGo || '')?.click()));
+
+    hpMode?.addEventListener('click', () => {
+      const raw = stage?.classList.toggle('is-raw') ?? false;
+      hpMode.setAttribute('aria-pressed', String(raw));
+      hpMode.textContent = raw ? 'Preview' : 'Plain .md';
+    });
+    hpFocus?.addEventListener('click', () => {
+      const foc = stage?.classList.toggle('is-focus') ?? false;
+      hpFocus.setAttribute('aria-pressed', String(foc));
+    });
+
+    const syncHeroTask = (boxId: string, rawId: string) => {
+      const box = g(boxId) as HTMLInputElement | null;
+      const raw = g(rawId);
+      box?.addEventListener('change', () => {
+        if (raw) {
+          raw.textContent = box.checked ? 'x' : '\u00a0';
+          raw.classList.add('changed');
+        }
+        if (boxId !== 'hp-cb-study') {
+          const done = 1 + ((g('hp-cb-1') as HTMLInputElement | null)?.checked ? 1 : 0) + ((g('hp-cb-2') as HTMLInputElement | null)?.checked ? 1 : 0);
+          const out = g('hp-foot-status');
+          if (out) out.textContent = `${done} of 3 tasks done · Minimal byte-preserving edits`;
+        }
+      });
+    };
+    syncHeroTask('hp-cb-1', 'hp-raw-cb1');
+    syncHeroTask('hp-cb-2', 'hp-raw-cb2');
+    syncHeroTask('hp-cb-study', 'hp-raw-study');
+
+    const hpDue = g('hp-due-btn');
+    hpDue?.addEventListener('click', () => {
+      const fri = hpDue.getAttribute('aria-pressed') !== 'true';
+      hpDue.setAttribute('aria-pressed', String(fri));
+      hpDue.textContent = fri ? 'Fri' : 'Today';
+      const raw = g('hp-raw-due');
+      if (raw) { raw.textContent = fri ? '2026-12-20' : '2026-12-18'; raw.classList.add('changed'); }
+    });
+
+    const hpSt = g('hp-status-btn');
+    const sts = ['next', 'doing', 'done'];
+    hpSt?.addEventListener('click', () => {
+      const next = sts[(sts.indexOf(hpSt.dataset.st || 'next') + 1) % 3];
+      hpSt.dataset.st = next;
+      hpSt.textContent = `#status/${next}`;
+      const raw = g('hp-raw-status');
+      if (raw) { raw.textContent = `#status/${next}`; raw.classList.add('changed'); }
+    });
+
+    // Weekly-Plan plain-file diff card
+    const cb = g('pf-cb') as HTMLInputElement | null;
+    const dueBtn = g('pf-due-btn');
+    const due = g('pf-due');
+    const syncDisk = () => {
+      const out = g('pf-status');
       if (out) out.textContent = `Line 5: [${cb?.checked ? 'x' : ' '}] @due(${due?.textContent}). Rest untouched.`;
     };
     cb?.addEventListener('change', () => {
-      const ch = byId('pf-ch');
+      const ch = g('pf-ch');
       if (ch) { ch.textContent = cb.checked ? 'x' : '\u00a0'; ch.classList.add('changed'); }
-      sync();
+      syncDisk();
     });
     dueBtn?.addEventListener('click', () => {
       const fri = dueBtn.getAttribute('aria-pressed') !== 'true';
       dueBtn.setAttribute('aria-pressed', String(fri));
       dueBtn.textContent = fri ? 'Fri' : 'Today';
-      if (due) { due.textContent = fri ? '2026-12-19' : '2026-12-17'; due.classList.add('changed'); }
-      sync();
+      if (due) { due.textContent = fri ? '2026-12-20' : '2026-12-18'; due.classList.add('changed'); }
+      syncDisk();
     });
+
+    // Modular preset preview
+    const modBtns = [...d.querySelectorAll<HTMLElement>('[data-mod-preset]')];
+    const modList = g('mod-sim-list');
+    const modStatus = g('mod-sim-status');
+    modBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        modBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (modList) {
+          modList.querySelectorAll('.mp-chip:not(.core)').forEach((c) => c.remove());
+          (btn.dataset.modPreset || '')
+            .split(',')
+            .filter(Boolean)
+            .forEach((name) => {
+              const s = d.createElement('span');
+              s.className = 'mp-chip';
+              s.textContent = name;
+              modList.append(s);
+            });
+        }
+        if (modStatus && btn.dataset.modMsg) modStatus.textContent = btn.dataset.modMsg;
+      }),
+    );
   </script>
 </Base>
