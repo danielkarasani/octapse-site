@@ -14,9 +14,11 @@ const all = <T extends Element>(s: string, p: ParentNode = doc) => [...p.querySe
 // The theme and Simple/Expert choices follow the visitor from page to page in the same tab. They live in
 // window.name: tab memory, never written to disk, gone when the tab closes, and cleared by the browser when
 // the tab moves to another site. No cookies, no localStorage, no sessionStorage (BRIEF.md §4).
-// Base.astro's inline head script reads the same "octapse:t=<theme>;m=<mode>" string before first paint.
+// Base.astro's inline head script reads the same "octapse:t=<theme>;m=<mode>" string before first paint;
+// a trailing ";h=0" means the language hint (§7) is done for this tab.
+let hintDone = /^octapse:.*;h=0$/.test(window.name);
 const remember = () => {
-  window.name = `octapse:t=${root.dataset.theme || ''};m=${root.dataset.mode === 'expert' ? 'expert' : 'simple'}`;
+  window.name = `octapse:t=${root.dataset.theme || ''};m=${root.dataset.mode === 'expert' ? 'expert' : 'simple'}${hintDone ? ';h=0' : ''}`;
 };
 
 // 1. Scroll progress + sticky header state
@@ -167,4 +169,31 @@ if (glow && !reduced && matchMedia('(pointer: fine)').matches) {
     if (!queued) (queued = true), requestAnimationFrame(paint);
   }, { passive: true });
   root.addEventListener('pointerleave', () => glow.classList.remove('on'));
+}
+
+// 7. Language hint (LangHint.astro): offer this page in the first browser language the site has, unless the
+// page is already in it. Traditional Chinese (zh-TW, zh-HK, zh-Hant) is not offered the Simplified pages.
+// Following the hint, hiding it, or choosing a language in the header or footer ends it for this tab.
+const hint = byId('lang-hint');
+if (hint && !hintDone) {
+  type Offer = { h: string; t: string; x: string; g: string };
+  const offers: Record<string, Offer> = JSON.parse(hint.dataset.offers || '{}');
+  const siteLang = (tag: string) => {
+    const t = tag.toLowerCase();
+    return t.startsWith('zh') ? (/hant|-tw|-hk|-mo/.test(t) ? '' : 'zh') : t.split('-')[0];
+  };
+  const want = (navigator.languages || [navigator.language]).map(siteLang).find((l) => l === hint.dataset.lang || l in offers);
+  const offer = want && want !== hint.dataset.lang ? offers[want] : undefined;
+  const done = () => { hintDone = true; remember(); };
+  if (offer) {
+    const a = byId('lang-hint-a') as HTMLAnchorElement;
+    const x = byId('lang-hint-x');
+    a.href = offer.h; a.textContent = offer.t; a.lang = offer.g; a.hreflang = offer.g;
+    x?.setAttribute('aria-label', offer.x);
+    x?.setAttribute('lang', offer.g);
+    x?.addEventListener('click', () => { hint.hidden = true; done(); });
+    a.addEventListener('click', done);
+    hint.hidden = false;
+  }
+  all<HTMLAnchorElement>('a[hreflang]').forEach((l) => l.addEventListener('click', done));
 }
