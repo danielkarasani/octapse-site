@@ -27,7 +27,7 @@ export const inParens = (lang: Lang, s: string) => (lang === 'zh' ? `（${s}）`
 
 /** English paths (no language prefix) that also exist in every other language. Add a page once it is translated. */
 // /donate is listed only while it is built (donateOn), so no link or sitemap entry points to a missing page.
-export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/guides', '/privacy', '/legal', ...(donateOn ? ['/donate'] : [])]);
+export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/whats-new', '/guides', '/privacy', '/legal', ...(donateOn ? ['/donate'] : [])]);
 
 /** getStaticPaths for a page in src/pages/[...lang]/: the English root plus one prefix per other language. */
 export const langPaths = () => [{ params: { lang: undefined } }, ...prefixed.map((lang) => ({ params: { lang } }))];

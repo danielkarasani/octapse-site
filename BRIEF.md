@@ -11,6 +11,7 @@ Sources (in the app repository `danielkarasani/octapse`, which is private):
 - Demo in two voices (2026-12-19, owner request): `/demo` gets the same Simple/Expert split as `/features`; Simple explains each part in plain words and swaps the engineering PDF examples for everyday ones, Expert keeps every technical detail (DESIGN_SYSTEM.md §6).
 - Language hint (2026-12-19, owner request): when the visitor's browser prefers a site language other than the page's, one quiet line under the header offers the same page in that language, written in it (`LangHint.astro`, core.ts §7). It reads `navigator.languages` only; nothing is stored or sent. Hiding it, following it or choosing a language in the menu ends it for the tab (`;h=0` in `window.name`). Not shown without JavaScript, on the 404 page, or to Traditional Chinese browsers.
 - Link previews per language (2026-12-19, owner request): `public/og.jpg` and `og-<lang>.jpg` (1200 × 630) carry the home page's Simple headline, sub-line and "No account" line in each language; every page's `og:image` names its language's card. Made by `scripts/og/make-og.cjs` from the built pages (run by hand after those texts change, not part of the build). Replaces the old English-only `og.png`.
+- What's new (2026-12-19, owner request): `/whats-new` in five languages and two voices, from a curated list (`src/data/changes.ts`) rewritten in plain words from the app's release notes (16 published test versions, v0.1.0-m0.1 to m2.16). Each new release adds one entry in every language. Shown only behind the `whatsNew` gate (owner: "Built now, shown later").
 
 When this brief and those files disagree, follow the current live site rules and sync the docs in `danielkarasani/octapse` afterwards.
 
@@ -35,6 +36,7 @@ When this brief and those files disagree, follow the current live site rules and
 | `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/[...lang]/migrate.astro`, `src/data/apps.ts`, `src/i18n/strings/migrate.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
 | `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/[...lang]/roadmap.astro`, `src/i18n/strings/roadmap.ts` |
+| `/whats-new` | Every version newest first as a timeline of cards, each in two voices (Simple: two or three plain points; Expert: the technical changes); "Test version" pill on pre-releases. Built always; linked, listed and indexable only behind the `whatsNew` gate | `src/pages/[...lang]/whats-new.astro`, `src/data/changes.ts`, `src/i18n/strings/whatsnew.ts` |
 | `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/[...lang]/guides.astro`, `src/i18n/strings/guides.ts` |
 | `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist; "Help translate Octapse" links the translations repository | `src/pages/[...lang]/support.astro`, `src/i18n/strings/support.ts` |
 | `/donate` | One plain button per donation service with an address in `site.donate`; built only when `donateOn` (gate `donate`) | `src/pages/[...lang]/donate.astro`, `src/i18n/strings/donate.ts` |
@@ -52,6 +54,7 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 | `releaseFeatures` | Planner, optional modules, repeating tasks, Typst | The linked release contains them; turn it off before go-live if it does not |
 | `syncBeta` | Sync lines, marked Beta | The sync module is in the linked release |
 | `downloadSizes` | Sizes in the proof list (from `releases.json`) | Sizes are taken from the release notes after the device pass |
+| `whatsNew` | The footer link to `/whats-new`, its sitemap entries, no `noindex` | The first public download (`releases.publicDownloads`) |
 | `trailer` | The trailer block (`src/data/shots.ts`) | The trailer exists, with captions and a text version |
 | `legalDraft` | "Draft, not checked" on `/privacy` and `/legal` | **Turning it off** needs an Italian lawyer to confirm both texts |
 | `site.indexable` | Search engines may index the site | Launch day |

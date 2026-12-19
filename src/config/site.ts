@@ -45,6 +45,9 @@ export const gates = {
   syncBeta: false,
   // [G-rel] Download sizes in the proof list, from the release notes after the device pass.
   downloadSizes: false,
+  // [G-rel] Link /whats-new in the footer, list it in the sitemap and let search engines index it. Turn on with the
+  // first public download (releases.json publicDownloads). Off: the page is still built, for review, and noindex.
+  whatsNew: false,
   // [G-rel] The trailer block on the home page (src/data/shots.ts → trailer).
   trailer: false,
   // [G-law] Show the "Draft, not checked by a lawyer" notice on /privacy and /legal. Set false only after the check.
@@ -87,6 +90,7 @@ export const footerNav = [
   { href: '/download', label: 'Download' },
   { href: '/migrate', label: 'Migrate' },
   { href: '/roadmap', label: 'Roadmap' },
+  ...(gates.whatsNew ? [{ href: '/whats-new', label: "What's new" }] : []),
   { href: '/guides', label: 'Guides' },
   { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },

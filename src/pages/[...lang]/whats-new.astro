@@ -1,0 +1,44 @@
+---
+// What's new (/whats-new and each language): every version newest first, as a quiet timeline of cards. Each card
+// has a Simple list (plain words, the default) and an Expert list, switched in the header (core.ts §3).
+// Versions and dates: src/data/changes.ts; text: src/i18n/strings/whatsnew.ts. Until gates.whatsNew is on, the
+// page is built but not linked, not in the sitemap and marked noindex (BRIEF.md §3).
+import Base from '../../layouts/Base.astro';
+import Endframe from '../../components/Endframe.astro';
+import { gates } from '../../config/site';
+import { langOf, langPaths, langTags } from '../../i18n';
+import { changes } from '../../data/changes';
+import { whatsNew } from '../../i18n/strings/whatsnew';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = whatsNew[lang];
+const day = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : langTags[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const items = changes.map((c) => ({ ...c, when: day.format(new Date(c.date)), text: t.entries[c.tag] }));
+const missing = items.filter((i) => !i.text).map((i) => i.tag);
+if (missing.length) throw new Error(`whats-new (${lang}): no entry for ${missing.join(', ')}`);
+---
+<Base title={t.title} description={t.description} noindex={!gates.whatsNew}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-label={t.listLabel}>
+    <ol class="changes" data-spot>
+      {items.map((c, i) => (
+        <li class="info-card change" data-reveal style={i < 4 ? `--d:${i * 60}ms` : undefined}>
+          <div class="change-head">
+            <h2 class="h3-size"><code>{c.tag}</code></h2>
+            {c.test && <span class="status-pill is-next">{t.test}</span>}
+            <time datetime={c.date}>{c.when}</time>
+          </div>
+          <ul class="only-simple">{c.text.s.map((p) => <li>{p}</li>)}</ul>
+          <ul class="only-expert">{c.text.e.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
+</Base>
