@@ -34,7 +34,8 @@ When this brief and those files disagree, follow the current live site rules and
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
 | `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/roadmap.astro` |
 | `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/guides.astro` |
-| `/support`, `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
+| `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist | `src/pages/support.astro` |
+| `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
 
 ## 3. Gates: nothing goes live before its condition is met
 
