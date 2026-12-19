@@ -32,7 +32,7 @@ When this brief and those files disagree, follow the current live site rules and
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live; in two voices: Simple (plain file notes, a "which one do I need" guide, an optional checksum note) and Expert (package names and `sha256sum` steps) | `src/pages/download.astro`, `src/data/releases.json` |
 | `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
-| `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo` | `src/pages/roadmap.astro` |
+| `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/roadmap.astro` |
 | `/guides`, `/support`, `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
 
 ## 3. Gates: nothing goes live before its condition is met

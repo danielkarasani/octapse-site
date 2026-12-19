@@ -1,4 +1,6 @@
 ---
+// Roadmap (/roadmap): v0.1.0, after v0.1.0, never. Every block has a Simple voice (plain words, the default) and an
+// Expert voice, switched in the header (core.ts §3). Both voices carry the same gates, so neither promises more.
 import Base from '../layouts/Base.astro';
 import Endframe from '../components/Endframe.astro';
 import { gates } from '../config/site';
@@ -7,33 +9,44 @@ import { gates } from '../config/site';
   <section class="page-head">
     <p class="kicker">Roadmap</p>
     <h1>What ships, what comes next, what never will.</h1>
-    <p class="lede">No dates: each item ships when it works on real devices.</p>
+    <p class="lede only-simple">No dates promised: each part comes out when it works well on real phones and computers.</p>
+    <p class="lede only-expert">No dates: each item ships when it works on real devices.</p>
   </section>
   <section aria-label="Roadmap">
     <div class="entries three" data-spot>
       <div class="info-card" data-reveal>
         <div><span class="status-pill is-live">v0.1.0</span></div>
-        <h2 class="h3-size">Shipping in v0.1.0</h2>
-        <p>Plain <code>.md</code> folders, the editor, backlinks, search, tasks and repeating tasks, the optional planner, Kanban, Eisenhower and Today, graph, canvas, mind maps, whiteboard, stylus ink, KaTeX, snapshots and backups, pop-out windows and quick capture.</p>
-        <p>Typst and PDF export <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · WebDAV sync <span class="module-tag beta">Beta</span></>}</p>
+        <h2 class="h3-size"><span class="only-simple">In the first version</span><span class="only-expert">Shipping in v0.1.0</span></h2>
+        <p class="only-simple"><b>The basics:</b> notes saved as ordinary files, links between notes, search, and to-do lists with due dates and repeats.</p>
+        <p class="only-simple"><b>Extras you switch on:</b> a day planner, boards, a “what first” view and a Today list, a map of your links, pinboards, mind maps, a whiteboard, handwriting with a pen and maths formulas.</p>
+        <p class="only-simple"><b>Also included:</b> backups you can restore, extra windows and quick notes.</p>
+        <p class="only-expert">Plain <code>.md</code> folders, the editor, backlinks, search, tasks and repeating tasks, the optional planner, Kanban, Eisenhower and Today, graph, canvas, mind maps, whiteboard, stylus ink, KaTeX, snapshots and backups, pop-out windows and quick capture.</p>
+        <p class="only-simple">Tidy PDFs <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · Sync between your devices through a storage service you choose <span class="module-tag beta">Beta</span></>}</p>
+        <p class="only-expert">Typst and PDF export <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · WebDAV sync <span class="module-tag beta">Beta</span></>}</p>
         <p class="small">Linux and Android first{gates.windows ? ', then Windows' : ''}.</p>
       </div>
       <div class="info-card" data-reveal style="--d:60ms">
         <div><span class="status-pill is-next">After v0.1.0</span></div>
-        <h2 class="h3-size">Coming next, as updates</h2>
+        <h2 class="h3-size"><span class="only-simple">Coming later, as updates</span><span class="only-expert">Coming next, as updates</span></h2>
         <ol class="next">
           <li><b>macOS, iPhone and iPad</b>, with Apple Pencil support.</li>
-          <li><b>Typst figure editor</b>: drag handles on a rendered figure change the numbers in its <code>.typ</code> source.</li>
-          <li><b>Built-in PDF reader</b>: search, outline, links to a page and notes beside each PDF.</li>
-          <li><b>Flashcards</b> written in your notes, reviewed offline on your phone.</li>
-          <li><b>Local API and web clipper</b>, off by default, with no account.</li>
-          <li><b>Importers</b>{gates.appNames && <> for Evernote (<code>.enex</code>) and Notion</>}, with a preview, a snapshot first and undo.</li>
+          <li class="only-simple"><b>Change a figure by dragging it</b>: move a point on a chart or diagram in a document, and its numbers change in the text.</li>
+          <li class="only-expert"><b>Typst figure editor</b>: drag handles on a rendered figure change the numbers in its <code>.typ</code> source.</li>
+          <li class="only-simple"><b>Read PDFs inside Octapse</b>: search them, jump to a chapter or page, and keep notes next to each one.</li>
+          <li class="only-expert"><b>Built-in PDF reader</b>: search, outline, links to a page and notes beside each PDF.</li>
+          <li class="only-simple"><b>Flashcards</b> written in your notes, to study offline on your phone.</li>
+          <li class="only-expert"><b>Flashcards</b> written in your notes, reviewed offline on your phone.</li>
+          <li class="only-simple"><b>Save web pages into your notes</b>, and let other programs on your device add notes. Off until you switch it on, with no account.</li>
+          <li class="only-expert"><b>Local API and web clipper</b>, off by default, with no account.</li>
+          <li class="only-simple"><b>Bring notes over from other apps</b>{gates.appNames && <> such as Evernote and Notion</>}, with a preview, a backup first and undo.</li>
+          <li class="only-expert"><b>Importers</b>{gates.appNames && <> for Evernote (<code>.enex</code>) and Notion</>}, with a preview, a snapshot first and undo.</li>
         </ol>
       </div>
       <div class="info-card" data-reveal style="--d:120ms">
         <div><span class="status-pill is-never">Never</span></div>
         <h2 class="h3-size">What Octapse will never build</h2>
-        <p>A closed database, a required account, telemetry or tracking, streaks or badges, or silent rewrites of your notes.</p>
+        <p class="only-simple">A format only Octapse can read, a required account, watching what you do, points and streaks to keep you hooked, or changes to your notes behind your back.</p>
+        <p class="only-expert">A closed database, a required account, telemetry or tracking, streaks or badges, or silent rewrites of your notes.</p>
       </div>
     </div>
   </section>
