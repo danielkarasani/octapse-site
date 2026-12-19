@@ -3,9 +3,12 @@
 
 export const site = {
   name: 'Octapse',
-  // Final domain is not chosen yet. Used for canonical links and the sitemap.
-  url: 'https://octapse.example',
-  // Keep false until launch: every page carries "noindex" and robots.txt disallows crawling.
+  // The live address, used for canonical and language links, link previews and the sitemap. No own domain yet
+  // (owner, 2026-12-19); with one, change only this line.
+  url: 'https://octapse-site.octapse.workers.dev',
+  // Keep false until launch: every page carries "noindex" and robots.txt disallows crawling. Setting it true is
+  // the one switch that makes the site findable: pages drop "noindex", robots.txt allows crawling and names the
+  // sitemap (DEPLOY.md: "Make the site findable").
   indexable: false,
 
   // Owner decisions and slots that stay empty until decided (BRIEF.md §3).

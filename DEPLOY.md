@@ -200,6 +200,30 @@ The plan's research (in the app repository, `docs/marketing/WEBSITE.md` §3) was
    - check every gate in BRIEF.md §3;
    - push.
 
+## 6a. Make the site findable (search engines)
+
+The site is reachable by anyone with the link. Search engines are kept out by one switch, `indexable` in
+`src/config/site.ts` (owner: on at launch, BRIEF.md §3). Everything below is free.
+
+1. **The switch.** Set `indexable: true` and push. Every page drops its `noindex` tag; `robots.txt` then allows
+   crawling and names `/sitemap.xml`, which lists every page in all five languages with its language links.
+   Example downloads stay out of search (`X-Robots-Tag: noindex` in `public/_headers`).
+2. **Google Search Console** (search.google.com/search-console, sign in with any Google account):
+   - add a **URL-prefix** property for `https://octapse-site.octapse.workers.dev/` (a domain property needs DNS
+     access, which workers.dev does not give);
+   - choose **HTML file** verification, download the file Google offers and put it in `public/`; push;
+     click **Verify**. The file loads nothing and is not a script;
+   - under **Sitemaps**, submit `sitemap.xml`. First results usually appear within days to a few weeks.
+3. **Bing Webmaster Tools** (bing.com/webmasters): **Import from Google Search Console**. Bing also feeds
+   DuckDuckGo, Ecosia and Qwant.
+4. **Links that help people find it**, all free: the website field and README of the public download
+   repository (octapse-releases), the GitHub profile, and at launch a listing on AlternativeTo and F-Droid.
+   A search engine finds a new site faster when other sites link to it.
+5. **Later, a nicer address without paying:** `octapse.is-a.dev` (free developer subdomains, requested with a
+   pull request on GitHub, reviewed by volunteers) or a free `eu.org` name (manual approval, can take weeks).
+   Both point here as a custom domain (§6, step 2). Moving costs some of what search engines learned, so
+   decide before switching indexing on if possible. A paid domain (§5) is the most durable choice.
+
 ## 7. Security
 
 - **Two-factor login** on both Cloudflare and GitHub.
