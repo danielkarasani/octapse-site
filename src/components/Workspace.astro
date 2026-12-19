@@ -9,7 +9,7 @@ import { shots } from '../data/shots';
 import '../styles/illustrations.css';
 const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
 ---
-<figure class="app-showcase" id="workspace" aria-label="Interactive preview of Octapse">
+<figure class="app-showcase" aria-label="Interactive preview of Octapse">
   <div class="app-frame spot" id="app-frame">
     <div class="win-header">
       <div class="win-loc">
@@ -81,7 +81,7 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
             </div>
 
             <div class="sb-pane" data-sb-pane="tags" hidden>
-              <p class="side-group">Tag tree</p>
+              <p class="side-group"><span class="only-simple">Tags</span><span class="only-expert">Tag tree</span></p>
               <button type="button" class="side-btn" data-tag-note="weekly" data-note="weekly" data-pick="[data-tag-note]" data-say="tag-out=#project/q1 (2)">#project/q1 <em>2</em></button>
               <button type="button" class="side-btn" data-tag-note="study" data-note="study" data-pick="[data-tag-note]" data-say="tag-out=#course/thermo (1)">#course/thermo <em>1</em></button>
               <button type="button" class="side-btn" data-tag-note="writing" data-note="writing" data-pick="[data-tag-note]" data-say="tag-out=#draft/chapters (3)">#draft/chapters <em>3</em></button>
@@ -97,7 +97,7 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
               <p class="side-group" id="bl-head">Linked mentions (2)</p>
               <button type="button" class="side-btn" data-note="daily">2026-12-17.md</button>
               <button type="button" class="side-btn" data-note="econ">Unit-Economics.md</button>
-              <p class="side-group">Unlinked mentions</p>
+              <p class="side-group"><span class="only-simple">Named but not linked yet</span><span class="only-expert">Unlinked mentions</span></p>
               <div class="ul-row" id="ul-row">
                 <span class="small-hint">Unit economics</span>
                 <button type="button" class="fmt-chip fmt-btn" id="promote-link" data-promote-link
@@ -118,7 +118,7 @@ const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-vis
               </div>
               <div class="mode-seg" role="group" aria-label="Note view mode">
                 <button type="button" class="mode-btn" data-note-mode="preview" data-panes="data-view:preview" aria-pressed="true">Preview</button>
-                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false">Plain .md</button>
+                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false"><span class="only-simple">Plain text</span><span class="only-expert">Plain .md</span></button>
               </div>
             </div>
 
@@ -304,7 +304,7 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
 
             <div class="editor-foot">
               <span id="hero-count">1 of 3 tasks done</span>
-              <span>Minimal byte-preserving edits</span>
+              <span class="only-simple">Saved as an ordinary file</span><span class="only-expert">Minimal byte-preserving edits</span>
             </div>
           </div>
         </div>
@@ -318,8 +318,8 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
           <div class="queue">
             <div class="queue-head">
               <div>
-                <p class="tree-h">Today &middot; day queue</p>
-                <p class="small-hint">Collected from your notes. Click to focus or reorder.</p>
+                <p class="tree-h"><span class="only-simple">Today</span><span class="only-expert">Today &middot; day queue</span></p>
+                <p class="small-hint"><span class="only-simple">Tasks from all your notes. Click one to work on it, or use the arrows to change the order.</span><span class="only-expert">Collected from your notes. Click to focus or reorder.</span></p>
               </div>
             </div>
             <ol class="q-list" id="q-list">
@@ -411,9 +411,9 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
       <Shot id="hero-visual">
         <div class="vis-bar">
           <div class="seg disk-seg" role="tablist" aria-label="Visual tool selector">
-            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true">Diagrams .ink.svg</button>
+            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true"><span class="only-simple">Drawings</span><span class="only-expert">Diagrams .ink.svg</span></button>
             <button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false" tabindex="-1">Mind map</button>
-            <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1">Canvas board</button>
+            <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1"><span class="only-simple">Pinboard</span><span class="only-expert">Canvas board</span></button>
             <button type="button" role="tab" id="v-t4" aria-controls="v-p4" aria-selected="false" tabindex="-1">Whiteboard</button>
           </div>
           <span class="pill">Optional modules &middot; off by default</span>
@@ -517,5 +517,5 @@ $$Q_&#123;BE&#125; = \frac&#123;F&#125;&#123;P - V&#125; = 800\text&#123; units&
       </Shot>
     </div>
   </div>
-  {drawn && <figcaption class="cap-under">Interactive preview. Try <kbd>&#8984;K</kbd> Commands, Focus, domain diagrams, tags, or the focus timer. Real captures replace this before launch.</figcaption>}
+  {drawn && <figcaption class="cap-under"><span class="only-simple">A clickable preview. Pictures of the real app replace it before launch.</span><span class="only-expert">Interactive preview. Try <kbd>&#8984;K</kbd> Commands, Focus, domain diagrams, tags, or the focus timer. Real captures replace this before launch.</span></figcaption>}
 </figure>
