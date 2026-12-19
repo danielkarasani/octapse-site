@@ -30,7 +30,7 @@ When this brief and those files disagree, follow the current live site rules and
 | `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + note-graph Endframe, each in two voices: Simple (plain words, a three-step "how to try it" guide, everyday examples) and Expert (file formats and specifications) | `src/pages/demo.astro` |
 | `/features` | The four feature tabs and the comparison table, each in two voices: Simple (plain words, a four-question table "How Octapse is different") and Expert (the full technical list and "How Octapse compares"), plus a link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live; in two voices: Simple (plain file notes, a "which one do I need" guide, an optional checksum note) and Expert (package names and `sha256sum` steps) | `src/pages/download.astro`, `src/data/releases.json` |
-| `/migrate` | Two neutral ways in; app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
+| `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
 | `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo` | `src/pages/roadmap.astro` |
 | `/guides`, `/support`, `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
