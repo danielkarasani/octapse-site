@@ -1,0 +1,106 @@
+// Strings of <ModulesSandbox /> (the /demo#modules switcher) in every language (src/i18n/index.ts).
+// `mods` are the six optional modules in switch order; each name is both the switch label and its data-mod /
+// data-mp key, and the demo script joins the active names into `active` ({list}). `explain` follows `mods`.
+// Module names follow the app's term lists (octapse-translations/glossary).
+import type { Dict } from '../index';
+
+type Modules = {
+  titleSimple: string;
+  titleExpert: string;
+  hintSimple: string;
+  hintExpert: string;
+  core: string;
+  coreBadge: string;
+  mods: string[];
+  previewAria: string;
+  previewLabel: string;
+  notes: string;
+  tasks: string;
+  explainAria: string;
+  explain: string[];
+  statusSimple: string;
+  statusExpert: string;
+  active: string; // {list} = active module names, joined by the script
+  none: string;
+};
+
+export const modules: Dict<Modules> = {
+  en: {
+    titleSimple: 'Choose your extras',
+    titleExpert: 'Build your workspace: toggle what shows in your sidebar',
+    hintSimple: 'Flip a switch and watch the menu below change',
+    hintExpert: 'Flip switches below to see active menu views update live',
+    core: 'Notes & tasks',
+    coreBadge: 'Core',
+    mods: ['Day planner', 'Kanban & Eisenhower', 'Stylus ink', 'Whiteboard', 'Mind maps', 'Link graph'],
+    previewAria: 'Simulated active workspace sidebar items',
+    previewLabel: 'Visible in sidebar:',
+    notes: 'Notes',
+    tasks: 'Tasks',
+    explainAria: 'What each extra does',
+    explain: [
+      'today’s tasks on a timeline, with a timer.',
+      'tasks as cards you move between columns, or sorted by what is urgent and what is important.',
+      'handwriting and drawing with a tablet pen.',
+      'an open space to sketch boxes and arrows.',
+      'the headings of a note, shown as a map.',
+      'a picture of how your notes connect.',
+    ],
+    statusSimple: 'Right now only notes and to-do lists are on. Extras that are off stay out of the menus.',
+    statusExpert: 'Active now: Notes & tasks only. Off modules stay hidden from menus and load nothing at start.',
+    active: 'Active: {list}.',
+    none: 'Active: Notes & tasks only.',
+  },
+  de: {
+    titleSimple: 'Wähle deine Extras',
+    titleExpert: 'Stell deinen Arbeitsbereich zusammen: schalte um, was in der Seitenleiste erscheint',
+    hintSimple: 'Leg einen Schalter um und sieh zu, wie sich das Menü darunter ändert',
+    hintExpert: 'Leg die Schalter unten um und sieh, wie sich die aktiven Menüansichten live ändern',
+    core: 'Notizen & Aufgaben',
+    coreBadge: 'Kern',
+    mods: ['Tagesplaner', 'Kanban & Eisenhower', 'Handschrift', 'Whiteboard', 'Mindmaps', 'Link-Graph'],
+    previewAria: 'Simulierte aktive Einträge der Seitenleiste',
+    previewLabel: 'In der Seitenleiste sichtbar:',
+    notes: 'Notizen',
+    tasks: 'Aufgaben',
+    explainAria: 'Was jedes Extra macht',
+    explain: [
+      'die Aufgaben von heute auf einer Zeitleiste, mit Timer.',
+      'Aufgaben als Karten, die du zwischen Spalten verschiebst, oder sortiert nach dringend und wichtig.',
+      'Schreiben und Zeichnen mit dem Tablet-Stift.',
+      'eine freie Fläche, um Kästen und Pfeile zu skizzieren.',
+      'die Überschriften einer Notiz, als Karte gezeigt.',
+      'ein Bild davon, wie deine Notizen zusammenhängen.',
+    ],
+    statusSimple: 'Gerade sind nur Notizen und To-do-Listen an. Extras, die aus sind, bleiben aus den Menüs heraus.',
+    statusExpert: 'Jetzt aktiv: nur Notizen & Aufgaben. Ausgeschaltete Module bleiben in den Menüs verborgen und laden beim Start nichts.',
+    active: 'Aktiv: {list}.',
+    none: 'Aktiv: nur Notizen & Aufgaben.',
+  },
+  it: {
+    titleSimple: 'Scegli i tuoi extra',
+    titleExpert: 'Componi il tuo spazio di lavoro: scegli cosa compare nella barra laterale',
+    hintSimple: 'Gira un interruttore e guarda cambiare il menu qui sotto',
+    hintExpert: 'Usa gli interruttori qui sotto per vedere le viste attive del menu aggiornarsi dal vivo',
+    core: 'Note & attività',
+    coreBadge: 'Base',
+    mods: ['Pianificatore giornaliero', 'Kanban & Eisenhower', 'Inchiostro', 'Lavagna', 'Mappe mentali', 'Grafo dei link'],
+    previewAria: 'Voci attive simulate della barra laterale',
+    previewLabel: 'Visibili nella barra laterale:',
+    notes: 'Note',
+    tasks: 'Attività',
+    explainAria: 'Cosa fa ogni extra',
+    explain: [
+      'le attività di oggi su una linea del tempo, con un timer.',
+      'attività come schede da spostare tra colonne, oppure ordinate per urgenza e importanza.',
+      'scrittura a mano e disegno con la penna del tablet.',
+      'uno spazio libero per disegnare riquadri e frecce.',
+      'i titoli di una nota, mostrati come una mappa.',
+      'un’immagine di come si collegano le tue note.',
+    ],
+    statusSimple: 'Ora sono attive solo le note e le liste di cose da fare. Gli extra spenti restano fuori dai menu.',
+    statusExpert: 'Attivo ora: solo note & attività. I moduli spenti restano nascosti nei menu e non caricano nulla all’avvio.',
+    active: 'Attivi: {list}.',
+    none: 'Attivo: solo note & attività.',
+  },
+};

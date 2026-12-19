@@ -16,7 +16,8 @@ const fill = (s: string) =>
   s.replace('{mail}', mail)
     .replace('{guides}', link('/guides', t.links.guides))
     .replace('{download}', link('/download', t.links.download))
-    .replace('{demo}', link('/demo', t.links.demo));
+    .replace('{demo}', link('/demo', t.links.demo))
+    .replace('{translate}', `<a href="${site.translateUrl}">${t.links.translate}</a>`);
 ---
 <Base title={t.title} description={t.description}>
   <section class="page-head">
@@ -37,5 +38,8 @@ const fill = (s: string) =>
     <h2 class="only-simple">{t.beforeH}</h2>
     <ul class="only-simple">{t.beforeHtml.map((s) => <li set:html={fill(s)} />)}</ul>
     <p class="only-expert" set:html={fill(t.beforeExpertHtml)} />
+    <h2>{t.translateH}</h2>
+    <p class="only-simple" set:html={fill(t.translateSimpleHtml)} />
+    <p class="only-expert" set:html={fill(t.translateExpertHtml)} />
   </section>
 </Base>

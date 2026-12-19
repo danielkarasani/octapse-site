@@ -1,5 +1,6 @@
 ---
 // Legal notice under Italian D.Lgs. 70/2003 art. 7: slots only until the owner's decisions O-18, O-33, O-46, O-52.
+// The publisher details show in BOTH voices; Simple and Expert differ only in the lede and the closing pointers.
 import Base from '../layouts/Base.astro';
 import { site, gates } from '../config/site';
 const slot = (v: string, name: string) => v || `[${name}]`;
@@ -8,6 +9,8 @@ const slot = (v: string, name: string) => v || `[${name}]`;
   <section class="page-head">
     <p class="kicker">Legal notice</p>
     <h1>Legal notice</h1>
+    <p class="lede only-simple">Every website has to say who runs it. These are the details for Octapse.</p>
+    <p class="lede only-expert">Publisher information required by Italian law (D.Lgs. 70/2003, art. 7).</p>
   </section>
   <section class="prose" aria-label="Publisher">
     {gates.legalDraft && <p class="notice">Draft: this text has not been checked by a lawyer yet. The Italian version (Note legali) will be the binding one.</p>}
@@ -17,5 +20,7 @@ const slot = (v: string, name: string) => v || `[${name}]`;
       <dt>E-mail</dt><dd>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : '[contact address]'}</dd>
       {site.vatNumber && <><dt>Partita IVA</dt><dd>{site.vatNumber}</dd></>}
     </dl>
+    <p class="only-simple">A question about the app, or something that does not work? The <a href="/support">support page</a> says how to reach us. What happens to your data is on the <a href="/privacy">privacy page</a>.</p>
+    <p class="only-expert">Data protection: <a href="/privacy">privacy policy</a>. Questions and bug reports: <a href="/support">support</a>.</p>
   </section>
 </Base>

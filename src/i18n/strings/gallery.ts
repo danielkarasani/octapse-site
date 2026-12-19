@@ -63,7 +63,7 @@ export const gallery: Dict<Gallery> = {
     phone: {
       aria: 'Platzhalter für ein echtes Bildschirmfoto von Octapse auf einem Android-Handy',
       badge: 'Platz für ein Handy-Bild',
-      note: 'Android · Schnellnotizen',
+      note: 'Android · Schnellerfassung',
       title: 'Handy · Android',
       caption: 'Notieren mit einem Daumen, Checklisten in Heute und ruhiges Lesen offline.',
     },
@@ -91,7 +91,7 @@ export const gallery: Dict<Gallery> = {
     phone: {
       aria: 'Riquadro segnaposto per una vera schermata di Octapse su un telefono Android',
       badge: 'Spazio per il telefono',
-      note: 'Android · Note rapide',
+      note: 'Android · Cattura rapida',
       title: 'Telefono · Android',
       caption: 'Annotazioni con un pollice, checklist in Oggi e lettura offline tranquilla.',
     },

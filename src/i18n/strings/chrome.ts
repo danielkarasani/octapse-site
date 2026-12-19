@@ -17,6 +17,7 @@ export type Chrome = {
   langList: string; // footer label before the language links
   donate: string;
   noTrack: string;
+  helpTranslate: string; // footer link to site.translateUrl
   and: string; // joins the last two platforms: "Linux and Android"
   download: string; // primary button
   downloadFor: string; // the primary button once the visitor's system is known; {os} is replaced
@@ -51,8 +52,9 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Switch to light theme',
     language: 'Language',
     langList: 'Language',
-    donate: 'Support Octapse',
+    donate: 'Donate',
     noTrack: 'This site uses no cookies and no tracking.',
+    helpTranslate: 'Help translate Octapse',
     and: 'and',
     download: 'Download',
     downloadFor: 'Download for {os}',
@@ -85,8 +87,9 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Zum hellen Design wechseln',
     language: 'Sprache',
     langList: 'Sprache',
-    donate: 'Octapse unterstützen',
+    donate: 'Spenden',
     noTrack: 'Diese Website verwendet keine Cookies und kein Tracking.',
+    helpTranslate: 'Hilf beim Übersetzen von Octapse',
     and: 'und',
     download: 'Herunterladen',
     downloadFor: 'Für {os} herunterladen',
@@ -119,8 +122,9 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Passa al tema chiaro',
     language: 'Lingua',
     langList: 'Lingua',
-    donate: 'Sostieni Octapse',
+    donate: 'Donare',
     noTrack: 'Questo sito non usa cookie né tracciamento.',
+    helpTranslate: 'Aiuta a tradurre Octapse',
     and: 'e',
     download: 'Scarica',
     downloadFor: 'Scarica per {os}',

@@ -68,7 +68,7 @@ export const foldersUi: Dict<FoldersUi> = {
     all: 'Tutte {n}',
     gridLabel: 'Cartelle di esempio',
     filesLabel: 'File di esempio in {name}',
-    getLabel: 'Scarica la cartella di esempio “{name}”, un file .zip con note in inglese',
+    getLabel: 'Scarica la cartella di esempio «{name}», un file .zip con note in inglese',
     get: 'Cartella di esempio',
     kindNote: 'Nota (.md)',
     kindSketch: 'Schizzo',

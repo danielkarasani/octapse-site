@@ -3,6 +3,14 @@
 The site's German (`/de`) and Italian (`/it`) texts follow this page, so every page uses the same words.
 They are drafted by Claude and reviewed by the owner (BRIEF.md §6). Change a term here first, then on the pages.
 
+## The app's term lists come first
+
+The app's own translations live in the public repository
+[octapse-translations](https://github.com/danielkarasani/octapse-translations): `STYLE.md`, `glossary/terms.md`,
+`glossary/de.md`, `glossary/it.md`. The site uses the same word for the same thing as the app. Where this page and
+those lists differ, the app's lists win; this page only adds the site's own words (Simple, Expert, example folders,
+download) and the site's rules. Never write to that repository from here: ask the app's planner.
+
 ## Rules
 
 - **Address:** informal, *du* in German and *tu* in Italian (owner decision, 2026-12-19). Never *Sie* or *Lei*.
@@ -19,7 +27,7 @@ They are drafted by Claude and reviewed by the owner (BRIEF.md §6). Change a te
 - **Code stays code:** `- [ ]`, `@due(2026-12-20)`, `#status/doing`, `.md`, `.ink.svg`, `.canvas`, `sha256sum`,
   Markdown syntax and file extensions are never translated. Example note names may be translated
   ("Wochenplan.md", "Piano settimanale.md"), as long as they stay plausible file names.
-- **Typography:** German quotes „so“, Italian quotes “così”; German dates "20. Dezember", Italian "20 dicembre";
+- **Typography:** German quotes „so“, Italian quotes «così» (as the app); German dates "20. Dezember", Italian "20 dicembre";
   decimal comma in both. Keep `·` separators and the `›` menu arrows.
 - **Proper names stay:** Octapse, Markdown, PKM, Kanban, Day Queue, KaTeX, Typst, Rust, SQLite FTS5, Linux,
   Android, Windows, Fedora, Ubuntu, Debian, Google Play, Flathub.
@@ -37,19 +45,24 @@ They are drafted by Claude and reviewed by the owner (BRIEF.md §6). Change a te
 | due date, due | Fälligkeitsdatum, fällig | scadenza, in scadenza |
 | week plan | Wochenplan | piano settimanale |
 | Today (view) | Heute | Oggi |
-| inbox (quick capture note) | Eingang | inbox |
-| quick capture | Schnellnotiz | nota rapida |
-| link, backlink | Link, Rückverweis | collegamento, collegamento in entrata |
+| inbox (quick capture note) | Eingang | Posta in arrivo, in arrivo |
+| quick capture | Schnellerfassung, erfassen | Cattura rapida, catturare |
+| link, backlink | Link, Rückverweis | link, backlink |
 | tag | Tag | tag |
 | search, full-text search | Suche, Volltextsuche | ricerca, ricerca a testo completo |
-| sketch, drawing | Skizze, Zeichnung | schizzo, disegno |
+| Ink (the feature) | Handschrift | Inchiostro |
+| sketch, drawing (a drawn file) | Skizze, Zeichnung | schizzo, disegno |
 | pen, stylus | Stift | penna |
-| handwriting | Handschrift | scrittura a mano |
+| handwriting (the act) | Handschrift, Zeichnen | scrittura a mano |
+| Focus mode | Fokusmodus | Modalità focus |
+| command palette, quick switcher | Befehlspalette, Schnellwechsel | Riquadro comandi, Cambio rapido |
+| daily note, template, snapshot | Tagesnotiz, Vorlage, Sicherungspunkt | Nota del giorno, Modello, Istantanea |
+| keyboard shortcut | `Strg+K` | `Ctrl+K` |
 | whiteboard | Whiteboard | lavagna |
-| board (Kanban) | Board | bacheca |
+| board (Kanban), columns | Kanban-Board, Board | Bacheca Kanban, bacheca; Da fare, In corso, Fatto |
 | mind map | Mindmap | mappa mentale |
 | maths formula | Matheformel | formula matematica |
-| extras you switch on, optional modules | Extras zum Einschalten, optionale Module | extra da attivare, moduli facoltativi |
+| extras you switch on, optional modules | Extras zum Einschalten, optionale Module (Modul) | extra da attivare, moduli facoltativi (Modulo) |
 | offline, account, tracking | offline, Konto, Tracking | offline, account, tracciamento |
 | example folders | Beispielordner | cartelle di esempio |
 | interactive demo | interaktive Demo | demo interattiva |

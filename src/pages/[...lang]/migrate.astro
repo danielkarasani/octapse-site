@@ -1,0 +1,64 @@
+---
+// /migrate (and /de/migrate, /it/migrate): how to bring notes over. App cards and their guide pages appear only when
+// gates.appNames is on (O-38); the guide pages stay English. Every block has a Simple voice (plain words plus a short
+// "Good to know" list, the default) and an Expert voice, switched in the header (core.ts §3).
+// Text: src/i18n/strings/migrate.ts.
+import Base from '../../layouts/Base.astro';
+import Endframe from '../../components/Endframe.astro';
+import { gates } from '../../config/site';
+import { apps } from '../../data/apps';
+import { langOf, langPaths, localize } from '../../i18n';
+import { migrate } from '../../i18n/strings/migrate';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = migrate[lang];
+const folders = `<a href="${localize('/#folders', lang)}">${t.folders}</a>`;
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-labelledby="paths-h">
+    <h2 id="paths-h" class="sr-only">{t.pathsH}</h2>
+    <div class="two-cards" data-spot>
+      <div class="info-card" data-reveal>
+        <span class="card-label">{t.option.replace('{n}', '1')}</span>
+        <h3><span class="only-simple">{t.oneSimpleH}</span><span class="only-expert">{t.oneExpertH}</span></h3>
+        <p class="only-simple">{t.oneSimple}</p>
+        <p class="only-expert">{t.oneExpert}</p>
+      </div>
+      <div class="info-card" data-reveal style="--d:60ms">
+        <span class="card-label">{t.option.replace('{n}', '2')}</span>
+        <h3><span class="only-simple">{t.twoSimpleH}</span><span class="only-expert">{t.twoExpertH}</span></h3>
+        <p class="only-simple">{t.twoSimple}</p>
+        <p class="only-expert">{t.twoExpert}</p>
+      </div>
+    </div>
+    <div class="prose only-simple mig-know">
+      <h3>{t.knowH}</h3>
+      <ul>
+        {t.knowHtml.map((s) => <li set:html={s.replace('{folders}', folders)} />)}
+      </ul>
+    </div>
+  </section>
+  {gates.appNames && (
+    <section aria-labelledby="apps-h">
+      <div class="section-head"><h2 id="apps-h">{t.appsH}</h2><p>{t.appsSub}</p></div>
+      <div class="cards" data-spot>
+        {apps.map((a) => (
+          <a class="card" data-reveal href={localize(`/guides/coming-from/${a.slug}`, lang)}>
+            <h3>{a.name}</h3>
+            <p>{t.summaries[a.slug] ?? a.summary}</p>
+            <span class="more">{t.readGuide}</span>
+          </a>
+        ))}
+      </div>
+      <p class="small">{t.trademark}</p>
+    </section>
+  )}
+  <Endframe headline={t.endHeadline} secondaryHref="/features" secondaryLabel={t.endSecondary} />
+</Base>

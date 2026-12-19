@@ -27,16 +27,17 @@ When this brief and those files disagree, follow the current live site rules and
 | Route | Content | Source file |
 |---|---|---|
 | `/` | 5-band homepage with `Simple` ↔ `Technical & Power Users` toggle: Hero (`<SimpleHeroDemo />` or `<HeroPreview />`), How It Works (3 plain rows or 4-area suite + byte diff), 9 Areas of Application (`<AreasShowcase />`), 3-slot real screenshot gallery (`<ScreenshotGallery />`), 6+2 FAQs, and grounded `<Endframe />` | `src/pages/[...lang]/index.astro` |
-| `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + note-graph Endframe, each in two voices: Simple (plain words, a three-step "how to try it" guide, everyday examples) and Expert (file formats and specifications) | `src/pages/demo.astro` |
-| `/features` | The four feature tabs and the comparison table, each in two voices: Simple (plain words, a four-question table "How Octapse is different") and Expert (the full technical list and "How Octapse compares"), plus a link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
+| `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + note-graph Endframe, each in two voices: Simple (plain words, a three-step "how to try it" guide, everyday examples) and Expert (file formats and specifications) | `src/pages/[...lang]/demo.astro`; text in `src/i18n/strings/{demo,workspace,diagrams,fields,modules,apptools}.ts` |
+| `/features` | The four feature tabs and the comparison table, each in two voices: Simple (plain words, a four-question table "How Octapse is different") and Expert (the full technical list and "How Octapse compares"), plus a link to `/demo` | `src/pages/[...lang]/features.astro`, `src/data/features.ts`, `src/i18n/strings/features.ts`, `src/scripts/features.ts` |
 | `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live; in two voices: Simple (plain file notes, a "which one do I need" guide, an optional checksum note) and Expert (package names and `sha256sum` steps) | `src/pages/[...lang]/download.astro`, `src/data/releases.json`, `src/i18n/strings/download.ts` |
-| `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
+| `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/[...lang]/migrate.astro`, `src/data/apps.ts`, `src/i18n/strings/migrate.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
-| `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/roadmap.astro` |
-| `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/guides.astro` |
-| `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist | `src/pages/[...lang]/support.astro`, `src/i18n/strings/support.ts` |
-| `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
-| `/de/…`, `/it/…` | German and Italian copies of the translated pages, both voices each (step 1: `/`, `/download`, `/support`). Every other link on them leads to the English page until that page is translated | the same `src/pages/[...lang]/` files; text in `src/i18n/` |
+| `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/[...lang]/roadmap.astro`, `src/i18n/strings/roadmap.ts` |
+| `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/[...lang]/guides.astro`, `src/i18n/strings/guides.ts` |
+| `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist; "Help translate Octapse" links the translations repository | `src/pages/[...lang]/support.astro`, `src/i18n/strings/support.ts` |
+| `/donate` | One plain button per donation service with an address in `site.donate`; built only when `donateOn` (gate `donate`) | `src/pages/[...lang]/donate.astro`, `src/i18n/strings/donate.ts` |
+| `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots. Each has two voices: Simple adds a plain "In short" (privacy) or a plain lede (legal, 404); the legal text itself shows in both voices and is never hidden. English only for now | `src/pages/*.astro` |
+| `/de/…`, `/it/…` | German and Italian copies of the translated pages, both voices each (step 1: `/`, `/download`, `/support`; step 2: `/features`, `/demo`, `/migrate`, `/roadmap`, `/guides`; `/donate` with its gate). Privacy, Legal, 404 and the `/guides/coming-from/` pages stay English, and links to them lead to the English page | the same `src/pages/[...lang]/` files; text in `src/i18n/` |
 
 ## 3. Gates: nothing goes live before its condition is met
 
@@ -53,7 +54,7 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 | `legalDraft` | "Draft, not checked" on `/privacy` and `/legal` | **Turning it off** needs an Italian lawyer to confirm both texts |
 | `site.indexable` | Search engines may index the site | Launch day |
 | `releases.publicDownloads` | Direct download links | Owner decision O-19: the release files are public |
-| `donate` | The `/donate` page ("Support Octapse", a link to Ko-fi) and its footer link on every page except `/support` | The tax answer (O-46) is in and `site.donateUrl` holds the owner's Ko-fi page. Donations live on the website only, never in the app (O-51, amended 2026-12-17) |
+| `donate` | The `/donate` page (in English, German and Italian) with one button per service: Ko-fi, Buy Me a Coffee, PayPal, Liberapay. Its footer link reads "Donate" / "Spenden" / "Donare" on every page except `/support` | **On** (owner, 2026-12-19): live as soon as one address in `site.donate` is filled, without waiting for the tax answer (O-46); the owner takes that risk. A service shows only with its address. Donations live on the website only, never in the app (O-51, amended 2026-12-17 and 2026-12-19) |
 
 The empty slots in `site.ts` are:
 - publisher (O-18);
@@ -61,7 +62,7 @@ The empty slots in `site.ts` are:
 - contact e-mail (O-52);
 - Partita IVA (O-46);
 - the privacy date;
-- the Ko-fi page (`donateUrl`, O-51).
+- the four donation pages (`site.donate`: Ko-fi, Buy Me a Coffee, PayPal, Liberapay; O-51).
 
 While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
 
@@ -77,7 +78,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
   - interactive playgrounds live on `/demo`, leaving `/` scannable and calm.
 - **Banned words:**
   - no pricing, no "Pro", no "free" (owner decision O-17 is open);
-  - no donations, except on `/donate` behind `gates.donate`; never on `/support`, which the store listings link to (Google Play forbids leading to another way to pay);
+  - no donations, except on `/donate` (shown only when `donateOn` in `site.ts` is true); never on `/support`, which the store listings link to (Google Play forbids leading to another way to pay);
   - never the word "AI";
   - never "open source" (O-1).
 - **Numbers:** no millisecond, megabyte or percentage claim unless the release notes or the app's measurements back it. Write "search 100,000 notes as you type", never a time.
@@ -102,6 +103,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 ## 6. Copy
 
 - The text comes from `WEBSITE_COPY_UNIFIED.md`. Change wording there first, or say why here.
-- **German and Italian:** live in steps at `/de/` and `/it/`, with a language picker in the header and footer (owner, 2026-12-19). Drafted by Claude, informal *du* / *tu*, reviewed by the owner. Step 1: Home, Download, Support; next: Features, Demo, Migrate, Roadmap, Guides, then Privacy and Legal, then the example folders (they stay English until then, and the German and Italian pages say so). Terms and rules: `src/i18n/GLOSSARY.md`. The app itself is English for now, so its button names stay English in the text.
-- **The 404 page:** it is the site's one live easter egg.
+- **German and Italian:** live in steps at `/de/` and `/it/`, with a language picker in the header and footer (owner, 2026-12-19). Drafted by Claude, informal *du* / *tu*, reviewed by the owner. Step 1: Home, Download, Support; step 2 (done): Features, Demo, Migrate, Roadmap, Guides; next: Privacy and Legal, then the example folders (they stay English until then, and the German and Italian pages say so). Terms and rules: `src/i18n/GLOSSARY.md`; the app's term lists in the public `octapse-translations` repository come first (owner, 2026-12-19), and the site only reads that repository. Note names are translated like the app's sample notes (`Wochenplan.md`, `Piano-settimanale.md`).
+- **More languages, later:** Chinese (Simplified) and Albanian, each its own step after German and Italian are complete, from the same translations repository. English stays one version, written in British spelling (owner, 2026-12-19); the app's US/UK split does not carry over to the site. The app itself is English for now, so its button names stay English in the text.
+- **The 404 page:** it is the site's one live easter egg, in its Expert voice (`[[this-page]]`). Simple says in plain words that the page is missing. The page is English, with one line each in German and Italian leading to `/de` and `/it`.
 - **Two more eggs are planned:** `.md` twins of every page, and the console greeting. The greeting names `/index.md`, so it waits for the twins.

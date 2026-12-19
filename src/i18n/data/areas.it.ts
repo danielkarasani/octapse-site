@@ -36,10 +36,10 @@ export const areas: Record<AreaId, AreaText> = {
     eyebrow: 'Libri, saggi e studi umanistici',
     headline: 'Leggi a fondo, salva citazioni, collega temi e scrivi bozze lunghe senza distrazioni.',
     simpleDesc: 'Pensato per studiosi di letteratura, scrittori e lettori: capitoli, citazioni con il numero di pagina e legami tra i personaggi restano collegati, in testo semplice che dura.',
-    expertNote: '[[wikilink]] bidirezionali, menzioni non collegate trasformate in collegamenti, note a piè di pagina, tabelle GFM, modalità concentrazione e schemi a mappa mentale basati sui titoli.',
+    expertNote: '[[wikilink]] bidirezionali, menzioni non collegate trasformate in collegamenti, note a piè di pagina, tabelle GFM, modalità focus e schemi a mappa mentale basati sui titoli.',
     examples: [
       { title: 'Note su libri e articoli', desc: 'Salva citazioni esatte, numeri di pagina e riflessioni fianco a fianco.', file: 'Diario di lettura.md' },
-      { title: 'Saggi e manoscritti', desc: 'Nascondi le barre laterali in modalità concentrazione per dedicarti a un solo capitolo.', file: 'Struttura del libro.md' },
+      { title: 'Saggi e manoscritti', desc: 'Nascondi le barre laterali in modalità focus per dedicarti a un solo capitolo.', file: 'Struttura del libro.md' },
       { title: 'Temi e bibliografie', desc: 'Collega autori, motivi e fonti, così le idee restano facili da seguire.', file: 'Mappa letteraria.canvas' },
     ],
     demoLinks: ['Apri la struttura di scrittura', 'Prova la mappa mentale'],
@@ -62,7 +62,7 @@ export const areas: Record<AreaId, AreaText> = {
     eyebrow: 'Diari di studio, testi e songwriting',
     headline: 'Testi, giri di accordi, scalette e diari di studio tranquilli, tutto offline.',
     simpleDesc: 'Scrivi le strofe in modo pulito, annota tempo o tonalità a margine, abbozza la struttura dei brani e tieni le note delle prove pronte sul telefono o sul tablet.',
-    expertNote: 'Blocchi a spaziatura fissa per allineare gli accordi, timer di concentrazione tranquillo con cronometro e Pomodoro, righe sotto ## Time log ed esportazione PDF offline (Beta).',
+    expertNote: 'Blocchi a spaziatura fissa per allineare gli accordi, timer focus tranquillo con cronometro e Pomodoro, righe sotto ## Time log ed esportazione PDF offline (Beta).',
     examples: [
       { title: 'Canzoni e accordi', desc: 'Testi, ordine delle strofe e cambi di accordo restano leggibili sul palco.', file: 'Bozza canzone.md' },
       { title: 'Routine di esercizio', desc: 'Annota i brani studiati e gli obiettivi di tempo, senza invadenti contatori di serie.', file: 'Diario di studio.md' },

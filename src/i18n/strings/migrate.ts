@@ -1,0 +1,150 @@
+// Strings of /migrate in every language (src/i18n/index.ts). Fields ending in Html may hold <code> and <a> and are
+// rendered with set:html; {folders} is the link to the example folders, filled in by the page. The app cards
+// (gates.appNames) take name and English summary from src/data/apps.ts; German and Italian summaries sit here,
+// keyed by slug. The per-app guide pages stay English. Terms: the app's glossary, then src/i18n/GLOSSARY.md.
+import type { Dict } from '../index';
+
+type Migrate = {
+  title: string;
+  description: string;
+  kicker: string;
+  h1: string;
+  ledeSimple: string;
+  ledeExpert: string;
+  pathsH: string; // screen-reader heading of the two cards
+  option: string; // card label, {n} = 1 or 2
+  oneSimpleH: string;
+  oneExpertH: string;
+  oneSimple: string;
+  oneExpert: string;
+  twoSimpleH: string;
+  twoExpertH: string;
+  twoSimple: string;
+  twoExpert: string;
+  knowH: string;
+  knowHtml: string[]; // Simple "Good to know" list; the last holds {folders}
+  folders: string; // link text of {folders}
+  appsH: string;
+  appsSub: string;
+  readGuide: string;
+  summaries: Record<string, string>; // card text by app slug; English: src/data/apps.ts
+  trademark: string; // English: trademarkNotice in src/data/apps.ts
+  endHeadline: string;
+  endSecondary: string;
+};
+
+export const migrate: Dict<Migrate> = {
+  en: {
+    title: 'Switch to Octapse | Bring your notes',
+    description: 'Open an existing Markdown notes folder as it is, or bring Markdown exports from another app.',
+    kicker: 'Migrate',
+    h1: 'Bring your folder. Keep your files.',
+    ledeSimple: 'Octapse reads ordinary files in a folder you choose. If your notes are already files, just open that folder. If they live inside another app, save a copy of them first.',
+    ledeExpert: 'Octapse works on plain Markdown files in a folder you choose. There is nothing to import into: point it at your notes, or at an export from another app.',
+    pathsH: 'Two ways in',
+    option: 'Option {n}',
+    oneSimpleH: 'Your notes are already files',
+    oneExpertH: 'You already have Markdown files',
+    oneSimple: 'Choose that folder when Octapse starts for the first time. Octapse leaves every file as it is until you edit it, and then changes only what you typed.',
+    oneExpert: 'Pick the folder on the Welcome screen. Octapse changes no file until you edit one, and then only what you changed.',
+    twoSimpleH: 'Your notes are inside another app',
+    twoExpertH: 'Your notes are in another app',
+    twoSimple: 'Most note apps can save a copy of your notes (often called “export”). Choose Markdown, save the copy into an empty folder, then open that folder in Octapse. Links and pictures come along as far as the other app includes them in the copy.',
+    twoExpert: 'Export them as Markdown into an empty folder, then open that folder. Folders stay folders; links and attachments keep working where the export keeps them.',
+    knowH: 'Good to know',
+    knowHtml: [
+      'Saving a copy changes nothing in the other app. Your notes there stay as they are.',
+      'Files whose names end in <code>.md</code> are Markdown: ordinary text with a little formatting, such as <code>#</code> in front of a heading.',
+      'If the copy arrives as a <code>.zip</code> file, unzip it first, then open the folder inside.',
+      'Want to look around first? Start from one of the {folders}.',
+    ],
+    folders: 'example folders',
+    appsH: 'Coming from another app',
+    appsSub: 'Short guides, each checked against the current release.',
+    readGuide: 'Read the guide →',
+    summaries: {},
+    trademark: 'Each named product is a trademark of its owner. Octapse is not affiliated with any of them.',
+    endHeadline: 'Ready to try it on your own notes folder?',
+    endSecondary: 'Explore all features',
+  },
+  de: {
+    title: 'Umsteigen auf Octapse | Nimm deine Notizen mit',
+    description: 'Öffne einen bestehenden Markdown-Notizordner so, wie er ist, oder bring Markdown-Exporte aus einer anderen App mit.',
+    kicker: 'Umsteigen',
+    h1: 'Bring deinen Ordner mit. Behalte deine Dateien.',
+    ledeSimple: 'Octapse liest gewöhnliche Dateien in einem Ordner deiner Wahl. Sind deine Notizen schon Dateien, öffne einfach diesen Ordner. Stecken sie in einer anderen App, speichere zuerst eine Kopie davon.',
+    ledeExpert: 'Octapse arbeitet mit einfachen Markdown-Dateien in einem Ordner deiner Wahl. Importiert wird nichts: Zeig Octapse deine Notizen oder einen Export aus einer anderen App.',
+    pathsH: 'Zwei Wege zu Octapse',
+    option: 'Option {n}',
+    oneSimpleH: 'Deine Notizen sind schon Dateien',
+    oneExpertH: 'Du hast schon Markdown-Dateien',
+    oneSimple: 'Wähl diesen Ordner, wenn Octapse zum ersten Mal startet. Octapse lässt jede Datei, wie sie ist, bis du sie bearbeitest, und ändert dann nur, was du getippt hast.',
+    oneExpert: 'Wähl den Ordner im Startbildschirm (Welcome). Octapse ändert keine Datei, bis du eine bearbeitest, und dann nur, was du geändert hast.',
+    twoSimpleH: 'Deine Notizen stecken in einer anderen App',
+    twoExpertH: 'Deine Notizen sind in einer anderen App',
+    twoSimple: 'Die meisten Notiz-Apps können eine Kopie deiner Notizen speichern (oft „Export“ genannt). Wähl Markdown, speichere die Kopie in einen leeren Ordner und öffne diesen Ordner dann in Octapse. Links und Bilder kommen mit, soweit die andere App sie in die Kopie aufnimmt.',
+    twoExpert: 'Exportiere sie als Markdown in einen leeren Ordner und öffne dann diesen Ordner. Ordner bleiben Ordner; Links und Anhänge funktionieren weiter, soweit der Export sie erhält.',
+    knowH: 'Gut zu wissen',
+    knowHtml: [
+      'Eine Kopie zu speichern ändert nichts in der anderen App. Deine Notizen dort bleiben, wie sie sind.',
+      'Dateien, deren Name auf <code>.md</code> endet, sind Markdown: gewöhnlicher Text mit ein wenig Formatierung, etwa <code>#</code> vor einer Überschrift.',
+      'Kommt die Kopie als <code>.zip</code>-Datei, entpacke sie zuerst und öffne dann den Ordner darin.',
+      'Willst du dich erst umsehen? Fang mit einem der {folders} an.',
+    ],
+    folders: 'Beispielordner',
+    appsH: 'Umstieg von einer anderen App',
+    appsSub: 'Kurze Anleitungen, jede mit der aktuellen Version geprüft.',
+    readGuide: 'Anleitung lesen (Englisch) →',
+    summaries: {
+      obsidian: 'Öffne deinen Notizordner so, wie er ist.',
+      logseq: 'Öffne einen dateibasierten Graphen direkt.',
+      joplin: 'Exportiere als Markdown und öffne dann den Ordner.',
+      upnote: 'Exportiere als Markdown und öffne dann den Ordner.',
+      bear: 'Exportiere Notizen als Markdown mit Anhängen.',
+      'apple-notes': 'Exportiere als Markdown oder füge den Text ein.',
+    },
+    trademark: 'Jedes genannte Produkt ist eine Marke seines Inhabers. Octapse ist mit keinem von ihnen verbunden.',
+    endHeadline: 'Bereit, es mit deinem eigenen Notizordner auszuprobieren?',
+    endSecondary: 'Alle Funktionen entdecken',
+  },
+  it: {
+    title: 'Passa a Octapse | Porta con te le tue note',
+    description: 'Apri così com’è una cartella di note Markdown che hai già, oppure porta le esportazioni Markdown da un’altra app.',
+    kicker: 'Migrazione',
+    h1: 'Porta la tua cartella. Tieni i tuoi file.',
+    ledeSimple: 'Octapse legge file normali in una cartella che scegli tu. Se le tue note sono già file, apri semplicemente quella cartella. Se sono dentro un’altra app, salvane prima una copia.',
+    ledeExpert: 'Octapse lavora su file Markdown semplici in una cartella che scegli tu. Non c’è nulla da importare: indicagli le tue note, o un’esportazione da un’altra app.',
+    pathsH: 'Due modi per iniziare',
+    option: 'Opzione {n}',
+    oneSimpleH: 'Le tue note sono già file',
+    oneExpertH: 'Hai già dei file Markdown',
+    oneSimple: 'Scegli quella cartella quando avvii Octapse per la prima volta. Octapse lascia ogni file com’è finché non lo modifichi, e poi cambia solo ciò che hai scritto.',
+    oneExpert: 'Scegli la cartella nella schermata iniziale (Welcome). Octapse non cambia nessun file finché non ne modifichi uno, e poi solo ciò che hai cambiato.',
+    twoSimpleH: 'Le tue note sono dentro un’altra app',
+    twoExpertH: 'Le tue note sono in un’altra app',
+    twoSimple: 'La maggior parte delle app per le note può salvare una copia delle tue note (spesso chiamata «esportazione»). Scegli Markdown, salva la copia in una cartella vuota, poi apri quella cartella in Octapse. Link e immagini arrivano anche loro, nella misura in cui l’altra app li include nella copia.',
+    twoExpert: 'Esportale in Markdown in una cartella vuota, poi apri quella cartella. Le cartelle restano cartelle; link e allegati continuano a funzionare dove l’esportazione li conserva.',
+    knowH: 'Buono a sapersi',
+    knowHtml: [
+      'Salvare una copia non cambia nulla nell’altra app. Le tue note lì restano come sono.',
+      'I file il cui nome finisce con <code>.md</code> sono Markdown: testo normale con un po’ di formattazione, come <code>#</code> davanti a un titolo.',
+      'Se la copia arriva come file <code>.zip</code>, prima estraila, poi apri la cartella che contiene.',
+      'Vuoi prima dare un’occhiata? Parti da una delle {folders}.',
+    ],
+    folders: 'cartelle di esempio',
+    appsH: 'Da un’altra app',
+    appsSub: 'Guide brevi, ognuna verificata sulla versione attuale.',
+    readGuide: 'Leggi la guida (in inglese) →',
+    summaries: {
+      obsidian: 'Apri la cartella del tuo vault così com’è.',
+      logseq: 'Apri direttamente un grafo basato su file.',
+      joplin: 'Esporta in Markdown, poi apri la cartella.',
+      upnote: 'Esporta in Markdown, poi apri la cartella.',
+      bear: 'Esporta le note in Markdown con gli allegati.',
+      'apple-notes': 'Esporta in Markdown, oppure incolla.',
+    },
+    trademark: 'Ogni prodotto citato è un marchio del rispettivo titolare. Octapse non è affiliato a nessuno di essi.',
+    endHeadline: 'Vuoi provarlo con la tua cartella delle note?',
+    endSecondary: 'Scopri tutte le funzioni',
+  },
+};

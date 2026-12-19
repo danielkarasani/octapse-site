@@ -104,6 +104,9 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 ## 6. Components and their patterns
 
 - **Audience Mode toggle (`.mode-switch`):** in-memory switch (`html[data-mode="simple" | "expert"]`, defaulting to `simple`) synced across the sticky header and hero. Since 2026-12-19 (owner decision) it and the theme button are remembered from page to page in the same tab through `window.name` (`octapse:t=<theme>;m=<mode>`, written by `core.ts`, read before first paint by the inline head script in `Base.astro`): tab memory only, gone when the tab closes, cleared by the browser on a move to another site. Zero cookies or storage.
+- **Legal pages in two voices (`/privacy`, `/legal`):** Simple adds plain words around the legal text (a lede, and on `/privacy` an "In short" list marked as a reading aid); Expert adds technical details. The legal text itself is the same in both voices and is never hidden.
+- **Footer language line (`.foot-langs`):** the three languages, then "· Help translate Octapse", linking `site.translateUrl`.
+- **Donate list (`.donate-list` on `/donate`):** one row per service, a 13rem plain text button (the first one primary) and a one-line note beside it; on phones the note sits under its button.
 - **Unified CTA (`<ActionPair />`):** two even 48px buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
 - **Homepage (`/`):** calm 5-band overview:
   1. `.hero`: `Simple` ↔ `Technical & Power Users` toggle, clear headline/sub-line, `<ActionPair />`, and `<SimpleHeroDemo />` (`Write & Check Off`, `Sketch & Draw`, `Your Folder`) or `<HeroPreview />` in Expert mode.
@@ -176,9 +179,9 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 
 - **Add release links:** fill `url`, `size` and `sha256` per file in `src/data/releases.json`, plus `releaseTag`, `releaseNotes`, `checksumsUrl` and `releasesPage`, then set `publicDownloads: true` (O-19).
 - **Turn on Windows:** set `gates.windows = true`.
-- **Turn on donations:** only after the tax answer (O-46). Set `site.donateUrl` to the Ko-fi page, then `gates.donate = true`. Never add a donation link to `/support` or the home page's text, and never add a Ko-fi widget or third-party script.
+- **Turn on donations:** `gates.donate` is on (owner, 2026-12-19). Paste the owner's page addresses into `site.donate` (Ko-fi, Buy Me a Coffee, PayPal, Liberapay); each button appears with its address, and `/donate` plus its footer link exist once one is filled. Text: `src/i18n/strings/donate.ts`. Plain text buttons only: never a service's logo, widget or script, never a donation link on `/support` or in the home page's text, and no fee numbers (the services change them).
 - **Add or change an example folder:** add the card in `src/data/folders.ts` (with a `slug`), its notes and sketches in `samples/<slug>/` (exactly the `.md` and `.ink.svg` files the card lists), and two tips in `src/data/samples.ts`. Attachments (`.pdf`, `.m4a`) are listed on the card but never shipped. Dates stay in the future and numbers are marked as examples.
-- **Translate a page:** move it with `git mv` into `src/pages/[...lang]/`, add `export const getStaticPaths = langPaths`, take every word into `src/i18n/strings/<page>.ts` (English copied unchanged), route links through `localize()`, add the path to `translated` in `src/i18n/index.ts`, and compare the English page's visible text with `main` before pushing.
+- **Translate a page:** move it with `git mv` into `src/pages/[...lang]/`, add `export const getStaticPaths = langPaths`, take every word into `src/i18n/strings/<page>.ts` (English copied unchanged), route links through `localize()`, add the path to `translated` in `src/i18n/index.ts`, and compare the English page's visible text with `main` before pushing. Scripts hold no words: they read them from data attributes the page fills (`data-tpl` with `{n}`-style placeholders, `data-on`/`data-off`, `data-states`), with English fallbacks.
 - **Add a page:** create `src/pages/<name>.astro` with `<Base title description>`, `.page-head` and sections; add to `footerNav` (and `nav` only if primary) and `src/pages/sitemap.xml.ts`.
 
 ## 10. Never

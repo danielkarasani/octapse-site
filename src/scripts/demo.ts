@@ -1,4 +1,7 @@
 // Interactive playground scripts loaded exclusively on /demo (Workspace, DomainDiagrams, FieldExplorer, ModulesSandbox, AppToolsLab).
+// Holds no words: every text it writes comes from the page, from data-* attributes on the element it writes to
+// (data-tpl with {placeholders}, data-on / data-off, data-states). Only the attributes of the blocks owned by
+// FieldExplorer, ModulesSandbox and AppToolsLab keep an English fallback here.
 
 const doc = document;
 const byId = (id: string) => doc.getElementById(id);
@@ -25,6 +28,9 @@ const each = (ids: string | undefined, fn: (el: HTMLElement) => void) =>
     const el = byId(id);
     if (el) fn(el);
   });
+const tpl = (el: Element | null, attr: string, fallback = '', vals: Record<string, string | number> = {}) =>
+  (el?.getAttribute(attr) ?? fallback).replace(/\{(\w+)\}/g, (m, k) => String(vals[k] ?? m));
+const dec = (x: number) => x.toLocaleString(doc.documentElement.lang || 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const filt = (items: HTMLElement[], q = '') =>
   items.filter((el) => !(el.hidden = !!q && !`${el.textContent} ${el.dataset.search || el.dataset.cmdQ || ''}`.toLowerCase().includes(q))).length;
 
@@ -68,7 +74,10 @@ const boxes = all<HTMLInputElement>('.hero-cb');
 const extra = byId('ws-extra-task');
 const updateCounts = () => {
   const cnt = (id: string, keys: string) =>
-    say(id, `${[...keys].filter((k) => boxes.some((b) => b.checked && b.dataset.task === k)).length} of ${keys.length} tasks done`);
+    say(id, tpl(byId(id), 'data-tpl', '', {
+      done: [...keys].filter((k) => boxes.some((b) => b.checked && b.dataset.task === k)).length,
+      total: keys.length,
+    }));
   cnt('hero-count', extra && !extra.hidden ? '0124' : '012');
   cnt('tasks-count', '0123');
 };
@@ -103,7 +112,7 @@ const stopClk = () => {
   clearInterval(tid);
   tid = 0;
   run = false;
-  say(togBtn, 'Start');
+  say(togBtn, tpl(togBtn, 'data-off'));
 };
 byId('h-t1')?.parentElement?.addEventListener('tabchange', () => planner?.hidden && run && stopClk());
 
@@ -123,11 +132,12 @@ let rankIdx = 0;
 const pairs = (byId('lab-p-rank')?.dataset.pairs || '').split(';').map((p) => p.split('|'));
 const showPair = () => {
   const p = pairs[rankIdx];
-  say('rank-step', p ? `Pair ${rankIdx + 1}/${pairs.length}: Pick priority` : 'Ranking saved.');
+  const step = byId('rank-step');
+  say(step, p ? tpl(step, 'data-tpl', 'Pair {i}/{n}: Pick priority', { i: rankIdx + 1, n: pairs.length }) : tpl(step, 'data-done', 'Ranking saved.'));
   if (p) {
     say('rank-a', p[0]);
     say('rank-b', p[1]);
-  } else say('rank-out', 'Ordered tiers saved in Ranking-Board.md.');
+  } else say('rank-out', tpl(byId('rank-out'), 'data-done', 'Ordered tiers saved in Ranking-Board.md.'));
 };
 
 const kvApply = (spec: string | undefined, asVal = false) =>
@@ -176,7 +186,7 @@ doc.addEventListener('click', (ev: Event) => {
     if (run) stopClk();
     else {
       run = true;
-      togBtn.textContent = 'Pause';
+      togBtn.textContent = tpl(togBtn, 'data-on');
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         tid = window.setInterval(() => {
           if (!doc.hidden && !planner?.hidden) {
@@ -192,14 +202,15 @@ doc.addEventListener('click', (ev: Event) => {
     if (ds.preset) {
       sw = ds.preset === 'sw';
       full = ds.preset === '90' ? 5400 : ds.preset === '50' ? 3000 : 1500;
-      say('ws-mode-label', sw ? 'Stopwatch' : 'Pomodoro');
+      const ml = byId('ws-mode-label');
+      say(ml, tpl(ml, sw ? 'data-on' : 'data-off'));
     }
     left = sw ? 0 : full;
     drawClock();
   } else if (id === 'ws-log-btn') {
     const t0 = 15 + logged++ * 25;
     const span = `${clk(t0, 10)}-${clk(t0 + 25, 10)}`;
-    const line = `${span} Note: ${(fTask?.textContent || 'Focus').slice(0, 34)}`;
+    const line = `${span} ${tpl(byId('ws-log'), 'data-tpl', '', { task: (fTask?.textContent || '').slice(0, 34) })}`;
     each('ws-log,daily-log-raw', (n) => (n.textContent += `\n- ${line}`));
     const li = mk('li', {});
     li.append(mk('code', { textContent: span }), line.slice(span.length));
@@ -209,13 +220,13 @@ doc.addEventListener('click', (ev: Event) => {
       const m = +(today.dataset.mins || 85) + 25;
       today.dataset.mins = String(m);
       if (m >= 90) today.classList.add('lvl-3');
-      today.dataset.say = `ws-heat-out=${say('ws-heat-out', `Thu (today): ${m}m logged · no streaks`)}`;
+      today.dataset.say = `ws-heat-out=${say('ws-heat-out', tpl(today, 'data-tpl', '', { m }))}`;
     }
     const q = byId('ws-quest');
     if (q) {
       const h = Math.min(5, +(q.dataset.hrs || 3.5) + 0.4);
       q.dataset.hrs = h.toFixed(1);
-      say('ws-quest-txt', `Quest: Deep work · ${q.dataset.hrs} / 5.0 h`);
+      say('ws-quest-txt', tpl(byId('ws-quest-txt'), 'data-tpl', '', { h: dec(h) }));
       const f = byId('ws-quest-fill');
       if (f) f.style.width = `${h * 20}%`;
     }
@@ -228,7 +239,7 @@ doc.addEventListener('click', (ev: Event) => {
     const tok = ' /x-'[n];
     ds.taskState = String(n);
     ds.state = tok.trim() || 'open';
-    el.textContent = `[${tok}] ${['Open', 'In progress', 'Done', 'Dropped'][n]}`;
+    el.textContent = `[${tok}] ${(ds.states || '').split('|')[n]}`;
     syncTask('2', n > 1, tok);
   } else if (el.matches('.q-btn')) {
     const row = el.closest<HTMLElement>('.q-item');
@@ -249,7 +260,8 @@ doc.addEventListener('click', (ev: Event) => {
     const chip = qs<HTMLElement>(`[data-mp="${ds.mod}"]`);
     if (chip) chip.hidden = !active;
     const list = all<HTMLElement>('#modules [data-mod]').filter((s) => on(s, 'aria-checked')).map((s) => s.dataset.mod);
-    say('mod-status', list.length ? `Active: ${list.join(', ')}.` : 'Active: Notes & tasks only.');
+    const ms = byId('mod-status');
+    say(ms, list.length ? tpl(ms, 'data-active', 'Active: {list}.', { list: list.join(', ') }) : tpl(ms, 'data-none', 'Active: Notes & tasks only.'));
   } else if (ds.rankPick && pairs[rankIdx]) {
     const [a, b] = pairs[rankIdx++];
     const add = (tid: string, txt: string) => {
@@ -268,11 +280,14 @@ doc.addEventListener('click', (ev: Event) => {
     all<HTMLElement>('#lab-p-rank [data-empty]').forEach((n) => (n.hidden = false));
     showPair();
   } else if (id === 'typ-export') {
-    say('typ-status', `Exported ${(byId('typ-file')?.textContent || 'Doc').split('.')[0]}.pdf offline.`);
+    const ts = byId('typ-status');
+    say(ts, tpl(ts, 'data-tpl', 'Exported {name}.pdf offline.', { name: (byId('typ-file')?.textContent || 'Doc').split('.')[0] }));
   } else if (ds.pdfHl && !el.classList.contains('is-hl')) {
     el.classList.add('is-hl');
     const out = byId('pdf-notes');
-    if (out) out.textContent += `\n- "${ds.pdfHl}" ![[Inverter-Datasheet.pdf#page=3]]`;
+    // The embed is the one the citation note already holds, so a renamed datasheet stays in step.
+    const ref = out?.textContent?.match(/!\[\[[^\]]+\]\]/)?.[0] || '![[Inverter-Datasheet.pdf#page=3]]';
+    if (out) out.textContent += `\n- "${ds.pdfHl}" ${ref}`;
   } else if (id === 'qc-add') {
     const inp = byId('qc-input') as HTMLInputElement | null;
     const log = byId('qc-log');

@@ -101,7 +101,7 @@ export const areas: Record<AreaId, AreaText> = {
     eyebrow: 'Entwicklung, Architektur & Forschung',
     headline: 'RFCs, Runbooks, Architektur-Boards und Spezifikationen als Text direkt neben deiner Arbeit.',
     simpleDesc: 'Schnelle Suche per Tastatur, saubere Codeblöcke und Diagramm-Boards in gewöhnlichen Dateien, die reibungslos mit Git und jedem Editor funktionieren.',
-    expertNote: 'Native Rust-SQLite-FTS5 über 100.000 Notizen, Tastaturhinweise mit Ctrl+J, atomares Speichern über temp+rename, bytegenaue Diffs und lokaler Link-Graph.',
+    expertNote: 'Native Rust-SQLite-FTS5 über 100.000 Notizen, Tastaturhinweise mit Strg+J, atomares Speichern über temp+rename, bytegenaue Diffs und lokaler Link-Graph.',
     examples: [
       { title: 'Architektur & RFCs', desc: 'Versioniere technische Entscheidungen als lesbares Markdown neben Diagrammen.', file: 'API-Architektur.md' },
       { title: 'Ops-Runbooks', desc: 'Checklisten zur Fehlersuche, schnell und durchsuchbar, komplett offline.', file: 'Runbooks.md' },

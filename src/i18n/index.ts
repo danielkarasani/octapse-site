@@ -5,6 +5,8 @@
 // Italian header and footer link to the English page. German and Italian texts: drafted by Claude, reviewed
 // by the owner; terms follow src/i18n/GLOSSARY.md. Readers are addressed informally (du / tu, owner 2026-12-19).
 
+import { donateOn } from '../config/site';
+
 export const langs = ['en', 'de', 'it'] as const;
 export type Lang = (typeof langs)[number];
 export type Dict<T> = Record<Lang, T>;
@@ -16,7 +18,8 @@ export const langTags: Dict<string> = { en: 'en', de: 'de', it: 'it' };
 export const ogLocales: Dict<string> = { en: 'en_GB', de: 'de_DE', it: 'it_IT' };
 
 /** English paths (no language prefix) that also exist under /de and /it. Add a page here once it is translated. */
-export const translated = new Set<string>(['/', '/download', '/support']);
+// /donate is listed only while it is built (donateOn), so no link or sitemap entry points to a missing page.
+export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/guides', ...(donateOn ? ['/donate'] : [])]);
 
 /** getStaticPaths for a page in src/pages/[...lang]/: the English root plus /de and /it. */
 export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'de' } }, { params: { lang: 'it' } }];

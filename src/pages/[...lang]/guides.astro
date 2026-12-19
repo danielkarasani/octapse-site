@@ -1,0 +1,41 @@
+---
+// /guides (and /de/guides, /it/guides): the list of short guides. Every block has a Simple voice (plain words plus a
+// "New to Octapse?" list, the default) and an Expert voice, switched in the header (core.ts §3). Per-app guides stay
+// behind gates.appNames, in English, under src/pages/guides/coming-from/. Text: src/i18n/strings/guides.ts.
+import Base from '../../layouts/Base.astro';
+import Endframe from '../../components/Endframe.astro';
+import { langOf, langPaths, localize } from '../../i18n';
+import { guides } from '../../i18n/strings/guides';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = guides[lang];
+const link = (path: string, text: string) => `<a href="${localize(path, lang)}">${text}</a>`;
+const fill = (s: string) =>
+  s.replace('{demo}', link('/demo', t.links.demo))
+    .replace('{folders}', link('/#folders', t.links.folders))
+    .replace('{download}', link('/download', t.links.download));
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-labelledby="all-h">
+    <h2 id="all-h" class="sr-only">{t.allH}</h2>
+    <div class="cards" data-spot>
+      <a class="card" data-reveal href={localize('/migrate', lang)}><h3>{t.migrate.h}</h3><p class="only-simple">{t.migrate.simple}</p><p class="only-expert">{t.migrate.expert}</p><span class="more">{t.read}</span></a>
+      <div class="card" data-reveal style="--d:60ms"><h3>{t.devices.h}</h3><p class="only-simple">{t.devices.simple}</p><p class="only-expert">{t.devices.expert}</p><span class="small only-simple">{t.laterSimple}</span><span class="small only-expert">{t.laterExpert}</span></div>
+      <div class="card" data-reveal style="--d:120ms"><h3>{t.capture.h}</h3><p class="only-simple">{t.capture.simple}</p><p class="only-expert">{t.capture.expert}</p><span class="small only-simple">{t.laterSimple}</span><span class="small only-expert">{t.laterExpert}</span></div>
+    </div>
+    <div class="prose only-simple guide-start">
+      <h3>{t.newH}</h3>
+      <ul>
+        {t.newHtml.map((s) => <li set:html={fill(s)} />)}
+      </ul>
+    </div>
+  </section>
+  <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
+</Base>
