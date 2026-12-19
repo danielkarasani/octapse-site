@@ -80,8 +80,8 @@
 
 /* Two-column info cards */
 .two-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.mig-know { margin-top: var(--space-6); }
-.mig-know h3 { margin-bottom: var(--space-3); } /* /migrate: Simple-mode "Good to know" list under the two cards */
+.mig-know, .guide-start { margin-top: var(--space-6); }
+.mig-know h3, .guide-start h3 { margin-bottom: var(--space-3); } /* Simple-mode lists under the cards: /migrate "Good to know", /guides "New to Octapse?" */
 .info-card {
   padding: 1.75rem; border: var(--hairline); border-radius: var(--radius-lg);
   background: var(--bg-elev); box-shadow: var(--shadow-card); display: flex; flex-direction: column;
