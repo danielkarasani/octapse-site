@@ -1,7 +1,8 @@
 // Strings of <FieldExplorer /> (the /demo#fields tabs) in every language (src/i18n/index.ts). The component keeps
 // the structure (ids, example file names, jump targets); this file and src/i18n/data/fields.de.ts / .it.ts / .sq.ts / .zh.ts hold the
 // visible text, keyed by field id. `title`, `desc`, `modules` are the Expert voice, the `s…` fields the Simple voice;
-// `jumps` follows the component's jump buttons in order. File names stay as they are in every language.
+// `jumps` follows the component's jump buttons in order. `fileNames` maps an example file name to its translated name;
+// a file without an entry keeps its English name.
 import type { Dict } from '../index';
 import { fields as fieldsDe } from '../data/fields.de';
 import { fields as fieldsIt } from '../data/fields.it';
