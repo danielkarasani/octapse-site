@@ -1,40 +1,43 @@
-// Languages of the site: English at the root, German under /de, Italian under /it (BRIEF.md §6).
+// Languages of the site: English at the root, German under /de, Italian under /it, Albanian under /sq (BRIEF.md §6).
 // Every component finds its language from the page address with langOf(Astro.url) and picks its strings
 // from a dictionary { en, de, it } with the same shape in each language (src/i18n/strings/*.ts).
 // A page exists in German and Italian only once it is listed in `translated`; until then the German and
 // Italian header and footer link to the English page. German and Italian texts: drafted by Claude, reviewed
-// by the owner; terms follow src/i18n/GLOSSARY.md. Readers are addressed informally (du / tu, owner 2026-12-19).
+// by the owner; terms follow src/i18n/GLOSSARY.md and the app's term lists. Readers are addressed informally in
+// German and Italian (du / tu, owner 2026-12-19) and politely in Albanian (ju), as the app's Albanian is.
 
 import { donateOn } from '../config/site';
 
-export const langs = ['en', 'de', 'it'] as const;
+export const langs = ['en', 'de', 'it', 'sq'] as const;
 export type Lang = (typeof langs)[number];
 export type Dict<T> = Record<Lang, T>;
 
 /** Language names, each written in its own language (the picker shows these). */
-export const langNames: Dict<string> = { en: 'English', de: 'Deutsch', it: 'Italiano' };
+export const langNames: Dict<string> = { en: 'English', de: 'Deutsch', it: 'Italiano', sq: 'Shqip' };
 /** BCP 47 tags for <html lang> and hreflang; og:locale uses the underscore form. */
-export const langTags: Dict<string> = { en: 'en', de: 'de', it: 'it' };
-export const ogLocales: Dict<string> = { en: 'en_GB', de: 'de_DE', it: 'it_IT' };
+export const langTags: Dict<string> = { en: 'en', de: 'de', it: 'it', sq: 'sq' };
+export const ogLocales: Dict<string> = { en: 'en_GB', de: 'de_DE', it: 'it_IT', sq: 'sq_AL' };
+/** The languages with an address prefix (/de, /it, …): every language but English. */
+export const prefixed = langs.filter((l) => l !== 'en');
 
-/** English paths (no language prefix) that also exist under /de and /it. Add a page here once it is translated. */
+/** English paths (no language prefix) that also exist in every other language. Add a page once it is translated. */
 // /donate is listed only while it is built (donateOn), so no link or sitemap entry points to a missing page.
 export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/guides', '/privacy', '/legal', ...(donateOn ? ['/donate'] : [])]);
 
-/** getStaticPaths for a page in src/pages/[...lang]/: the English root plus /de and /it. */
-export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'de' } }, { params: { lang: 'it' } }];
+/** getStaticPaths for a page in src/pages/[...lang]/: the English root plus one prefix per other language. */
+export const langPaths = () => [{ params: { lang: undefined } }, ...prefixed.map((lang) => ({ params: { lang } }))];
 
-/** The language of a page address: /de/… is German, /it/… Italian, everything else English. */
+/** The language of a page address: /de/… is German, /it/… Italian, /sq/… Albanian, everything else English. */
 export function langOf(url: URL | string): Lang {
   const path = typeof url === 'string' ? url : url.pathname;
   const first = path.split('/')[1]?.replace(/\.html$/, '');
-  return first === 'de' || first === 'it' ? first : 'en';
+  return (prefixed as readonly string[]).includes(first) ? (first as Lang) : 'en';
 }
 
 /** A page address without its language prefix and without .html: /de/download.html → /download, /it → /. */
 export function basePath(url: URL | string): string {
   const path = (typeof url === 'string' ? url : url.pathname).replace(/\.html$/, '').replace(/\/index$/, '/');
-  const rest = path.replace(/^\/(de|it)(?=\/|$)/, '');
+  const rest = path.replace(new RegExp(`^/(${prefixed.join('|')})(?=/|$)`), '');
   return rest.replace(/\/$/, '') || '/';
 }
 

@@ -51,14 +51,21 @@ const banned = /\b(AI|free|Pro|open\s+source|best|revolutionary|blazing|seamless
 const bannedLang = {
   de: [/\b(AI|KI|Pro)\b/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock|kostenlos\w*|kostenfrei\w*|gratis|umsonst|beste[nmrs]?|revolution\w*|nahtlos\w*)\b|#1\b/i],
   it: [/\b(AI|IA|Pro)\b/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock|gratis|gratuit\w*|migliore|migliori|rivoluzion\w*)\b|#1\b/i],
+  // Albanian: falas / pa pagesë (free), burim i hapur (open source), më i miri … (best), revolucionar.
+  sq: [/\b(AI|IA|Pro)\b/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock|falas|revolucionar\w*)\b|pa pagesë|(?:burim|kod)\w* (?:i|të) hapur|më (?:i miri|e mira|të mirët|të mirat|të mirin|të mirën)|#1\b/i],
+  // Chinese: no word boundaries, so Latin words are fenced by letters; 免费 (free), 开源 (open source), 最好 / 最佳
+  // (best), 革命性 (revolutionary), 人工智能 (AI), 无缝 (seamless).
+  zh: [/(?<![A-Za-z])(AI|Pro)(?![A-Za-z])/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock)\b|免费|开源|最好|最佳|最强|革命性|人工智能|无缝|#1\b/i],
 };
+/** Every page language with an address prefix; matches the folders under dist/. */
+const prefixRe = Object.keys(bannedLang).join('|');
 const tokenRe = /<(\/?)([a-zA-Z0-9-]+)([^>]*)>|([^<]+)/g;
 const pages = walk(join(root, 'dist')).filter((f) => f.endsWith('.html'));
 
 for (const page of pages) {
   const rel = page.slice(root.length);
   const html = readFileSync(page, 'utf8');
-  const pageLang = (html.match(/<html[^>]*\blang="([a-z]+)/) || [])[1];
+  const pageLang = (html.match(/<html[^>]*\blang="([a-z]+)/) || [])[1];  // "zh-Hans" reads as zh
   const bannedHere = bannedLang[pageLang] || [banned];
   if (/<form\b/i.test(html)) errors.push(`<form> element found in ${rel}`);
 
@@ -87,13 +94,13 @@ for (const page of pages) {
     if (skip || !txt) continue;
     const clean = txt.replace(/&[a-zA-Z]+;|&#\d+;|&#x[0-9a-fA-F]+;/g, ' ').trim();
     if (!clean) continue;
-    if (clean.replace(/!\[\[[^\]]+\]\]/g, '').includes('!')) {
+    if (/[!！]/.test(clean.replace(/!\[\[[^\]]+\]\]/g, ''))) {
       errors.push(`'!' in visible prose in ${rel}: ${clean.slice(0, 80)}`);
     }
     const bm = bannedHere.map((re) => clean.match(re)).find(Boolean);
     if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${rel}: ${clean.slice(0, 80)}`);
     if (/\bvault\b/i.test(clean)) {
-      const allowed = faqDepth > 0 || /dist\/(?:(?:de|it)\/)?(?:migrate|guides|404)/.test(rel);
+      const allowed = faqDepth > 0 || new RegExp(`dist/(?:(?:${prefixRe})/)?(?:migrate|guides|404)`).test(rel);
       if (!allowed) errors.push(`'vault' outside FAQ/guides in ${rel}: ${clean.slice(0, 80)}`);
     }
   }
@@ -105,7 +112,7 @@ const zips = walk(join(root, 'dist')).filter((f) => f.endsWith('.zip'));
 let zipped = 0;
 for (const file of zips) {
   const buf = readFileSync(file);
-  const zipLang = (file.slice(root.length).match(/^\/?dist\/(de|it)\//) || [])[1];
+  const zipLang = (file.slice(root.length).match(new RegExp(`^/?dist/(${prefixRe})/`)) || [])[1];
   const bannedHere = bannedLang[zipLang] || [banned];
   for (let at = 0; buf.readUInt32LE(at) === 0x04034b50; ) {
     const method = buf.readUInt16LE(at + 8);
@@ -118,7 +125,7 @@ for (const file of zips) {
     const where = `${file.slice(root.length)} › ${name}`;
     // Sketch files are drawing data, not prose; notes keep `![[embeds]]`, the only allowed '!'.
     if (!name.endsWith('.svg')) {
-      if (text.replace(/!\[\[[^\]]+\]\]/g, '').includes('!')) errors.push(`'!' in ${where}`);
+      if (/[!！]/.test(text.replace(/!\[\[[^\]]+\]\]/g, ''))) errors.push(`'!' in ${where}`);
       for (const re of bannedHere) {
         const bm = text.match(re);
         if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${where}`);

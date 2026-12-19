@@ -1,7 +1,7 @@
 // Strings of <DomainDiagrams /> (inside <Workspace /> on /demo) in every language (src/i18n/index.ts): the five
 // field diagrams, their tab texts (demo.ts copies `cmp`, `file`, `base` and `cmpSt` of the selected tab into the
 // toolbar and footer) and the labels drawn in the SVGs. Symbols, units and pure numbers stay in the component;
-// labels with a decimal number are here, with a decimal comma in German and Italian. Labels must stay about as
+// labels with a decimal number are here, with a decimal comma in German, Italian and Albanian. Labels must stay about as
 // short as the English: they sit at fixed places in a 680 × 300 drawing. Diagram file names stay the same.
 import type { Dict } from '../index';
 
@@ -69,5 +69,22 @@ export const diagrams: Dict<Diagrams> = {
     mech: { aria: 'Schema dei carichi di una trave appoggiata e diagramma parabolico del momento flettente', span: 'Luce L = 6,0 m', plotH: 'Momento flettente M(x) [kN·m]', legUdl: 'solo w', legCmp: 'w + P (24 kN)', mmax: 'Mmax = 54,0 kN·m', mmaxCmp: '+P: Mmax = 90,0 kN·m' },
     ind: { aria: 'Flusso di una linea di montaggio a cinque stazioni e bilanciamento dei tempi ciclo rispetto a un takt di 45 secondi', st: ['S1 Taglio', 'S2 Saldatura', 'S3 Montaggio', 'S4 Cablaggio', 'S5 CQ'], bottle: '54 s · strozz.', demand: 'Domanda: 80 unità/h · takt = 45 s · contenuto di lavoro = 196 s', plotH: 'Tempo ciclo per stazione vs takt [s]', legBase: 'Base (E = 72,6%)', legCmp: 'Kaizen (E = 91,2%)', balanced: 'Bilanciata: max 43 s < takt' },
     econ: { aria: 'Grafico di pareggio costi-volumi-profitti con il ricavo totale rispetto al costo totale di base e ottimizzato', fixed: 'Costo fisso F', fixedSub: '40.000 € / trim.', price: 'Prezzo unitario P', priceSub: '120 € / unità', variable: 'Costo variabile V', variableSub: '70 €/u · margine 50 €/u', be: 'Pareggio Q_BE = F / (P − V) = 800 unità (96.000 € di ricavi)', plotH: 'Costi-volumi-profitti [k€]', rev: 'Ricavi TR', cost: 'Costi TC', tcCmp: 'TC (−15% V)', axQ: 'Q [u]', beAnn: 'Q_BE = 800 (96 k€)', beCmp: 'Q\'_BE = 661 (79,3 k€)' },
+  },
+  sq: {
+    seg: 'Zgjidhni diagramin e fushës',
+    tabs: {
+      control: { label: 'Kontrolli', cmp: 'Krahaso ζ = 0,70', file: 'PID-Loop.ink.svg: skema e kontrollit dhe përgjigjja ndaj shkallës', base: 'Bazë ζ = 0,35 (Mp 30,9% · ts 4,57 s)', cmpSt: 'Krahasim i ζ = 0,35 me ζ = 0,70 (Mp 4,6% · ts 2,29 s)' },
+      energy: { label: 'Energjia', cmp: 'Krahaso prerjen me BESS', file: 'Microgrid-Dispatch.ink.svg: shpërndarja PV + BESS për 24 orë', base: 'Piku PV 108 kW · piku i ngarkesës në mbrëmje 95 kW', cmpSt: 'BESS e kufizon marrjen nga rrjeti në 62 kW (−34,7% e pikut)' },
+      mech: { label: 'Mekanika', cmp: 'Krahaso +P = 24 kN', file: 'Beam-SFD-BMD.ink.svg: tra i mbështetur thjesht, trupi i lirë dhe momenti përkulës', base: 'Ngarkesë e shpërndarë w = 12 kN/m · Mmax = 54,0 kN·m në mes', cmpSt: 'Ngarkesë e kombinuar +P = 24 kN · Mmax = 90,0 kN·m' },
+      ind: { label: 'Prodhimi', cmp: 'Krahaso balancimin Kaizen', file: 'Line-Balance-VSM.ink.svg: takti i montimit dhe grafiku i fytit të ngushtë', base: 'Efikasiteti i linjës E = 72,6% · fyt i ngushtë S3 (54 s)', cmpSt: 'Ribalancim Kaizen: maks. 43 s < takt · E = 91,2%' },
+      econ: { label: 'Ekonomia', cmp: 'Krahaso −15% kosto var.', file: 'Market-BreakEven.ink.svg: barazimi kosto-vëllim-fitim', base: 'Barazimi bazë Q = 800 njësi (96,0 k€)', cmpSt: 'Me −15% kosto var. barazimi bie në 661 njësi (−17,4%)' },
+    },
+    annotations: 'Shënime',
+    grid: 'Rrjeta',
+    ctrl: { aria: 'Skema me blloqe e një kontrolli PID me lak të mbyllur dhe kurbat e sakta të përgjigjes ndaj shkallës të rendit të dytë', controller: 'Rregullatori PID', plant: 'Sistemi G(s)', stepH: 'Përgjigjja ndaj shkallës (ωn = 2,5 rad/s)', legBase: 'ζ = 0,35 (bazë)', legCmp: 'ζ = 0,70', y1: '1,0', y05: '0,5', band: 'brezi ±2%', mp: 'Mp = 30,9% (tp = 1,34 s)', ts: 'ts(2%) = 4,57 s', cmp: 'ζ = 0,70: Mp = 4,6% · ts = 2,29 s' },
+    energy: { aria: 'Skema njëvijëshe e mikrorrjetës dhe kurbat 24-orëshe të prodhimit fotovoltaik, të ngarkesës dhe të prerjes së pikut me bateri', pv: 'Fusha PV', inverter: 'Invertori', inverterSub: 'η = 96,4%', bus: 'Zbarra 400 V AC', busSub: '50 Hz · trefazore', load: 'Ngarkesa', loadSub: 'Bazë 32 · pik 95 kW', bess: 'BESS 240 kWh · prerje piku 80 kW', plotH: 'Shpërndarja 24 orë [kW]', legPv: 'Prodhimi PV', legLoad: 'Ngarkesa', legCap: 'Kufiri i marrjes BESS (62 kW)', pvPeak: 'Piku PV 108 kW', peak: 'Piku 95 kW', cap: 'Kufiri 62 kW (−34,7%)' },
+    mech: { aria: 'Skema e ngarkesave të një trau të mbështetur thjesht dhe diagrami parabolik i momentit përkulës', span: 'Hapësira L = 6,0 m', plotH: 'Momenti përkulës M(x) [kN·m]', legUdl: 'vetëm w', legCmp: 'w + P (24 kN)', mmax: 'Mmax = 54,0 kN·m', mmaxCmp: '+P: Mmax = 90,0 kN·m' },
+    ind: { aria: 'Rrjedha e një linje montimi me pesë stacione dhe balancimi i kohëve të ciklit kundrejt një takti prej 45 sekondash', st: ['S1 Prerje', 'S2 Saldim', 'S3 Montim', 'S4 Kabllim', 'S5 KC'], bottle: '54 s · fyt', demand: 'Kërkesa: 80 njësi/h · takt = 45 s · puna gjithsej = 196 s', plotH: 'Koha e ciklit për stacion vs takt [s]', legBase: 'Bazë (E = 72,6%)', legCmp: 'Kaizen (E = 91,2%)', balanced: 'Balancuar: maks. 43 s < takt' },
+    econ: { aria: 'Grafiku i barazimit kosto-vëllim-fitim me të ardhurat totale kundrejt kostos totale bazë dhe të optimizuar', fixed: 'Kosto fikse F', fixedSub: '40 000 € / tremujor', price: 'Çmimi për njësi P', priceSub: '120 € / njësi', variable: 'Kosto variabël V', variableSub: '70 €/nj. · marzh 50 €/nj.', be: 'Barazimi Q_BE = F / (P − V) = 800 njësi (96 000 € të ardhura)', plotH: 'Kosto-vëllim-fitim [k€]', rev: 'Të ardhurat TR', cost: 'Kosto TC', tcCmp: 'TC (−15% V)', axQ: 'Q [nj.]', beAnn: 'Q_BE = 800 (96 k€)', beCmp: 'Q\'_BE = 661 (79,3 k€)' },
   },
 };

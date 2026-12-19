@@ -1,5 +1,5 @@
 // Strings of /download and <DownloadCards /> in every language (src/i18n/index.ts). English file notes, platform
-// summaries and the store note come from src/data/releases.json; German and Italian repeat them here, keyed the same.
+// summaries and the store note come from src/data/releases.json; German, Italian and Albanian repeat them here, keyed the same.
 // Fields ending in Html may hold <code>, <b> and <a>; they are rendered with set:html.
 import type { Dict } from '../index';
 
@@ -189,7 +189,55 @@ export const download: Dict<Download> = {
     getOn: 'Scarica da {store}',
     follow: 'Segui le nuove versioni',
   },
+  sq: {
+    title: 'Shkarkoni Octapse për {where}',
+    description: 'Merrni Octapse për {where}. Shënimet mbeten skedarë të thjeshtë Markdown në një dosje që zgjidhni ju.',
+    kicker: 'Shkarkimi',
+    h1: 'Shkarkoni Octapse',
+    ledeSimple: 'Zgjidhni pajisjen tuaj më poshtë. Shënimet tuaja mbeten në një dosje që zgjidhni ju, dhe nëse e hiqni ndonjëherë Octapse, shënimet mbeten aty ku janë.',
+    ledeExpert: 'Një aplikacion për çdo platformë. Shënimet tuaja mbeten në një dosje që zgjidhni ju; çinstalimi i Octapse i lë aty ku janë.',
+    platformsH: 'Platformat',
+    noticeSimple: 'Ende jo gati: butonat e shkarkimit shfaqen këtu me versionin e parë publik. Deri atëherë, kjo faqe tregon çfarë do të ofrohet.',
+    noticeExpert: 'Parapamje para versionit të parë: lidhjet e drejtpërdrejta të paketave dhe shumat e kontrollit SHA-256 do të dalin me versionin e parë publik v0.1.0.',
+    pickH: 'Nuk jeni të sigurt cilin ju duhet?',
+    androidHtml: '<b>Telefon ose tablet Android:</b> merrni skedarin <code>.apk</code> dhe hapeni në pajisjen tuaj (Android pyet një herë nëse ta lejojë)',
+    storeLive: ', ose merreni Octapse nga Google Play.',
+    storeSoon: '. Octapse do të vijë edhe në Google Play.',
+    linuxHtml: '<b>Kompjuter me Linux:</b> për Fedora merrni <code>.rpm</code>, për Ubuntu dhe Debian merrni <code>.deb</code>. Nuk e dini cilin Linux keni? Merrni <code>.AppImage</code>: një skedar i vetëm që e nisni drejtpërdrejt, pa instalim.',
+    elseLabel: 'Diçka tjetër:',
+    notYetWin: 'Windows vjen më vonë; Mac, iPhone dhe iPad pas lançimit.',
+    notYetApple: 'Mac, iPhone dhe iPad vijnë pas lançimit.',
+    afterHtml: '<b>Pas instalimit:</b> hapni Octapse dhe zgjidhni një dosje për shënimet tuaja, ose krijoni një të re. Mund të nisni edhe nga një prej {folders}.',
+    checkSimpleH: 'Opsionale: sigurohuni që një skedar është origjinal',
+    checkExpertH: 'Si të kontrolloni një shkarkim',
+    checkSimpleHtml: 'Çdo skedar vjen me një kod të gjatë, shumën e tij të kontrollit. Nëse kodi i skedarit tuaj përputhet me atë të publikuar, skedari ka mbërritur i plotë dhe i pandryshuar. Shumica e njerëzve mund ta kapërcejnë këtë; kaloni te <strong>Ekspert</strong> në krye për hapat.',
+    checkExpertHtml: 'Krahasoni SHA-256 të skedarit me atë që është në listën <code>SHA256SUMS</code>{sums}. Në Linux: <code>sha256sum file</code>.',
+    notes: 'Shënimet e versionit',
+    notesFor: ' për {tag}',
+    endHeadline: 'Keni tashmë shënime Markdown?',
+    endSub: 'Hapni me Octapse çdo dosje ekzistuese, pa konvertuar ose importuar skedarë.',
+    endSimpleHeadline: 'I mbani tashmë shënimet në një dosje?',
+    endSimpleSub: 'Hapni dosjen që keni tashmë. Asgjë nuk konvertohet dhe asgjë nuk zhvendoset.',
+    endPrimary: 'Provoni demonstrimin',
+    endSecondary: 'Si të kaloni në Octapse',
+    status: { available: 'Në dispozicion', later: 'Më vonë', planned: 'Pas lançimit' },
+    yours: 'Pajisja juaj',
+    laterSimple: 'Më vonë: Windows 10 dhe 11, pasi të jetë provuar në kompjuterë të vërtetë.',
+    laterExpert: 'Më vonë: Windows 10 dhe 11, pasi të kalojë kontrollin e nisjes së parë në makina reale.',
+    minAndroid: 'Android {v} ose më i ri.',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'nëse nuk jeni të sigurt', '.apk': 'telefon ose tablet' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'shumica e shpërndarjeve', '.apk': 'telefona dhe tabletë', '.exe': 'programi i instalimit' },
+    summaries: {
+      linux: 'Për Fedora dhe shpërndarje të tjera.',
+      android: 'Telefona dhe tabletë, edhe me laps elektronik. Në nisjen e parë Octapse kërkon qasje në dosjen e shënimeve tuaja.',
+      windows: 'Windows 10 dhe 11.',
+      apple: 'Në plan, ende pa datë.',
+    },
+    storeNotes: { android: 'Së shpejti në Google Play.' },
+    getOn: 'Merreni në {store}',
+    follow: 'Ndiqni versionet e reja',
+  },
 };
 
 /** The link text of the example folders inside afterHtml. */
-export const foldersLink: Dict<string> = { en: 'example folders', de: 'Beispielordner', it: 'cartelle di esempio' };
+export const foldersLink: Dict<string> = { en: 'example folders', de: 'Beispielordner', it: 'cartelle di esempio', sq: 'dosjeve shembull' };

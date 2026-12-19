@@ -3,7 +3,7 @@
 // app's own formats: tasks `- [ ]`, `@due(…)`, `@pri(…)`, `@recur(…)`, board notes (`board:` in the
 // frontmatter), `#status/<word>` columns, maths in `$…$`, sketches as `.ink.svg`. The build zips them
 // (src/pages/[...lang]/samples/) and adds a generated "Start here.md" (German "Hier starten.md", Italian
-// "Inizia da qui.md"). German and Italian notes live in samples/de/<slug>/ and samples/it/<slug>/, translated
+// "Inizia da qui.md", Albanian "Filloni këtu.md"). Notes in other languages live in samples/<lang>/<slug>/, translated
 // from the English with the same structure and app syntax. Attachments a card lists (.pdf, .m4a) are not
 // shipped: they would be someone's real papers, so "Start here" invites people to add their own.
 // Rules: the notes follow the site's wording rules too (no banned words, no "!", dates in early 2027,
@@ -87,6 +87,29 @@ const tips: Dict<Record<string, string[]>> = {
     'bridge-project': ['Apri [[Revisione]] come bacheca per seguire la revisione del progetto.', 'Le formule in [[Carichi]] appaiono come formule matematiche; il blocco Typst viene reso quando il modulo Typst è attivo.'],
     'side-project': ['Metti questa cartella in un repository git: ogni modifica a una nota si vede riga per riga.', 'Dai una priorità a ogni nuovo bug in [[Bug]]: @pri(high), @pri(medium) o @pri(low).'],
   },
+  sq: {
+    'home-family': ['Vini shenjë te një zë në [[Blerjet]]: ai del menjëherë nga lista e detyrave të hapura.', 'Shtoni datat tuaja te [[Datat e shkollës]]: shkruani ditën brenda @due(…) pas çdo rreshti.'],
+    'trip-to-lisbon': ['Hapni [[Ditë pas dite]] në telefon: punon pa sinjal, edhe në avion.', 'Vizatoni me gisht ose me laps mbi skicën e itinerarit në fund të [[Ditë pas dite]].'],
+    recipes: ['Ndiqni lidhjen nga [[Menuja e javës]] te [[Lazanja]], pastaj shikoni lidhjet kthyese.', 'Hiqni shenjën nga një zë te [[Qilari]]: ai u bashkohet zërave të tjerë të hapur në listën e detyrave.'],
+    'health-fitness': ['Shtoni një rresht në tabelën te [[Ditari i stërvitjeve]] pas ecjes ose vrapimit të ardhshëm.', 'Hapni [[Kujtesa]]: detyrat që përsëriten kthehen vetë pasi u vini shenjë.'],
+    money: ['Plotësoni numrat tuaj te [[Buxheti 2027]]: tabela mbetet e lexueshme si tekst i thjeshtë.', 'Shikoni [[Abonimet]] para çdo date rinovimi.'],
+    wedding: ['Hapni [[Tabela]] si tabelë: çdo detyrë e dasmës është një kartë që e zhvendosni nga kolona e parë te e fundit.', 'Shtoni një të ftuar te [[Të ftuarit]] dhe vendosini përgjigjes një afat.'],
+    semester: ['Kopjoni [[Leksioni 01]] për çdo leksion të ri.', 'Hapni [[Provimet]] në pamjen e kalendarit për të parë javët para çdo provimi.'],
+    thesis: ['Lidhni një shënim të ri leximi me [[Burimet]] dhe shikojeni te lidhjet kthyese.', 'Eksportoni [[Kapitulli 1]] në PDF kur të jetë gati për udhëheqësin.'],
+    'learning-spanish': ['Kërkoni një fjalë nga [[Fjalori]] dhe shikoni çdo shënim që e përdor.', 'Vini shenjë te detyra ditore në [[Ushtrimet]]: nesër kthehet sërish.'],
+    'lesson-plans': ['Kopjoni [[Klasa 7B]] për klasat e tjera.', 'Hapni [[Përgatitja për të hënën]] të dielën në mbrëmje dhe vini shenjë të hënën në mëngjes.'],
+    'job-search': ['Hapni [[Aplikimet]] si tabelë: {jobCols} janë kolona.', 'Zhvendoseni një kartë në një kolonë tjetër: në skedar ndryshon vetëm etiketa e saj e statusit.'],
+    'small-shop': ['Hapni [[Porositë]]: qeset e dhuratave kanë përparësi të lartë.', 'Skiconi vitrinën tuaj pranë asaj te [[Porositë]].'],
+    clients: ['Hapni matricën Eisenhower: detyrat me përparësi të lartë dhe datë të afërt bien te „Do first“.', 'Kopjoni [[Klienti Rossi]] për çdo klient të ri.'],
+    meetings: ['Shkruani mbledhjen e ardhshme si shënim të ri me datën si emër, si [[2027-01-12]].', 'Çdo veprim nga çdo shënim mbledhjeje shfaqet në një listë të vetme detyrash, pa kopjuar asgjë.'],
+    novel: ['Aktivizoni modalitetin e përqendrimit te [[Kapitulli 03]]: gjithçka tjetër zbehet.', 'Klikoni lidhjen për Teon te [[Kapitulli 03]] për të kaluar te pjesa e tij në [[Personazhet]].'],
+    songwriting: ['Vendoseni regjistrimin demo pranë [[Teksti Treni i natës]] dhe lidheni nga shënimi.', 'Printoni [[Lista e këngëve]] me shkronja të mëdha për skenën.'],
+    'design-portfolio': ['Vizatoni me laps dixhital mbi skicën e atmosferës te [[Seri posterash]].', 'Shtoni çdo raund komentesh te [[Komentet]] me datën.'],
+    'content-calendar': ['Hapni [[Idetë]] si tabelë: {contentCols} janë kolona midis së parës dhe së fundit.', 'Shikoni datat e publikimit nga [[Plani i publikimeve]] në kalendar.'],
+    'lab-notebook': ['Nisni çdo ditë me një shënim të ri me datën si emër, si [[2027-02-03]].', 'Formula te [[Protokolli]] shfaqet si matematikë kur moduli i matematikës është aktiv.'],
+    'bridge-project': ['Hapni [[Rishikimi]] si tabelë për të ndjekur rishikimin e projektit.', 'Formulat te [[Ngarkesat]] shfaqen si matematikë; blloku Typst shfaqet kur moduli Typst është aktiv.'],
+    'side-project': ['Vendoseni këtë dosje në një repozitor git: çdo ndryshim në një shënim shihet rresht për rresht.', 'Jepini çdo gabimi të ri te [[Gabimet]] një përparësi: @pri(high), @pri(medium) ose @pri(low).'],
+  },
 };
 
 // The rest of "Start here.md", per language. {name} = folder name, {desc} = card text, {own} = attachments to add.
@@ -134,6 +157,20 @@ const start: Dict<StartText> = {
     extras: 'Bacheche, calendario, schizzi, matematica e matrice di Eisenhower sono moduli facoltativi. Attiva quelli che vuoi nelle impostazioni (Settings; per ora l’app è in inglese).',
     all: 'Esempi Octapse',
   },
+  sq: {
+    file: 'Filloni këtu.md',
+    title: 'Filloni këtu: {name}',
+    intro: 'Kjo është një dosje shembull nga faqja e Octapse. Çdo skedar në të është tekst i thjeshtë që mund ta hapë çdo editor.',
+    tryH: 'Provoni këtë',
+    howH: 'Si ta përdorni',
+    how: ['Shpaketoni shkarkimin.', 'Në Octapse, hapni këtë dosje, ose zhvendoseni në dosjen që përdorni tashmë.', 'Ndryshoni, riemërtoni ose fshini çfarë të doni. Shënimet janë tuajat.'],
+    goodH: 'Mirë ta dini',
+    dates: 'Datat janë shembuj nga fillimi i vitit 2027. Zëvendësojini me datat tuaja.',
+    own: 'Shtoni këtu edhe skedarët tuaj, si {own}. Octapse i mban pranë shënimeve.',
+    or: ' ose ',
+    extras: 'Tabelat, kalendari, skicat, matematika dhe matrica Eisenhower janë module opsionale. Aktivizoni ato që doni te cilësimet (Settings; aplikacioni për momentin është në anglisht).',
+    all: 'Shembuj Octapse',
+  },
 };
 
 // Status words the translated board notes use as columns (keep in step with samples/<lang>/<slug>/).
@@ -141,6 +178,7 @@ const cols: Dict<{ jobCols: string; contentCols: string }> = {
   en: { jobCols: '', contentCols: '' },
   de: { jobCols: '„verschickt“, „interview“ und „angebot“', contentCols: '„geschrieben“ und „gedreht“' },
   it: { jobCols: '«inviata», «colloquio» e «offerta»', contentCols: '«scritto» e «girato»' },
+  sq: { jobCols: '„dërguar“, „intervista“ dhe „oferta“', contentCols: '„shkruar“ dhe „xhiruar“' },
 };
 
 /** A card in a language: name, desc and file names from that language (English: src/data/folders.ts). */
@@ -175,7 +213,7 @@ function startHere(f: FolderIdea, lang: Lang): string {
 }
 
 // The files of one example folder in a language, under `prefix` (its name, or "<all>/<group>/<name>" in the full
-// set). English notes live in samples/<slug>/, German and Italian in samples/<lang>/<slug>/, under the file names
+// set). English notes live in samples/<slug>/, other languages in samples/<lang>/<slug>/, under the file names
 // the card lists in that language. Fails the build when a listed note or sketch is missing, or a folder holds
 // one no card lists, or a [[link]] in a note leads to no note of the folder.
 export function sampleEntries(f: FolderIdea, lang: Lang = 'en', prefix = cardIn(f, lang).name): ZipEntry[] {

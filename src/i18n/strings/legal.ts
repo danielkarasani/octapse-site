@@ -1,6 +1,6 @@
-// Text of /privacy and /legal (and their /de and /it twins). Legal wording: drafted by Claude, not checked by a
+// Text of /privacy and /legal (and their /de, /it and /sq twins). Legal wording: drafted by Claude, not checked by a
 // lawyer yet (gates.legalDraft); the Italian text is the one meant to become binding, so a change in meaning goes
-// into all three languages at once. Fields ending in Html hold {placeholders} that the page fills:
+// into every language at once. Fields ending in Html hold {placeholders} that the page fills:
 // {donate} (link to /donate), {services} (names of the donation services in use), {retention} (slot),
 // {controller} and {contact} (owner values or slots), {privacy} and {support} (links).
 import type { Dict } from '../index';
@@ -182,6 +182,48 @@ export const privacy: Dict<PrivacyText> = {
     slots: { retention: 'periodo di conservazione', publisher: 'titolare', contact: 'indirizzo di contatto', date: 'data' },
     donateLink: 'pagina delle donazioni',
   },
+  sq: {
+    title: 'Privatësia | Octapse',
+    description: 'Çfarë bëjnë me të dhënat aplikacioni Octapse dhe ky sajt.',
+    kicker: 'Privatësia',
+    h1: 'Privatësia',
+    ledeSimple: 'Çfarë ndodh me të dhënat tuaja, fillimisht me fjalë të thjeshta. Teksti i plotë vijon më poshtë.',
+    ledeExpert: 'Politika e privatësisë për aplikacionin dhe për këtë sajt, e ndjekur nga mënyra si sajti e zbaton atë teknikisht.',
+    aria: 'Politika e privatësisë',
+    draft: 'Version paraprak: ky tekst nuk është kontrolluar ende nga një avokat. Versioni në italisht do të jetë ai detyrues.',
+    shortH: 'Shkurt',
+    shortLabels: { notes: 'Shënimet tuaja mbeten te ju.', sync: 'Sinkronizimi është zgjedhja juaj.', site: 'Ky sajt nuk ruan asgjë.', host: 'Një kompani e sheh vizitën tuaj.', ask: 'Mund të pyesni.' },
+    short: {
+      notes: 'Janë skedarë në dosjen që zgjidhni në telefonin ose kompjuterin tuaj. Aplikacioni nuk ka llogari dhe nuk na dërgon asgjë.',
+      sync: 'Vetëm nëse e aktivizoni sinkronizimin, aplikacioni i dërgon shënimet tuaja, dhe vetëm te serveri që keni dhënë.',
+      site: 'Pa cookies, pa gjurmim, asgjë e ruajtur në pajisjen tuaj. Tema e errët dhe zgjedhja „E thjeshtë“ ose „Ekspert“ mbahen mend vetëm sa kohë që kjo skedë mbetet e hapur.',
+      host: 'Cloudflare i shpërndan këto faqe, prandaj e sheh adresën tuaj të internetit, si çdo shërbim strehimi uebi.',
+      ask: 'Na shkruani për të mësuar çfarë të dhënash kemi për ju, ose për t’i korrigjuar apo fshirë ato.',
+    },
+    shortNote: 'Kjo përmbledhje ju ndihmon të lexoni tekstin më poshtë; vlen teksti i plotë.',
+    fullH: 'Teksti i plotë',
+    appH: 'Pjesa 1: Aplikacioni Octapse',
+    app: 'Octapse nuk mbledh, nuk transmeton dhe nuk ndan të dhëna personale. Nuk ka as llogari, as analitikë, as reklama, as raportim të ndërprerjeve. Shënimet tuaja mbeten në dosjen që zgjidhni; Octapse lexon dhe shkruan vetëm aty, si dhe në memorien e vet lokale të përkohshme (cache) dhe në cilësimet e veta.',
+    appFolder: 'Në Android, Octapse kërkon qasje në dosjen që zgjidhni për shënimet tuaja.',
+    appSync: 'Leja për internetin përdoret vetëm nga moduli i sinkronizimit, kur e aktivizoni, dhe vetëm për t’i dërguar shënimet te serveri që keni dhënë.',
+    siteH: 'Pjesa 2: Ky sajt',
+    donateHtml: 'Nëse zgjidhni të dhuroni nga {donate}, pagesa bëhet në sajtin e shërbimit që zgjidhni ({services}), jo këtu. Ai shërbim i përcjell botuesit atë që shkruani aty, si emrin tuaj, adresën e e-mailit, shumën dhe mesazhin, nëse ka; botuesi i përdor këto vetëm për të mbajtur regjistrimet e pagesës, siç e kërkon ligji. Në sajtin e çdo shërbimi zbatohet politika e vet e privatësisë.',
+    siteHtml: 'Ky sajt nuk vendos cookies, nuk ruan asgjë në pajisjen tuaj dhe nuk ngarkon asgjë nga sajte të tjera. Cloudflare përpunon adresën tuaj IP për të shpërndarë faqet dhe për t’i mbrojtur nga sulmet (interes legjitim, neni 6(1)(f) i Rregullores së Përgjithshme për Mbrojtjen e të Dhënave, GDPR); ajo ruhet për {retention}. Transferimet në SHBA mbështeten në kuadrin EU-US Data Privacy Framework.',
+    bothH: 'Për të dyja pjesët',
+    controllerHtml: 'Kontrolluesi i të dhënave: {controller}, {contact}.',
+    rights: 'Mund të kërkoni qasje në të dhënat tuaja, korrigjimin ose fshirjen e tyre, dhe mund të kundërshtoni përpunimin e tyre. Mund të paraqisni gjithashtu ankesë te Garante per la protezione dei dati personali, autoriteti italian për mbrojtjen e të dhënave.',
+    techH: 'Detaje teknike',
+    techHtml: [
+      `Çdo faqe dërgohet me ${csp} dhe <code>frame-ancestors 'none'</code>: shfletuesi ngarkon skripte, fletë stili, fonte, figura dhe korniza vetëm nga ky sajt.`,
+      '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> çaktivizon kamerën, mikrofonin dhe vendndodhjen.',
+      'Tema dhe zgjedhja „E thjeshtë“/„Ekspert“ ruhen në <code>window.name</code> të skedës: asnjë cookie, asnjë <code>localStorage</code> ose <code>sessionStorage</code>, asgjë e shkruar në disk, zhduken kur mbyllet skeda.',
+      'Ndërtimi (build) dështon nëse ndonjë faqe ngarkon një skedar nga një host tjetër (<code>scripts/check-budget.mjs</code>); sajti nuk ka asnjë skript analitike ose gjurmimi.',
+      'Dosjet shembull janë skedarë zip të ndërtuar bashkë me sajtin dhe të shërbyer prej tij; shkarkimi i njërës është një kërkesë e zakonshme faqeje.',
+    ],
+    changed: 'Ndryshuar së fundi:',
+    slots: { retention: 'periudha e ruajtjes', publisher: 'botuesi', contact: 'adresa e kontaktit', date: 'data' },
+    donateLink: 'faqja e dhurimeve',
+  },
 };
 
 export const legal: Dict<LegalText> = {
@@ -229,5 +271,20 @@ export const legal: Dict<LegalText> = {
     simpleHtml: 'Hai una domanda sull’app, o qualcosa non funziona? La {support} spiega come raggiungerci. Cosa succede ai tuoi dati è scritto nella {privacy}.',
     expertHtml: 'Protezione dei dati: {privacy}. Domande e segnalazioni di errori: {support}.',
     links: { privacy: 'pagina sulla privacy', privacyPolicy: 'informativa sulla privacy', support: 'assistenza', supportPage: 'pagina di assistenza' },
+  },
+  sq: {
+    title: 'Njoftim ligjor | Octapse',
+    description: 'Të dhënat për botuesin e sajtit.',
+    kicker: 'Njoftim ligjor',
+    h1: 'Njoftim ligjor',
+    ledeSimple: 'Çdo sajt duhet të thotë kush e drejton. Këto janë të dhënat për Octapse.',
+    ledeExpert: 'Informacioni për botuesin që kërkon ligji italian (D.Lgs. 70/2003, neni 7).',
+    aria: 'Botuesi',
+    draft: 'Version paraprak: ky tekst nuk është kontrolluar ende nga një avokat. Versioni në italisht (Note legali) do të jetë ai detyrues.',
+    labels: { publisher: 'Botuesi', address: 'Adresa', mail: 'E-mail' },
+    slots: { publisher: 'botuesi', address: 'adresa e regjistruar', contact: 'adresa e kontaktit' },
+    simpleHtml: 'Keni një pyetje për aplikacionin, apo diçka nuk punon? Në {support} shpjegohet si të na kontaktoni. Çfarë ndodh me të dhënat tuaja, e gjeni në {privacy}.',
+    expertHtml: 'Mbrojtja e të dhënave: {privacy}. Pyetje dhe njoftime gabimesh: {support}.',
+    links: { privacy: 'faqen e privatësisë', privacyPolicy: 'politika e privatësisë', support: 'ndihma', supportPage: 'faqen e ndihmës' },
   },
 };

@@ -1,11 +1,12 @@
-// Strings of <AppToolsLab /> (the /demo#tools-lab tabs) in every language (src/i18n/index.ts). German and Italian
-// sit in src/i18n/data/apptools.de.ts / .it.ts. The component builds the demo script's data-say / data-on / data-off
+// Strings of <AppToolsLab /> (the /demo#tools-lab tabs) in every language (src/i18n/index.ts). German, Italian and
+// Albanian sit in src/i18n/data/apptools.de.ts / .it.ts / .sq.ts. The component builds the demo script's data-say / data-on / data-off
 // specs from these fields, so scripts hold no words. {i}, {n}, {name}, {file} are filled in by the script or the
 // component. Fields ending in Html are rendered with set:html. File names, Typst source markup and maths stay as
 // they are in every language; prose inside an example document is translated.
 import type { Dict } from '../index';
 import { appTools as appToolsDe } from '../data/apptools.de';
 import { appTools as appToolsIt } from '../data/apptools.it';
+import { appTools as appToolsSq } from '../data/apptools.sq';
 
 /** One Typst example: its file is `{name}.typ`; its source is `#set page(…)`, `= {title}`, then `body`. */
 export type TypTemplate = { btn: string; name: string; body: string; title: string; sec: string; eq: string; note: string };
@@ -202,4 +203,4 @@ const en: AppTools = {
   },
 };
 
-export const appTools: Dict<AppTools> = { en, de: appToolsDe, it: appToolsIt };
+export const appTools: Dict<AppTools> = { en, de: appToolsDe, it: appToolsIt, sq: appToolsSq };
