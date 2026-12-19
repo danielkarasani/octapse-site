@@ -2,10 +2,21 @@
 // Calm single-panel Areas of Application showcase (9 tabs across Everyday, Education, Literature,
 // Design & Art, Music, Creative & Media, Business & Careers, Software & CS, and Engineering).
 // Shows one spacious panel at a time so non-technical visitors never face a chaotic wall of cards.
-import { areas } from '../data/usecases';
+// Text in the page's language: English from src/data/usecases.ts, German and Italian from
+// src/i18n/strings/areas.ts (tabs in src/i18n/data/areas.de.ts, .it.ts). Demo links go through localize().
+import { areas as areasEn } from '../data/usecases';
+import { langOf, localize } from '../i18n';
+import { areasUi } from '../i18n/strings/areas';
+const lang = langOf(Astro.url);
+const t = areasUi[lang];
+const areas = areasEn.map((a) => {
+  const x = t.texts[a.id];
+  if (!x) return a;
+  return { ...a, ...x, demoLinks: a.demoLinks.map((l, i) => ({ ...l, label: x.demoLinks[i] ?? l.label })) };
+});
 ---
 <div class="areas-wrap" id="areas-wrap" data-reveal>
-  <div class="areas-tabs" role="tablist" aria-label="Areas of application">
+  <div class="areas-tabs" role="tablist" aria-label={t.tablist}>
     {areas.map((a, i) => (
       <button
         type="button"
@@ -25,7 +36,7 @@ import { areas } from '../data/usecases';
         <p class="panel-label">{a.eyebrow}</p>
         <h3>{a.headline}</h3>
         <p class="area-desc">{a.simpleDesc}</p>
-        <p class="area-expert only-expert"><b>Technical note:</b> {a.expertNote}</p>
+        <p class="area-expert only-expert"><b>{t.technical}</b> {a.expertNote}</p>
 
         <ul class="area-list">
           {a.examples.map((ex) => (
@@ -41,7 +52,7 @@ import { areas } from '../data/usecases';
 
         <div class="area-links">
           {a.demoLinks.map((l, li) => (
-            <a class:list={['btn-sm', { 'btn-sm-primary': li === 0 }]} href={l.href}>{l.label} &rarr;</a>
+            <a class:list={['btn-sm', { 'btn-sm-primary': li === 0 }]} href={localize(l.href, lang)}>{l.label} &rarr;</a>
           ))}
         </div>
       </div>
@@ -49,7 +60,7 @@ import { areas } from '../data/usecases';
       <div class="area-visual" aria-hidden="true">
         <div class="av-head">
           <span class="av-dot"></span>
-          <span>{a.tabLabel} folder</span>
+          <span>{t.folder.replace('{area}', a.tabLabel)}</span>
         </div>
         {a.id === 'everyday' && (
           <svg viewBox="0 0 280 200" class="av-svg">
@@ -169,9 +180,9 @@ import { areas } from '../data/usecases';
             <path d="M118 64 L162 64" class="av-stroke-acc"/>
             <path d="M80 86 L124 118" class="av-axis"/>
             <path d="M200 86 L156 118" class="av-axis"/>
-            <text x="56" y="68" class="av-txt-acc">Core</text>
-            <text x="180" y="68" class="av-txt">Docs</text>
-            <text x="119" y="142" class="av-txt">Notes</text>
+            <text x="56" y="68" class="av-txt-acc">{t.svgCore}</text>
+            <text x="180" y="68" class="av-txt">{t.svgDocs}</text>
+            <text x="119" y="142" class="av-txt">{t.svgNotes}</text>
           </svg>
         )}
         {a.id === 'engineering' && (

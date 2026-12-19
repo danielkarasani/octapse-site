@@ -5,19 +5,20 @@
 import releases from '../data/releases.json';
 import { gates } from '../config/site';
 import '../styles/download.css';
+import { langOf } from '../i18n';
+import { download } from '../i18n/strings/download';
+// Text in the page's language (src/i18n/strings/download.ts); English notes and summaries come from releases.json.
+const lang = langOf(Astro.url);
+const t = download[lang];
 
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 const live = (url: string) => releases.publicDownloads && url !== '';
 const statusOf = (p: (typeof releases.platforms)[number]) =>
   p.id === 'windows' && !gates.windows ? 'later' : p.status === 'later' && gates.windows ? 'available' : p.status;
-const label: Record<string, string> = { available: 'Available', later: 'Later', planned: 'After launch' };
-const plain: Record<string, string> = {
-  '.rpm': 'Fedora',
-  '.deb': 'Ubuntu, Debian',
-  '.AppImage': 'if unsure',
-  '.apk': 'phone or tablet',
-};
+const label: Record<string, string> = t.status;
+const plain: Record<string, string> = t.plain;
+const note = (label: string, en: string) => t.fileNotes[label] || en;
 ---
 <div class="dl-grid" data-spot>
   {releases.platforms.map((p) => {
@@ -34,16 +35,16 @@ const plain: Record<string, string> = {
           <span class:list={['status-pill', { 'is-live': status === 'available', 'is-next': status !== 'available' }]}>{label[status]}</span>
         </div>
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
-        {status === 'later' && <p><span class="only-simple">Later: Windows 10 and 11, once it has been tested on real computers.</span><span class="only-expert">Later: Windows 10 and 11, once it passes its first-start check on real machines.</span></p>}
-        {status !== 'later' && <p>{p.summary}{p.id === 'android' && p.minVersion && <> Android {p.minVersion} or newer.</>}</p>}
+        {status === 'later' && <p><span class="only-simple">{t.laterSimple}</span><span class="only-expert">{t.laterExpert}</span></p>}
+        {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
         {status === 'available' && !compact && (
           <ul class="files">
             {p.files.map((f) => (
               <li>
                 {live(f.url) ? (
-                  <a href={f.url}><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || f.note}</span><span class="only-expert">{f.note}</span>{f.size && ` · ${f.size}`}</span></a>
+                  <a href={f.url}><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || note(f.label, f.note)}</span><span class="only-expert">{note(f.label, f.note)}</span>{f.size && ` · ${f.size}`}</span></a>
                 ) : (
-                  <span class="file"><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || f.note}</span><span class="only-expert">{f.note}</span></span></span>
+                  <span class="file"><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || note(f.label, f.note)}</span><span class="only-expert">{note(f.label, f.note)}</span></span></span>
                 )}
                 {live(f.url) && f.sha256 && <p class="sha">SHA-256 {f.sha256}</p>}
               </li>
@@ -54,10 +55,10 @@ const plain: Record<string, string> = {
           <p class="small">{p.files.map((f) => f.label).join(' · ')}</p>
         )}
         {status === 'available' && p.store && (p.store.url || p.store.note) && (
-          <p class="small store">{p.store.url ? <a href={p.store.url}>Get it on {p.store.name}</a> : p.store.note}</p>
+          <p class="small store">{p.store.url ? <a href={p.store.url}>{t.getOn.replace('{store}', p.store.name)}</a> : t.storeNotes[p.id] || p.store.note}</p>
         )}
         {p.id === 'apple' && releases.releasesPage && (
-          <p class="small store"><a href={releases.releasesPage}>Follow new releases</a></p>
+          <p class="small store"><a href={releases.releasesPage}>{t.follow}</a></p>
         )}
       </article>
     );

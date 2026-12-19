@@ -3,27 +3,36 @@
 // Filtering is pure CSS (radio chips + :has(), rules in home.css), so it works with JavaScript off.
 // Browsers without :has() simply show every card. The pointer spotlight (--x/--y) is set by core.ts §6.
 // Each card links its example folder, a .zip built from samples/<slug>/ (src/data/samples.ts, src/pages/samples/).
-import { folderGroups, folders } from '../data/folders';
+// Text in the page's language: English cards from src/data/folders.ts, German and Italian from
+// src/i18n/strings/folders.ts (cards in src/i18n/data/folders.de.ts, .it.ts). The downloads stay English.
+import { folderGroups, folders, type FolderIdea } from '../data/folders';
 import '../styles/folders.css';
+import { langOf } from '../i18n';
+import { foldersUi } from '../i18n/strings/folders';
+const lang = langOf(Astro.url);
+const t = foldersUi[lang];
+const cards = folders.map((f: FolderIdea) => ({ ...f, ...t.cards[f.slug] }));
+const count = (s: string) => s.replace('{n}', String(folders.length));
+const named = (s: string, name: string) => s.replace('{name}', name);
 
 // The extension decides the little file dot colour: note, sketch, or attachment.
 const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWith('.md') ? 'md' : 'att');
 ---
 <div class="fi">
   <fieldset class="fi-filter" data-reveal>
-    <legend class="sr-only">Show example folders for</legend>
+    <legend class="sr-only">{t.legend}</legend>
     {folderGroups.map((g, i) => (
       <>
         <input type="radio" name="fi-group" id={`fi-${g.id}`} value={g.id} checked={i === 0} class="sr-only" />
-        <label for={`fi-${g.id}`}>{g.label}</label>
+        <label for={`fi-${g.id}`}>{t.groups[g.id] ?? g.label}</label>
       </>
     ))}
     <input type="radio" name="fi-group" id="fi-all" value="all" class="sr-only" />
-    <label for="fi-all">All {folders.length}</label>
+    <label for="fi-all">{count(t.all)}</label>
   </fieldset>
 
-  <ul class="fi-grid" role="list" aria-label="Example folders" tabindex="0" data-spot>
-    {folders.map((f) => (
+  <ul class="fi-grid" role="list" aria-label={t.gridLabel} tabindex="0" data-spot>
+    {cards.map((f) => (
       <li class="fi-card" data-g={f.group}>
         <div class="fi-top">
           <svg class="fi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>
@@ -31,22 +40,22 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
           <span class="fi-who">{f.who}</span>
         </div>
         <p>{f.desc}</p>
-        <ul class="fi-files" aria-label={`Example files in ${f.name}`}>
+        <ul class="fi-files" aria-label={named(t.filesLabel, f.name)}>
           {f.files.map((file) => <li data-k={kind(file)}>{file}</li>)}
         </ul>
         <div class="fi-foot">
           <span class="fi-tool only-expert">{f.tool}</span>
-          <a class="fi-get" href={`/samples/${f.slug}.zip`} download aria-label={`Download the ${f.name} example folder, a .zip file`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>Example folder
+          <a class="fi-get" href={`/samples/${f.slug}.zip`} download aria-label={named(t.getLabel, f.name)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>{t.get}
           </a>
         </div>
       </li>
     ))}
   </ul>
-  <p class="fi-legend" aria-hidden="true"><span><i></i>Note (.md)</span><span><i class="ink"></i>Sketch</span><span><i class="att"></i>Attachment</span></p>
+  <p class="fi-legend" aria-hidden="true"><span><i></i>{t.kindNote}</span><span><i class="ink"></i>{t.kindSketch}</span><span><i class="att"></i>{t.kindAttachment}</span></p>
   <p class="fi-samples">
-    <span class="only-simple">Every card comes with a ready-made example folder of real notes. Unzip it, open it in Octapse, and make it yours.</span>
-    <span class="only-expert">Each example folder uses Octapse's own syntax: tasks with <code>@due</code>, <code>@pri</code> and <code>@recur</code>, board notes with <code>#status/</code> columns, maths, and <code>.ink.svg</code> sketches. Attachments stay yours to add.</span>
-    <a class="link-arrow" href="/samples/octapse-examples.zip" download>Download all {folders.length} examples (.zip)</a>
+    <span class="only-simple">{t.samplesSimple}</span>
+    <span class="only-expert" set:html={t.samplesExpertHtml} />{t.samplesLang && <span> {t.samplesLang}</span>}
+    <a class="link-arrow" href="/samples/octapse-examples.zip" download>{count(t.getAll)}</a>
   </p>
 </div>

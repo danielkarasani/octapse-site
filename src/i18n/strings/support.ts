@@ -1,0 +1,133 @@
+// Strings of /support in every language (src/i18n/index.ts). {mail} is the contact address (or its slot) and
+// {guides}, {download}, {demo} are links, filled in by the page. Fields ending in Html are rendered with set:html.
+import type { Dict } from '../index';
+
+type Support = {
+  title: string;
+  description: string;
+  kicker: string;
+  h1: string;
+  ledeSimple: string;
+  ledeExpert: string;
+  contact: string; // aria-label of the section
+  howH: string;
+  stepsHtml: string[]; // Simple numbered steps; the first holds {mail}
+  contactExpertHtml: string; // holds {mail}
+  reportH: string;
+  report: string[];
+  privacyH: string;
+  privacySimple: string;
+  privacyExpert: string;
+  beforeH: string;
+  beforeHtml: string[]; // Simple list; hold {guides}, {download}, {demo}
+  beforeExpertHtml: string; // holds {guides}
+  links: { guides: string; download: string; demo: string; slot: string };
+};
+
+export const support: Dict<Support> = {
+  en: {
+    title: 'Octapse support',
+    description: 'How to ask a question or report a bug.',
+    kicker: 'Support',
+    h1: 'Questions and bug reports',
+    ledeSimple: 'Stuck, found something that does not work, or have an idea? Write to us. A short message in your own words is enough.',
+    ledeExpert: 'Questions, bug reports and ideas are welcome. One issue per message helps us answer faster.',
+    contact: 'Contact',
+    howH: 'How to write to us',
+    stepsHtml: [
+      'Write to {mail}.',
+      'Say what you wanted to do and what happened instead.',
+      'Add which device you use, for example “phone with Android 15” or “laptop with Fedora”.',
+      'Add the Octapse version: open Settings, then About, then choose Copy version info, and paste it into your message.',
+    ],
+    contactExpertHtml: 'Write to {mail} and include your device, its system version and the Octapse version (Settings › About › Copy version info).',
+    reportH: 'A bug report that helps',
+    report: [
+      'The steps that lead to the bug, starting from opening the app.',
+      'What you expected and what happened instead.',
+      'Whether it also happens in a new, empty notes folder.',
+      'For a crash or a freeze: roughly when it happened, and what the app was doing.',
+    ],
+    privacyH: 'Your notes stay with you',
+    privacySimple: 'Please do not send your notes. If we need one to find a bug, we will ask for that one note, and you can remove anything private from it first.',
+    privacyExpert: 'Please do not send your notes, unless we ask for one note to reproduce a bug.',
+    beforeH: 'Before you write',
+    beforeHtml: [
+      'The {guides} explain how to bring notes over and keep them on every device.',
+      'The {download} helps you pick the right file for your device.',
+      'The {demo} shows how things work, with nothing to install.',
+    ],
+    beforeExpertHtml: 'Before you write: the {guides} explain how to bring notes over and keep them on every device.',
+    links: { guides: 'guides', download: 'download page', demo: 'interactive demo', slot: 'contact address' },
+  },
+  de: {
+    title: 'Octapse Support',
+    description: 'So stellst du eine Frage oder meldest einen Fehler.',
+    kicker: 'Support',
+    h1: 'Fragen und Fehlermeldungen',
+    ledeSimple: 'Du kommst nicht weiter, etwas funktioniert nicht, oder du hast eine Idee? Schreib uns. Eine kurze Nachricht in deinen eigenen Worten reicht.',
+    ledeExpert: 'Fragen, Fehlermeldungen und Ideen sind willkommen. Ein Thema pro Nachricht hilft uns, schneller zu antworten.',
+    contact: 'Kontakt',
+    howH: 'So schreibst du uns',
+    stepsHtml: [
+      'Schreib an {mail}.',
+      'Beschreib, was du tun wolltest und was stattdessen passiert ist.',
+      'Nenn dein Gerät, zum Beispiel „Handy mit Android 15“ oder „Laptop mit Fedora“.',
+      'Füge die Octapse-Version hinzu: Öffne Settings, dann About, wähle Copy version info und füge sie in deine Nachricht ein (die App ist vorerst auf Englisch).',
+    ],
+    contactExpertHtml: 'Schreib an {mail} und nenn dein Gerät, die Systemversion und die Octapse-Version (Settings › About › Copy version info).',
+    reportH: 'Eine Fehlermeldung, die weiterhilft',
+    report: [
+      'Die Schritte bis zum Fehler, ab dem Öffnen der App.',
+      'Was du erwartet hast und was stattdessen passiert ist.',
+      'Ob es auch in einem neuen, leeren Notizordner passiert.',
+      'Bei einem Absturz oder Hänger: ungefähr wann es passiert ist und was die App gerade gemacht hat.',
+    ],
+    privacyH: 'Deine Notizen bleiben bei dir',
+    privacySimple: 'Bitte schick uns keine Notizen. Brauchen wir eine, um einen Fehler zu finden, fragen wir nach genau dieser einen Notiz, und du kannst vorher alles Private daraus entfernen.',
+    privacyExpert: 'Bitte schick keine Notizen, außer wir fragen nach einer Notiz, um einen Fehler nachzustellen.',
+    beforeH: 'Bevor du schreibst',
+    beforeHtml: [
+      'Die {guides} erklären, wie du Notizen mitnimmst und sie auf allen Geräten hast.',
+      'Die {download} hilft dir, die richtige Datei für dein Gerät zu finden.',
+      'Die {demo} zeigt, wie alles funktioniert, ganz ohne Installation.',
+    ],
+    beforeExpertHtml: 'Bevor du schreibst: Die {guides} erklären, wie du Notizen mitnimmst und sie auf allen Geräten hast.',
+    links: { guides: 'Anleitungen', download: 'Download-Seite', demo: 'interaktive Demo', slot: 'Kontaktadresse' },
+  },
+  it: {
+    title: 'Assistenza Octapse',
+    description: 'Come fare una domanda o segnalare un errore.',
+    kicker: 'Assistenza',
+    h1: 'Domande e segnalazioni di errori',
+    ledeSimple: 'Sei bloccato, qualcosa non funziona o hai un’idea? Scrivici. Basta un breve messaggio con parole tue.',
+    ledeExpert: 'Domande, segnalazioni di errori e idee sono benvenute. Un solo argomento per messaggio ci aiuta a rispondere prima.',
+    contact: 'Contatto',
+    howH: 'Come scriverci',
+    stepsHtml: [
+      'Scrivi a {mail}.',
+      'Racconta cosa volevi fare e cosa è successo invece.',
+      'Indica il tuo dispositivo, per esempio “telefono con Android 15” o “portatile con Fedora”.',
+      'Aggiungi la versione di Octapse: apri Settings, poi About, scegli Copy version info e incollala nel messaggio (per ora l’app è in inglese).',
+    ],
+    contactExpertHtml: 'Scrivi a {mail} indicando il dispositivo, la versione del sistema e la versione di Octapse (Settings › About › Copy version info).',
+    reportH: 'Una segnalazione che aiuta',
+    report: [
+      "I passaggi che portano all'errore, a partire dall'apertura dell'app.",
+      'Cosa ti aspettavi e cosa è successo invece.',
+      'Se succede anche in una cartella di note nuova e vuota.',
+      "Per un arresto o un blocco: più o meno quando è successo e cosa stava facendo l'app.",
+    ],
+    privacyH: 'Le tue note restano con te',
+    privacySimple: 'Per favore non inviarci le tue note. Se ce ne serve una per trovare un errore, chiediamo proprio quella nota, e prima puoi togliere tutto ciò che è privato.',
+    privacyExpert: 'Per favore non inviare le tue note, a meno che non ti chiediamo una nota per riprodurre un errore.',
+    beforeH: 'Prima di scrivere',
+    beforeHtml: [
+      'Le {guides} spiegano come portare le note in Octapse e averle su ogni dispositivo.',
+      'La {download} ti aiuta a scegliere il file giusto per il tuo dispositivo.',
+      'La {demo} mostra come funziona tutto, senza installare nulla.',
+    ],
+    beforeExpertHtml: 'Prima di scrivere: le {guides} spiegano come portare le note in Octapse e averle su ogni dispositivo.',
+    links: { guides: 'guide', download: 'pagina di download', demo: 'demo interattiva', slot: 'indirizzo di contatto' },
+  },
+};

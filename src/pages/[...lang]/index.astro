@@ -1,49 +1,65 @@
 ---
-// Homepage v10: calm bands with ambient motion. Simple (default) or Expert is chosen with the header switch only.
+// Homepage v10 (/, /de, /it): calm bands with ambient motion. Simple (default) or Expert is chosen with the header switch only.
 // 1. Hero (ambient aurora) + SimpleHeroDemo (or full HeroPreview in Expert mode)
 // 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
 // 3. Folder ideas: 21 example folders in 5 groups, filtered with pure CSS (src/data/folders.ts)
 // 4. Areas of Application tabs (Engineering tab retains all 4 engineering diagrams + specs)
 // 5. Real App Screenshot Placeholder Gallery (Desktop, Tablet + Stylus, Phone)
 // 6. Common Questions (6 everyday + 2 Expert) + animated note-graph Endframe
-import Base from '../layouts/Base.astro';
-import ActionPair from '../components/ActionPair.astro';
-import SimpleHeroDemo from '../components/SimpleHeroDemo.astro';
-import HeroPreview from '../components/HeroPreview.astro';
-import AreasShowcase from '../components/AreasShowcase.astro';
-import ScreenshotGallery from '../components/ScreenshotGallery.astro';
-import Endframe from '../components/Endframe.astro';
-import FolderIdeas from '../components/FolderIdeas.astro';
-import '../styles/home.css';
-import { gates } from '../config/site';
-import { trailer } from '../data/shots';
-import releases from '../data/releases.json';
+// Text: src/i18n/strings/home.ts (the two hero previews: hero.ts); the script below reads its texts from data-* attributes.
+import Base from '../../layouts/Base.astro';
+import ActionPair from '../../components/ActionPair.astro';
+import SimpleHeroDemo from '../../components/SimpleHeroDemo.astro';
+import HeroPreview from '../../components/HeroPreview.astro';
+import AreasShowcase from '../../components/AreasShowcase.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import Endframe from '../../components/Endframe.astro';
+import FolderIdeas from '../../components/FolderIdeas.astro';
+import '../../styles/home.css';
+import { gates } from '../../config/site';
+import { trailer } from '../../data/shots';
+import releases from '../../data/releases.json';
+import { langOf, langPaths, localize } from '../../i18n';
+import { chrome, platformList } from '../../i18n/strings/chrome';
+import { home } from '../../i18n/strings/home';
 
-const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = home[lang];
+const c = chrome[lang];
+const k = t.disk;
+
+const platforms = platformList(lang, gates.windows);
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
+const sizeList = sizes.map((p) => t.sizeOn.replace('{size}', p.files.find((f) => f.size)?.size ?? '').replace('{name}', p.name)).join(', ');
+const [notePre, notePost] = k.note.split('{link}');
+const faqSync = t.faqSync.a.replace('{tools}', gates.appNames ? t.syncApps : t.syncAny).replace('{sync}', gates.syncBeta ? t.syncBeta : t.syncPlanned);
+const faqOpen = t.faqOpenHtml.a.replace('{migrate}', localize('/migrate', lang));
+const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win : '').replace('{download}', localize('/download', lang));
+const faqTiers = t.faqTiersHtml.a.replace('{roadmap}', localize('/roadmap', lang));
 ---
 <Base
-  title="Octapse | Calm notes, checklists, and ideas in plain files"
-  description={`A quiet notes and checklists app kept in a normal folder on ${platforms}. Switch to Expert mode for PKM, Kanban, Eisenhower, maths, and engineering tools.`}
+  title={t.title}
+  description={t.description.replace('{where}', platforms)}
   jsonLd
 >
   <!-- 1. Hero: Simple and Expert headlines; the mode switch lives in the header -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-aura" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="hero-copy">
-      <h1 id="hero-h" class="only-simple">Your tasks live inside your notes, and Octapse finds them.</h1>
-      <p class="hero-sub only-simple">Write notes, tick off checklists and plan your week. Everything is saved as ordinary files on your phone or computer, and works offline.</p>
+      <h1 id="hero-h" class="only-simple">{t.h1Simple}</h1>
+      <p class="hero-sub only-simple">{t.subSimple}</p>
 
-      <h1 class="only-expert">Local-first PKM, tasks, and visual thinking in plain files.</h1>
-      <p class="hero-sub only-expert">Markdown notes, inline tasks, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), stylus <code>.ink.svg</code>, and <code>.canvas</code> boards on a native Rust core with SQLite FTS5 full-text search.</p>
+      <h1 class="only-expert">{t.h1Expert}</h1>
+      <p class="hero-sub only-expert" set:html={t.subExpertHtml} />
 
-      <p class="mode-hint" id="mode-hint" aria-live="polite">Plain-English view. For the technical details, switch to Expert at the top of the page.</p>
+      <p class="mode-hint" id="mode-hint" aria-live="polite" data-simple={c.hintSimple} data-expert={c.hintExpert}>{c.hintSimple}</p>
 
       <div class="only-simple">
-        <ActionPair secondaryHref="/demo" secondaryLabel="Try interactive demo" />
+        <ActionPair secondaryHref="/demo" secondaryLabel={c.tryInteractive} />
       </div>
       <div class="only-expert">
-        <ActionPair secondaryHref="/demo" secondaryLabel="Open full workbench" />
+        <ActionPair secondaryHref="/demo" secondaryLabel={t.workbench} />
       </div>
     </div>
 
@@ -59,51 +75,51 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
   <section class="band band-alt" id="how-it-works" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head only-simple" data-reveal>
-        <h2 id="how-h">How it works, in three plain steps.</h2>
-        <p class="section-sub">No confusing setup, no cloud account, and no hidden format. Everything stays calm until you ask for more.</p>
+        <h2 id="how-h">{t.howH}</h2>
+        <p class="section-sub">{t.howSub}</p>
       </div>
 
       <div class="simple-rows only-simple">
         <div class="simple-row" data-reveal>
           <div class="sr-copy">
-            <span class="sr-num">Step 01</span>
-            <h3>Your notes stay in a normal folder.</h3>
-            <p>Pick any folder on your computer or phone. Every note saves as a readable text file and every sketch saves as a standard image file that opens in any browser.</p>
+            <span class="sr-num">{t.steps[0].num}</span>
+            <h3>{t.steps[0].h}</h3>
+            <p>{t.steps[0].p}</p>
           </div>
           <div class="sr-vis" aria-hidden="true">
             <svg viewBox="0 0 320 130" class="sr-svg">
               <rect x="12" y="18" width="96" height="94" rx="10" class="sr-box-acc"/>
-              <text x="26" y="42" class="sr-txt-acc">My Notes</text>
-              <text x="26" y="62" class="sr-mono">Laptop</text>
-              <text x="26" y="79" class="sr-mono">&amp; Phone</text>
+              <text x="26" y="42" class="sr-txt-acc">{t.s1Svg.folder}</text>
+              <text x="26" y="62" class="sr-mono">{t.s1Svg.device1}</text>
+              <text x="26" y="79" class="sr-mono">{t.s1Svg.device2}</text>
               <path d="M114 65 L146 65" class="sr-line-acc"/>
               <path d="M146 34 L162 34 M146 65 L162 65 M146 96 L162 96" class="sr-line-acc"/>
               <path d="M146 34 L146 96" class="sr-line-acc"/>
               <rect x="166" y="18" width="142" height="28" rx="7" class="sr-box-bg"/>
-              <text x="179" y="36" class="sr-mono">Trip-Plan.md</text>
+              <text x="179" y="36" class="sr-mono">{t.s1Svg.files[0]}</text>
               <rect x="166" y="51" width="142" height="28" rx="7" class="sr-box-bg"/>
-              <text x="179" y="69" class="sr-mono">Reading-Notes.md</text>
+              <text x="179" y="69" class="sr-mono">{t.s1Svg.files[1]}</text>
               <rect x="166" y="84" width="142" height="28" rx="7" class="sr-box-bg"/>
-              <text x="179" y="102" class="sr-mono">Room-Sketch.svg</text>
+              <text x="179" y="102" class="sr-mono">{t.s1Svg.files[2]}</text>
             </svg>
           </div>
         </div>
 
         <div class="simple-row simple-row-flip" data-reveal>
           <div class="sr-copy">
-            <span class="sr-num">Step 02</span>
-            <h3>Tasks gather themselves onto one quiet list.</h3>
-            <p>Add a simple checkbox inside any meeting note, recipe, or reading list. Octapse collects open tasks in Today so you never have to copy them twice.</p>
+            <span class="sr-num">{t.steps[1].num}</span>
+            <h3>{t.steps[1].h}</h3>
+            <p>{t.steps[1].p}</p>
           </div>
           <div class="sr-vis">
             <div class="simple-check-wrap">
               <ul class="task-list">
-                <li class="task-row"><label><input type="checkbox" id="s2-cb-1"><span class="task-text">Call dentist before Friday</span></label></li>
-                <li class="task-row"><label><input type="checkbox" id="s2-cb-2"><span class="task-text">Send draft essay to Anna</span></label></li>
+                <li class="task-row"><label><input type="checkbox" id="s2-cb-1"><span class="task-text">{t.s2Tasks[0]}</span></label></li>
+                <li class="task-row"><label><input type="checkbox" id="s2-cb-2"><span class="task-text">{t.s2Tasks[1]}</span></label></li>
               </ul>
               <div class="simple-today-bar">
-                <span>Today list</span>
-                <span id="s2-count" aria-live="polite">2 open tasks</span>
+                <span>{t.s2Bar}</span>
+                <span id="s2-count" aria-live="polite" data-none={t.s2None} data-one={t.s2One} data-other={t.s2Other}>{t.s2Other.replace('{n}', '2')}</span>
               </div>
             </div>
           </div>
@@ -111,21 +127,19 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 
         <div class="simple-row" data-reveal>
           <div class="sr-copy">
-            <span class="sr-num">Step 03</span>
-            <h3>Starts clean. Extra tools stay off until you want them.</h3>
-            <p>First launch gives you calm writing and checklists. Toggle on a daily planner, tablet sketchbook, pinboard, or maths view whenever a project calls for it.</p>
+            <span class="sr-num">{t.steps[2].num}</span>
+            <h3>{t.steps[2].h}</h3>
+            <p>{t.steps[2].p}</p>
           </div>
           <div class="sr-vis">
-            <div class="simple-mod-grid" role="group" aria-label="Try optional everyday tools">
-              <button type="button" class="simple-mod-btn" data-sm-tool="Daily Planner" aria-pressed="false"><span class="sm-dot"></span>Daily Planner</button>
-              <button type="button" class="simple-mod-btn" data-sm-tool="Tablet Sketchbook" aria-pressed="false"><span class="sm-dot"></span>Tablet Sketchbook</button>
-              <button type="button" class="simple-mod-btn" data-sm-tool="Visual Pinboard" aria-pressed="false"><span class="sm-dot"></span>Visual Pinboard</button>
-              <button type="button" class="simple-mod-btn" data-sm-tool="Maths &amp; Diagrams" aria-pressed="false"><span class="sm-dot"></span>Maths &amp; Diagrams</button>
+            <div class="simple-mod-grid" role="group" aria-label={t.s3Group}>
+              {t.s3Tools.map((tool) => (
+                <button type="button" class="simple-mod-btn" data-sm-tool={tool} aria-pressed="false"><span class="sm-dot"></span>{tool}</button>
+              ))}
             </div>
-            <div class="mod-preview" id="sm-list" aria-label="Active tools preview">
-              <span class="mp-label">Shown in app:</span>
-              <span class="mp-chip core">Notes</span>
-              <span class="mp-chip core">Checklists</span>
+            <div class="mod-preview" id="sm-list" aria-label={t.s3Preview}>
+              <span class="mp-label">{t.s3Label}</span>
+              {t.s3Core.map((chip) => <span class="mp-chip core">{chip}</span>)}
             </div>
           </div>
         </div>
@@ -134,78 +148,62 @@ const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
       <!-- Expert view: full PKM, productivity suites, Kanban, Eisenhower, Tier 1-3 specs & byte diff -->
       <div class="only-expert">
         <div class="section-head" data-reveal>
-          <h2>Productivity suite, PKM core, and byte-safe storage.</h2>
-          <p class="section-sub">Every optional module stays off until enabled, loading zero code and creating zero index tables while disabled. Specifications span Tier 1, Tier 2, and Tier 3 modules.</p>
+          <h2>{t.expertH}</h2>
+          <p class="section-sub">{t.expertSub}</p>
         </div>
 
         <div class="expert-grid" data-reveal>
-          <article class="expert-card">
-            <h3>PKM &amp; Fast Editor</h3>
-            <p>Live preview or raw Markdown with CodeMirror 6, bidirectional <code>[[wikilinks]]</code>, embeds, backlinks, unlinked-mention promotion, rename with minimal link updates, GFM tables, footnotes, and <code>Ctrl+J</code> keyboard hint mode.</p>
-            <div class="expert-tags"><code>SQLite FTS5 (100k notes)</code><code>Reading View</code><code>Pop-out panes</code></div>
-          </article>
-
-          <article class="expert-card">
-            <h3>Tasks, Calendar, Kanban &amp; Eisenhower</h3>
-            <p>Parses <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> with <code>@due(...)</code>, <code>@pri(...)</code>, and recurrence directly from plain notes into Today, manual-order Day Queue, Focus timer (Stopwatch / Pomodoro), <code>#status/</code> Kanban columns, and 2&times;2 Eisenhower views.</p>
-            <div class="expert-tags"><code>## Time log</code><code>Quests &amp; heatmap</code><code>Weekly review</code></div>
-          </article>
-
-          <article class="expert-card">
-            <h3>Visual Thinking &amp; Scientific Specs</h3>
-            <p>Endless pressure-sensitive <code>.ink.svg</code> stylus canvas, <code>.canvas</code> 1.0 boards, offline whiteboard island, tidy-tree mind maps (OPML / <code>.mm</code>), background Rust link graph, lazy KaTeX, and native Rust Typst preview / PDF export (Beta).</p>
-            <div class="expert-tags"><code>Tier 2–3 modules</code><code>Zero idle CPU</code><code>Open formats</code></div>
-          </article>
-
-          <article class="expert-card">
-            <h3>Crash-Safe Architecture &amp; Local Privacy</h3>
-            <p>Native Rust core + system webview (Tauri v2). Atomic temp-and-rename writes, <code>.trash/</code> recovery, pre-operation undo snapshots, EXIF stripping, scheduled local <code>.zip</code> backups, and opt-in WebDAV sync with preconditions (planned Beta).</p>
-            <div class="expert-tags"><code>Byte-preserving</code><code>Zero telemetry</code><code>Works offline</code></div>
-          </article>
+          {t.cards.map((card) => (
+            <article class="expert-card">
+              <h3>{card.h}</h3>
+              <p set:html={card.pHtml} />
+              <div class="expert-tags">{card.tags.map((tag) => <code>{tag}</code>)}</div>
+            </article>
+          ))}
         </div>
 
         <div class="split-2">
           <div data-reveal>
-            <h3>Check it on your own files.</h3>
-            <p class="section-sub">Toggle a checkbox or due date on the right, then inspect the exact bytes saved to disk.</p>
+            <h3>{t.checkH}</h3>
+            <p class="section-sub">{t.checkSub}</p>
             <ul class="checks">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account, no analytics, no crash reports{gates.syncBeta && <> (sync sends notes only to your server)</>}.</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Opens an existing Markdown folder{gates.appNames && <>, such as an Obsidian vault,</>} without changing a file.</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Never reformats untouched lines, endings, or spacing.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.check1.replace('{sync}', gates.syncBeta ? t.check1Sync : '')}</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.check2.replace('{app}', gates.appNames ? t.check2App : '')}</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.check3}</span></li>
               {gates.downloadSizes && sizes.length > 0 && (
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Download size: {sizes.map((p) => `${p.files.find((f) => f.size)?.size} on ${p.name}`).join(', ')}.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.sizes.replace('{list}', sizeList)}</span></li>
               )}
             </ul>
-            <a class="link-arrow" href="/features">Inspect full feature breakdown &amp; comparison &rarr;</a>
+            <a class="link-arrow" href={localize('/features', lang)}>{t.featuresLink}</a>
           </div>
 
           <div class="disk-card" data-reveal>
             <div class="disk-bar">
-              <span class="disk-name">Weekly-Plan.md</span>
-              <div class="seg disk-seg" role="tablist" aria-label="Compare note view and disk file">
-                <button type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true">How you write it</button>
-                <button type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1">What saves to disk</button>
+              <span class="disk-name">{k.file}</span>
+              <div class="seg disk-seg" role="tablist" aria-label={k.tabs}>
+                <button type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true">{k.tab1}</button>
+                <button type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1">{k.tab2}</button>
               </div>
             </div>
             <div class="disk-body" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
-              <p class="disk-note-h">Weekly priorities</p>
-              <p class="disk-note-p">Cross-check notes in <span class="note-link">Project-Brief</span> before Friday review.</p>
+              <p class="disk-note-h">{k.noteH}</p>
+              <p class="disk-note-p">{notePre}<span class="note-link">{k.brief}</span>{notePost}</p>
               <ul class="task-list">
-                <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">Outline Q1 milestones</span><span class="pill pill-ok">Done</span></label></li>
+                <li class="task-row"><label><input type="checkbox" checked disabled><span class="task-text">{k.tasks[0]}</span><span class="pill pill-ok">{k.done}</span></label></li>
                 <li class="task-row">
-                  <label><input type="checkbox" id="pf-cb"><span class="task-text">Review weekly budget and groceries</span></label>
-                  <button type="button" class="pill-btn" id="pf-due-btn" aria-pressed="false" title="Click to toggle due date">Today</button>
+                  <label><input type="checkbox" id="pf-cb"><span class="task-text">{k.tasks[1]}</span></label>
+                  <button type="button" class="pill-btn" id="pf-due-btn" aria-pressed="false" title={k.dueTitle} data-on={k.fri} data-off={k.today}>{k.today}</button>
                 </li>
               </ul>
-              <p class="disk-try" id="pf-hint">Tick the checkbox or click &ldquo;Today&rdquo;, then switch to &ldquo;What saves to disk&rdquo;.</p>
+              <p class="disk-try" id="pf-hint">{k.hint}</p>
             </div>
             <div class="disk-body" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden tabindex="0">
-              <pre class="raw-lines"><code><span class="raw-dim">## Weekly priorities</span>
-Cross-check notes in [[Project-Brief]] before Friday review.
+              <pre class="raw-lines"><code><span class="raw-dim">## {k.noteH}</span>
+{k.note.replace('{link}', `[[${k.brief}]]`)}
 
-<span class="raw-dim">- [x]</span> Outline Q1 milestones <span class="raw-dim">@due(2026-12-15)</span>
-- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] Review weekly budget and groceries <span class="raw-dim">@due(</span><span class="raw-hl" id="pf-due">2026-12-18</span><span class="raw-dim">)</span></code></pre>
-              <p class="disk-status" id="pf-status" aria-live="polite">Plain text file on disk. Only changed characters update.</p>
+<span class="raw-dim">- [x]</span> {k.tasks[0]} <span class="raw-dim">@due(2026-12-15)</span>
+- [<span class="raw-hl" id="pf-ch">&nbsp;</span>] {k.tasks[1]} <span class="raw-dim">@due(</span><span class="raw-hl" id="pf-due">2026-12-18</span><span class="raw-dim">)</span></code></pre>
+              <p class="disk-status" id="pf-status" aria-live="polite" data-tpl={k.statusTpl}>{k.status}</p>
             </div>
           </div>
         </div>
@@ -213,13 +211,13 @@ Cross-check notes in [[Project-Brief]] before Friday review.
 
       {gates.trailer && trailer && (
         <div class="section-head" style="margin-top: var(--space-7); margin-bottom: 0;">
-          <h3>See it in two minutes</h3>
+          <h3>{t.trailerH}</h3>
           <figure class="shot" style="margin-top: var(--space-4);">
             <video controls preload="none" poster={trailer.poster} width={trailer.width} height={trailer.height}>
               <source src={trailer.src} type="video/mp4" />
               <track kind="captions" src={trailer.captions} srclang="en" label="English" default />
             </video>
-            <figcaption>Captions are on. <a href={trailer.transcript}>Read the text version</a>.</figcaption>
+            <figcaption>{t.captions} <a href={trailer.transcript}>{t.transcript}</a>.</figcaption>
           </figure>
         </div>
       )}
@@ -230,9 +228,9 @@ Cross-check notes in [[Project-Brief]] before Friday review.
   <section class="band" id="folders" aria-labelledby="fold-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="kicker">Folder ideas</p>
-        <h2 id="fold-h">One folder for each part of your life.</h2>
-        <p class="section-sub">A few of the things people keep in Octapse. Pick a group to see example folders and the files inside them, then download one to start from.</p>
+        <p class="kicker">{t.foldersKicker}</p>
+        <h2 id="fold-h">{t.foldersH}</h2>
+        <p class="section-sub">{t.foldersSub}</p>
       </div>
       <FolderIdeas />
     </div>
@@ -242,8 +240,8 @@ Cross-check notes in [[Project-Brief]] before Friday review.
   <section class="band band-alt" id="applications" aria-labelledby="app-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="app-h">Made for whatever you work on.</h2>
-        <p class="section-sub">Pick a field below to see how one plain folder adapts &mdash; from literature, design, and music to business and full engineering notebooks.</p>
+        <h2 id="app-h">{t.appsH}</h2>
+        <p class="section-sub">{t.appsSub}</p>
       </div>
       <AreasShowcase />
     </div>
@@ -253,8 +251,8 @@ Cross-check notes in [[Project-Brief]] before Friday review.
   <section class="band" id="screenshots" aria-labelledby="shot-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="shot-h">Real app screenshots, arriving with the final design.</h2>
-        <p class="section-sub">These slots are reserved for genuine captures from Linux and Android once the interface design is locked.</p>
+        <h2 id="shot-h">{t.shotsH}</h2>
+        <p class="section-sub">{t.shotsSub}</p>
       </div>
       <ScreenshotGallery />
     </div>
@@ -264,39 +262,39 @@ Cross-check notes in [[Project-Brief]] before Friday review.
   <section class="band band-alt" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
-        <h2 id="faq-h">Common questions</h2>
+        <h2 id="faq-h">{t.faqH}</h2>
         <div class="faq-list">
           <details>
-            <summary>Where are my notes stored?</summary>
-            <p>In a folder you choose on your computer or phone, called a vault, as plain text files. Octapse keeps a search cache separately, so deleting the cache never loses a note.</p>
+            <summary>{t.faqStore.q}</summary>
+            <p>{t.faqStore.a}</p>
           </details>
           <details>
-            <summary>Do I need to be technical or know Markdown?</summary>
-            <p>No. You can type normally, tick checkboxes, insert tables, and pick dates with buttons and menus. Plain-text shortcuts are optional.</p>
+            <summary>{t.faqMarkdown.q}</summary>
+            <p>{t.faqMarkdown.a}</p>
           </details>
           <details>
-            <summary>Can I open my existing notes folder without converting it?</summary>
-            <p>Yes. Choose the folder on the Welcome screen; Octapse leaves your existing files untouched until you edit one. <a href="/migrate">How to switch</a>.</p>
+            <summary>{t.faqOpenHtml.q}</summary>
+            <p set:html={faqOpen} />
           </details>
           <details>
-            <summary>Do extra tools clutter the app or slow it down?</summary>
-            <p>No. Optional tools such as the planner, sketchbook, pinboard, and diagrams start switched off and load nothing until you turn them on.</p>
+            <summary>{t.faqTools.q}</summary>
+            <p>{t.faqTools.a}</p>
           </details>
           <details>
-            <summary>Does it work offline and sync without an account?</summary>
-            <p>Everything works offline with no account. Because your notes are ordinary files, {gates.appNames ? 'Syncthing, Git or any folder sync' : 'any folder sync'} works today.{gates.syncBeta ? <> Built-in WebDAV sync is also available as Beta.</> : ' An optional built-in WebDAV sync is planned too.'}</p>
+            <summary>{t.faqSync.q}</summary>
+            <p>{faqSync}</p>
           </details>
           <details>
-            <summary>Which platforms does it run on?</summary>
-            <p>Linux and Android, phones and tablets.{gates.windows && ' Windows 10 and 11.'} macOS, iPhone and iPad are planned, with no date yet. <a href="/download">Download</a>.</p>
+            <summary>{t.faqPlatformsHtml.q}</summary>
+            <p set:html={faqPlatforms} />
           </details>
           <details class="only-expert">
-            <summary>Why Rust and Tauri instead of a bundled browser?</summary>
-            <p>Markdown parsing, SQLite FTS5 indexing across 100,000 notes, graph layout, and atomic writes run in native Rust outside the system webview, avoiding bundled Chromium and Node overhead.</p>
+            <summary>{t.faqRust.q}</summary>
+            <p>{t.faqRust.a}</p>
           </details>
           <details class="only-expert">
-            <summary>How are Tier 1, Tier 2, and Tier 3 features organized?</summary>
-            <p>Tier 1 covers core local-first files, editor, and search; Tier 2 adds planner, Kanban, Eisenhower, Typst, PDF, and sync; Tier 3 houses visual thinking like ink, whiteboard, and mind maps behind optional modules. See <a href="/roadmap">Roadmap</a>.</p>
+            <summary>{t.faqTiersHtml.q}</summary>
+            <p set:html={faqTiers} />
           </details>
         </div>
       </div>
@@ -304,14 +302,19 @@ Cross-check notes in [[Project-Brief]] before Friday review.
   </section>
 
   <Endframe
-    sub={`Pick any folder on ${platforms}, write calmly, and switch on extra tools only when a project needs them.`}
+    sub={t.endSub.replace('{where}', platforms)}
     secondaryHref="/demo"
-    secondaryLabel="Try interactive demo"
+    secondaryLabel={c.tryInteractive}
   />
 
   <script>
     const d = document;
     const g = (id: string) => d.getElementById(id);
+    // Texts in the page's language come from data-* attributes: a count (data-none / -one / -other, {n})
+    // and a two-state button label (data-on / data-off).
+    const count = (el: HTMLElement, n: number) =>
+      ((n === 0 ? el.dataset.none : n === 1 ? el.dataset.one : el.dataset.other) || '').replace('{n}', String(n));
+    const flip = (el: HTMLElement, on: boolean) => (on ? el.dataset.on : el.dataset.off) || '';
 
     // Helper: freehand SVG sketchpad binder (shared by Simple tab and Expert Study tab)
     const bindSketch = (svgId: string, layerId: string, clearId: string, cls: string, onEnd?: (dAttr: string) => void, onClear?: () => void) => {
@@ -374,9 +377,9 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       g('sd-m-1')?.classList.toggle('is-done', c1);
       g('sd-m-2')?.classList.toggle('is-done', c2);
       const cnt = g('sd-count');
-      if (cnt) cnt.textContent = left === 0 ? 'All caught up for today' : `${left} item${left === 1 ? '' : 's'} left for today`;
+      if (cnt) cnt.textContent = count(cnt, left);
       const pc = g('sd-peek-code');
-      if (pc) pc.textContent = `# Weekend Trip & Reading List\n\n- [${c1 ? 'x' : ' '}] Pack rain jacket and trail map\n- [${c2 ? 'x' : ' '}] Read Chapter 4 of Invisible Cities`;
+      if (pc) pc.textContent = (pc.dataset.tpl || '').replace('{1}', c1 ? 'x' : ' ').replace('{2}', c2 ? 'x' : ' ');
     };
     g('sd-cb-1')?.addEventListener('change', syncSimple);
     g('sd-cb-2')?.addEventListener('change', syncSimple);
@@ -385,7 +388,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     peekBtn?.addEventListener('click', () => {
       const open = peekBtn.getAttribute('aria-expanded') !== 'true';
       peekBtn.setAttribute('aria-expanded', String(open));
-      peekBtn.textContent = open ? 'Hide saved file' : 'Peek at the saved file';
+      peekBtn.textContent = (open ? peekBtn.dataset.open : peekBtn.dataset.closed) || '';
       if (peekBox) peekBox.hidden = !open;
     });
     bindSketch('sd-ink-svg', 'sd-ink-user', 'sd-ink-clear', 'sd-user-stroke');
@@ -396,7 +399,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
         ((g('s2-cb-1') as HTMLInputElement | null)?.checked ? 0 : 1) +
         ((g('s2-cb-2') as HTMLInputElement | null)?.checked ? 0 : 1);
       const out = g('s2-count');
-      if (out) out.textContent = left === 0 ? 'All done' : `${left} open task${left === 1 ? '' : 's'}`;
+      if (out) out.textContent = count(out, left);
     };
     g('s2-cb-1')?.addEventListener('change', syncS2);
     g('s2-cb-2')?.addEventListener('change', syncS2);
@@ -456,7 +459,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     hpMode?.addEventListener('click', () => {
       const raw = stage?.classList.toggle('is-raw') ?? false;
       hpMode.setAttribute('aria-pressed', String(raw));
-      hpMode.textContent = raw ? 'Preview' : 'Plain .md';
+      hpMode.textContent = flip(hpMode, raw);
     });
     hpFocus?.addEventListener('click', () => {
       const foc = stage?.classList.toggle('is-focus') ?? false;
@@ -481,7 +484,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     hpDue?.addEventListener('click', () => {
       const fri = hpDue.getAttribute('aria-pressed') !== 'true';
       hpDue.setAttribute('aria-pressed', String(fri));
-      hpDue.textContent = fri ? 'Fri' : 'Today';
+      hpDue.textContent = flip(hpDue, fri);
       const raw = g('hp-raw-due');
       if (raw) { raw.textContent = fri ? '2026-12-20' : '2026-12-18'; raw.classList.add('changed'); }
     });
@@ -502,7 +505,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
       (code) => {
         const w = g('hp-raw-ink-wrap');
         const r = g('hp-raw-ink');
-        if (w && r) { r.textContent = `<!-- Lecture-Sketch.ink.svg -->\n<path d="${code}"/>`; r.classList.add('changed'); w.hidden = false; }
+        if (w && r) { r.textContent = `<!-- ${r.dataset.file} -->\n<path d="${code}"/>`; r.classList.add('changed'); w.hidden = false; }
       },
       () => {
         const w = g('hp-raw-ink-wrap');
@@ -518,7 +521,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     const due = g('pf-due');
     const syncDisk = () => {
       const out = g('pf-status');
-      if (out) out.textContent = `Line 5: [${cb?.checked ? 'x' : ' '}] @due(${due?.textContent}). Rest untouched.`;
+      if (out) out.textContent = (out.dataset.tpl || '').replace('{c}', cb?.checked ? 'x' : ' ').replace('{d}', due?.textContent || '');
     };
     cb?.addEventListener('change', () => {
       const ch = g('pf-ch');
@@ -528,7 +531,7 @@ Cross-check notes in [[Project-Brief]] before Friday review.
     dueBtn?.addEventListener('click', () => {
       const fri = dueBtn.getAttribute('aria-pressed') !== 'true';
       dueBtn.setAttribute('aria-pressed', String(fri));
-      dueBtn.textContent = fri ? 'Fri' : 'Today';
+      dueBtn.textContent = flip(dueBtn, fri);
       if (due) { due.textContent = fri ? '2026-12-20' : '2026-12-18'; due.classList.add('changed'); }
       syncDisk();
     });

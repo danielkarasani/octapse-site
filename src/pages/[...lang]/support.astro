@@ -1,0 +1,41 @@
+---
+// /support (and /de/support, /it/support): how to ask a question or report a bug. Every block has a Simple voice
+// (plain steps, the default) and an Expert voice (what a good bug report holds), switched in the header (core.ts §3).
+// Text: src/i18n/strings/support.ts.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { langOf, langPaths, localize } from '../../i18n';
+import { support } from '../../i18n/strings/support';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = support[lang];
+const mail = site.contactEmail ? `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : `<span class="slot">${t.links.slot}</span>`;
+const link = (path: string, text: string) => `<a href="${localize(path, lang)}">${text}</a>`;
+const fill = (s: string) =>
+  s.replace('{mail}', mail)
+    .replace('{guides}', link('/guides', t.links.guides))
+    .replace('{download}', link('/download', t.links.download))
+    .replace('{demo}', link('/demo', t.links.demo));
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section class="prose" aria-label={t.contact}>
+    <h2 class="only-simple">{t.howH}</h2>
+    <ol class="steps only-simple">{t.stepsHtml.map((s) => <li set:html={fill(s)} />)}</ol>
+    <p class="only-expert" set:html={fill(t.contactExpertHtml)} />
+    <h2 class="only-expert">{t.reportH}</h2>
+    <ul class="only-expert">{t.report.map((s) => <li>{s}</li>)}</ul>
+    <h2 class="only-simple">{t.privacyH}</h2>
+    <p class="only-simple">{t.privacySimple}</p>
+    <p class="only-expert">{t.privacyExpert}</p>
+    <h2 class="only-simple">{t.beforeH}</h2>
+    <ul class="only-simple">{t.beforeHtml.map((s) => <li set:html={fill(s)} />)}</ul>
+    <p class="only-expert" set:html={fill(t.beforeExpertHtml)} />
+  </section>
+</Base>
