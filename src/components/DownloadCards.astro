@@ -1,6 +1,7 @@
 ---
 // Download cards from src/data/releases.json. Linux and Android lead; Windows shows "Later" until gates.windows;
 // macOS, iPhone and iPad stay "After launch". A file without a url is listed without a link.
+// Each file note has a Simple voice (`plain`, keyed by file label) beside the Expert one from releases.json.
 import releases from '../data/releases.json';
 import { gates } from '../config/site';
 import '../styles/download.css';
@@ -11,6 +12,12 @@ const live = (url: string) => releases.publicDownloads && url !== '';
 const statusOf = (p: (typeof releases.platforms)[number]) =>
   p.id === 'windows' && !gates.windows ? 'later' : p.status === 'later' && gates.windows ? 'available' : p.status;
 const label: Record<string, string> = { available: 'Available', later: 'Later', planned: 'After launch' };
+const plain: Record<string, string> = {
+  '.rpm': 'Fedora',
+  '.deb': 'Ubuntu, Debian',
+  '.AppImage': 'if unsure',
+  '.apk': 'phone or tablet',
+};
 ---
 <div class="dl-grid" data-spot>
   {releases.platforms.map((p) => {
@@ -27,16 +34,16 @@ const label: Record<string, string> = { available: 'Available', later: 'Later', 
           <span class:list={['status-pill', { 'is-live': status === 'available', 'is-next': status !== 'available' }]}>{label[status]}</span>
         </div>
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
-        {status === 'later' && <p>Later: Windows 10 and 11, once it passes its first-start check on real machines.</p>}
+        {status === 'later' && <p><span class="only-simple">Later: Windows 10 and 11, once it has been tested on real computers.</span><span class="only-expert">Later: Windows 10 and 11, once it passes its first-start check on real machines.</span></p>}
         {status !== 'later' && <p>{p.summary}{p.id === 'android' && p.minVersion && <> Android {p.minVersion} or newer.</>}</p>}
         {status === 'available' && !compact && (
           <ul class="files">
             {p.files.map((f) => (
               <li>
                 {live(f.url) ? (
-                  <a href={f.url}><b>{f.label}</b><span>{f.note}{f.size && ` · ${f.size}`}</span></a>
+                  <a href={f.url}><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || f.note}</span><span class="only-expert">{f.note}</span>{f.size && ` · ${f.size}`}</span></a>
                 ) : (
-                  <span class="file"><b>{f.label}</b><span>{f.note}</span></span>
+                  <span class="file"><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || f.note}</span><span class="only-expert">{f.note}</span></span></span>
                 )}
                 {live(f.url) && f.sha256 && <p class="sha">SHA-256 {f.sha256}</p>}
               </li>

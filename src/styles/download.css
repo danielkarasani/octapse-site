@@ -34,3 +34,7 @@
 @media (max-width: 640px) {
   .dl-grid { grid-template-columns: 1fr; }
 }
+
+/* Simple mode: "Not sure which one you need?" guide right under the cards (download.astro) */
+.dl-pick { margin-top: var(--space-6); }
+.dl-pick h3 { margin-bottom: var(--space-4); }
