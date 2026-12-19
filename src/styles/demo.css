@@ -11,7 +11,7 @@
 .field-panel { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .field-panel[hidden] { display: none; }
 .no-js .field-panel[hidden] { display: grid; margin-top: 1.25rem; padding-top: 1.25rem; border-top: var(--hairline); }
-.field-copy h4 { margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--fg); line-height: 1.35; }
+.field-copy h3 { margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--fg); line-height: 1.35; }
 .field-copy p { color: var(--fg-secondary); font-size: 0.95rem; line-height: 1.55; }
 .field-jump-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .field-jump { margin-top: 0; }
