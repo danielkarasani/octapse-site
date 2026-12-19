@@ -1,6 +1,6 @@
 // Strings of /migrate in every language (src/i18n/index.ts). Fields ending in Html may hold <code> and <a> and are
 // rendered with set:html; {folders} is the link to the example folders, filled in by the page. The app cards
-// (gates.appNames) take name and English summary from src/data/apps.ts; German and Italian summaries sit here,
+// (gates.appNames) take name and English summary from src/data/apps.ts; German, Italian and Albanian summaries sit here,
 // keyed by slug. The per-app guide pages stay English. Terms: the app's glossary, then src/i18n/GLOSSARY.md.
 import type { Dict } from '../index';
 
@@ -146,5 +146,45 @@ export const migrate: Dict<Migrate> = {
     trademark: 'Ogni prodotto citato è un marchio del rispettivo titolare. Octapse non è affiliato a nessuno di essi.',
     endHeadline: 'Vuoi provarlo con la tua cartella delle note?',
     endSecondary: 'Scopri tutte le funzioni',
+  },
+  sq: {
+    title: 'Kaloni në Octapse | Merrni shënimet me vete',
+    description: 'Hapni ashtu siç është një dosje ekzistuese me shënime Markdown, ose sillni eksportime Markdown nga një aplikacion tjetër.',
+    kicker: 'Kalimi',
+    h1: 'Sillni dosjen tuaj. Mbani skedarët tuaj.',
+    ledeSimple: 'Octapse lexon skedarë të zakonshëm në një dosje që zgjidhni ju. Nëse shënimet tuaja janë tashmë skedarë, thjesht hapni atë dosje. Nëse ndodhen brenda një aplikacioni tjetër, ruani fillimisht një kopje të tyre.',
+    ledeExpert: 'Octapse punon me skedarë të thjeshtë Markdown në një dosje që zgjidhni ju. Nuk ka ku të importohet asgjë: drejtojeni te shënimet tuaja, ose te një eksportim nga një aplikacion tjetër.',
+    pathsH: 'Dy mënyra për të nisur',
+    option: 'Mundësia {n}',
+    oneSimpleH: 'Shënimet tuaja janë tashmë skedarë',
+    oneExpertH: 'Keni tashmë skedarë Markdown',
+    oneSimple: 'Zgjidhni atë dosje kur e nisni Octapse për herë të parë. Octapse e lë çdo skedar ashtu siç është derisa ta redaktoni, dhe pastaj ndryshon vetëm atë që keni shkruar.',
+    oneExpert: 'Zgjidhni dosjen në ekranin e mirëseardhjes (Welcome). Octapse nuk ndryshon asnjë skedar derisa të redaktoni një, dhe pastaj vetëm atë që keni ndryshuar.',
+    twoSimpleH: 'Shënimet tuaja janë brenda një aplikacioni tjetër',
+    twoExpertH: 'Shënimet tuaja janë në një aplikacion tjetër',
+    twoSimple: 'Shumica e aplikacioneve të shënimeve mund të ruajnë një kopje të shënimeve tuaja (shpesh quhet „eksportim“). Zgjidhni Markdown, ruajeni kopjen në një dosje bosh, pastaj hapeni atë dosje në Octapse. Lidhjet dhe figurat vijnë bashkë me to, për aq sa aplikacioni tjetër i përfshin në kopje.',
+    twoExpert: 'Eksportojini si Markdown në një dosje bosh, pastaj hapni atë dosje. Dosjet mbeten dosje; lidhjet dhe bashkëngjitjet vazhdojnë të punojnë aty ku eksportimi i ruan.',
+    knowH: 'Mirë ta dini',
+    knowHtml: [
+      'Ruajtja e një kopjeje nuk ndryshon asgjë në aplikacionin tjetër. Shënimet tuaja atje mbeten siç janë.',
+      'Skedarët, emri i të cilëve mbaron me <code>.md</code>, janë Markdown: tekst i zakonshëm me pak formatim, si <code>#</code> para një titulli.',
+      'Nëse kopja vjen si skedar <code>.zip</code>, fillimisht shpaketojeni, pastaj hapni dosjen që ndodhet brenda.',
+      'Doni të hidhni një sy më parë? Nisni nga një prej {folders}.',
+    ],
+    folders: 'dosjeve shembull',
+    appsH: 'Nga një aplikacion tjetër',
+    appsSub: 'Udhëzues të shkurtër, secili i kontrolluar me versionin aktual.',
+    readGuide: 'Lexoni udhëzuesin (në anglisht) →',
+    summaries: {
+      obsidian: 'Hapni dosjen e shënimeve tuaja ashtu siç është.',
+      logseq: 'Hapni drejtpërdrejt një graf të bazuar në skedarë.',
+      joplin: 'Eksportoni si Markdown, pastaj hapni dosjen.',
+      upnote: 'Eksportoni si Markdown, pastaj hapni dosjen.',
+      bear: 'Eksportoni shënimet si Markdown me bashkëngjitjet.',
+      'apple-notes': 'Eksportoni si Markdown, ose ngjitini.',
+    },
+    trademark: 'Çdo produkt i përmendur është markë tregtare e pronarit të vet. Octapse nuk është i lidhur me asnjërin prej tyre.',
+    endHeadline: 'Gati ta provoni me dosjen tuaj të shënimeve?',
+    endSecondary: 'Shihni të gjitha veçoritë',
   },
 };

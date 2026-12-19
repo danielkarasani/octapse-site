@@ -1,4 +1,4 @@
-// Text of /donate (and /de/donate, /it/donate): one button per donation service whose address is set in
+// Text of /donate (and /de/donate, /it/donate, /sq/donate): one button per donation service whose address is set in
 // site.donate (src/config/site.ts). Service names stay as the services write them. Fields ending in Html hold
 // {placeholders} that the page fills with links: {support}, {translate}, {privacy}.
 // No numbers about fees on purpose: the services change them, and the site states nothing it cannot back.
@@ -111,5 +111,32 @@ export const donate: Dict<DonateText> = {
     thanks: 'Grazie a tutte le persone che sostengono Octapse.',
     privacyHtml: 'Il servizio che scegli trasmette a chi pubblica Octapse ciò che inserisci lì, come nome, indirizzo e-mail, importo ed eventuale messaggio. Dettagli: {privacy}.',
     links: { support: 'pagina di supporto', translate: 'octapse-translations su GitHub', privacy: 'privacy' },
+  },
+  sq: {
+    title: 'Mbështetni Octapse',
+    description: 'Si ta mbështetni punën për Octapse, me një shumë që zgjidhni ju.',
+    kicker: 'Dhurime',
+    h1: 'Mbështetni punën për Octapse',
+    lede: 'Nëse Octapse ju ndihmon, mund ta mbështetni punën për të me një shumë që zgjidhni ju.',
+    chooseH: 'Zgjidhni një shërbim',
+    notes: {
+      kofi: 'Dhuratë e njëhershme, pa nevojë për llogari.',
+      stripe: 'Përmes Stripe, pa nevojë për llogari. Aty mund të shfaqen edhe mënyra të tjera pagese që përdoren në vendin tuaj.',
+      githubsponsors: 'E njëhershme ose mujore, me llogarinë tuaj GitHub. GitHub nuk mban asnjë pjesë nga sponsorizimet personale.',
+      buymeacoffee: 'Dhuratë e njëhershme, pa nevojë për llogari.',
+      paypal: 'Përmes llogarisë suaj PayPal.',
+      liberapay: 'Dhurata të përsëritura përmes një organizate jofitimprurëse evropiane; aty krijoni një llogari.',
+    },
+    labels: { stripe: 'Kartë · Apple Pay · Google Pay' },
+    bankHtml: 'Parapëlqeni një transfertë bankare? Shkruani te {mail} dhe të dhënat bankare do t’ju vijnë me e-mail.',
+    payNote: 'Pagesa bëhet në faqen e vetë shërbimit, ku zgjidhni shumën. Octapse nuk i sheh kurrë të dhënat tuaja të pagesës.',
+    nothingBack: 'Nuk jepet asgjë në këmbim dhe asgjë nuk ndryshon në aplikacion: asnjë distinktiv, asnjë veçori shtesë, asnjë emër në falënderime. Aplikacioni nuk e di kush ka dhuruar.',
+    otherH: 'Mënyra të tjera për të ndihmuar',
+    tell: 'Tregojini dikujt që mund ta pëlqejë.',
+    reportHtml: 'Njoftoni një gabim ose ndani një ide në {support}.',
+    translateHtml: 'Ndihmoni në përkthimin e Octapse: {translate}.',
+    thanks: 'Faleminderit të gjithëve që e mbështetin Octapse.',
+    privacyHtml: 'Shërbimi që zgjidhni i përcjell botuesit atë që shkruani aty, si emrin tuaj, adresën e e-mailit, shumën dhe mesazhin, nëse ka. Hollësi: {privacy}.',
+    links: { support: 'faqen e ndihmës', translate: 'octapse-translations në GitHub', privacy: 'privatësia' },
   },
 };

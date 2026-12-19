@@ -1,6 +1,6 @@
-# German and Italian: glossary and rules
+# German, Italian and Albanian: glossary and rules
 
-The site's German (`/de`) and Italian (`/it`) texts follow this page, so every page uses the same words.
+The site's German (`/de`), Italian (`/it`) and Albanian (`/sq`, own section below) texts follow this page, so every page uses the same words.
 They are drafted by Claude and reviewed by the owner (BRIEF.md §6). Change a term here first, then on the pages.
 
 ## The app's term lists come first
@@ -73,3 +73,20 @@ download) and the site's rules. Never write to that repository from here: ask th
 | export, a copy (of notes) | Export, eine Kopie | esportazione, una copia |
 | Eisenhower matrix | Eisenhower-Matrix | matrice di Eisenhower |
 | sync | Synchronisierung, synchronisieren | sincronizzazione, sincronizzare |
+
+## Albanian (`/sq`)
+
+Drafted by Claude, checked by the owner (owner, 2026-12-19). The app's `glossary/sq.md` comes first, as above.
+
+- **Address:** polite *ju* with plural verbs ("Shkarkoni", "Hapni"), as the app's Albanian and Albanian software do;
+  buttons and short commands use the singular imperative ("Shkarko", "Provo"). This differs from German and Italian
+  on purpose: it follows the app.
+- **Typography:** quotes „…“; always ë and ç, also in tags of the example notes (`#status/dërguar`); decimal comma,
+  thousands with a space (1 200); sentence case.
+- **Banned:** "AI" / "IA", "Pro", "falas", "pa pagesë", "burim i hapur" / "kod i hapur", "më i miri" / "më e mira"
+  (best), "revolucionar"; no exclamation marks.
+- **Site words:** Simple, Expert → „E thjeshtë“, „Ekspert“; example folders → dosjet shembull; interactive demo →
+  demo interaktive; Features → Veçoritë; Migrate → Kalimi; Roadmap → Plani (page: Plani i zhvillimit); Support →
+  Ndihma; Privacy → Privatësia; Legal notice → Njoftim ligjor; Donate → Dhuroni; offline → pa internet (Simple),
+  offline (Expert); stylus → laps elektronik (never "stilolaps", a ballpoint pen); vault → depo, as the app.
+- **The app is in English for now:** "(aplikacioni për momentin është në anglisht)".

@@ -1,7 +1,7 @@
-// Strings of /features (/de/features, /it/features) in every language (src/i18n/index.ts): the page, the
+// Strings of /features (/de/features, /it/features, /sq/features) in every language (src/i18n/index.ts): the page, the
 // comparison tables, and the four tabs of <FeatureTabs /> with their interactive previews. The English tab texts
-// come from src/data/features.ts; German and Italian repeat them in src/i18n/data/features.de.ts and .it.ts,
-// keyed by tab id, with every list in the order of the English one (gates and Beta marks stay English's).
+// come from src/data/features.ts; German, Italian and Albanian repeat them in src/i18n/data/features.de.ts,
+// .it.ts and .sq.ts, keyed by tab id, with every list in the order of the English one (gates and Beta marks stay English's).
 // The texts src/scripts/features.ts writes after a click sit in data-* attributes ({x} a name, {n} a count,
 // {col} a column). Placeholders the page fills: {excalidraw}, {sync} (gated parts), {tag}. Fields ending in Html
 // may hold <code> and <strong>; they are rendered with set:html. Terms: src/i18n/GLOSSARY.md and the app's lists.
@@ -9,6 +9,7 @@ import type { Dict } from '../index';
 import type { Feature } from '../../data/features';
 import { tabs as tabsDe, previews as previewsDe } from '../data/features.de';
 import { tabs as tabsIt, previews as previewsIt } from '../data/features.it';
+import { tabs as tabsSq, previews as previewsSq } from '../data/features.sq';
 
 /** One translated line; gate and beta stay those of the English line at the same place. */
 export type LineText = { html: string; named?: string; tag?: string };
@@ -316,5 +317,55 @@ export const featuresPage: Dict<Page> = {
     endSecondary: 'Prova la demo dal vivo',
     tabs: tabsIt,
     previews: previewsIt,
+  },
+  sq: {
+    title: 'Veçoritë | Octapse',
+    description: 'Zbuloni në Octapse shënime offline, detyra, planifikues, kanavacë, tabelë të bardhë dhe shënime me laps.',
+    kicker: 'Veçoritë',
+    h1: 'Gjithçka jeton në dosjen tuaj të shënimeve.',
+    ledeSimple: 'Shënime, lista detyrash, planifikim dhe vizatim në një aplikacion të qetë. Gjithçka ruhet si skedarë të zakonshëm në një dosje që zgjidhni ju, dhe shtesat mbeten të fikura derisa t’i doni.',
+    ledeExpert: 'Katër fusha, një rregull: shënimet tuaja mbeten skedarë të thjeshtë. Modulet opsionale nisin të çaktivizuara dhe nuk ngarkojnë asgjë derisa t’i aktivizoni.',
+    jump: 'Kaloni te një seksion i veçorive',
+    jumpAreas: 'Fushat kryesore',
+    jumpCompare: 'Krahasimi',
+    jumpDemo: 'Demo interaktive',
+    areasH: 'Fushat e veçorive',
+    noticeSimpleHtml: 'Kjo është pamja e thjeshtë. Për formatet e skedarëve, shkurtoret dhe specifikimet, kaloni te <strong>Ekspert</strong> në krye të faqes.',
+    tablist: 'Veçoritë',
+    offByDefault: '{tag}, çaktivizuar si parazgjedhje',
+    cmpSimpleH: 'Si ndryshon Octapse',
+    cmpExpertH: 'Octapse në krahasim',
+    subSimple: 'Krahasuar me aplikacionet e shënimeve që i mbajnë shënimet tuaja në serverët e tyre.',
+    subExpert: 'Pranë paketave të shënimeve vetëm në cloud dhe aplikacioneve desktop me shfletues të përfshirë.',
+    subExpertNamed: 'Pranë paketave të shënimeve vetëm në cloud dhe aplikacioneve desktop Electron.',
+    simpleTable: 'Tabelë e thjeshtë krahasimi, rrëshqet anash në ekrane të vogla',
+    simpleHead: ['Pyetja', 'Octapse', 'Aplikacione që i mbajnë shënimet në serverët e tyre'],
+    simpleRows: [
+      ['Ku janë shënimet e mia?', 'Në një dosje në pajisjen tuaj, si skedarë të zakonshëm', 'Në një bazë të dhënash në serverët e kompanisë'],
+      ['A më duhet internet?', 'Jo, gjithçka punon pa internet', 'Shpesh; pa internet punon vetëm një pjesë'],
+      ['A më duhet një llogari?', 'Jo', 'Po'],
+      ['Po nëse nuk e përdor më?', 'Skedarët tuaj mbeten të lexueshëm në çdo redaktues teksti', 'Duhet t’i eksportoni më parë, dhe shpesh humbet ndonjë detaj'],
+    ],
+    expertTable: 'Tabelë krahasimi, rrëshqet anash në ekrane të vogla',
+    expertHead: ['Aspekti', 'Octapse', 'Paketa shënimesh vetëm në cloud'],
+    appsCol: 'Aplikacione shënimesh me shfletues të përfshirë',
+    appsColNamed: 'Aplikacione shënimesh Electron',
+    expertRowsHtml: [
+      ['Skedarët dhe pronësia', '<code>.md</code>, <code>.ink.svg</code>, <code>.canvas</code>{excalidraw} të thjeshtë në dosjen tuaj', 'Një bazë të dhënash në cloud; eksportet humbasin detaje', '<code>.md</code> të thjeshtë, shpesh me gjendjen e shtojcave pranë tyre'],
+      ['Mjedisi i ekzekutimit', 'Bërthamë native në Rust dhe webview-i i sistemit (Tauri)', 'Një aplikacion në shfletues ose një guaskë uebi e përfshirë, plus sinkronizim në cloud', 'Një Chromium dhe një mjedis Node të përfshirë në çdo aplikacion'],
+      ['Nisja dhe modulet', 'Modulet e çaktivizuara nuk ngarkojnë asgjë në nisje', 'Paketa të mëdha aplikacionesh uebi', 'Disa paketa plus shtojcat e instaluara'],
+      ['Detyrat dhe pamjet', 'Detyra të integruara; planifikues, Kanban, kanavacë, hartë mendore, shkrim me dorë dhe graf opsionalë', 'Baza të dhënash në cloud; pak vizatim offline', 'Të ndërtuara nga shumë shtojca'],
+      ['Redaktim i sigurt', 'Ruajtje atomike, ndryshime që ruajnë çdo bajt, pamje të çastit para ndryshimeve masive', 'Pajtim mes serverit dhe cache-it', 'Varet nga shtojca; rishkrimi i skedarëve të tërë është i zakonshëm'],
+      ['Offline dhe privatësia', 'Bërthamë offline, pa telemetri{sync}', 'Llogari e detyrueshme; cache offline e kufizuar', 'Bërthamë lokale; sinkronizimi i ofruesit dhe shtesat ndryshojnë'],
+    ],
+    syncHtml: '; sinkronizim WebDAV që e aktivizoni vetë (Beta)',
+    exploreH: 'Provoni në shfletues çdo vegël interaktive',
+    exploreSimple: 'Shfletoni një dosje shembull me shënime dhe ndizni ose fikni shtesat, pa instaluar asgjë.',
+    exploreExpert: 'Provoni hapësirën e punës në veprim, diagramet sipas fushës, çelësat e moduleve dhe 6 vegla pune, pa instaluar asgjë.',
+    exploreBtn: 'Hapni demon interaktive →',
+    endHeadline: 'Gati ta provoni me dosjen tuaj?',
+    endSecondary: 'Provoni demon e drejtpërdrejtë',
+    tabs: tabsSq,
+    previews: previewsSq,
   },
 };

@@ -1,10 +1,11 @@
 // Strings of <FolderIdeas /> in every language (src/i18n/index.ts). The English cards and group names come from
-// src/data/folders.ts; German and Italian repeat their visible text in src/i18n/data/folders.de.ts and .it.ts,
+// src/data/folders.ts; German, Italian and Albanian repeat their visible text in src/i18n/data/folders.de.ts, .it.ts and .sq.ts,
 // keyed by slug. Each language's example downloads hold notes in that language (samples/<lang>/<slug>/). Fields ending in Html may hold <code>; they are rendered with set:html.
 import type { Dict } from '../index';
 import type { FolderGroup } from '../../data/folders';
 import { cards as cardsDe, groups as groupsDe } from '../data/folders.de';
 import { cards as cardsIt, groups as groupsIt } from '../data/folders.it';
+import { cards as cardsSq, groups as groupsSq } from '../data/folders.sq';
 
 /** The visible text of one card; slug, group and file kinds stay those of src/data/folders.ts. */
 export type FolderText = { name: string; who: string; desc: string; files: string[]; tool: string };
@@ -74,5 +75,21 @@ export const foldersUi: Dict<FoldersUi> = {
     getAll: 'Scarica tutti i {n} esempi (.zip)',
     groups: groupsIt,
     cards: cardsIt,
+  },
+  sq: {
+    legend: 'Shfaq dosjet shembull për',
+    all: 'Të gjitha {n}',
+    gridLabel: 'Dosje shembull',
+    filesLabel: 'Skedarë shembull në {name}',
+    getLabel: 'Shkarkoni dosjen shembull „{name}“, një skedar .zip',
+    get: 'Dosje shembull',
+    kindNote: 'Shënim (.md)',
+    kindSketch: 'Skicë',
+    kindAttachment: 'Bashkëngjitje',
+    samplesSimple: 'Çdo kartë vjen me një dosje shembull të gatshme, me shënime të vërteta. Shpaketojeni, hapeni në Octapse dhe bëjeni tuajën.',
+    samplesExpertHtml: 'Çdo dosje shembull përdor sintaksën e vetë Octapse: detyra me <code>@due</code>, <code>@pri</code> dhe <code>@recur</code>, shënime tabele me kolona <code>#status/</code>, matematikë dhe skica <code>.ink.svg</code>. Bashkëngjitjet i shtoni vetë.',
+    getAll: 'Shkarkoni të gjithë {n} shembujt (.zip)',
+    groups: groupsSq,
+    cards: cardsSq,
   },
 };

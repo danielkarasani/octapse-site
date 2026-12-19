@@ -100,4 +100,32 @@ export const gallery: Dict<Gallery> = {
     features: 'Scopri le funzioni',
     migrate: 'Porta qui la tua cartella',
   },
+  sq: {
+    region: 'Pamje ekrani të aplikacionit',
+    desktop: {
+      aria: 'Kornizë vendmbajtëse për një pamje të vërtetë ekrani të Octapse në një desktop Linux',
+      badge: 'Vend për pamjen e ekranit në desktop',
+      note: 'Linux (Fedora KDE) · E çelët dhe e errët',
+      title: 'Desktop · Linux',
+      caption: 'Pema e skedarëve, redaktues i qetë shënimesh, detyra dhe panele opsionale, kur të dalë ndërfaqja përfundimtare.',
+    },
+    tablet: {
+      aria: 'Kornizë vendmbajtëse për një pamje të vërtetë ekrani në një tablet Android me shënime dhe shkrim me dorë',
+      badge: 'Vend për foton e tabletit',
+      note: 'Tablet Android · Shënime dhe shkrim me dorë',
+      title: 'Tablet · Android dhe stilus',
+      caption: 'Shënime krah për krah, pamja e leximit dhe fletore për stilusin, të ndjeshme ndaj presionit.',
+    },
+    phone: {
+      aria: 'Kornizë vendmbajtëse për një pamje të vërtetë ekrani të Octapse në një telefon Android',
+      badge: 'Vend për telefonin',
+      note: 'Android · Shënime të shpejta',
+      title: 'Telefon · Android',
+      caption: 'Shënim i shpejtë me një gisht, lista kontrolli në Sot dhe lexim i qetë offline.',
+    },
+    statusHtml: '<strong>Dizajni në punë e sipër:</strong> aplikacioni po merr ende veçori të reja dhe pamja e tij përfundimtare po përsoset. Pamje të vërteta ekrani nga Linux dhe Android do t’i zëvendësojnë këto korniza.',
+    roadmap: 'Shihni planin',
+    features: 'Zbuloni veçoritë',
+    migrate: 'Sillni dosjen tuaj',
+  },
 };
