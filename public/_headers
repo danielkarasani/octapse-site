@@ -27,3 +27,8 @@
   Cache-Control: public, max-age=86400
   Content-Type: application/zip
   X-Robots-Tag: noindex
+
+/:lang/samples/*
+  Cache-Control: public, max-age=86400
+  Content-Type: application/zip
+  X-Robots-Tag: noindex
