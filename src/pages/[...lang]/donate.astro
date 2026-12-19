@@ -27,11 +27,12 @@ const fill = (s: string) =>
     <ul class="donate-list">
       {donateLinks.map((d, i) => (
         <li>
-          <a class={i === 0 ? 'btn btn-primary' : 'btn btn-quiet'} href={d.url} rel="noopener">{d.name} ↗</a>
+          <a class={i === 0 ? 'btn btn-primary' : 'btn btn-quiet'} href={d.url} rel="noopener">{t.labels[d.id] ?? d.name} ↗</a>
           <span class="small">{t.notes[d.id]}</span>
         </li>
       ))}
     </ul>
+    {site.contactEmail && <p set:html={t.bankHtml.replace('{mail}', `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>`)} />}
     <p>{t.payNote}</p>
     <p>{t.nothingBack}</p>
     <h2>{t.otherH}</h2>
