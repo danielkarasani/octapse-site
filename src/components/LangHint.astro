@@ -1,0 +1,29 @@
+---
+// Language hint: one quiet line under the header that offers this page in the visitor's browser language,
+// when the site has that language and the page is not already in it. Hidden by default and without
+// JavaScript; core.ts §7 compares navigator.languages with the offers below and shows at most one.
+// Each offer is written in its own language, so a German reader sees German on an English page.
+// Nothing is stored or sent: hiding it lasts for this tab only (window.name, like theme and mode).
+import { langOf, basePath, switchTo, translated, langs, langTags, type Lang } from '../i18n';
+
+const lang = langOf(Astro.url);
+const words: Record<Lang, { read: string; hide: string }> = {
+  en: { read: 'Read this page in English', hide: 'Hide' },
+  de: { read: 'Diese Seite auf Deutsch lesen', hide: 'Ausblenden' },
+  it: { read: 'Leggi questa pagina in italiano', hide: 'Nascondi' },
+  sq: { read: 'Lexojeni këtë faqe në shqip', hide: 'Fshihe' },
+  zh: { read: '用中文阅读本页', hide: '隐藏' },
+};
+// Only pages that exist in every language get the hint; an offer is { href, text, hide label, lang tag }.
+const offers = translated.has(basePath(Astro.url))
+  ? Object.fromEntries(langs.filter((l) => l !== lang).map((l) => [l, { h: switchTo(Astro.url, l), t: words[l].read, x: words[l].hide, g: langTags[l] }]))
+  : null;
+---
+{offers && (
+  <div class="lang-hint" id="lang-hint" hidden data-lang={lang} data-offers={JSON.stringify(offers)}>
+    <div class="wrap lang-hint-in">
+      <a id="lang-hint-a" href="/"></a>
+      <button type="button" id="lang-hint-x"><span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+)}
