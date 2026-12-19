@@ -82,7 +82,7 @@ export const foldersUi: Dict<FoldersUi> = {
     all: 'Të gjitha {n}',
     gridLabel: 'Dosje shembull',
     filesLabel: 'Skedarë shembull në {name}',
-    getLabel: 'Shkarkoni dosjen shembull „{name}“, një skedar .zip',
+    getLabel: 'Dosje shembull „{name}“: shkarkoni skedarin .zip', // begins with the visible text (axe: label-content-name-mismatch)
     get: 'Dosje shembull',
     kindNote: 'Shënim (.md)',
     kindSketch: 'Skicë',

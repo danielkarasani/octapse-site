@@ -27,7 +27,7 @@ const here = basePath(Astro.url);
         <button type="button" data-mode-btn="expert" aria-pressed="false">{t.expert}</button>
       </div>
       <details class="lang-pick">
-        <summary aria-label={`${t.language}${colon[lang]} ${langNames[lang]}`}><span aria-hidden="true">{lang.toUpperCase()}</span></summary>
+        <summary><span aria-hidden="true">{lang.toUpperCase()}</span><span class="sr-only">{t.language}{colon[lang]} {langNames[lang]}</span></summary>
         <ul>
           {langs.map((l) => (
             <li><a href={switchTo(Astro.url, l)} hreflang={langTags[l]} lang={langTags[l]} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>

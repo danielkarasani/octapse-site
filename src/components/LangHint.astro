@@ -3,8 +3,10 @@
 // when the site has that language and the page is not already in it. Hidden by default and without
 // JavaScript; core.ts §7 compares navigator.languages with the offers below and shows at most one.
 // Each offer is written in its own language, so a German reader sees German on an English page.
+// An <aside> labelled "Language" in the page's language, so it sits in a landmark (axe: region).
 // Nothing is stored or sent: hiding it lasts for this tab only (window.name, like theme and mode).
 import { langOf, basePath, switchTo, translated, langs, langTags, type Lang } from '../i18n';
+import { chrome } from '../i18n/strings/chrome';
 
 const lang = langOf(Astro.url);
 const words: Record<Lang, { read: string; hide: string }> = {
@@ -20,10 +22,10 @@ const offers = translated.has(basePath(Astro.url))
   : null;
 ---
 {offers && (
-  <div class="lang-hint" id="lang-hint" hidden data-lang={lang} data-offers={JSON.stringify(offers)}>
+  <aside class="lang-hint" id="lang-hint" hidden aria-label={chrome[lang].language} data-lang={lang} data-offers={JSON.stringify(offers)}>
     <div class="wrap lang-hint-in">
       <a id="lang-hint-a" href="/"></a>
       <button type="button" id="lang-hint-x"><span aria-hidden="true">×</span></button>
     </div>
-  </div>
+  </aside>
 )}
