@@ -30,6 +30,8 @@ export const site = {
   },
   // Public repository of the app's translations and term lists (MIT): "Help translate Octapse" in the footer and on /support.
   translateUrl: 'https://github.com/danielkarasani/octapse-translations',
+  // Bug reports and ideas: the Issues tab of the public download repository (owner 2026-12-19), on /contribute.
+  issuesUrl: 'https://github.com/danielkarasani/octapse-releases/issues',
 };
 
 export const gates = {
@@ -93,6 +95,7 @@ export const footerNav = [
   ...(gates.whatsNew ? [{ href: '/whats-new', label: "What's new" }] : []),
   { href: '/guides', label: 'Guides' },
   { href: '/support', label: 'Support' },
+  { href: '/contribute', label: 'Contribute' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/legal', label: 'Legal notice' },
 ];

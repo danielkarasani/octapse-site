@@ -542,7 +542,7 @@ export const home: Dict<Home> = {
       },
       {
         h: '可视化思考与科研',
-        pHtml: '无限延展、支持压感的 <code>.ink.svg</code> 手写画布，<code>.canvas</code> 1.0 画布，独立运行的离线白板，整齐树状布局的思维导图（OPML / <code>.mm</code>），在后台由 Rust 计算的链接关系图谱，按需加载的 KaTeX，以及原生 Rust 实现的 Typst 预览 / PDF 导出（Beta）。',
+        pHtml: '无限延展、支持压感的 <code>.ink.svg</code> 手写页，<code>.canvas</code> 1.0 画布，独立运行的离线白板，整齐树状布局的思维导图（OPML / <code>.mm</code>），在后台由 Rust 计算的链接关系图谱，按需加载的 KaTeX，以及原生 Rust 实现的 Typst 预览 / PDF 导出（Beta）。',
         tags: ['Tier 2–3 模块', '空闲时零 CPU 占用', '开放格式'],
       },
       {

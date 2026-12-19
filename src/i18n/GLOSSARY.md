@@ -104,7 +104,7 @@ comes first, as above.
 - **Banned:** "AI", "Pro", 人工智能, 免费, 开源, 最好 / 最佳 / 最强, 革命性, 无缝; no exclamation marks, also no "！".
 - **Site words:** Simple, Expert → 简单, 专家; Features → 功能; Demo → 演示; Download → 下载; Migrate → 迁移; Roadmap →
   路线图; Guides → 指南; Support → 支持; Privacy → 隐私; Legal notice → 法律声明; Donate → 捐助; example folders →
-  示例文件夹; interactive → 交互式; offline → 离线; account → 账号; stylus → 手写笔; pinboard → 图钉板; extras →
+  示例文件夹; interactive → 交互式; offline → 离线; account → 账号; stylus → 手写笔; canvas (`.canvas`) → 画布 (never 画板); ink → 手写, an `.ink.svg` page → 手写页, the hero drawing pad → 手写板; pinboard → 图钉板; extras →
   附加功能; recipes → 菜谱; Planner → 日程; Inbox → 收集箱; Eisenhower matrix → 四象限; Kanban → 看板; vault → 笔记库,
   as the app.
 - **The app is in English for now:** its button names stay English in the text, marked "（英文）" where needed.

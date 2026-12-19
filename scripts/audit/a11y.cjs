@@ -7,7 +7,7 @@ const fs = require('fs');
 // axe-core is fetched for the run only: npm i --no-save axe-core@4, or AXE=/path/to/axe.min.js.
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
 const B = process.env.B || 'http://localhost:4331';
-const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal', '/whats-new'];
+const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal', '/whats-new', '/contribute'];
 const langs = ['', '/de', '/it', '/sq', '/zh'];
 (async () => {
   const b = await chromium.launch(); const agg = {};
