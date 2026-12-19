@@ -19,7 +19,7 @@ export const ogLocales: Dict<string> = { en: 'en_GB', de: 'de_DE', it: 'it_IT' }
 
 /** English paths (no language prefix) that also exist under /de and /it. Add a page here once it is translated. */
 // /donate is listed only while it is built (donateOn), so no link or sitemap entry points to a missing page.
-export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/guides', ...(donateOn ? ['/donate'] : [])]);
+export const translated = new Set<string>(['/', '/download', '/support', '/features', '/demo', '/migrate', '/roadmap', '/guides', '/privacy', '/legal', ...(donateOn ? ['/donate'] : [])]);
 
 /** getStaticPaths for a page in src/pages/[...lang]/: the English root plus /de and /it. */
 export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'de' } }, { params: { lang: 'it' } }];

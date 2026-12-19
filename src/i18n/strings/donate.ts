@@ -83,7 +83,7 @@ export const donate: Dict<DonateText> = {
     translateHtml: 'Hilf beim Übersetzen: {translate}.',
     thanks: 'Danke an alle, die Octapse unterstützen.',
     privacyHtml: 'Der Dienst, den du wählst, gibt an den Herausgeber weiter, was du dort eingibst, etwa deinen Namen, deine E-Mail-Adresse, den Betrag und eine Nachricht. Mehr dazu: {privacy}.',
-    links: { support: 'Support-Seite', translate: 'octapse-translations auf GitHub', privacy: 'Datenschutz (Englisch)' },
+    links: { support: 'Support-Seite', translate: 'octapse-translations auf GitHub', privacy: 'Datenschutz' },
   },
   it: {
     title: 'Sostieni Octapse',
@@ -110,6 +110,6 @@ export const donate: Dict<DonateText> = {
     translateHtml: 'Aiuta a tradurre Octapse: {translate}.',
     thanks: 'Grazie a tutte le persone che sostengono Octapse.',
     privacyHtml: 'Il servizio che scegli trasmette a chi pubblica Octapse ciò che inserisci lì, come nome, indirizzo e-mail, importo ed eventuale messaggio. Dettagli: {privacy}.',
-    links: { support: 'pagina di supporto', translate: 'octapse-translations su GitHub', privacy: 'privacy (in inglese)' },
+    links: { support: 'pagina di supporto', translate: 'octapse-translations su GitHub', privacy: 'privacy' },
   },
 };
