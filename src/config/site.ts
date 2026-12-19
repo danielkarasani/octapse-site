@@ -14,10 +14,13 @@ export const site = {
   contactEmail: '', // O-52: support and legal contact
   vatNumber: '', // O-46: Partita IVA, only once it exists
   privacyLastChanged: '', // date of the last privacy text change, e.g. "17 December 2026"
-  // O-51 (amended 2026-12-19): the owner's pages on the four donation services, used only by /donate.
-  // Each button appears once its address is filled in; with all four empty, no /donate page and no footer link exist.
+  // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
+  // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
+  // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.
   donate: {
     kofi: '', // e.g. 'https://ko-fi.com/<name>'
+    stripe: '', // a Stripe Payment Link with "customers choose what to pay", e.g. 'https://buy.stripe.com/<id>'
+    githubsponsors: '', // e.g. 'https://github.com/sponsors/<name>'
     buymeacoffee: '', // e.g. 'https://buymeacoffee.com/<name>'
     paypal: '', // e.g. 'https://paypal.me/<name>'
     liberapay: '', // e.g. 'https://liberapay.com/<name>'
@@ -54,8 +57,10 @@ export const gates = {
 export const donateLinks = (
   [
     ['kofi', 'Ko-fi'],
-    ['buymeacoffee', 'Buy Me a Coffee'],
+    ['stripe', 'Stripe'],
     ['paypal', 'PayPal'],
+    ['githubsponsors', 'GitHub Sponsors'],
+    ['buymeacoffee', 'Buy Me a Coffee'],
     ['liberapay', 'Liberapay'],
   ] as const
 )

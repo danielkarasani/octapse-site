@@ -190,10 +190,12 @@ a.card h3 { color: var(--accent); }
 .prose ul { padding-left: 1.2rem; margin: 0 0 1rem; color: var(--fg-secondary); }
 .prose li { margin-bottom: var(--space-2); }
 /* /donate: one row per service, the button and its one-line note side by side, stacked on phones. */
-.prose .donate-list { list-style: none; padding: 0; }
-.donate-list li { display: grid; grid-template-columns: 13rem 1fr; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.prose .donate-list { list-style: none; padding: 0; display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: var(--space-3); }
+/* Each row joins the list's grid, so every button takes the width of the longest label. */
+.donate-list li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; margin: 0; }
 @media (max-width: 640px) {
-  .donate-list li { grid-template-columns: 1fr; gap: var(--space-1); margin-bottom: var(--space-4); }
+  .prose .donate-list { grid-template-columns: 1fr; gap: var(--space-4); }
+  .donate-list li { gap: var(--space-1); }
   .donate-list .btn { justify-self: start; }
 }
 .notice {

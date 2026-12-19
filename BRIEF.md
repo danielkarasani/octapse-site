@@ -54,7 +54,7 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 | `legalDraft` | "Draft, not checked" on `/privacy` and `/legal` | **Turning it off** needs an Italian lawyer to confirm both texts |
 | `site.indexable` | Search engines may index the site | Launch day |
 | `releases.publicDownloads` | Direct download links | Owner decision O-19: the release files are public |
-| `donate` | The `/donate` page (in English, German and Italian) with one button per service: Ko-fi, Buy Me a Coffee, PayPal, Liberapay. Its footer link reads "Donate" / "Spenden" / "Donare" on every page except `/support` | **On** (owner, 2026-12-19): live as soon as one address in `site.donate` is filled, without waiting for the tax answer (O-46); the owner takes that risk. A service shows only with its address. Donations live on the website only, never in the app (O-51, amended 2026-12-17 and 2026-12-19) |
+| `donate` | The `/donate` page (in English, German and Italian) with one button per service: Ko-fi, Stripe (shown as "Card · Apple Pay · Google Pay"), PayPal, GitHub Sponsors, Buy Me a Coffee, Liberapay. No IBAN on the page (owner, 2026-12-19): a bank transfer is offered on request by e-mail, a line shown only once `contactEmail` is set. Wero is not offered until it has donation links where the owner lives. Its footer link reads "Donate" / "Spenden" / "Donare" on every page except `/support` | **On** (owner, 2026-12-19): live as soon as one address in `site.donate` is filled, without waiting for the tax answer (O-46); the owner takes that risk. A service shows only with its address. Donations live on the website only, never in the app (O-51, amended 2026-12-17 and 2026-12-19) |
 
 The empty slots in `site.ts` are:
 - publisher (O-18);
@@ -62,7 +62,7 @@ The empty slots in `site.ts` are:
 - contact e-mail (O-52);
 - Partita IVA (O-46);
 - the privacy date;
-- the four donation pages (`site.donate`: Ko-fi, Buy Me a Coffee, PayPal, Liberapay; O-51).
+- the donation pages (`site.donate`: Ko-fi, Stripe Payment Link, PayPal, GitHub Sponsors, Buy Me a Coffee, Liberapay; O-51).
 
 While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
 
