@@ -3,9 +3,13 @@
 
 .dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
 .dl { display: flex; flex-direction: column; padding: var(--space-5); border: var(--hairline); border-radius: var(--radius-lg); background: var(--bg-elev); }
-.dl.lead { border-color: var(--accent); box-shadow: var(--shadow-card); background: var(--bg); }
+.dl.lead { box-shadow: var(--shadow-card); background: var(--bg); }
 .dl.muted h3 { color: var(--muted); }
-.dl.here { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* The visitor's own system (core.ts adds .here): one accent frame, drawn as border plus a 1px ring so it reads
+   as a single 2px line with no gap, and a small "Your device" line under the name. */
+.dl.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-card); }
+.dl-yours { display: none; }
+.dl.here .dl-yours { display: block; margin: -0.25rem 0 0.5rem; font: 600 var(--text-xs) var(--sans); color: var(--accent); }
 .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
 .dl-icon {
   width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--bg-subtle); border: var(--hairline);
@@ -21,8 +25,10 @@
   padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
   color: var(--fg); text-decoration: none; font-size: var(--text-sm);
 }
-.files a:hover { border-color: var(--accent); }
-.files span.file { border-style: dashed; color: var(--muted); }
+.files a:hover { border-color: var(--accent); background: var(--accent-soft); }
+/* Not downloadable yet: quiet filled rows, no border, so the card does not look like a stack of boxes. */
+.files span.file { border-color: transparent; background: var(--bg-subtle); color: var(--muted); }
+.files span.file b { color: var(--fg); }
 .files b { font: 600 0.9rem var(--mono); }
 .files a span, .files span.file span { text-align: right; }
 .sha { font: 0.7rem var(--mono); color: var(--muted); word-break: break-all; margin: 0; }

@@ -35,6 +35,7 @@ const note = (label: string, en: string) => t.fileNotes[label] || en;
           <span class:list={['status-pill', { 'is-live': status === 'available', 'is-next': status !== 'available' }]}>{label[status]}</span>
         </div>
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
+        <p class="dl-yours">{t.yours}</p>
         {status === 'later' && <p><span class="only-simple">{t.laterSimple}</span><span class="only-expert">{t.laterExpert}</span></p>}
         {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
         {status === 'available' && !compact && (
