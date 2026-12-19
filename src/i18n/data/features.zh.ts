@@ -70,22 +70,22 @@ export const tabs: Record<Feature['id'], FeatureText> = {
       intro: '只在项目需要时才打开绘图工具。绘图存为普通文件，其他程序也能打开。',
       bullets: [
         { html: '在平板上用笔手写和绘图；搭在屏幕上的手不会留下痕迹。', tag: '可选' },
-        { html: '用白板快速画图示，用画板像在桌上摆卡片一样整理想法。', tag: '可选' },
+        { html: '用白板快速画图示，用画布像在桌上摆卡片一样整理想法。', tag: '可选' },
         { html: '把一条笔记的标题看成思维导图，也能看到笔记之间如何相互链接。', tag: '可选' },
       ],
     },
     headline: '草图、导图和图示，就存在笔记旁边。',
-    intro: '只打开你在学习、研究或架构设计中需要的那个视觉工具。每块画板或每幅绘图都存为纯文本、JSON 或标准 SVG。',
+    intro: '只打开你在学习、研究或架构设计中需要的那个视觉工具。每块画布或每幅绘图都存为纯文本、JSON 或标准 SVG。',
     bullets: [
-      { html: '支持压感的 <code>.ink.svg</code> 画布，带防误触、橡皮擦、套索和笔记嵌入，任何浏览器都能查看。', tag: '手写模块' },
+      { html: '支持压感的 <code>.ink.svg</code> 手写页，带防误触、橡皮擦、套索和笔记嵌入，任何浏览器都能查看。', tag: '手写模块' },
       {
         html: '白板运行在离线的独立区域中，自带字体，并可链接到你的笔记。',
         named: '与 Excalidraw 兼容的白板，运行在离线的独立区域中，自带字体，并可链接到你的笔记。',
         tag: '白板模块',
       },
       {
-        html: '带 Markdown 卡片的 <code>.canvas</code> 画板，以及从笔记实时绘制的思维导图，支持 OPML 导入和导出。',
-        named: '带 Markdown 卡片的 <code>.canvas</code> 画板（JSON Canvas），以及从笔记实时绘制的思维导图，支持 OPML 和 FreeMind 导入和导出。',
+        html: '带 Markdown 卡片的 <code>.canvas</code> 画布，以及从笔记实时绘制的思维导图，支持 OPML 导入和导出。',
+        named: '带 Markdown 卡片的 <code>.canvas</code> 画布（JSON Canvas），以及从笔记实时绘制的思维导图，支持 OPML 和 FreeMind 导入和导出。',
         tag: '画布和思维导图模块',
       },
       { html: '一到两层链接深度的局部关系图谱，以及整个文件夹的关系图谱，在后台线程中完成布局。', tag: '关系图谱模块' },

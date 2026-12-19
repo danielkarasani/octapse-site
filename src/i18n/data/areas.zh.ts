@@ -48,14 +48,14 @@ export const areas: Record<AreaId, AreaText> = {
     tabLabel: '设计与艺术',
     eyebrow: '视觉思考者、工作室与创作者',
     headline: '钉住参考图，用笔勾画版式，项目简报就放在作品旁边。',
-    simpleDesc: '在开放的视觉画板上摆放图片、色彩笔记和草图，客户反馈和印刷规格则整齐地写下来。',
-    expertNote: '无限的 .ink.svg 手写笔画布（防误触、套索、橡皮擦）、.canvas 1.0 画板、离线的白板独立区域，以及本地照片去重。',
+    simpleDesc: '在开放的视觉画布上摆放图片、色彩笔记和草图，客户反馈和印刷规格则整齐地写下来。',
+    expertNote: '无限的 .ink.svg 手写页（防误触、套索、橡皮擦）、.canvas 1.0 画布、离线的白板独立区域，以及本地照片去重。',
     examples: [
-      { title: '视觉情绪板', desc: '把草图、笔记和参考图放在同一块画板上。', file: '情绪板.canvas' },
+      { title: '视觉情绪板', desc: '把草图、笔记和参考图放在同一块画布上。', file: '情绪板.canvas' },
       { title: '快速钢笔小稿', desc: '在开放的 SVG 文件中起草构图或标志，任何地方都能查看。', file: '小稿.ink.svg' },
       { title: '展览与工作室记录', desc: '记下材料成本、装裱尺寸和画廊截止日期。', file: '工作室简报.md' },
     ],
-    demoLinks: ['看看视觉画板', '试试白板和手写'],
+    demoLinks: ['看看视觉画布', '试试白板和手写'],
   },
   music: {
     tabLabel: '音乐',
@@ -99,8 +99,8 @@ export const areas: Record<AreaId, AreaText> = {
   software: {
     tabLabel: '软件与计算机',
     eyebrow: '开发者、架构师与研究者',
-    headline: 'RFC、运维手册、架构画板和纯文本规格说明，就放在你的工作旁边。',
-    simpleDesc: '快速的键盘搜索、整洁的代码块和图示画板，都存在普通文件里，与 Git 和任何编辑器顺畅配合。',
+    headline: 'RFC、运维手册、架构画布和纯文本规格说明，就放在你的工作旁边。',
+    simpleDesc: '快速的键盘搜索、整洁的代码块和图示画布，都存在普通文件里，与 Git 和任何编辑器顺畅配合。',
     expertNote: '原生 Rust SQLite FTS5，覆盖 100,000 条笔记；Ctrl+J 键盘提示；temp+rename 原子保存；保留字节的 diff；本地链接图谱。',
     examples: [
       { title: '架构与 RFC', desc: '把技术决策写成可读的 Markdown，与图示放在一起做版本管理。', file: 'API-架构.md' },

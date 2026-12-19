@@ -4,7 +4,7 @@
 // Reflow at 320 px and text at 200 % (WCAG 1.4.10, 1.4.4); a visible focus ring at every Tab stop (2.4.7).
 const { chromium } = require('playwright');
 const B = process.env.B || 'http://localhost:4331';
-const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal', '/whats-new'];
+const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal', '/whats-new', '/contribute'];
 (async () => {
   const b = await chromium.launch(); const out = [];
   // 1.4.10 reflow at 320 px, and 1.4.4 text at 200 % in a 640 px window

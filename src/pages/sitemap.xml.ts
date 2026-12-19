@@ -4,7 +4,7 @@ import { translated as all, prefixed } from '../i18n';
 // /whats-new is built for review before gates.whatsNew is on, but listed only once the gate is on.
 const translated = [...all].filter((p) => p !== '/whats-new' || gates.whatsNew);
 export function GET() {
-  const paths = ['/', '/features', '/demo', '/download', '/migrate', '/roadmap', ...(gates.whatsNew ? ['/whats-new'] : []), '/guides', '/support', '/privacy', '/legal',
+  const paths = ['/', '/features', '/demo', '/download', '/migrate', '/roadmap', ...(gates.whatsNew ? ['/whats-new'] : []), '/guides', '/support', '/contribute', '/privacy', '/legal',
     ...(gates.appNames ? apps.map((a) => `/guides/coming-from/${a.slug}`) : []),
     ...(donateOn ? ['/donate'] : [])];
   // Translated pages also exist under every language prefix (src/i18n/index.ts).
