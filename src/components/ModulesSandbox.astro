@@ -1,12 +1,13 @@
 ---
 // Interactive Modular Sidebar switcher: toggle optional modules on/off to see sidebar items update live.
-// Lives in a clean dedicated section on /features#modules while keeping / focused and uncluttered.
+// Lives in a clean dedicated section on /demo#modules while keeping / focused and uncluttered.
+// .mod-explain (Simple mode only) says in plain words what each extra does.
 ---
 <div class="modules-box" data-reveal>
   <div class="modules-head">
     <div>
-      <p class="modules-title">Build your workspace: toggle what shows in your sidebar</p>
-      <p class="modules-hint">Flip switches below to see active menu views update live</p>
+      <p class="modules-title"><span class="only-simple">Choose your extras</span><span class="only-expert">Build your workspace: toggle what shows in your sidebar</span></p>
+      <p class="modules-hint"><span class="only-simple">Flip a switch and watch the menu below change</span><span class="only-expert">Flip switches below to see active menu views update live</span></p>
     </div>
   </div>
   <div class="switch-grid">
@@ -41,5 +42,13 @@
     <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
     <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
   </div>
-  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</p>
+  <ul class="mod-explain only-simple" aria-label="What each extra does">
+    <li><b>Day planner:</b> today’s tasks on a timeline, with a timer.</li>
+    <li><b>Kanban &amp; Eisenhower:</b> tasks as cards you move between columns, or sorted by what is urgent and what is important.</li>
+    <li><b>Stylus ink:</b> handwriting and drawing with a tablet pen.</li>
+    <li><b>Whiteboard:</b> an open space to sketch boxes and arrows.</li>
+    <li><b>Mind maps:</b> the headings of a note, shown as a map.</li>
+    <li><b>Link graph:</b> a picture of how your notes connect.</li>
+  </ul>
+  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite"><span class="only-simple">Right now only notes and to-do lists are on. Extras that are off stay out of the menus.</span><span class="only-expert">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</span></p>
 </div>

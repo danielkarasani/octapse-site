@@ -1,9 +1,11 @@
 ---
 // Rebalanced 6-category workflow explorer covering Everyday, Study, Work & Writing,
 // Software & Dev, Engineering (Energy, Mechanical, Industrial & Control), and Economics.
+// title/desc/modules are the Expert voice; s = the Simple voice (plain words), shown by default.
 const fields = [
   {
     id: 'prod',
+    s: { title: 'Plan your week, trips and meals in one place.', desc: 'Write shopping lists, packing lists and a short diary. Tick off a task in any note and it also shows as done in your list for today.', modules: ['Notes & to-do lists', 'Day planner', 'Photo privacy'] },
     tabLabel: 'Everyday & Personal',
     label: 'Everyday & Personal',
     title: 'Organise weekly plans, trips, recipes, and daily time logs in plain text.',
@@ -14,6 +16,7 @@ const fields = [
   },
   {
     id: 'study',
+    s: { title: 'Keep lecture notes, sketches and thesis sources together.', desc: 'Type your notes next to a drawing made with a tablet pen, lay out your sources on a board, and turn a chapter into a tidy PDF, all without internet.', modules: ['Notes & maths', 'Pen drawing', 'Tidy PDFs (Beta)'] },
     tabLabel: 'Study & Research',
     label: 'Study & Research',
     title: 'Keep lecture equations, tablet ink sketches, and thesis sources together.',
@@ -24,6 +27,7 @@ const fields = [
   },
   {
     id: 'writing',
+    s: { title: 'Plan chapters, follow up on meetings and write without distractions.', desc: 'Write a long manuscript or a team brief, move action items across a board of columns, and see your chapter headings as a map.', modules: ['Writing without distractions', 'Boards', 'Mind maps'] },
     tabLabel: 'Work & Writing',
     label: 'Work, Writing & Creative',
     title: 'Outline chapters, manage meeting actions, and write in calm Focus mode.',
@@ -37,6 +41,7 @@ const fields = [
   },
   {
     id: 'dev',
+    s: { title: 'Keep plans, how-to notes and diagrams beside your code.', desc: 'Write notes with code examples, link related notes by name, and sketch how the parts of a system fit together on a whiteboard.', modules: ['Notes', 'Whiteboard', 'Map of links'] },
     tabLabel: 'Software & Dev',
     label: 'Software & Architecture',
     title: 'Keep RFCs, local runbooks, and architecture sketches right next to your code.',
@@ -50,6 +55,7 @@ const fields = [
   },
   {
     id: 'energy',
+    s: { title: 'Calculations, drawings and checklists for an engineering project.', desc: 'Keep formulas, tables of measurements and improvement notes next to your drawings, saved as ordinary picture files that open in any web browser.', modules: ['Notes & maths', 'Pen drawing', 'Pinboard & boards'] },
     tabLabel: 'Engineering',
     label: 'Energy, Mechanical, Industrial & Control',
     title: 'Combine microgrid sizing, beam loads, takt balance, and PID loops in one folder.',
@@ -65,6 +71,7 @@ const fields = [
   },
   {
     id: 'econ',
+    s: { title: 'Connect budget assumptions, cost models and research notes.', desc: 'Link your sources by name, work out when a plan starts paying for itself, outline an article as a map, and share a clean report.', modules: ['Linked notes', 'Mind maps', 'Tidy PDFs (Beta)'] },
     tabLabel: 'Economics & Finance',
     label: 'Economics & Finance',
     title: 'Link quarterly assumptions, break-even models, and research memos offline.',
@@ -88,8 +95,9 @@ const fields = [
     <div class="field-panel" role="tabpanel" id={`fe-p-${f.id}`} aria-labelledby={`fe-t-${f.id}`} hidden={i !== 0} tabindex="0">
       <div class="field-copy">
         <p class="panel-label">{f.label}</p>
-        <h4>{f.title}</h4>
-        <p>{f.desc}</p>
+        <h4><span class="only-simple">{f.s.title}</span><span class="only-expert">{f.title}</span></h4>
+        <p class="only-simple">{f.s.desc}</p>
+        <p class="only-expert">{f.desc}</p>
         <div class="field-jump-row">
           {f.jumps.map((j, ji) => (
             <button
@@ -97,7 +105,7 @@ const fields = [
               class:list={['btn-sm', 'field-jump', { 'btn-sm-primary': ji === 0 }]}
               data-go={j.go}
               data-note={j.note}
-              data-scroll="workspace"
+              data-scroll="app-frame"
             >{j.label} &uarr;</button>
           ))}
         </div>
@@ -109,7 +117,8 @@ const fields = [
         </div>
         <div>
           <p class="tree-h">Tools used</p>
-          <div class="chip-row">{f.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
+          <div class="chip-row only-simple">{f.s.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
+          <div class="chip-row only-expert">{f.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
         </div>
       </div>
     </div>

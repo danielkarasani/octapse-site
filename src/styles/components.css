@@ -120,7 +120,7 @@ main > section.endframe:not(.band) { max-width: none; } /* beats base.css main >
 .endframe-rail li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .endframe-rail svg { width: 15px; height: 15px; stroke: var(--ok); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-#workspace, #how-it-works, #folders, #applications, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
+#workspace, #app-frame, #how-it-works, #folders, #applications, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
 
 /* FeatureTabs, cards, roadmap, prose & media slots */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
