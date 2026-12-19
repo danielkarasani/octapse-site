@@ -2,6 +2,7 @@
 // "Folder ideas" gallery on the homepage: everyday examples of what one Octapse folder can hold.
 // Filtering is pure CSS (radio chips + :has(), rules in home.css), so it works with JavaScript off.
 // Browsers without :has() simply show every card. The pointer spotlight (--x/--y) is set by core.ts §6.
+// Each card links its example folder, a .zip built from samples/<slug>/ (src/data/samples.ts, src/pages/samples/).
 import { folderGroups, folders } from '../data/folders';
 import '../styles/folders.css';
 
@@ -33,9 +34,19 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
         <ul class="fi-files" aria-label={`Example files in ${f.name}`}>
           {f.files.map((file) => <li data-k={kind(file)}>{file}</li>)}
         </ul>
-        <span class="fi-tool only-expert">{f.tool}</span>
+        <div class="fi-foot">
+          <span class="fi-tool only-expert">{f.tool}</span>
+          <a class="fi-get" href={`/samples/${f.slug}.zip`} download aria-label={`Download the ${f.name} example folder, a .zip file`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>Example folder
+          </a>
+        </div>
       </li>
     ))}
   </ul>
   <p class="fi-legend" aria-hidden="true"><span><i></i>Note (.md)</span><span><i class="ink"></i>Sketch</span><span><i class="att"></i>Attachment</span></p>
+  <p class="fi-samples">
+    <span class="only-simple">Every card comes with a ready-made example folder of real notes. Unzip it, open it in Octapse, and make it yours.</span>
+    <span class="only-expert">Each example folder uses Octapse's own syntax: tasks with <code>@due</code>, <code>@pri</code> and <code>@recur</code>, board notes with <code>#status/</code> columns, maths, and <code>.ink.svg</code> sketches. Attachments stay yours to add.</span>
+    <a class="link-arrow" href="/samples/octapse-examples.zip" download>Download all {folders.length} examples (.zip)</a>
+  </p>
 </div>
