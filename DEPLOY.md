@@ -34,7 +34,7 @@ you edit a file ──► push to main on GitHub
                         ▼
         Cloudflare Workers Builds (watches main)
           1. npm install
-          2. npm run build      → Astro writes the pages to dist/ and checks the budgets
+          2. npm run build      → Astro writes the pages to dist/ and checks them
           3. npx wrangler deploy → uploads dist/ as the Worker "octapse-site"
                         │
                         ▼
@@ -46,7 +46,7 @@ you edit a file ──► push to main on GitHub
 | `wrangler.jsonc` | Cloudflare's settings for the site. It serves `dist/` as static files with no server code. Its rules: `html_handling: auto-trailing-slash` serves `/features` from `features.html`, and `not_found_handling: 404-page` serves `404.html` for unknown addresses. |
 | `public/_headers` | Copied to `dist/_headers`. Cloudflare sends these headers with every page: a content security policy that allows only the site's own files, plus `nosniff`, `no-referrer`, no framing, and no camera, microphone or location. |
 | `.node-version` | Tells Cloudflare's build to use Node 22, which Astro needs. |
-| `package.json` → `build` | `astro build` plus `scripts/check-budget.mjs`. If a page breaks a budget, the build fails, and so does the deploy. The live site then stays on the last good version. |
+| `package.json` → `build` | `astro build` plus `scripts/check-budget.mjs` and `scripts/check-rules.mjs`. A page over a size target only gets a `WARN` line. If a page loads from another host or breaks a wording rule, the build fails, and so does the deploy. The live site then stays on the last good version. |
 
 ## 2. Tutorial: the one-time setup, step by step
 
@@ -138,7 +138,7 @@ In **Workers & Pages** › **octapse-site** you can see:
 ### A build failed
 - The live site keeps the last good version.
 - Open the failed build's log and read the last 20 lines.
-  - `FAIL … JavaScript … > 5 kB`, `HTML + CSS … > 50 kB` or `loads from another host` comes from the budget check (BRIEF.md §4). Undo the change that broke it.
+  - `FAIL … loads from another host` comes from the budget check (BRIEF.md §4). Undo the change that broke it. A `WARN … over the … target` line does not stop the build.
   - Any other error: run `npm run build` locally; it shows the same message.
 - Fix it, then push again.
 

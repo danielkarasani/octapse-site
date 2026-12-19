@@ -43,7 +43,7 @@ sudo dnf install nodejs git
    npm run dev
    ```
 
-4. Before you push, build the real site and check the size budgets:
+4. Before you push, build the real site. It checks the wording rules and outside requests, and reports each page's size against its reference target:
 
    ```bash
    npm run build
