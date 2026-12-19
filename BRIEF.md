@@ -65,6 +65,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 ## 4. Limits (each one is checked or must be; page weight is a reference target)
 
 - **No data collection:** no forms, no e-mail sign-up, no cookies, no `localStorage` or `sessionStorage`, no analytics, no tracking pixel.
+  - The theme and Simple/Expert choices carry from page to page in the same tab through `window.name` only (owner decision 2026-12-19): tab memory, never written to disk, gone when the tab closes. The privacy page's "stores nothing on your device" stays true.
 - **No outside requests:** no font service, no CDN, no video embed that loads on its own. Every page loads only from its own domain.
   - `npm run build` fails on a page that loads from another host.
 - **Page weight, reference targets (owner decision 2026-12-19):** JavaScript about 5 kB per page (gzip), HTML + CSS about 50 kB per page (gzip). They come from `docs/marketing/WEBSITE.md` §9, where they are an opinion for fast first loads on phones. A page may go over them when the extra weight buys something visitors use; `npm run build` prints a `WARN` line and goes on. Keep pages as light as the feature allows, and load heavy extras only on the page that needs them.

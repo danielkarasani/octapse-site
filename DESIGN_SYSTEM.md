@@ -102,7 +102,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 
 ## 6. Components and their patterns
 
-- **Audience Mode toggle (`.mode-switch`):** stateless in-memory switch (`html[data-mode="simple" | "expert"]`, defaulting to `simple`) synced across the sticky header and hero. Zero cookies or storage.
+- **Audience Mode toggle (`.mode-switch`):** in-memory switch (`html[data-mode="simple" | "expert"]`, defaulting to `simple`) synced across the sticky header and hero. Since 2026-12-19 (owner decision) it and the theme button are remembered from page to page in the same tab through `window.name` (`octapse:t=<theme>;m=<mode>`, written by `core.ts`, read before first paint by the inline head script in `Base.astro`): tab memory only, gone when the tab closes, cleared by the browser on a move to another site. Zero cookies or storage.
 - **Unified CTA (`<ActionPair />`):** two even 48px buttons (`Download` + secondary button) centered with `.cta-sub` (`Other platforms (...) · No account, works offline`) directly underneath.
 - **Homepage (`/`):** calm 5-band overview:
   1. `.hero`: `Simple` ↔ `Technical & Power Users` toggle, clear headline/sub-line, `<ActionPair />`, and `<SimpleHeroDemo />` (`Write & Check Off`, `Sketch & Draw`, `Your Folder`) or `<HeroPreview />` in Expert mode.

@@ -1,5 +1,5 @@
-// Shared lean runtime: scroll progress, header elevation, calm reveals, stateless Simple/Expert toggle,
-// session-only theme switch, OS download links, WAI-ARIA tabs with #hash activation, and (§6) pointer effects:
+// Shared lean runtime: scroll progress, header elevation, calm reveals, Simple/Expert toggle and theme switch
+// (both remembered for this tab only, see `remember`), OS download links, WAI-ARIA tabs with #hash activation, and (§6) pointer effects:
 // cursor glow, card spotlights ([data-spot] > *) and endframe parallax. §6 runs only for a fine pointer
 // without reduced motion, writes CSS variables once per frame, and never blocks scrolling (passive listener).
 
@@ -10,6 +10,14 @@ const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
 const byId = (id: string) => doc.getElementById(id);
 const all = <T extends Element>(s: string, p: ParentNode = doc) => [...p.querySelectorAll<T>(s)];
+
+// The theme and Simple/Expert choices follow the visitor from page to page in the same tab. They live in
+// window.name: tab memory, never written to disk, gone when the tab closes, and cleared by the browser when
+// the tab moves to another site. No cookies, no localStorage, no sessionStorage (BRIEF.md §4).
+// Base.astro's inline head script reads the same "octapse:t=<theme>;m=<mode>" string before first paint.
+const remember = () => {
+  window.name = `octapse:t=${root.dataset.theme || ''};m=${root.dataset.mode === 'expert' ? 'expert' : 'simple'}`;
+};
 
 // 1. Scroll progress + sticky header state
 const head = byId('top');
@@ -33,7 +41,7 @@ if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => io.observe(el));
 }
 
-// 3. Stateless Simple <-> Expert mode switch (header buttons; the hero hint names the current view)
+// 3. Simple <-> Expert mode switch (header buttons; the hero hint names the current view)
 const modeBtns = all<HTMLButtonElement>('[data-mode-btn]');
 const modeHint = byId('mode-hint');
 const setMode = (mode: 'simple' | 'expert') => {
@@ -47,9 +55,15 @@ const setMode = (mode: 'simple' | 'expert') => {
   }
   all(`[data-reveal].only-${mode}, .only-${mode} [data-reveal]`).forEach((el) => el.classList.add('in'));
 };
-modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeBtn === 'expert' ? 'expert' : 'simple')));
+modeBtns.forEach((b) =>
+  b.addEventListener('click', () => {
+    setMode(b.dataset.modeBtn === 'expert' ? 'expert' : 'simple');
+    remember();
+  }),
+);
+if (root.dataset.mode === 'expert') setMode('expert'); // restored by the head script: sync buttons and hint
 
-// 4. Session-only theme toggle and detected OS download links
+// 4. Theme toggle (remembered for this tab) and detected OS download links
 const themeBtn = byId('theme-btn');
 if (themeBtn) {
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
@@ -66,6 +80,7 @@ if (themeBtn) {
     }
     root.dataset.theme = isDark() ? 'light' : 'dark';
     syncTheme();
+    remember();
   });
 }
 

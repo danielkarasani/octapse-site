@@ -45,7 +45,9 @@ const ld = {
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script is:inline>document.documentElement.classList.remove('no-js')</script>
+<!-- Before first paint: drop no-js and restore this tab's theme and Simple/Expert choice from window.name
+     (tab memory only, written by core.ts §4; nothing is stored on the device). -->
+<script is:inline>(function(r,m){r.classList.remove('no-js');m=/^octapse:t=(dark|light|);m=(simple|expert)$/.exec(window.name);if(m){if(m[1])r.dataset.theme=m[1];r.dataset.mode=m[2]}})(document.documentElement)</script>
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
 <body>
