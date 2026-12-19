@@ -20,3 +20,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  # The site audit (scripts/audit/README.md): axe-core on every page and language, reflow at 320 px and text at
+  # 200 %, a visible focus ring at every Tab stop. It fails the pull request on any finding. Playwright and
+  # axe-core are fetched for this job only (--no-save: nothing is added to package.json or shipped to visitors).
+  # Playwright (Apache-2.0) is pinned to the version the cloud sessions use; axe-core (MPL-2.0) to major 4.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright@1.63.0 axe-core@4
+      - run: npx playwright install --with-deps chromium
+      - name: Serve the build
+        run: |
+          node scripts/audit/serve.cjs dist 4331 &
+          for i in $(seq 1 20); do curl -sf http://localhost:4331/ >/dev/null && break; sleep 0.5; done
+      - run: node scripts/audit/a11y.cjs
+      - run: node scripts/audit/layout.cjs

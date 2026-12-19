@@ -36,5 +36,6 @@ const langs = ['', '/de', '/it', '/sq', '/zh'];
     v.ex.slice(0, 4).forEach((e) => console.log('   · ' + e));
   }
   if (!Object.keys(agg).length) console.log('no violations');
+  else process.exitCode = 1; // CI (.github/workflows/ci.yml, job audit) fails on any violation
   await b.close();
 })();

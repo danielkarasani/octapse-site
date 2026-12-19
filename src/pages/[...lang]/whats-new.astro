@@ -8,6 +8,7 @@ import Endframe from '../../components/Endframe.astro';
 import { gates } from '../../config/site';
 import { langOf, langPaths, langTags } from '../../i18n';
 import { changes } from '../../data/changes';
+import releases from '../../data/releases.json';
 import { whatsNew } from '../../i18n/strings/whatsnew';
 
 export const getStaticPaths = langPaths;
@@ -17,6 +18,19 @@ const day = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : langTags[lang], { 
 const items = changes.map((c) => ({ ...c, when: day.format(new Date(c.date)), text: t.entries[c.tag] }));
 const missing = items.filter((i) => !i.text).map((i) => i.tag);
 if (missing.length) throw new Error(`whats-new (${lang}): no entry for ${missing.join(', ')}`);
+// The build stops when the list and the release disagree, so a public release never ships without its entry
+// in every language (owner 2026-12-19): the linked release (releases.json releaseTag) must be listed, tags are
+// unique, dates are real days, newest first, and every entry has Simple and Expert points.
+const tags = changes.map((c) => c.tag);
+if (releases.releaseTag && !tags.includes(releases.releaseTag)) throw new Error(`whats-new: releases.json releaseTag ${releases.releaseTag} is not in src/data/changes.ts`);
+const twice = tags.filter((x, i) => tags.indexOf(x) !== i);
+if (twice.length) throw new Error(`whats-new: listed twice in src/data/changes.ts: ${twice.join(', ')}`);
+changes.forEach((c, i) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date) || isNaN(Date.parse(c.date))) throw new Error(`whats-new: ${c.tag} has no valid date (${c.date})`);
+  if (i && c.date > changes[i - 1].date) throw new Error(`whats-new: ${c.tag} is newer than the entry above it; keep newest first`);
+});
+const thin = items.filter((i) => !i.text.s?.length || !i.text.e?.length).map((i) => i.tag);
+if (thin.length) throw new Error(`whats-new (${lang}): Simple or Expert points missing for ${thin.join(', ')}`);
 ---
 <Base title={t.title} description={t.description} noindex={!gates.whatsNew}>
   <section class="page-head">

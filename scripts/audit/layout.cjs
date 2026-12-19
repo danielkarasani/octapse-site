@@ -34,7 +34,9 @@ const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/
       if (!r) break; n++; if (!r.vis) bad.push(r.id);
     }
     out.push(`focus ${u}: ${n} stops, ${bad.length} without a visible ring ${[...new Set(bad)].slice(0, 6).join(', ')}`);
+    if (bad.length || n === 0) process.exitCode = 1;
     await p.close();
   }
+  if (out.some((l) => l.startsWith('overflow'))) process.exitCode = 1; // CI fails on overflow or a missing focus ring
   console.log(out.join('\n')); await b.close();
 })();
