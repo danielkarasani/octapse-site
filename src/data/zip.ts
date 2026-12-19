@@ -1,4 +1,4 @@
-// A minimal ZIP writer for the example-folder downloads (src/pages/samples/). Build time only: it runs in Node
+// A minimal ZIP writer for the example-folder downloads (src/pages/[...lang]/samples/). Build time only: it runs in Node
 // while Astro renders the static files and never ships to the browser. Zero dependencies: node:zlib gives
 // deflate and CRC-32. Output is byte-for-byte reproducible (a fixed timestamp), so an unchanged folder
 // gives an unchanged file and a cached download stays valid.

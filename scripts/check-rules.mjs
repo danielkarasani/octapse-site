@@ -99,12 +99,14 @@ for (const page of pages) {
   }
 }
 
-// 4. Example folders (dist/samples/*.zip, from samples/ and src/data/samples.ts): the same wording rules as the
-// pages, in every zipped text file. Reads the local file headers in order; method 8 = deflate, 0 = stored.
+// 4. Example folders (dist/samples/*.zip and dist/<lang>/samples/*.zip, from samples/ and src/data/samples.ts): the
+// same wording rules as the pages, in every zipped text file; German and Italian zips use their language's list. Reads the local file headers in order; method 8 = deflate, 0 = stored.
 const zips = walk(join(root, 'dist')).filter((f) => f.endsWith('.zip'));
 let zipped = 0;
 for (const file of zips) {
   const buf = readFileSync(file);
+  const zipLang = (file.slice(root.length).match(/^\/?dist\/(de|it)\//) || [])[1];
+  const bannedHere = bannedLang[zipLang] || [banned];
   for (let at = 0; buf.readUInt32LE(at) === 0x04034b50; ) {
     const method = buf.readUInt16LE(at + 8);
     const size = buf.readUInt32LE(at + 18);
@@ -117,8 +119,10 @@ for (const file of zips) {
     // Sketch files are drawing data, not prose; notes keep `![[embeds]]`, the only allowed '!'.
     if (!name.endsWith('.svg')) {
       if (text.replace(/!\[\[[^\]]+\]\]/g, '').includes('!')) errors.push(`'!' in ${where}`);
-      const bm = text.match(banned);
-      if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${where}`);
+      for (const re of bannedHere) {
+        const bm = text.match(re);
+        if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${where}`);
+      }
       if (/\bvault\b/i.test(text)) errors.push(`'vault' in ${where}`);
     }
     zipped++;
