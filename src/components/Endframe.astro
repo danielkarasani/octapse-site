@@ -2,6 +2,7 @@
 // Closing band on every page that has one (home, /features, /demo, /download, /migrate, /roadmap, /guides):
 // an animated note graph behind the message. Lines draw in when the band scrolls into view, note chips drift
 // slowly and lean towards the pointer (--px/--py from core.ts §6). Pages differ only in headline, sub-line and links.
+// simpleHeadline / simpleSub, when given, are the Simple-mode voice; headline / sub then show in Expert mode only.
 // Without JS the graph is drawn complete; under reduced motion nothing moves (styles in endframe.css).
 import Logo from './Logo.astro';
 import '../styles/endframe.css';
@@ -11,6 +12,8 @@ import { gates } from '../config/site';
 interface Props {
   headline?: string;
   sub?: string;
+  simpleHeadline?: string;
+  simpleSub?: string;
   primaryHref?: string;
   primaryLabel?: string;
   secondaryHref?: string;
@@ -22,6 +25,8 @@ const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Andr
 const {
   headline = 'Your notes, in your folder, built to stay yours.',
   sub = '',
+  simpleHeadline = '',
+  simpleSub = '',
   primaryHref = '/download',
   primaryLabel = 'Download',
   secondaryHref = '/demo',
@@ -78,8 +83,9 @@ const links = pairs.map(([a, b]) => {
         <Logo class="endframe-logo" />
       </div>
       <p class="kicker">Available for {platforms}</p>
-      <h2 id="end-h">{headline}</h2>
-      {sub && <p class="endframe-sub">{sub}</p>}
+      <h2 id="end-h">{simpleHeadline ? <><span class="only-simple">{simpleHeadline}</span><span class="only-expert">{headline}</span></> : headline}</h2>
+      {simpleSub && <p class="endframe-sub only-simple">{simpleSub}</p>}
+      {sub && <p class:list={['endframe-sub', { 'only-expert': simpleSub }]}>{sub}</p>}
       <ActionPair
         primaryHref={primaryHref}
         primaryLabel={primaryLabel}
