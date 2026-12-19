@@ -1,4 +1,4 @@
-// Text of /donate (and /de/donate, /it/donate, /sq/donate): one button per donation service whose address is set in
+// Text of /donate (and /de/donate, /it/donate, /sq/donate, /zh/donate): one button per donation service whose address is set in
 // site.donate (src/config/site.ts). Service names stay as the services write them. Fields ending in Html hold
 // {placeholders} that the page fills with links: {support}, {translate}, {privacy}.
 // No numbers about fees on purpose: the services change them, and the site states nothing it cannot back.
@@ -138,5 +138,32 @@ export const donate: Dict<DonateText> = {
     thanks: 'Faleminderit të gjithëve që e mbështetin Octapse.',
     privacyHtml: 'Shërbimi që zgjidhni i përcjell botuesit atë që shkruani aty, si emrin tuaj, adresën e e-mailit, shumën dhe mesazhin, nëse ka. Hollësi: {privacy}.',
     links: { support: 'faqen e ndihmës', translate: 'octapse-translations në GitHub', privacy: 'privatësia' },
+  },
+  zh: {
+    title: '支持 Octapse',
+    description: '如何支持 Octapse 的开发，金额由你决定。',
+    kicker: '捐助',
+    h1: '支持 Octapse 的开发',
+    lede: '如果 Octapse 对你有帮助，你可以按自己选择的金额支持它的开发。',
+    chooseH: '选择一个服务',
+    notes: {
+      kofi: '一次性捐助，无需账号。',
+      stripe: '通过 Stripe，无需账号。那里也可能显示你所在国家常用的其他支付方式。',
+      githubsponsors: '一次性或按月，使用你的 GitHub 账号。GitHub 不从个人赞助中抽取任何分成。',
+      buymeacoffee: '一次性捐助，无需账号。',
+      paypal: '通过你的 PayPal 账号。',
+      liberapay: '通过一家欧洲非营利组织定期捐助；需要在那里注册。',
+    },
+    labels: { stripe: '银行卡 · Apple Pay · Google Pay' },
+    bankHtml: '想用银行转账？写信到 {mail}，你会通过电子邮件收到银行信息。',
+    payNote: '付款在服务自己的页面上完成，金额也在那里选择。Octapse 永远看不到你的支付信息。',
+    nothingBack: '捐助没有任何回报，应用里也不会有任何变化：没有徽章，没有额外功能，致谢名单里也没有名字。应用不知道谁捐助过。',
+    otherH: '其他帮助方式',
+    tell: '告诉可能会喜欢它的人。',
+    reportHtml: '在{support}报告问题或分享想法。',
+    translateHtml: '帮助翻译 Octapse：{translate}。',
+    thanks: '感谢每一位支持 Octapse 的人。',
+    privacyHtml: '你选择的服务会把你在那里填写的内容转交给发布者，例如你的姓名、电子邮件地址、金额和留言。详情：{privacy}。',
+    links: { support: '支持页面', translate: 'GitHub 上的 octapse-translations', privacy: '隐私' },
   },
 };

@@ -1,4 +1,4 @@
-// Text of /privacy and /legal (and their /de, /it and /sq twins). Legal wording: drafted by Claude, not checked by a
+// Text of /privacy and /legal (and their /de, /it, /sq and /zh twins). Legal wording: drafted by Claude, not checked by a
 // lawyer yet (gates.legalDraft); the Italian text is the one meant to become binding, so a change in meaning goes
 // into every language at once. Fields ending in Html hold {placeholders} that the page fills:
 // {donate} (link to /donate), {services} (names of the donation services in use), {retention} (slot),
@@ -224,6 +224,48 @@ export const privacy: Dict<PrivacyText> = {
     slots: { retention: 'periudha e ruajtjes', publisher: 'botuesi', contact: 'adresa e kontaktit', date: 'data' },
     donateLink: 'faqja e dhurimeve',
   },
+  zh: {
+    title: '隐私 | Octapse',
+    description: 'Octapse 应用和本网站如何处理数据。',
+    kicker: '隐私',
+    h1: '隐私',
+    ledeSimple: '你的数据会怎样，先用简单的话说明。完整文本在下面。',
+    ledeExpert: '适用于应用和本网站的隐私政策，以及本网站在技术上如何落实它。',
+    aria: '隐私政策',
+    draft: '草稿：本文本尚未经过律师审核。具有约束力的将是意大利语版本。',
+    shortH: '简要说明',
+    shortLabels: { notes: '你的笔记留在你身边。', sync: '是否同步由你决定。', site: '本网站不保存任何内容。', host: '有一家公司能看到你的访问。', ask: '你可以询问。' },
+    short: {
+      notes: '它们是你在手机或电脑上所选文件夹里的文件。应用没有账号，也不向我们发送任何内容。',
+      sync: '只有在你开启同步后，应用才会发送你的笔记，而且只发送到你填写的服务器。',
+      site: '没有 Cookie，没有跟踪，不在你的设备上保存任何东西。深色模式以及“简单”或“专家”的选择，只在这个标签页打开期间被记住。',
+      host: 'Cloudflare 负责传送这些页面，因此和任何网站托管商一样，它能看到你的网络地址。',
+      ask: '写信给我们，可以了解我们持有你的哪些数据，或要求更正、删除这些数据。',
+    },
+    shortNote: '这段摘要帮助你阅读下面的文本；以完整文本为准。',
+    fullH: '完整文本',
+    appH: '第 1 部分：Octapse 应用',
+    app: 'Octapse 不收集、不传输、也不共享个人数据。它没有账号，没有分析统计，没有广告，也没有崩溃报告。你的笔记保存在你选择的文件夹里；Octapse 只在那里读写，此外只读写它的本地缓存和设置。',
+    appFolder: '在 Android 上，Octapse 会请求访问你为笔记选择的文件夹。',
+    appSync: '联网权限只由同步模块使用：仅在你开启它时，且仅用于把笔记发送到你填写的服务器。',
+    siteH: '第 2 部分：本网站',
+    donateHtml: '如果你选择通过{donate}捐助，付款在你所选服务（{services}）的网站上完成，而不是在这里。该服务会把你在那里填写的内容转交给发布者，例如你的姓名、电子邮件地址、金额和留言；发布者仅将这些信息用于按法律要求保存付款记录。在各服务的网站上，适用其各自的隐私政策。',
+    siteHtml: '本网站不设置 Cookie，不在你的设备上存储任何内容，也不从其他网站加载任何内容。Cloudflare 处理你的 IP 地址，用于传送页面和防范攻击（正当利益，《通用数据保护条例》（GDPR）第 6 条第 1 款 (f) 项）；保存期限为 {retention}。向美国的传输依据欧盟-美国数据隐私框架（EU-US Data Privacy Framework）。',
+    bothH: '适用于两个部分',
+    controllerHtml: '数据控制者：{controller}，{contact}。',
+    rights: '你可以要求查阅、更正或删除你的数据，并可以反对对其进行处理。你也可以向 Garante per la protezione dei dati personali（意大利数据保护机构）投诉。',
+    techH: '技术细节',
+    techHtml: [
+      `每个页面发送时都带有 ${csp.replace('</code>, <code>', '</code>、<code>')} 和 <code>frame-ancestors 'none'</code>：浏览器只从本网站加载脚本、样式、字体、图片和框架。`,
+      '<code>Referrer-Policy: no-referrer</code>；<code>Permissions-Policy</code> 关闭摄像头、麦克风和位置。',
+      '主题和“简单/专家”的选择保存在标签页的 <code>window.name</code> 中：没有 Cookie，没有 <code>localStorage</code> 或 <code>sessionStorage</code>，不向磁盘写入任何内容，标签页关闭后即消失。',
+      '如果任何页面从其他主机加载文件，构建就会失败（<code>scripts/check-budget.mjs</code>）；本网站没有分析统计或跟踪脚本。',
+      '示例文件夹是随网站一起构建、由网站本身提供的 ZIP 文件；下载一个示例文件夹就是一次普通的页面请求。',
+    ],
+    changed: '最后修改：',
+    slots: { retention: '保存期限', publisher: '发布者', contact: '联系地址', date: '日期' },
+    donateLink: '捐助页面',
+  },
 };
 
 export const legal: Dict<LegalText> = {
@@ -286,5 +328,20 @@ export const legal: Dict<LegalText> = {
     simpleHtml: 'Keni një pyetje për aplikacionin, apo diçka nuk punon? Në {support} shpjegohet si të na kontaktoni. Çfarë ndodh me të dhënat tuaja, e gjeni në {privacy}.',
     expertHtml: 'Mbrojtja e të dhënave: {privacy}. Pyetje dhe njoftime gabimesh: {support}.',
     links: { privacy: 'faqen e privatësisë', privacyPolicy: 'politika e privatësisë', support: 'ndihma', supportPage: 'faqen e ndihmës' },
+  },
+  zh: {
+    title: '法律声明 | Octapse',
+    description: '发布者信息。',
+    kicker: '法律声明',
+    h1: '法律声明',
+    ledeSimple: '每个网站都必须说明由谁运营。以下是 Octapse 的相关信息。',
+    ledeExpert: '依据意大利法律（D.Lgs. 70/2003，第 7 条）须提供的发布者信息。',
+    aria: '发布者',
+    draft: '草稿：本文本尚未经过律师审核。具有约束力的将是意大利语版本（Note legali）。',
+    labels: { publisher: '发布者', address: '地址', mail: '电子邮件' },
+    slots: { publisher: '发布者', address: '注册地址', contact: '联系地址' },
+    simpleHtml: '对应用有疑问，或者有东西不能用？{support}说明了如何联系我们。你的数据会怎样，请看{privacy}。',
+    expertHtml: '数据保护：{privacy}。问题与错误报告：{support}。',
+    links: { privacy: '隐私页面', privacyPolicy: '隐私政策', support: '支持', supportPage: '支持页面' },
   },
 };

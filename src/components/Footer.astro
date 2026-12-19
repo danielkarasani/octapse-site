@@ -2,7 +2,7 @@
 // Footer: every page's links in the page's language (localize keeps untranslated pages English),
 // the three languages, the no-tracking line and the publisher line.
 import { footerNav, site, donateOn } from '../config/site';
-import { langOf, basePath, localize, switchTo, langs, langNames, langTags } from '../i18n';
+import { langOf, basePath, localize, switchTo, langs, langNames, langTags, colon } from '../i18n';
 import { chrome } from '../i18n/strings/chrome';
 const lang = langOf(Astro.url);
 const t = chrome[lang];
@@ -19,7 +19,7 @@ const donate = donateOn && !onSupport;
         {donate && <li><a href={localize('/donate', lang)}>{t.donate}</a></li>}
       </ul>
     </nav>
-    <p class="foot-langs"><span>{t.langList}:</span>
+    <p class="foot-langs"><span>{t.langList}{colon[lang]}</span>
       {langs.map((l) => (
         <a href={switchTo(Astro.url, l)} hreflang={langTags[l]} lang={langTags[l]} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a>
       ))}

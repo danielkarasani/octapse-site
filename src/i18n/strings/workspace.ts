@@ -1,5 +1,5 @@
 // Strings of <Workspace /> on /demo in every language (src/i18n/index.ts): the drawn app with eight example
-// notes, the Planner tab and the Visuals tab. German, Italian and Albanian sit in src/i18n/data/workspace.de.ts, .it.ts and .sq.ts.
+// notes, the Planner tab and the Visuals tab. German, Italian, Albanian and Chinese sit in src/i18n/data/workspace.de.ts, .it.ts, .sq.ts and .zh.ts.
 // Note names may differ between languages but stay the same within one language: the sidebar, the command
 // palette, the links and the plain-file views all read them from `notes`. The texts demo.ts writes after a click
 // are here too; the component renders them into data-* attributes ({done}, {total}, {task}, {h}, {m}, {n}, {d}, {c},
@@ -10,6 +10,7 @@ import type { Dict } from '../index';
 import { workspace as de } from '../data/workspace.de';
 import { workspace as it } from '../data/workspace.it';
 import { workspace as sq } from '../data/workspace.sq';
+import { workspace as zh } from '../data/workspace.zh';
 
 type NoteId = 'weekly' | 'study' | 'writing' | 'dev' | 'energy' | 'pid' | 'econ' | 'daily';
 type Note = { file: string; path: string; search: string; q: string };
@@ -340,4 +341,4 @@ const en: WorkspaceText = {
   capExpertHtml: 'Interactive preview. Try <kbd>&#8984;K</kbd> Commands, Focus, domain diagrams, tags, or the focus timer. Real captures replace this before launch.',
 };
 
-export const workspace: Dict<WorkspaceText> = { en, de, it, sq };
+export const workspace: Dict<WorkspaceText> = { en, de, it, sq, zh };

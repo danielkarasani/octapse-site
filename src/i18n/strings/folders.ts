@@ -1,11 +1,12 @@
 // Strings of <FolderIdeas /> in every language (src/i18n/index.ts). The English cards and group names come from
-// src/data/folders.ts; German, Italian and Albanian repeat their visible text in src/i18n/data/folders.de.ts, .it.ts and .sq.ts,
+// src/data/folders.ts; German, Italian, Albanian and Chinese repeat their visible text in src/i18n/data/folders.de.ts, .it.ts, .sq.ts and .zh.ts,
 // keyed by slug. Each language's example downloads hold notes in that language (samples/<lang>/<slug>/). Fields ending in Html may hold <code>; they are rendered with set:html.
 import type { Dict } from '../index';
 import type { FolderGroup } from '../../data/folders';
 import { cards as cardsDe, groups as groupsDe } from '../data/folders.de';
 import { cards as cardsIt, groups as groupsIt } from '../data/folders.it';
 import { cards as cardsSq, groups as groupsSq } from '../data/folders.sq';
+import { cards as cardsZh, groups as groupsZh } from '../data/folders.zh';
 
 /** The visible text of one card; slug, group and file kinds stay those of src/data/folders.ts. */
 export type FolderText = { name: string; who: string; desc: string; files: string[]; tool: string };
@@ -91,5 +92,21 @@ export const foldersUi: Dict<FoldersUi> = {
     getAll: 'Shkarkoni të gjithë {n} shembujt (.zip)',
     groups: groupsSq,
     cards: cardsSq,
+  },
+  zh: {
+    legend: '按类别显示示例文件夹',
+    all: '全部 {n} 个',
+    gridLabel: '示例文件夹',
+    filesLabel: '“{name}”中的示例文件',
+    getLabel: '下载示例文件夹“{name}”，一个 .zip 文件',
+    get: '示例文件夹',
+    kindNote: '笔记（.md）',
+    kindSketch: '草图',
+    kindAttachment: '附件',
+    samplesSimple: '每张卡片都附有一个现成的示例文件夹，里面是真实的笔记。解压后在 Octapse 中打开，改成你自己的。',
+    samplesExpertHtml: '每个示例文件夹都使用 Octapse 自己的语法：带 <code>@due</code>、<code>@pri</code> 和 <code>@recur</code> 的任务，带 <code>#status/</code> 列的看板笔记，数学公式，以及 <code>.ink.svg</code> 草图。附件由你自己添加。',
+    getAll: '下载全部 {n} 个示例（.zip）',
+    groups: groupsZh,
+    cards: cardsZh,
   },
 };

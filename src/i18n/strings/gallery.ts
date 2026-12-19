@@ -128,4 +128,32 @@ export const gallery: Dict<Gallery> = {
     features: 'Zbuloni veçoritë',
     migrate: 'Sillni dosjen tuaj',
   },
+  zh: {
+    region: '应用截图',
+    desktop: {
+      aria: 'Octapse 在 Linux 桌面上的真实截图的占位框',
+      badge: '桌面截图位置',
+      note: 'Linux（Fedora KDE）· 浅色和深色',
+      title: '桌面 · Linux',
+      caption: '最终界面推出后，这里会显示文件树、安静的笔记编辑器、任务和可选面板。',
+    },
+    tablet: {
+      aria: 'Android 平板真实截图的占位框，显示笔记和手写笔书写',
+      badge: '平板照片位置',
+      note: 'Android 平板 · 笔记和手写笔书写',
+      title: '平板 · Android 与手写笔',
+      caption: '并排的笔记、阅读视图，以及支持压感的手写笔记本。',
+    },
+    phone: {
+      aria: 'Octapse 在 Android 手机上的真实截图的占位框',
+      badge: '手机截图位置',
+      note: 'Android · 快速笔记',
+      title: '手机 · Android',
+      caption: '单手速记、今天的清单，以及安静的离线阅读。',
+    },
+    statusHtml: '<strong>设计进行中：</strong>应用仍在增加功能，最终外观也还在打磨。之后会用 Linux 和 Android 上的真实截图替换这些框。',
+    roadmap: '查看路线图',
+    features: '了解功能',
+    migrate: '迁移你的文件夹',
+  },
 };

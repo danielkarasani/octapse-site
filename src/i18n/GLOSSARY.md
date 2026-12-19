@@ -1,6 +1,6 @@
-# German, Italian and Albanian: glossary and rules
+# German, Italian, Albanian and Chinese: glossary and rules
 
-The site's German (`/de`), Italian (`/it`) and Albanian (`/sq`, own section below) texts follow this page, so every page uses the same words.
+The site's German (`/de`), Italian (`/it`), Albanian (`/sq`) and Chinese (`/zh`) texts (the last two with their own section below) follow this page, so every page uses the same words.
 They are drafted by Claude and reviewed by the owner (BRIEF.md §6). Change a term here first, then on the pages.
 
 ## The app's term lists come first
@@ -90,3 +90,21 @@ Drafted by Claude, checked by the owner (owner, 2026-12-19). The app's `glossary
   Ndihma; Privacy → Privatësia; Legal notice → Njoftim ligjor; Donate → Dhuroni; offline → pa internet (Simple),
   offline (Expert); stylus → laps elektronik (never "stilolaps", a ballpoint pen); vault → depo, as the app.
 - **The app is in English for now:** "(aplikacioni për momentin është në anglisht)".
+
+## Chinese, Simplified (`/zh`, `lang="zh-Hans"`)
+
+Drafted by Claude and checked by a second, independent pass (owner, 2026-12-19). The app's `glossary/zh-Hans.md`
+comes first, as above.
+
+- **Address:** informal 你, never 您, as in German and Italian.
+- **Typography:** full-width punctuation in prose （，。：；“”（）、）, half-width only inside code, file names and
+  aligned note lines; a space between Chinese and Latin letters or numbers ("在 Linux 上", "第 6 条"), none before
+  full-width punctuation. Lists that code builds use 、 (demo and features scripts); colons and brackets that
+  components add come from `colon` and `inParens` in `src/i18n/index.ts`.
+- **Banned:** "AI", "Pro", 人工智能, 免费, 开源, 最好 / 最佳 / 最强, 革命性, 无缝; no exclamation marks, also no "！".
+- **Site words:** Simple, Expert → 简单, 专家; Features → 功能; Demo → 演示; Download → 下载; Migrate → 迁移; Roadmap →
+  路线图; Guides → 指南; Support → 支持; Privacy → 隐私; Legal notice → 法律声明; Donate → 捐助; example folders →
+  示例文件夹; interactive → 交互式; offline → 离线; account → 账号; stylus → 手写笔; pinboard → 图钉板; extras →
+  附加功能; recipes → 菜谱; Planner → 日程; Inbox → 收集箱; Eisenhower matrix → 四象限; Kanban → 看板; vault → 笔记库,
+  as the app.
+- **The app is in English for now:** its button names stay English in the text, marked "（英文）" where needed.

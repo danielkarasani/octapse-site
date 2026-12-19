@@ -3,10 +3,11 @@
 // Lives in a clean dedicated section on /demo#modules while keeping / focused and uncluttered.
 // .mod-explain (Simple mode only) says in plain words what each extra does.
 // Text: src/i18n/strings/modules.ts; the status line the demo script writes sits in data-active / data-none.
-import { langOf } from '../i18n';
+import { langOf, colon } from '../i18n';
 import { modules } from '../i18n/strings/modules';
 
-const t = modules[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const t = modules[lang];
 ---
 <div class="modules-box" data-reveal>
   <div class="modules-head">
@@ -30,7 +31,7 @@ const t = modules[langOf(Astro.url)];
     {t.mods.map((m) => <span class="mp-chip" data-mp={m} hidden>{m}</span>)}
   </div>
   <ul class="mod-explain only-simple" aria-label={t.explainAria}>
-    {t.mods.map((m, i) => <li><b>{m}:</b> {t.explain[i]}</li>)}
+    {t.mods.map((m, i) => <li><b>{m}{colon[lang]}</b> {t.explain[i]}</li>)}
   </ul>
   <p class="modules-status" id="mod-status" data-mod-out aria-live="polite" data-active={t.active} data-none={t.none}><span class="only-simple">{t.statusSimple}</span><span class="only-expert">{t.statusExpert}</span></p>
 </div>

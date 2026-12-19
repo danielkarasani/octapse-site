@@ -7,10 +7,11 @@
 import { langOf } from '../i18n';
 import { appTools, type TypTemplate } from '../i18n/strings/apptools';
 
-const t = appTools[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const t = appTools[lang];
 const { rank: r, typ, pdf, ops, safe, quick: q } = t;
 const typVoice = ['', 'only-expert', 'only-expert', 'only-simple', 'only-simple', ''];
-const typFile = (x: TypTemplate) => `${x.name}.typ ${typ.plain}`;
+const typFile = (x: TypTemplate) => `${x.name}.typ${lang === 'zh' ? '' : ' '}${typ.plain}`;
 const typSrc = (x: TypTemplate) => `#set page(margin: 2cm)\n= ${x.title}\n${x.body}`;
 const typSay = (x: TypTemplate) =>
   [

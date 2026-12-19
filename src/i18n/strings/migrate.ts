@@ -1,6 +1,6 @@
 // Strings of /migrate in every language (src/i18n/index.ts). Fields ending in Html may hold <code> and <a> and are
 // rendered with set:html; {folders} is the link to the example folders, filled in by the page. The app cards
-// (gates.appNames) take name and English summary from src/data/apps.ts; German, Italian and Albanian summaries sit here,
+// (gates.appNames) take name and English summary from src/data/apps.ts; German, Italian, Albanian and Chinese summaries sit here,
 // keyed by slug. The per-app guide pages stay English. Terms: the app's glossary, then src/i18n/GLOSSARY.md.
 import type { Dict } from '../index';
 
@@ -186,5 +186,45 @@ export const migrate: Dict<Migrate> = {
     trademark: 'Çdo produkt i përmendur është markë tregtare e pronarit të vet. Octapse nuk është i lidhur me asnjërin prej tyre.',
     endHeadline: 'Gati ta provoni me dosjen tuaj të shënimeve?',
     endSecondary: 'Shihni të gjitha veçoritë',
+  },
+  zh: {
+    title: '换用 Octapse | 带上你的笔记',
+    description: '按原样打开现有的 Markdown 笔记文件夹，或者带上其他应用的 Markdown 导出。',
+    kicker: '迁移',
+    h1: '带上你的文件夹，保留你的文件。',
+    ledeSimple: 'Octapse 读取你所选文件夹里的普通文件。如果你的笔记本来就是文件，直接打开那个文件夹就行。如果它们在另一个应用里，先保存一份副本。',
+    ledeExpert: 'Octapse 处理你所选文件夹里的纯 Markdown 文件。不存在“导入到哪里”：把它指向你的笔记，或指向其他应用的导出即可。',
+    pathsH: '两种开始方式',
+    option: '方式 {n}',
+    oneSimpleH: '你的笔记已经是文件',
+    oneExpertH: '你已经有 Markdown 文件',
+    oneSimple: '第一次启动 Octapse 时选择那个文件夹。在你编辑之前，Octapse 不会改动任何文件；编辑之后，也只改动你输入的内容。',
+    oneExpert: '在欢迎页（Welcome）选择文件夹。在你编辑某个文件之前，Octapse 不会改动任何文件；编辑之后，也只改动你修改的部分。',
+    twoSimpleH: '你的笔记在另一个应用里',
+    twoExpertH: '你的笔记在另一个应用里',
+    twoSimple: '大多数笔记应用都能保存一份笔记副本（通常叫“导出”）。选择 Markdown，把副本保存到一个空文件夹，然后在 Octapse 里打开这个文件夹。链接和图片会一起带过来，前提是另一个应用把它们放进了副本。',
+    twoExpert: '把笔记以 Markdown 格式导出到一个空文件夹，然后打开这个文件夹。文件夹仍是文件夹；导出保留了的链接和附件，都能照常使用。',
+    knowH: '小提示',
+    knowHtml: [
+      '保存副本不会改动另一个应用里的任何东西。你在那里的笔记保持原样。',
+      '文件名以 <code>.md</code> 结尾的文件就是 Markdown：带少量格式的普通文本，例如标题前面的 <code>#</code>。',
+      '如果副本是一个 <code>.zip</code> 文件，先解压，再打开里面的文件夹。',
+      '想先四处看看？从一个{folders}开始。',
+    ],
+    folders: '示例文件夹',
+    appsH: '从其他应用迁移',
+    appsSub: '简短的指南，每篇都已按当前版本核对。',
+    readGuide: '阅读指南（英文）→',
+    summaries: {
+      obsidian: '按原样打开你的笔记库文件夹。',
+      logseq: '直接打开基于文件的图谱。',
+      joplin: '导出为 Markdown，然后打开文件夹。',
+      upnote: '导出为 Markdown，然后打开文件夹。',
+      bear: '将笔记连同附件导出为 Markdown。',
+      'apple-notes': '导出为 Markdown，或直接粘贴。',
+    },
+    trademark: '文中提到的每个产品都是其所有者的商标。Octapse 与它们均无关联。',
+    endHeadline: '准备好用你自己的笔记文件夹试试了吗？',
+    endSecondary: '浏览全部功能',
   },
 };

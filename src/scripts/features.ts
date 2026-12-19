@@ -8,6 +8,8 @@ const all = <T extends Element>(sel: string, parent: ParentNode = doc) => [...pa
 const setText = (el: Element | null, text: string) => {
   if (el) el.textContent = text;
 };
+// List separator of the page's language: Chinese joins names with 、, every other language with a comma.
+const sep = doc.documentElement.lang.startsWith('zh') ? '、' : ', ';
 const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
 const isOn = (el: Element | null, attr = 'aria-pressed') => el?.getAttribute(attr) === 'true';
 const flip = (el: Element | null, attr = 'aria-pressed') => {
@@ -75,7 +77,7 @@ doc.addEventListener('click', (ev: Event) => {
     setText(
       out,
       active.length
-        ? fill(words.tpl || 'Active: {x} ({n} off).', { x: active.join(', '), n: String(allSw.length - active.length) })
+        ? fill(words.tpl || 'Active: {x} ({n} off).', { x: active.join(sep), n: String(allSw.length - active.length) })
         : words.none || 'Active: Notes & tasks only (optional modules off).',
     );
   } else if (('kb' in ds || ds.kbAdd) && mini) {
