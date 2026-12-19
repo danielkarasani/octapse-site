@@ -34,6 +34,7 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached transparent `/mark.svg?v=2` and loads lean `core.ts` |
 | `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps each page's JS near the 5 kB gzip reference target (BRIEF.md §4) without duplicating demo code onto `/` or `/features` |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
+| `src/i18n/index.ts`, `src/i18n/strings/*.ts`, `src/i18n/data/*.{de,it}.ts`, `src/i18n/GLOSSARY.md` | Languages (v12): `langs`, `translated` (the pages that exist in German and Italian), `langOf(url)`, `localize(href, lang)`, `switchTo(url, lang)`. Text per page as `Dict<T>` = one object per language; `*Html` fields render with `set:html`. German and Italian card data sits beside the English data, keyed by slug or id | English in `src/data/` stays the source. Scripts never hold words: they read `data-*` attributes (`data-one`/`data-other` with `{n}`, `data-on`/`data-off`, `data-tpl`). Follow the glossary for every term |
 | `src/data/*.ts`, `releases.json` | Use cases (`usecases.ts`), features, switching apps, release links, shots | Edit data, not markup |
 | `scripts/check-budget.mjs`, `check-rules.mjs` | Gzip page-weight report (over a reference target = `WARN`, build goes on) and build gates for zero foreign hosts, token-only colours, and copy rules | Run automatically by `npm run build` |
 
@@ -117,6 +118,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 - **Roadmap (`/roadmap`):** three `.info-card` columns (v0.1.0, after v0.1.0, never), each in two voices with the same gates: Simple splits v0.1.0 into the basics, extras you switch on and also included, and names every later item by what it does ("Read PDFs inside Octapse"); Expert keeps the technical names (Typst figure editor, local API, importers).
 - **Guides (`/guides`):** three guide cards, each in two voices (Simple: plain words, "Comes with the version it explains."; Expert: the original text), then in Simple mode only a `.guide-start` "New to Octapse?" list pointing to the demo, the example folders and the download page. Per-app guides stay behind `gates.appNames`.
 - **Support (`/support`):** two voices. Simple: a plain lede, four numbered `.steps` for writing to us (address, what happened, device, version info), "Your notes stay with you" and a "Before you write" list (guides, download page, demo). Expert: the original contact paragraph plus "A bug report that helps" (steps, expected versus actual, a new empty folder, crash timing).
+- **Language picker (`.lang-pick`, `.foot-langs`):** a `<details>` in the header (summary shows EN, DE or IT; the menu lists English, Deutsch, Italiano, each link with `hreflang` and `lang`, the current one `aria-current`) and the same three links in the footer. It works without JavaScript and saves nothing. On a page not yet translated it leads to that language's home page. Each translated page carries `hreflang` alternates and `x-default`.
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.
 - **FAQ:** `<details>` with sans `<summary>` question (≤ 12 words) and one answer paragraph (≤ 50 words).
@@ -176,6 +178,7 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 - **Turn on Windows:** set `gates.windows = true`.
 - **Turn on donations:** only after the tax answer (O-46). Set `site.donateUrl` to the Ko-fi page, then `gates.donate = true`. Never add a donation link to `/support` or the home page's text, and never add a Ko-fi widget or third-party script.
 - **Add or change an example folder:** add the card in `src/data/folders.ts` (with a `slug`), its notes and sketches in `samples/<slug>/` (exactly the `.md` and `.ink.svg` files the card lists), and two tips in `src/data/samples.ts`. Attachments (`.pdf`, `.m4a`) are listed on the card but never shipped. Dates stay in the future and numbers are marked as examples.
+- **Translate a page:** move it with `git mv` into `src/pages/[...lang]/`, add `export const getStaticPaths = langPaths`, take every word into `src/i18n/strings/<page>.ts` (English copied unchanged), route links through `localize()`, add the path to `translated` in `src/i18n/index.ts`, and compare the English page's visible text with `main` before pushing.
 - **Add a page:** create `src/pages/<name>.astro` with `<Base title description>`, `.page-head` and sections; add to `footerNav` (and `nav` only if primary) and `src/pages/sitemap.xml.ts`.
 
 ## 10. Never
@@ -189,6 +192,6 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 
 1. `npm run build` must pass locally (fails on any foreign host request; prints `WARN` for a page over the HTML+CSS 50 kB or JS 5 kB gzip reference targets, which is allowed, BRIEF.md §4). CI (`ci.yml`, GitHub's standard hosted runner, see BRIEF.md, CI) runs the same build on every pull request; merge only when it is green.
    - Minifier traps (both shipped broken once): it keeps only the last of `-webkit-backdrop-filter`/`backdrop-filter`, so write the standard one last; and it folds `animation-timeline` into the `animation` shorthand, which browsers reject, so write scroll-driven animations as longhands (`animation-name`, `animation-timing-function`, `animation-fill-mode`, `animation-timeline`).
-2. Run `npm run preview` and inspect desktop (`1440px`) and phone (`390px`) in light and dark themes with zero horizontal scroll.
+2. Run `npm run preview` and inspect desktop (`1440px`) and phone (`390px`) in light and dark themes with zero horizontal scroll; for a translated page, also `/de/…` and `/it/…`.
 3. Verify keyboard navigation (`Tab`, arrow keys on tabs, visible focus rings).
 4. Verify copy against §8 and BRIEF.md §4.

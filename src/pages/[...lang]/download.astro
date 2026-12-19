@@ -1,0 +1,65 @@
+---
+// Download page (/download, /de/download, /it/download): platform cards, a "which one do I need" guide
+// (Simple only) and how to check a file. Every block has a Simple voice (plain words, the default) and an
+// Expert voice, switched in the header (core.ts §3). Text: src/i18n/strings/download.ts.
+import Base from '../../layouts/Base.astro';
+import DownloadCards from '../../components/DownloadCards.astro';
+import Endframe from '../../components/Endframe.astro';
+import releases from '../../data/releases.json';
+import { gates } from '../../config/site';
+import { langOf, langPaths, localize } from '../../i18n';
+import { platformList } from '../../i18n/strings/chrome';
+import { download, foldersLink } from '../../i18n/strings/download';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = download[lang];
+const where = platformList(lang, gates.windows);
+const notYet = gates.windows ? t.notYetApple : t.notYetWin;
+const store = releases.platforms.some((p) => p.store?.url) ? t.storeLive : t.storeSoon;
+const folders = `<a href="${localize('/', lang)}#folders">${foldersLink[lang]}</a>`;
+const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA256SUMS</a>)` : '';
+---
+<Base title={t.title.replace('{where}', where)} description={t.description.replace('{where}', where)}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-labelledby="platforms-h">
+    <h2 id="platforms-h" class="sr-only">{t.platformsH}</h2>
+    {!releases.publicDownloads && (
+      <p class="notice"><span class="only-simple">{t.noticeSimple}</span><span class="only-expert">{t.noticeExpert}</span></p>
+    )}
+    <DownloadCards />
+    <div class="prose only-simple dl-pick">
+      <h3 id="pick-h">{t.pickH}</h3>
+      <ul>
+        <li set:html={t.androidHtml + store} />
+        <li set:html={t.linuxHtml} />
+        <li><b>{t.elseLabel}</b> {notYet}</li>
+      </ul>
+      <p set:html={t.afterHtml.replace('{folders}', folders)} />
+    </div>
+  </section>
+  <section aria-labelledby="check-h">
+    <div class="prose">
+      <h2 id="check-h"><span class="only-simple">{t.checkSimpleH}</span><span class="only-expert">{t.checkExpertH}</span></h2>
+      <p class="only-simple" set:html={t.checkSimpleHtml} />
+      <p class="only-expert" set:html={t.checkExpertHtml.replace('{sums}', sums)} />
+      {releases.releaseNotes && <p><a href={releases.releaseNotes}>{t.notes}{releases.releaseTag && t.notesFor.replace('{tag}', releases.releaseTag)}</a></p>}
+    </div>
+  </section>
+  <Endframe
+    headline={t.endHeadline}
+    sub={t.endSub}
+    simpleHeadline={t.endSimpleHeadline}
+    simpleSub={t.endSimpleSub}
+    primaryHref="/demo"
+    primaryLabel={t.endPrimary}
+    secondaryHref="/migrate"
+    secondaryLabel={t.endSecondary}
+    showMeta={false}
+  />
+</Base>

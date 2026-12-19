@@ -8,6 +8,11 @@ import Logo from './Logo.astro';
 import '../styles/endframe.css';
 import ActionPair from './ActionPair.astro';
 import { gates } from '../config/site';
+import { langOf } from '../i18n';
+import { chrome, platformList } from '../i18n/strings/chrome';
+// Defaults and the note chips come in the page's language (src/i18n/strings/chrome.ts); pages pass their own text.
+const lang = langOf(Astro.url);
+const t = chrome[lang];
 
 interface Props {
   headline?: string;
@@ -21,30 +26,30 @@ interface Props {
   showMeta?: boolean;
 }
 
-const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
+const platforms = platformList(lang, gates.windows);
 const {
-  headline = 'Your notes, in your folder, built to stay yours.',
+  headline = t.endHeadline,
   sub = '',
   simpleHeadline = '',
   simpleSub = '',
   primaryHref = '/download',
-  primaryLabel = 'Download',
+  primaryLabel = t.download,
   secondaryHref = '/demo',
-  secondaryLabel = 'Try interactive demo',
+  secondaryLabel = t.tryInteractive,
   showMeta = true,
 } = Astro.props;
 
 // Graph in a 1200 x 640 box. Labelled notes sit at the edges, clear of the centred text;
 // small dots form the inner ring, and every inner dot leads towards the centre (the logo).
 const notes = [
-  { x: 110, y: 120, label: 'Week plan.md' },
-  { x: 330, y: 52, label: 'Trip to Lisbon' },
-  { x: 70, y: 370, label: 'Thesis.md' },
-  { x: 210, y: 575, label: 'Recipes' },
-  { x: 1090, y: 120, label: 'Clients.md' },
-  { x: 880, y: 52, label: 'Lesson plans' },
-  { x: 1130, y: 370, label: 'Lab notebook' },
-  { x: 990, y: 575, label: 'Novel draft' },
+  { x: 110, y: 120, label: t.notes[0] },
+  { x: 330, y: 52, label: t.notes[1] },
+  { x: 70, y: 370, label: t.notes[2] },
+  { x: 210, y: 575, label: t.notes[3] },
+  { x: 1090, y: 120, label: t.notes[4] },
+  { x: 880, y: 52, label: t.notes[5] },
+  { x: 1130, y: 370, label: t.notes[6] },
+  { x: 990, y: 575, label: t.notes[7] },
 ];
 const dots = [
   { x: 420, y: 160 }, { x: 780, y: 160 }, { x: 300, y: 320 }, { x: 900, y: 320 },
@@ -82,7 +87,7 @@ const links = pairs.map(([a, b]) => {
       <div class="endframe-mark" aria-hidden="true">
         <Logo class="endframe-logo" />
       </div>
-      <p class="kicker">Available for {platforms}</p>
+      <p class="kicker">{t.available} {platforms}</p>
       <h2 id="end-h">{simpleHeadline ? <><span class="only-simple">{simpleHeadline}</span><span class="only-expert">{headline}</span></> : headline}</h2>
       {simpleSub && <p class="endframe-sub only-simple">{simpleSub}</p>}
       {sub && <p class:list={['endframe-sub', { 'only-expert': simpleSub }]}>{sub}</p>}
@@ -93,10 +98,10 @@ const links = pairs.map(([a, b]) => {
         secondaryLabel={secondaryLabel}
         showMeta={showMeta}
       />
-      <ul class="endframe-rail" aria-label="Core guarantees">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Plain files you own</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Works offline</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No account or tracking</span></li>
+      <ul class="endframe-rail" aria-label={t.rail}>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railFiles}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railOffline}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railNoAccount}</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{platforms}</span></li>
       </ul>
     </div>

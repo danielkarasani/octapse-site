@@ -32,7 +32,7 @@ for (const page of all.filter((f) => f.endsWith('.html'))) {
   const js = scripts.reduce((n, s) => n + (s.startsWith('/') ? scriptBytes(s, seen) : 0), gz(Buffer.from(inline)));
   const htmlCss = gz(Buffer.from(html));
   const foreign = [...html.matchAll(/<(?:script|link|img|iframe|video|source|track)[^>]+(?:src|href)="(https?:)?\/\/[^"]+"/g)]
-    .filter((m) => !/rel="canonical"/.test(m[0]));
+    .filter((m) => !/rel="(canonical|alternate)"/.test(m[0])); // addresses of this page, never loaded
   const name = page.slice(dist.length);
   const notes = [];
   if (js > 5 * 1024) notes.push(`JavaScript ${kb(js)} is over the 5 kB target`);

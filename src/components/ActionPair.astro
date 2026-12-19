@@ -1,7 +1,12 @@
 ---
 // Unified 2-button CTA pair + optional sub-row directly underneath so primary action, secondary action,
 // and platform link never mix styles on a single uneven line.
+// Labels default to the page's language (src/i18n/strings/chrome.ts); links lead to the same language where translated.
 import { gates } from '../config/site';
+import { langOf, localize } from '../i18n';
+import { chrome, platformList } from '../i18n/strings/chrome';
+const lang = langOf(Astro.url);
+const t = chrome[lang];
 
 interface Props {
   primaryHref?: string;
@@ -12,24 +17,24 @@ interface Props {
 }
 const {
   primaryHref = '/download',
-  primaryLabel = 'Download',
+  primaryLabel = t.download,
   secondaryHref = '/demo',
-  secondaryLabel = 'Try live demo',
+  secondaryLabel = t.tryDemo,
   showMeta = true,
 } = Astro.props;
-const platforms = gates.windows ? 'Linux, Android and Windows' : 'Linux and Android';
+const platforms = platformList(lang, gates.windows);
 const dlFor = gates.windows ? 'linux android windows' : 'linux android';
 ---
 <div class="cta-group">
   <div class="cta-row">
-    <a class="btn btn-primary" href={primaryHref} data-dl={primaryHref === '/download' ? dlFor : undefined}>{primaryLabel}</a>
-    <a class="btn btn-quiet" href={secondaryHref}>{secondaryLabel}</a>
+    <a class="btn btn-primary" href={localize(primaryHref, lang)} data-dl={primaryHref === '/download' ? dlFor : undefined} data-dl-label={primaryHref === '/download' ? t.downloadFor : undefined}>{primaryLabel}</a>
+    <a class="btn btn-quiet" href={localize(secondaryHref, lang)}>{secondaryLabel}</a>
   </div>
   {showMeta && (
     <p class="cta-sub">
-      <a href="/download">All downloads ({platforms})</a>
+      <a href={localize('/download', lang)}>{t.allDownloads} ({platforms})</a>
       <span aria-hidden="true">&middot;</span>
-      <span>No account, works offline</span>
+      <span>{t.noAccount}</span>
     </p>
   )}
 </div>

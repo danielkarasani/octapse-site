@@ -26,16 +26,17 @@ When this brief and those files disagree, follow the current live site rules and
 
 | Route | Content | Source file |
 |---|---|---|
-| `/` | 5-band homepage with `Simple` ↔ `Technical & Power Users` toggle: Hero (`<SimpleHeroDemo />` or `<HeroPreview />`), How It Works (3 plain rows or 4-area suite + byte diff), 9 Areas of Application (`<AreasShowcase />`), 3-slot real screenshot gallery (`<ScreenshotGallery />`), 6+2 FAQs, and grounded `<Endframe />` | `src/pages/index.astro` |
+| `/` | 5-band homepage with `Simple` ↔ `Technical & Power Users` toggle: Hero (`<SimpleHeroDemo />` or `<HeroPreview />`), How It Works (3 plain rows or 4-area suite + byte diff), 9 Areas of Application (`<AreasShowcase />`), 3-slot real screenshot gallery (`<ScreenshotGallery />`), 6+2 FAQs, and grounded `<Endframe />` | `src/pages/[...lang]/index.astro` |
 | `/demo` | Dedicated interactive playground: 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />` + note-graph Endframe, each in two voices: Simple (plain words, a three-step "how to try it" guide, everyday examples) and Expert (file formats and specifications) | `src/pages/demo.astro` |
 | `/features` | The four feature tabs and the comparison table, each in two voices: Simple (plain words, a four-question table "How Octapse is different") and Expert (the full technical list and "How Octapse compares"), plus a link to `/demo` | `src/pages/features.astro`, `src/data/features.ts`, `src/scripts/features.ts` |
-| `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live; in two voices: Simple (plain file notes, a "which one do I need" guide, an optional checksum note) and Expert (package names and `sha256sum` steps) | `src/pages/download.astro`, `src/data/releases.json` |
+| `/download` | Cards: Linux and Android first, Windows "Later", macOS/iPhone/iPad "After launch" + pre-release notice when downloads aren't live; in two voices: Simple (plain file notes, a "which one do I need" guide, an optional checksum note) and Expert (package names and `sha256sum` steps) | `src/pages/[...lang]/download.astro`, `src/data/releases.json`, `src/i18n/strings/download.ts` |
 | `/migrate` | Two neutral ways in, in two voices (Simple adds a "Good to know" list); app cards only behind the `appNames` gate | `src/pages/migrate.astro`, `src/data/apps.ts` |
 | `/guides/coming-from/<app>` | One guide per app; built only behind the `appNames` gate | `src/pages/guides/coming-from/[app].astro` |
 | `/roadmap` | v0.1.0, After v0.1.0, Never + link to `/demo`, in two voices (Simple: plain names for every item; Expert: technical names) | `src/pages/roadmap.astro` |
 | `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/guides.astro` |
-| `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist | `src/pages/support.astro` |
+| `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist | `src/pages/[...lang]/support.astro`, `src/i18n/strings/support.ts` |
 | `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots | `src/pages/*.astro` |
+| `/de/…`, `/it/…` | German and Italian copies of the translated pages, both voices each (step 1: `/`, `/download`, `/support`). Every other link on them leads to the English page until that page is translated | the same `src/pages/[...lang]/` files; text in `src/i18n/` |
 
 ## 3. Gates: nothing goes live before its condition is met
 
@@ -101,6 +102,6 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 ## 6. Copy
 
 - The text comes from `WEBSITE_COPY_UNIFIED.md`. Change wording there first, or say why here.
-- **German and Italian:** they come later (`/de/`, `/it/`), drafted by AI and reviewed by the owner. The legal pages come first in Italian.
+- **German and Italian:** live in steps at `/de/` and `/it/`, with a language picker in the header and footer (owner, 2026-12-19). Drafted by Claude, informal *du* / *tu*, reviewed by the owner. Step 1: Home, Download, Support; next: Features, Demo, Migrate, Roadmap, Guides, then Privacy and Legal, then the example folders (they stay English until then, and the German and Italian pages say so). Terms and rules: `src/i18n/GLOSSARY.md`. The app itself is English for now, so its button names stay English in the text.
 - **The 404 page:** it is the site's one live easter egg.
 - **Two more eggs are planned:** `.md` twins of every page, and the console greeting. The greeting names `/index.md`, so it waits for the twins.

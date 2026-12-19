@@ -48,10 +48,8 @@ const setMode = (mode: 'simple' | 'expert') => {
   root.dataset.mode = mode;
   modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode)));
   if (modeHint) {
-    modeHint.textContent =
-      mode === 'expert'
-        ? 'Expert view: specifications, PKM, Kanban, Eisenhower, and byte-level file details. Switch to Simple at the top for plain English.'
-        : 'Plain-English view. For the technical details, switch to Expert at the top of the page.';
+    // Both texts come from the page in its language (data-simple / data-expert on #mode-hint).
+    modeHint.textContent = (mode === 'expert' ? modeHint.dataset.expert : modeHint.dataset.simple) || modeHint.textContent;
   }
   all(`[data-reveal].only-${mode}, .only-${mode} [data-reveal]`).forEach((el) => el.classList.add('in'));
 };
@@ -69,7 +67,8 @@ if (themeBtn) {
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
   const syncTheme = () => {
     themeBtn.setAttribute('aria-pressed', String(isDark()));
-    themeBtn.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`);
+    // Labels in the page's language, from the header (data-to-dark / data-to-light).
+    themeBtn.setAttribute('aria-label', (isDark() ? themeBtn.dataset.toLight : themeBtn.dataset.toDark) || '');
   };
   syncTheme();
   darkQuery.addEventListener('change', syncTheme);
@@ -89,8 +88,9 @@ const os = /Android/i.test(ua) ? 'Android' : /Win/i.test(ua) ? 'Windows' : /Linu
 const osLow = os.toLowerCase();
 all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
   if (os && (link.dataset.dl || '').includes(osLow)) {
-    link.textContent = `Download for ${os}`;
-    link.href = `/download#${osLow}`;
+    // "Download for Linux" in the page's language (data-dl-label from ActionPair); stays on the page's own download page.
+    link.textContent = (link.dataset.dlLabel || 'Download for {os}').replace('{os}', os);
+    link.href = `${new URL(link.href).pathname}#${osLow}`;
   }
 });
 if (osLow) byId(osLow)?.classList.add('here');

@@ -7,6 +7,7 @@ import '../styles/ambient.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, gates } from '../config/site';
+import { langOf, basePath, translated, langs, langTags, ogLocales, switchTo } from '../i18n';
 
 interface Props {
   title: string;
@@ -15,6 +16,10 @@ interface Props {
   noindex?: boolean; // always kept out of search, with no canonical address (the 404 page)
 }
 const { title, description, jsonLd = false, noindex = false } = Astro.props;
+const lang = langOf(Astro.url);
+// A translated page names its other languages (hreflang); English is the x-default.
+const alternates = translated.has(basePath(Astro.url)) ? langs.map((l) => ({ l, href: new URL(switchTo(Astro.url, l), site.url).href })) : [];
+const skipLabel = { en: 'Skip to content', de: 'Zum Inhalt springen', it: 'Vai al contenuto' }[lang];
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = new URL(path, site.url).href;
 const ld = {
@@ -26,7 +31,7 @@ const ld = {
 };
 ---
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-mode="simple">
+<html lang={langTags[lang]} class="no-js" data-mode="simple">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,10 +39,13 @@ const ld = {
 <title>{title}</title>
 <meta name="description" content={description}>
 {!noindex && <link rel="canonical" href={canonical}>}
+{!noindex && alternates.map(({ l, href }) => <link rel="alternate" hreflang={langTags[l]} href={href}>)}
+{!noindex && alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href}>}
 {(noindex || !site.indexable) && <meta name="robots" content="noindex">}
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
+<meta property="og:locale" content={ogLocales[lang]}>
 <meta property="og:image" content={`${site.url}/og.png`}>
 {!noindex && <meta property="og:url" content={canonical}>}
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -51,7 +59,7 @@ const ld = {
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{skipLabel}</a>
 <Header />
 <main id="main">
 <slot />

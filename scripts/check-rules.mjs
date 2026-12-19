@@ -45,12 +45,21 @@ for (const file of walk(join(root, 'src')).filter((f) => f.endsWith('.astro'))) 
 
 // 3. Built dist/**/*.html checks: zero <form>, zero banned words, zero '!', zero stray 'vault'
 const banned = /\b(AI|free|Pro|open\s+source|best|revolutionary|blazing|seamless|supercharge|unlock)\b|#1\b/i;
+// German and Italian pages (<html lang="de|it">): "pro" (per) and "ai" (to the) are ordinary words there, so
+// AI, Pro and their translations KI and IA count only in capitals; the rest of the English list still applies,
+// plus the German and Italian words for free of charge, open source, best and the like.
+const bannedLang = {
+  de: [/\b(AI|KI|Pro)\b/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock|kostenlos\w*|kostenfrei\w*|gratis|umsonst|beste[nmrs]?|revolution\w*|nahtlos\w*)\b|#1\b/i],
+  it: [/\b(AI|IA|Pro)\b/, /\b(free|open[\s-]+source|blazing|seamless|supercharge|unlock|gratis|gratuit\w*|migliore|migliori|rivoluzion\w*)\b|#1\b/i],
+};
 const tokenRe = /<(\/?)([a-zA-Z0-9-]+)([^>]*)>|([^<]+)/g;
 const pages = walk(join(root, 'dist')).filter((f) => f.endsWith('.html'));
 
 for (const page of pages) {
   const rel = page.slice(root.length);
   const html = readFileSync(page, 'utf8');
+  const pageLang = (html.match(/<html[^>]*\blang="([a-z]+)/) || [])[1];
+  const bannedHere = bannedLang[pageLang] || [banned];
   if (/<form\b/i.test(html)) errors.push(`<form> element found in ${rel}`);
 
   let skip = 0;
@@ -81,10 +90,10 @@ for (const page of pages) {
     if (clean.replace(/!\[\[[^\]]+\]\]/g, '').includes('!')) {
       errors.push(`'!' in visible prose in ${rel}: ${clean.slice(0, 80)}`);
     }
-    const bm = clean.match(banned);
+    const bm = bannedHere.map((re) => clean.match(re)).find(Boolean);
     if (bm) errors.push(`Banned word ${JSON.stringify(bm[0])} in ${rel}: ${clean.slice(0, 80)}`);
     if (/\bvault\b/i.test(clean)) {
-      const allowed = faqDepth > 0 || /dist\/(?:migrate|guides|404)/.test(rel);
+      const allowed = faqDepth > 0 || /dist\/(?:(?:de|it)\/)?(?:migrate|guides|404)/.test(rel);
       if (!allowed) errors.push(`'vault' outside FAQ/guides in ${rel}: ${clean.slice(0, 80)}`);
     }
   }
