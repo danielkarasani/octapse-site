@@ -2,9 +2,10 @@
 // "Folder ideas" gallery on the homepage: everyday examples of what one Octapse folder can hold.
 // Filtering is pure CSS (radio chips + :has(), rules in home.css), so it works with JavaScript off.
 // Browsers without :has() simply show every card. The pointer spotlight (--x/--y) is set by core.ts §6.
-// Each card links its example folder, a .zip built from samples/<slug>/ (src/data/samples.ts, src/pages/samples/).
+// Each card links its example folder, a .zip built from samples/<slug>/ (src/data/samples.ts, src/pages/[...lang]/samples/).
 // Text in the page's language: English cards from src/data/folders.ts, German and Italian from
-// src/i18n/strings/folders.ts (cards in src/i18n/data/folders.de.ts, .it.ts). The downloads stay English.
+// src/i18n/strings/folders.ts (cards in src/i18n/data/folders.de.ts, .it.ts). Each language links its own
+// downloads: /samples/… in English, /de/samples/… and /it/samples/… with the translated notes.
 import { folderGroups, folders, type FolderIdea } from '../data/folders';
 import '../styles/folders.css';
 import { langOf } from '../i18n';
@@ -14,6 +15,7 @@ const t = foldersUi[lang];
 const cards = folders.map((f: FolderIdea) => ({ ...f, ...t.cards[f.slug] }));
 const count = (s: string) => s.replace('{n}', String(folders.length));
 const named = (s: string, name: string) => s.replace('{name}', name);
+const zipHref = (file: string) => `${lang === 'en' ? '' : `/${lang}`}/samples/${file}.zip`;
 
 // The extension decides the little file dot colour: note, sketch, or attachment.
 const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWith('.md') ? 'md' : 'att');
@@ -45,7 +47,7 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
         </ul>
         <div class="fi-foot">
           <span class="fi-tool only-expert">{f.tool}</span>
-          <a class="fi-get" href={`/samples/${f.slug}.zip`} download aria-label={named(t.getLabel, f.name)}>
+          <a class="fi-get" href={zipHref(f.slug)} download aria-label={named(t.getLabel, f.name)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>{t.get}
           </a>
         </div>
@@ -55,7 +57,7 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
   <p class="fi-legend" aria-hidden="true"><span><i></i>{t.kindNote}</span><span><i class="ink"></i>{t.kindSketch}</span><span><i class="att"></i>{t.kindAttachment}</span></p>
   <p class="fi-samples">
     <span class="only-simple">{t.samplesSimple}</span>
-    <span class="only-expert" set:html={t.samplesExpertHtml} />{t.samplesLang && <span> {t.samplesLang}</span>}
-    <a class="link-arrow" href="/samples/octapse-examples.zip" download>{count(t.getAll)}</a>
+    <span class="only-expert" set:html={t.samplesExpertHtml} />
+    <a class="link-arrow" href={zipHref('octapse-examples')} download>{count(t.getAll)}</a>
   </p>
 </div>
