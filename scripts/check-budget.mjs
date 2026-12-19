@@ -1,5 +1,6 @@
-// Fails the build when a page breaks the budgets of BRIEF.md §4: JavaScript ≤ 5 kB and HTML + CSS ≤ 50 kB
-// (gzip, per page), and no reference to another host in a page's scripts, styles, images or frames.
+// Reports each page's weight against the reference targets of BRIEF.md §4: JavaScript 5 kB and HTML + CSS 50 kB
+// (gzip, per page). Since 2026-12-19 (owner decision) a page over a target only gets a WARN line; the build goes on.
+// The one hard failure: a reference to another host in a page's scripts, styles, images or frames (privacy rule).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -21,6 +22,7 @@ const scriptBytes = (entry, seen) => {
   return total;
 };
 let failed = false;
+let over = 0;
 
 for (const page of all.filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(page, 'utf8');
@@ -32,11 +34,15 @@ for (const page of all.filter((f) => f.endsWith('.html'))) {
   const foreign = [...html.matchAll(/<(?:script|link|img|iframe|video|source|track)[^>]+(?:src|href)="(https?:)?\/\/[^"]+"/g)]
     .filter((m) => !/rel="canonical"/.test(m[0]));
   const name = page.slice(dist.length);
-  const problems = [];
-  if (js > 5 * 1024) problems.push(`JavaScript ${kb(js)} > 5 kB`);
-  if (htmlCss > 50 * 1024) problems.push(`HTML + CSS ${kb(htmlCss)} > 50 kB`);
-  if (foreign.length) problems.push(`loads from another host: ${foreign.map((m) => m[0]).join(', ')}`);
-  console.log(`${problems.length ? 'FAIL' : 'ok  '} ${name.padEnd(34)} HTML+CSS ${kb(htmlCss).padStart(8)}  JS ${kb(js).padStart(7)}`);
+  const notes = [];
+  if (js > 5 * 1024) notes.push(`JavaScript ${kb(js)} is over the 5 kB target`);
+  if (htmlCss > 50 * 1024) notes.push(`HTML + CSS ${kb(htmlCss)} is over the 50 kB target`);
+  const problems = foreign.length ? [`loads from another host: ${foreign.map((m) => m[0]).join(', ')}`] : [];
+  const tag = problems.length ? 'FAIL' : notes.length ? 'WARN' : 'ok  ';
+  console.log(`${tag} ${name.padEnd(34)} HTML+CSS ${kb(htmlCss).padStart(8)}  JS ${kb(js).padStart(7)}`);
+  notes.forEach((n) => console.log(`     ${n} (reference only, the build goes on)`));
+  if (notes.length) over++;
   if (problems.length) { failed = true; problems.forEach((p) => console.log(`     ${p}`)); }
 }
+if (over) console.log(`${over} page(s) over a size target: fine when the extra weight buys something visitors use.`);
 if (failed) process.exit(1);

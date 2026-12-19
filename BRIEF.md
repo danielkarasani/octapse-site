@@ -62,12 +62,12 @@ The empty slots in `site.ts` are:
 
 While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
 
-## 4. Hard limits (each one is checked or must be)
+## 4. Limits (each one is checked or must be; page weight is a reference target)
 
 - **No data collection:** no forms, no e-mail sign-up, no cookies, no `localStorage` or `sessionStorage`, no analytics, no tracking pixel.
 - **No outside requests:** no font service, no CDN, no video embed that loads on its own. Every page loads only from its own domain.
   - `npm run build` fails on a page that loads from another host.
-- **JavaScript ≤ 5 kB per page** (gzip). **HTML + CSS ≤ 50 kB per page** (gzip). `npm run build` checks both.
+- **Page weight, reference targets (owner decision 2026-12-19):** JavaScript about 5 kB per page (gzip), HTML + CSS about 50 kB per page (gzip). They come from `docs/marketing/WEBSITE.md` §9, where they are an opinion for fast first loads on phones. A page may go over them when the extra weight buys something visitors use; `npm run build` prints a `WARN` line and goes on. Keep pages as light as the feature allows, and load heavy extras only on the page that needs them.
 - **Interaction:**
   - no carousels, no auto-rotating content, no pop-ups, no cookie banner, no chat widget;
   - interactive playgrounds live on `/demo`, leaving `/` scannable and calm.

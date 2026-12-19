@@ -32,10 +32,10 @@ The aim is that every change keeps the site calm, honest and fast. When a rule h
 | `src/styles/demo.css`, `features.css`, `download.css` | Route/component-scoped CSS for `/demo` explorer/lab, `/features` compare table, and `DownloadCards` grid | Uses tokens only |
 | `src/styles/illustrations.css` | Interactive `/demo` workspace, diagrams, and `/features` mini drawings | Uses tokens only; hero window and feature drawings swap out as real captures fill `src/data/shots.ts` |
 | `src/layouts/Base.astro` | Head tags (`theme-color`, `og:image`), skip link, `<Header />`, `<Footer />`, script | Uses `<Logo />` backed by cached transparent `/mark.svg?v=2` and loads lean `core.ts` |
-| `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps total JS per page <= 5 kB gzip without duplicating demo code onto `/` or `/features` |
+| `src/scripts/core.ts`, `features.ts`, `demo.ts` | Split runtime: shared `core.ts` (~1.5 kB gzip) on all pages; `features.ts` on `/features`; `demo.ts` on `/demo` | Keeps each page's JS near the 5 kB gzip reference target (BRIEF.md §4) without duplicating demo code onto `/` or `/features` |
 | `src/config/site.ts` | Gates, slots, navigation | See BRIEF.md §3 |
 | `src/data/*.ts`, `releases.json` | Use cases (`usecases.ts`), features, switching apps, release links, shots | Edit data, not markup |
-| `scripts/check-budget.mjs`, `check-rules.mjs` | Build gates for gzip budgets, zero foreign hosts, token-only colours, and copy rules | Run automatically by `npm run build` |
+| `scripts/check-budget.mjs`, `check-rules.mjs` | Gzip page-weight report (over a reference target = `WARN`, build goes on) and build gates for zero foreign hosts, token-only colours, and copy rules | Run automatically by `npm run build` |
 
 **Never add:**
 - a CSS framework (Tailwind, Bootstrap), a UI kit or a client framework (React, Vue, Svelte runtime);
@@ -110,7 +110,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
   3. `#applications`: single-panel 9-tab `<AreasShowcase />` (`Everyday`, `Education`, `Literature`, `Design & Art`, `Music`, `Creative & Media`, `Business & Careers`, `Software & CS`, `Engineering`) with bespoke SVG vignettes.
   4. `#screenshots`: 3-slot real screenshot placeholder gallery (`<ScreenshotGallery />`: `Desktop · Linux`, `Tablet · Android & Stylus`, `Phone · Android`) backed by `src/data/shots.ts`, plus honest Tier 1–3 integration note.
   5. `#faq` + grounded `<Endframe />`: 6 plain-English FAQs + 2 `.only-expert` technical FAQs, followed by a calm static logo tile, `<ActionPair />`, and 4-item inline checkmark rail.
-- **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`. Two voices, CSS only (`demo.ts` stays at its budget): Simple adds the plain-English `.notice`, three numbered `.demo-steps` above the workspace, a `.mod-explain` list of what each extra does, and one `.lab-say` line per tool; headings, tab names, jargon labels and field texts (`FieldExplorer` → `s`) come in `.only-simple`/`.only-expert` pairs, and the Typst tab shows everyday templates (Book Review, Trip Guide) in Simple and the engineering ones (Energy Brief, Beam Sheet) in Expert. Text that `demo.ts` writes after a click stays in one voice.
+- **Interactive Demo (`/demo`):** `.page-jump` strip, full 8-note `<Workspace />`, rebalanced 6-tab `<FieldExplorer />`, `<ModulesSandbox />`, and 6-tab `<AppToolsLab />`. Two voices, CSS only: Simple adds the plain-English `.notice`, three numbered `.demo-steps` above the workspace, a `.mod-explain` list of what each extra does, and one `.lab-say` line per tool; headings, tab names, jargon labels and field texts (`FieldExplorer` → `s`) come in `.only-simple`/`.only-expert` pairs, and the Typst tab shows everyday templates (Book Review, Trip Guide) in Simple and the engineering ones (Energy Brief, Beam Sheet) in Expert. Text that `demo.ts` writes after a click stays in one voice.
 - **Features (`/features`):** `.page-jump` strip, `<FeatureTabs />` (each tab has a Simple voice from `features.ts` → `simple` and the Expert list; jargon labels in the previews come in `.only-simple`/`.only-expert` pairs), a plain `.compare` table in Simple and the full one in Expert, bridge banner to `/demo`, and `<Endframe />` (since v10 every Endframe carries the note graph; pages differ only in headline, sub-line and links).
 - **Tabs:** WAI-ARIA tabs (`role="tablist"`), ≤ 4 main tabs (`≤ 6` in Lab/Field switchers). Without JavaScript every panel shows stacked and JS-only buttons hide via `.no-js`.
 - **Download cards:** generated from `releases.json`; never hand-write one.
@@ -182,7 +182,7 @@ Once all three hero slots are filled, `.cap-under` disappears on its own.
 
 ## 11. Before you push
 
-1. `npm run build` must pass locally (checks HTML+CSS ≤ 50 kB and JS ≤ 5 kB gzip per page, and zero foreign host requests). CI (`ci.yml`, GitHub's standard hosted runner, see BRIEF.md, CI) runs the same build on every pull request; merge only when it is green.
+1. `npm run build` must pass locally (fails on any foreign host request; prints `WARN` for a page over the HTML+CSS 50 kB or JS 5 kB gzip reference targets, which is allowed, BRIEF.md §4). CI (`ci.yml`, GitHub's standard hosted runner, see BRIEF.md, CI) runs the same build on every pull request; merge only when it is green.
    - Minifier traps (both shipped broken once): it keeps only the last of `-webkit-backdrop-filter`/`backdrop-filter`, so write the standard one last; and it folds `animation-timeline` into the `animation` shorthand, which browsers reject, so write scroll-driven animations as longhands (`animation-name`, `animation-timing-function`, `animation-fill-mode`, `animation-timeline`).
 2. Run `npm run preview` and inspect desktop (`1440px`) and phone (`390px`) in light and dark themes with zero horizontal scroll.
 3. Verify keyboard navigation (`Tab`, arrow keys on tabs, visible focus rings).
