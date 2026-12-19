@@ -1,11 +1,12 @@
 // Strings of <FieldExplorer /> (the /demo#fields tabs) in every language (src/i18n/index.ts). The component keeps
-// the structure (ids, example file names, jump targets); this file and src/i18n/data/fields.de.ts / .it.ts / .sq.ts hold the
+// the structure (ids, example file names, jump targets); this file and src/i18n/data/fields.de.ts / .it.ts / .sq.ts / .zh.ts hold the
 // visible text, keyed by field id. `title`, `desc`, `modules` are the Expert voice, the `s…` fields the Simple voice;
 // `jumps` follows the component's jump buttons in order. File names stay as they are in every language.
 import type { Dict } from '../index';
 import { fields as fieldsDe } from '../data/fields.de';
 import { fields as fieldsIt } from '../data/fields.it';
 import { fields as fieldsSq } from '../data/fields.sq';
+import { fields as fieldsZh } from '../data/fields.zh';
 
 export type FieldId = 'prod' | 'study' | 'writing' | 'dev' | 'energy' | 'econ';
 
@@ -107,4 +108,5 @@ export const fieldsUi: Dict<Fields> = {
   de: { tabsAria: 'Anwendungsfälle nach Bereich', fileNames: { 'Weekly-Plan.md': 'Wochenplan.md', 'Thermodynamics-L04.md': 'Thermodynamik-V04.md', 'Book-Outline.md': 'Buchgliederung.md', 'Product-Launch.md': 'Produktstart.md', 'API-Architecture.md': 'API-Architektur.md' }, filesH: 'Dateien im Ordner', toolsH: 'Verwendete Werkzeuge', fields: fieldsDe },
   it: { tabsAria: 'Casi d’uso per ambito', fileNames: { 'Weekly-Plan.md': 'Piano-settimanale.md', 'Thermodynamics-L04.md': 'Termodinamica-L04.md', 'Book-Outline.md': 'Scaletta-libro.md', 'Product-Launch.md': 'Lancio-prodotto.md', 'API-Architecture.md': 'Architettura-API.md' }, filesH: 'File nella cartella', toolsH: 'Strumenti usati', fields: fieldsIt },
   sq: { tabsAria: 'Raste përdorimi sipas fushës', fileNames: { 'Weekly-Plan.md': 'Plani-javor.md', 'Thermodynamics-L04.md': 'Termodinamika-L04.md', 'Lecture-Sketch.ink.svg': 'Skica-e-leksionit.ink.svg', 'Book-Outline.md': 'Struktura-e-librit.md', 'Product-Launch.md': 'Lancimi-i-produktit.md', 'API-Architecture.md': 'Arkitektura-API.md' }, filesH: 'Skedarët në dosje', toolsH: 'Veglat e përdorura', fields: fieldsSq },
+  zh: { tabsAria: '按领域划分的使用场景', fileNames: { 'Weekly-Plan.md': '每周计划.md', 'Thermodynamics-L04.md': '热力学-L04.md', 'Lecture-Sketch.ink.svg': '课堂草图.ink.svg', 'Book-Outline.md': '书稿大纲.md', 'Product-Launch.md': '产品发布.md', 'API-Architecture.md': 'API-架构.md' }, filesH: '文件夹中的文件', toolsH: '用到的工具', fields: fieldsZh },
 };

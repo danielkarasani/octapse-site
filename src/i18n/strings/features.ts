@@ -1,7 +1,7 @@
-// Strings of /features (/de/features, /it/features, /sq/features) in every language (src/i18n/index.ts): the page, the
+// Strings of /features (/de/features, /it/features, /sq/features, /zh/features) in every language (src/i18n/index.ts): the page, the
 // comparison tables, and the four tabs of <FeatureTabs /> with their interactive previews. The English tab texts
-// come from src/data/features.ts; German, Italian and Albanian repeat them in src/i18n/data/features.de.ts,
-// .it.ts and .sq.ts, keyed by tab id, with every list in the order of the English one (gates and Beta marks stay English's).
+// come from src/data/features.ts; German, Italian, Albanian and Chinese repeat them in src/i18n/data/features.de.ts,
+// .it.ts, .sq.ts and .zh.ts, keyed by tab id, with every list in the order of the English one (gates and Beta marks stay English's).
 // The texts src/scripts/features.ts writes after a click sit in data-* attributes ({x} a name, {n} a count,
 // {col} a column). Placeholders the page fills: {excalidraw}, {sync} (gated parts), {tag}. Fields ending in Html
 // may hold <code> and <strong>; they are rendered with set:html. Terms: src/i18n/GLOSSARY.md and the app's lists.
@@ -10,6 +10,7 @@ import type { Feature } from '../../data/features';
 import { tabs as tabsDe, previews as previewsDe } from '../data/features.de';
 import { tabs as tabsIt, previews as previewsIt } from '../data/features.it';
 import { tabs as tabsSq, previews as previewsSq } from '../data/features.sq';
+import { tabs as tabsZh, previews as previewsZh } from '../data/features.zh';
 
 /** One translated line; gate and beta stay those of the English line at the same place. */
 export type LineText = { html: string; named?: string; tag?: string };
@@ -367,5 +368,55 @@ export const featuresPage: Dict<Page> = {
     endSecondary: 'Provoni demon e drejtpërdrejtë',
     tabs: tabsSq,
     previews: previewsSq,
+  },
+  zh: {
+    title: '功能 | Octapse',
+    description: '了解 Octapse 中的离线笔记、任务、日程、画布、白板和手写笔记。',
+    kicker: '功能',
+    h1: '一切都在你的笔记文件夹里。',
+    ledeSimple: '笔记、待办清单、规划和绘图，都在一个安静的应用里。所有内容都存为普通文件，放在你选择的文件夹中；附加功能在你需要之前一直关着。',
+    ledeExpert: '四个领域，一条规则：你的笔记始终是纯文件。可选模块默认关闭，打开之前不加载任何内容。',
+    jump: '跳到功能分区',
+    jumpAreas: '核心领域',
+    jumpCompare: '对比',
+    jumpDemo: '交互式演示',
+    areasH: '功能领域',
+    noticeSimpleHtml: '这是通俗版视图。想了解文件格式、快捷键和规格，请在页面顶部切换到<strong>专家</strong>。',
+    tablist: '功能',
+    offByDefault: '{tag}，默认关闭',
+    cmpSimpleH: 'Octapse 有什么不同',
+    cmpExpertH: 'Octapse 对比',
+    subSimple: '与把你的笔记存在自家服务器上的笔记应用相比。',
+    subExpert: '与纯云端笔记套件和自带浏览器内核的桌面应用对照。',
+    subExpertNamed: '与纯云端笔记套件和 Electron 桌面应用对照。',
+    simpleTable: '简明对比表，在小屏幕上可左右滑动',
+    simpleHead: ['问题', 'Octapse', '把笔记存在自家服务器上的应用'],
+    simpleRows: [
+      ['我的笔记在哪里？', '在你设备上的一个文件夹里，是普通文件', '在公司服务器上的数据库里'],
+      ['需要联网吗？', '不需要，一切都能离线使用', '经常需要；只有一部分能离线使用'],
+      ['需要账号吗？', '不需要', '需要'],
+      ['如果我不再用了呢？', '你的文件在任何文本编辑器里都能读', '要先导出，而且常常会丢失一些细节'],
+    ],
+    expertTable: '对比表，在小屏幕上可左右滑动',
+    expertHead: ['维度', 'Octapse', '纯云端笔记套件'],
+    appsCol: '自带浏览器内核的笔记应用',
+    appsColNamed: 'Electron 笔记应用',
+    expertRowsHtml: [
+      ['文件与所有权', '你文件夹中的纯 <code>.md</code>、<code>.ink.svg</code>、<code>.canvas</code>{excalidraw} 文件', '云端数据库；导出会丢失细节', '纯 <code>.md</code>，旁边常附有插件状态'],
+      ['运行时', '原生 Rust 核心加系统 webview（Tauri）', '浏览器应用或自带的 Web 外壳，外加云同步', '每个应用自带一套 Chromium 和 Node 运行时'],
+      ['启动与模块', '关闭的模块启动时不加载任何内容', '体积庞大的 Web 应用包', '多个包，外加已安装的插件'],
+      ['任务与可视化', '内置任务；可选日程、看板、画布、思维导图、手写、关系图谱', '云端数据库；离线绘图很少', '由许多插件拼装而成'],
+      ['编辑安全', '原子保存、保留字节的编辑、批量改动前创建快照', '服务器与缓存之间的协调', '因插件而异；整文件重写很常见'],
+      ['离线与隐私', '离线核心，无遥测{sync}', '必须有账号；离线缓存有限', '本地核心；厂商同步和附加组件各不相同'],
+    ],
+    syncHtml: '；可自行开启的 WebDAV 同步（Beta）',
+    exploreH: '在浏览器中试用每个交互工具',
+    exploreSimple: '浏览一个示例笔记文件夹，打开或关闭附加功能，什么都不用安装。',
+    exploreExpert: '试用实时工作区、领域图示、模块开关和 6 个工作流工具，什么都不用安装。',
+    exploreBtn: '打开交互式演示 →',
+    endHeadline: '准备好用你自己的文件夹试试了吗？',
+    endSecondary: '试用在线演示',
+    tabs: tabsZh,
+    previews: previewsZh,
   },
 };

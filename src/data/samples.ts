@@ -3,7 +3,7 @@
 // app's own formats: tasks `- [ ]`, `@due(…)`, `@pri(…)`, `@recur(…)`, board notes (`board:` in the
 // frontmatter), `#status/<word>` columns, maths in `$…$`, sketches as `.ink.svg`. The build zips them
 // (src/pages/[...lang]/samples/) and adds a generated "Start here.md" (German "Hier starten.md", Italian
-// "Inizia da qui.md", Albanian "Filloni këtu.md"). Notes in other languages live in samples/<lang>/<slug>/, translated
+// "Inizia da qui.md", Albanian "Filloni këtu.md", Chinese "从这里开始.md"). Notes in other languages live in samples/<lang>/<slug>/, translated
 // from the English with the same structure and app syntax. Attachments a card lists (.pdf, .m4a) are not
 // shipped: they would be someone's real papers, so "Start here" invites people to add their own.
 // Rules: the notes follow the site's wording rules too (no banned words, no "!", dates in early 2027,
@@ -110,6 +110,29 @@ const tips: Dict<Record<string, string[]>> = {
     'bridge-project': ['Hapni [[Rishikimi]] si tabelë për të ndjekur rishikimin e projektit.', 'Formulat te [[Ngarkesat]] shfaqen si matematikë; blloku Typst shfaqet kur moduli Typst është aktiv.'],
     'side-project': ['Vendoseni këtë dosje në një repozitor git: çdo ndryshim në një shënim shihet rresht për rresht.', 'Jepini çdo gabimi të ri te [[Gabimet]] një përparësi: @pri(high), @pri(medium) ose @pri(low).'],
   },
+  zh: {
+    'home-family': ['在 [[购物清单]] 中勾选一项：它会立刻离开未完成任务的列表。', '把你自己的日期加到 [[学校日程]]：在任意一行后面，把日期写进 @due(…)。'],
+    'trip-to-lisbon': ['在手机上打开 [[每日行程]]：没有信号也能用，在飞机上也一样。', '用手指或笔在 [[每日行程]] 末尾的路线草图上画画。'],
+    recipes: ['从 [[每周菜单]] 点链接到 [[千层面]]，再看看指回来的反向链接。', '在 [[食材库存]] 中取消勾选一项：它会和其他未完成的项一起出现在任务列表里。'],
+    'health-fitness': ['下次散步或跑步后，在 [[训练记录]] 的表格里加一行。', '打开 [[提醒]]：重复的任务勾选后会自己再出现。'],
+    money: ['在 [[2027 年预算]] 中填入你自己的数字：表格作为纯文本也一样好读。', '每次续费日期前看一眼 [[订阅服务]]。'],
+    wedding: ['把 [[看板]] 作为看板打开：每项婚礼任务都是一张卡片，可以从第一列移到最后一列。', '在 [[宾客]] 中添加一位宾客，给回复设一个截止日期。'],
+    semester: ['每节新课都复制一份 [[第 01 讲]]。', '在日历视图中打开 [[考试]]，看看每场考试前的几周。'],
+    thesis: ['把一条新的阅读笔记链接到 [[参考文献]]，然后在反向链接中看到它。', '[[第 1 章]] 可以交给导师时，把它导出为 PDF。'],
+    'learning-spanish': ['搜索 [[词汇]] 中的一个词，看看所有用到它的笔记。', '勾选 [[练习]] 中的每日任务：明天它会再出现。'],
+    'lesson-plans': ['为其他班级复制一份 [[7B 班]]。', '周日晚上打开 [[周一备课]]，周一早上逐项勾选。'],
+    'job-search': ['把 [[求职申请]] 作为看板打开：{jobCols}都是列。', '把一张卡片移到另一列：文件里只有它的状态标签会改变。'],
+    'small-shop': ['打开 [[订货]]：礼品袋标为高优先级。', '在 [[订货]] 里那张橱窗草图旁边，画出你自己的橱窗陈列。'],
+    clients: ['打开四象限：优先级高、日期临近的任务会落在“Do first”里。', '每来一个新客户，就复制一份 [[罗西面包店]]。'],
+    meetings: ['把下次会议写成一条新笔记，用日期命名，比如 [[2027-01-12]]。', '每条会议笔记里的每个行动项都会出现在同一个任务列表里，不用复制。'],
+    novel: ['在 [[第 03 章]] 中打开专注模式：其他一切都会淡去。', '点击 [[第 03 章]] 中指向特奥的链接，跳到 [[人物]] 里关于他的部分。'],
+    songwriting: ['把小样录音放在 [[夜车歌词]] 旁边，并在笔记里链接它。', '把 [[演出曲目]] 用大字打印出来，带上舞台。'],
+    'design-portfolio': ['用手写笔在 [[海报系列]] 中的氛围草图上作画。', '把每一轮意见连同日期加到 [[反馈]] 里。'],
+    'content-calendar': ['把 [[选题]] 作为看板打开：{contentCols}是第一列和最后一列之间的列。', '在日历中查看 [[发布计划]] 里的发布日期。'],
+    'lab-notebook': ['每天新建一条用日期命名的笔记，比如 [[2027-02-03]]。', '打开数学模块后，[[实验方案]] 中的公式会显示为数学公式。'],
+    'bridge-project': ['把 [[评审]] 作为看板打开，跟进设计评审。', '[[荷载]] 中的公式会显示为数学公式；打开 Typst 模块后，Typst 代码块也会渲染出来。'],
+    'side-project': ['把这个文件夹放进 git 仓库：对笔记的每处改动都能逐行看到。', '给 [[Bug 清单]] 中的每个新 Bug 设一个优先级：@pri(high)、@pri(medium) 或 @pri(low)。'],
+  },
 };
 
 // The rest of "Start here.md", per language. {name} = folder name, {desc} = card text, {own} = attachments to add.
@@ -171,6 +194,20 @@ const start: Dict<StartText> = {
     extras: 'Tabelat, kalendari, skicat, matematika dhe matrica Eisenhower janë module opsionale. Aktivizoni ato që doni te cilësimet (Settings; aplikacioni për momentin është në anglisht).',
     all: 'Shembuj Octapse',
   },
+  zh: {
+    file: '从这里开始.md',
+    title: '从这里开始：{name}',
+    intro: '这是 Octapse 网站上的一个示例文件夹。里面的每个文件都是纯文本，任何编辑器都能打开。',
+    tryH: '试试这些',
+    howH: '怎么使用',
+    how: ['解压下载的文件。', '在 Octapse 中打开这个文件夹，或者把它移到你已经在用的文件夹里。', '随意修改、重命名或删除。笔记归你所有。'],
+    goodH: '小提示',
+    dates: '这些日期是设在 2027 年初的示例，换成你自己的就好。',
+    own: '你也可以把自己的文件放进来，比如 {own}。Octapse 会把它们和笔记放在一起。',
+    or: ' 或 ',
+    extras: '看板、日历、草图、数学公式和四象限都是可选模块。在设置中打开你需要的那些（Settings；应用目前为英文）。',
+    all: 'Octapse 示例',
+  },
 };
 
 // Status words the translated board notes use as columns (keep in step with samples/<lang>/<slug>/).
@@ -179,6 +216,7 @@ const cols: Dict<{ jobCols: string; contentCols: string }> = {
   de: { jobCols: '„verschickt“, „interview“ und „angebot“', contentCols: '„geschrieben“ und „gedreht“' },
   it: { jobCols: '«inviata», «colloquio» e «offerta»', contentCols: '«scritto» e «girato»' },
   sq: { jobCols: '„dërguar“, „intervista“ dhe „oferta“', contentCols: '„shkruar“ dhe „xhiruar“' },
+  zh: { jobCols: '“已投递”、“面试”和“录用”', contentCols: '“已写稿”和“已拍摄”' },
 };
 
 /** A card in a language: name, desc and file names from that language (English: src/data/folders.ts). */

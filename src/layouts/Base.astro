@@ -19,7 +19,7 @@ const { title, description, jsonLd = false, noindex = false } = Astro.props;
 const lang = langOf(Astro.url);
 // A translated page names its other languages (hreflang); English is the x-default.
 const alternates = translated.has(basePath(Astro.url)) ? langs.map((l) => ({ l, href: new URL(switchTo(Astro.url, l), site.url).href })) : [];
-const skipLabel = { en: 'Skip to content', de: 'Zum Inhalt springen', it: 'Vai al contenuto', sq: 'Kalo te përmbajtja' }[lang];
+const skipLabel = { en: 'Skip to content', de: 'Zum Inhalt springen', it: 'Vai al contenuto', sq: 'Kalo te përmbajtja', zh: '跳到正文' }[lang];
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = new URL(path, site.url).href;
 const ld = {

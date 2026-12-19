@@ -13,6 +13,8 @@ const say = (t: string | Element | null, s: string) => {
   if (el) el.textContent = s;
   return s;
 };
+// List separator of the page's language: Chinese joins names with 、, every other language with a comma.
+const sep = doc.documentElement.lang.startsWith('zh') ? '、' : ', ';
 const pad = (n: number) => (n < 10 ? '0' : '') + n;
 const clk = (s: number, b = 0) => `${pad(b + ((s / 60) | 0))}:${pad(s % 60)}`;
 const mk = (tag: 'li' | 'code' | 'span', props: object) => Object.assign(doc.createElement(tag), props);
@@ -261,7 +263,7 @@ doc.addEventListener('click', (ev: Event) => {
     if (chip) chip.hidden = !active;
     const list = all<HTMLElement>('#modules [data-mod]').filter((s) => on(s, 'aria-checked')).map((s) => s.dataset.mod);
     const ms = byId('mod-status');
-    say(ms, list.length ? tpl(ms, 'data-active', 'Active: {list}.', { list: list.join(', ') }) : tpl(ms, 'data-none', 'Active: Notes & tasks only.'));
+    say(ms, list.length ? tpl(ms, 'data-active', 'Active: {list}.', { list: list.join(sep) }) : tpl(ms, 'data-none', 'Active: Notes & tasks only.'));
   } else if (ds.rankPick && pairs[rankIdx]) {
     const [a, b] = pairs[rankIdx++];
     const add = (tid: string, txt: string) => {

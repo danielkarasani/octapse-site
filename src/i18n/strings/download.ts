@@ -1,5 +1,5 @@
 // Strings of /download and <DownloadCards /> in every language (src/i18n/index.ts). English file notes, platform
-// summaries and the store note come from src/data/releases.json; German, Italian and Albanian repeat them here, keyed the same.
+// summaries and the store note come from src/data/releases.json; German, Italian, Albanian and Chinese repeat them here, keyed the same.
 // Fields ending in Html may hold <code>, <b> and <a>; they are rendered with set:html.
 import type { Dict } from '../index';
 
@@ -237,7 +237,55 @@ export const download: Dict<Download> = {
     getOn: 'Merreni në {store}',
     follow: 'Ndiqni versionet e reja',
   },
+  zh: {
+    title: '下载适用于 {where} 的 Octapse',
+    description: '获取适用于 {where} 的 Octapse。笔记始终是你所选文件夹里的纯 Markdown 文件。',
+    kicker: '下载',
+    h1: '下载 Octapse',
+    ledeSimple: '在下面选择你的设备。你的笔记保存在你选择的文件夹里；即使哪天删除了 Octapse，笔记也留在原处。',
+    ledeExpert: '每个平台一个应用。笔记保存在你选择的文件夹里；卸载 Octapse 后，它们仍留在原处。',
+    platformsH: '平台',
+    noticeSimple: '还没准备好：第一个公开版本发布时，下载按钮会出现在这里。在此之前，本页展示将要提供的内容。',
+    noticeExpert: '发布前预览：直接的安装包链接和 SHA-256 校验和将随第一个公开版本 v0.1.0 上线。',
+    pickH: '不确定该选哪个？',
+    androidHtml: '<b>Android 手机或平板：</b>下载 <code>.apk</code> 文件，在设备上打开它（Android 会询问一次是否允许）',
+    storeLive: '，或者从 Google Play 获取 Octapse。',
+    storeSoon: '。Octapse 也即将上架 Google Play。',
+    linuxHtml: '<b>装 Linux 的电脑：</b>Fedora 用 <code>.rpm</code>，Ubuntu 和 Debian 用 <code>.deb</code>。不确定自己用的是哪种 Linux？选 <code>.AppImage</code>：一个文件，直接启动，无需安装。',
+    elseLabel: '其他设备：',
+    notYetWin: 'Windows 稍后推出；Mac、iPhone 和 iPad 在正式发布之后。',
+    notYetApple: 'Mac、iPhone 和 iPad 在正式发布之后推出。',
+    afterHtml: '<b>安装之后：</b>打开 Octapse，为笔记选择一个文件夹，或者新建一个。你也可以从一个{folders}开始。',
+    checkSimpleH: '可选：确认文件真实可靠',
+    checkExpertH: '如何校验下载的文件',
+    checkSimpleHtml: '每个文件都有一串很长的代码，叫作校验和。如果你的文件的代码与公布的一致，说明文件完整无损、没有被改动。大多数人可以跳过这一步；想看具体步骤，请在顶部切换到<strong>专家</strong>。',
+    checkExpertHtml: '把文件的 SHA-256 与 <code>SHA256SUMS</code>{sums} 中列出的值进行比较。在 Linux 上：<code>sha256sum 文件名</code>。',
+    notes: '版本说明',
+    notesFor: '（{tag}）',
+    endHeadline: '已经有 Markdown 笔记了？',
+    endSub: '让 Octapse 直接打开任何现有文件夹，无需转换或导入文件。',
+    endSimpleHeadline: '你的笔记已经放在一个文件夹里？',
+    endSimpleSub: '打开你已有的文件夹即可。不会转换任何内容，也不会移动任何东西。',
+    endPrimary: '试用在线演示',
+    endSecondary: '如何迁移',
+    status: { available: '可用', later: '稍后', planned: '正式发布后' },
+    yours: '你的设备',
+    laterSimple: '稍后：Windows 10 和 11，在真实电脑上测试过之后推出。',
+    laterExpert: '稍后：Windows 10 和 11，在真实机器上通过首次启动检查之后推出。',
+    minAndroid: '需要 Android {v} 或更高版本。',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu、Debian', '.AppImage': '不确定时选这个', '.apk': '手机或平板' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian、Ubuntu', '.AppImage': '大多数发行版', '.apk': '手机和平板', '.exe': '安装程序' },
+    summaries: {
+      linux: '适用于 Fedora 和其他发行版。',
+      android: '手机和平板，也支持手写笔输入。首次启动时，Octapse 会请求访问你的笔记文件夹。',
+      windows: 'Windows 10 和 11。',
+      apple: '已在计划中，暂无日期。',
+    },
+    storeNotes: { android: '即将上架 Google Play。' },
+    getOn: '在 {store} 获取',
+    follow: '关注新版本',
+  },
 };
 
 /** The link text of the example folders inside afterHtml. */
-export const foldersLink: Dict<string> = { en: 'example folders', de: 'Beispielordner', it: 'cartelle di esempio', sq: 'dosjeve shembull' };
+export const foldersLink: Dict<string> = { en: 'example folders', de: 'Beispielordner', it: 'cartelle di esempio', sq: 'dosjeve shembull', zh: '示例文件夹' };

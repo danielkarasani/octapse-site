@@ -87,4 +87,21 @@ export const diagrams: Dict<Diagrams> = {
     ind: { aria: 'Rrjedha e një linje montimi me pesë stacione dhe balancimi i kohëve të ciklit kundrejt një takti prej 45 sekondash', st: ['S1 Prerje', 'S2 Saldim', 'S3 Montim', 'S4 Kabllim', 'S5 KC'], bottle: '54 s · fyt', demand: 'Kërkesa: 80 njësi/h · takt = 45 s · puna gjithsej = 196 s', plotH: 'Koha e ciklit për stacion vs takt [s]', legBase: 'Bazë (E = 72,6%)', legCmp: 'Kaizen (E = 91,2%)', balanced: 'Balancuar: maks. 43 s < takt' },
     econ: { aria: 'Grafiku i barazimit kosto-vëllim-fitim me të ardhurat totale kundrejt kostos totale bazë dhe të optimizuar', fixed: 'Kosto fikse F', fixedSub: '40 000 € / tremujor', price: 'Çmimi për njësi P', priceSub: '120 € / njësi', variable: 'Kosto variabël V', variableSub: '70 €/nj. · marzh 50 €/nj.', be: 'Barazimi Q_BE = F / (P − V) = 800 njësi (96 000 € të ardhura)', plotH: 'Kosto-vëllim-fitim [k€]', rev: 'Të ardhurat TR', cost: 'Kosto TC', tcCmp: 'TC (−15% V)', axQ: 'Q [nj]', beAnn: 'Q_BE = 800 (96 k€)', beCmp: 'Q\'_BE = 661 (79,3 k€)' },
   },
+  zh: {
+    seg: '选择领域图表',
+    tabs: {
+      control: { label: '控制', cmp: '对比 ζ = 0.70', file: 'PID-Loop.ink.svg：控制系统示意图与阶跃响应', base: '基准 ζ = 0.35（Mp 30.9% · ts 4.57 s）', cmpSt: 'ζ = 0.35 与 ζ = 0.70 对比（Mp 4.6% · ts 2.29 s）' },
+      energy: { label: '能源', cmp: '对比储能削峰', file: 'Microgrid-Dispatch.ink.svg：24 小时光伏 + 储能调度图', base: '光伏峰值 108 kW · 傍晚负荷峰值 95 kW', cmpSt: '储能把电网购电限制在 62 kW（峰值需量 −34.7%）' },
+      mech: { label: '机械', cmp: '对比 +P = 24 kN', file: 'Beam-SFD-BMD.ink.svg：简支梁受力图与弯矩', base: '均布荷载 w = 12 kN/m · 跨中 Mmax = 54.0 kN·m', cmpSt: '组合荷载 +P = 24 kN · Mmax = 90.0 kN·m' },
+      ind: { label: '工业', cmp: '对比 Kaizen 平衡', file: 'Line-Balance-VSM.ink.svg：装配节拍与瓶颈图', base: '产线效率 E = 72.6% · 瓶颈 S3（54 s）', cmpSt: 'Kaizen 重新平衡：全部 ≤ 43 s < 节拍 · E = 91.2%' },
+      econ: { label: '经济', cmp: '对比变动成本 −15%', file: 'Market-BreakEven.ink.svg：本量利盈亏平衡', base: '基准盈亏平衡 Q = 800 件（€96.0k）', cmpSt: '变动成本 −15%，盈亏平衡降到 661 件（−17.4%）' },
+    },
+    annotations: '标注',
+    grid: '网格',
+    ctrl: { aria: '闭环 PID 控制框图与精确的二阶阶跃响应曲线', controller: 'PID 控制器', plant: '被控对象 G(s)', stepH: '阶跃响应（ωn = 2.5 rad/s）', legBase: 'ζ = 0.35（基准）', legCmp: 'ζ = 0.70', y1: '1.0', y05: '0.5', band: '±2% 带', mp: 'Mp = 30.9% (tp = 1.34 s)', ts: 'ts(2%) = 4.57 s', cmp: 'ζ = 0.70：Mp = 4.6% · ts = 2.29 s' },
+    energy: { aria: '微电网单线图，以及 24 小时光伏发电、负荷和电池削峰曲线', pv: '光伏阵列', inverter: '逆变器', inverterSub: 'η = 96.4%', bus: '400 V AC 母线', busSub: '50 Hz · 三相', load: '厂区负荷', loadSub: '基础 32 · 峰值 95 kW', bess: 'BESS 240 kWh · 80 kW 削峰', plotH: '24 小时功率调度 [kW]', legPv: '光伏出力', legLoad: '负荷', legCap: '储能购电上限（62 kW）', pvPeak: '光伏峰值 108 kW', peak: '峰值 95 kW', cap: '上限 62 kW（−34.7%）' },
+    mech: { aria: '简支梁荷载图与抛物线形弯矩图', span: '跨度 L = 6.0 m', plotH: '弯矩 M(x) [kN·m]', legUdl: '仅均布荷载', legCmp: '均布 + P（24 kN）', mmax: 'Mmax = 54.0 kN·m', mmaxCmp: '+P：Mmax = 90.0 kN·m' },
+    ind: { aria: '五工位装配线流程，以及各工位周期时间与 45 秒节拍的平衡', st: ['S1 切割', 'S2 焊接', 'S3 装配', 'S4 布线', 'S5 质检'], bottle: '54 s · 瓶颈', demand: '需求：80 件/h · 节拍 = 45 s · 作业总量 = 196 s', plotH: '工位周期时间 vs 节拍 [s]', legBase: '基准（E = 72.6%）', legCmp: 'Kaizen（E = 91.2%）', balanced: '已平衡：全部 ≤ 43 s < 节拍' },
+    econ: { aria: '本量利盈亏平衡图：总收入对比基准总成本和优化后的总成本', fixed: '固定成本 F', fixedSub: '€40,000 / 季度', price: '单价 P', priceSub: '€120 / 件', variable: '变动成本 V', variableSub: '€70/件 · 毛利 €50/件', be: '盈亏平衡 Q_BE = F / (P − V) = 800 件（收入 €96,000）', plotH: '本量利 [k€]', rev: '收入 TR', cost: '成本 TC', tcCmp: 'TC (−15% V)', axQ: 'Q [件]', beAnn: 'Q_BE = 800 (€96k)', beCmp: 'Q\'_BE = 661 (€79.3k)' },
+  },
 };

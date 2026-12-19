@@ -3,7 +3,7 @@
 // and platform link never mix styles on a single uneven line.
 // Labels default to the page's language (src/i18n/strings/chrome.ts); links lead to the same language where translated.
 import { gates } from '../config/site';
-import { langOf, localize } from '../i18n';
+import { langOf, localize, inParens } from '../i18n';
 import { chrome, platformList } from '../i18n/strings/chrome';
 const lang = langOf(Astro.url);
 const t = chrome[lang];
@@ -32,7 +32,7 @@ const dlFor = gates.windows ? 'linux android windows' : 'linux android';
   </div>
   {showMeta && (
     <p class="cta-sub">
-      <a href={localize('/download', lang)}>{t.allDownloads} ({platforms})</a>
+      <a href={localize('/download', lang)}>{t.allDownloads}{inParens(lang, platforms)}</a>
       <span aria-hidden="true">&middot;</span>
       <span>{t.noAccount}</span>
     </p>

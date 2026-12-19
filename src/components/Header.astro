@@ -5,7 +5,7 @@
 // The language picker is a <details> list, so it works without JavaScript.
 import { nav } from '../config/site';
 import Logo from './Logo.astro';
-import { langOf, basePath, localize, switchTo, langs, langNames, langTags } from '../i18n';
+import { langOf, basePath, localize, switchTo, langs, langNames, langTags, colon } from '../i18n';
 import { chrome } from '../i18n/strings/chrome';
 const lang = langOf(Astro.url);
 const t = chrome[lang];
@@ -27,7 +27,7 @@ const here = basePath(Astro.url);
         <button type="button" data-mode-btn="expert" aria-pressed="false">{t.expert}</button>
       </div>
       <details class="lang-pick">
-        <summary aria-label={`${t.language}: ${langNames[lang]}`}><span aria-hidden="true">{lang.toUpperCase()}</span></summary>
+        <summary aria-label={`${t.language}${colon[lang]} ${langNames[lang]}`}><span aria-hidden="true">{lang.toUpperCase()}</span></summary>
         <ul>
           {langs.map((l) => (
             <li><a href={switchTo(Astro.url, l)} hreflang={langTags[l]} lang={langTags[l]} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>

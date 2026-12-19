@@ -61,7 +61,7 @@
   --shadow: var(--shadow-card);
 
   /* Type: native system sans-serif and monospace only */
-  --sans: system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace;
 
   /* Scale */
