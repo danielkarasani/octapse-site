@@ -36,7 +36,7 @@ When this brief and those files disagree, follow the current live site rules and
 | `/guides` | Three guide cards in two voices; Simple adds a "New to Octapse?" list (demo, example folders, download) | `src/pages/[...lang]/guides.astro`, `src/i18n/strings/guides.ts` |
 | `/support` | Contact in two voices: Simple numbered steps, Expert bug-report checklist; "Help translate Octapse" links the translations repository | `src/pages/[...lang]/support.astro`, `src/i18n/strings/support.ts` |
 | `/donate` | One plain button per donation service with an address in `site.donate`; built only when `donateOn` (gate `donate`) | `src/pages/[...lang]/donate.astro`, `src/i18n/strings/donate.ts` |
-| `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots. Each has two voices: Simple adds a plain "In short" (privacy) or a plain lede (legal, 404); the legal text itself shows in both voices and is never hidden. English only for now | `src/pages/*.astro` |
+| `/privacy`, `/legal`, `404` | Short pages; privacy and legal are drafts with slots. Each has two voices: Simple adds a plain "In short" (privacy) or a plain lede (legal, 404); the legal text itself shows in both voices and is never hidden. Privacy and legal also in German (*Datenschutz*, *Impressum*) and Italian (*Privacy*, *Note legali*); the Italian text is the one meant to become binding. 404 is English | `src/pages/[...lang]/privacy.astro`, `src/pages/[...lang]/legal.astro`, `src/pages/404.astro`; text `src/i18n/strings/legal.ts` |
 | `/de/…`, `/it/…` | German and Italian copies of the translated pages, both voices each (step 1: `/`, `/download`, `/support`; step 2: `/features`, `/demo`, `/migrate`, `/roadmap`, `/guides`; `/donate` with its gate). Privacy, Legal, 404 and the `/guides/coming-from/` pages stay English, and links to them lead to the English page | the same `src/pages/[...lang]/` files; text in `src/i18n/` |
 
 ## 3. Gates: nothing goes live before its condition is met
@@ -56,12 +56,13 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 | `releases.publicDownloads` | Direct download links | Owner decision O-19: the release files are public |
 | `donate` | The `/donate` page (in English, German and Italian) with one button per service: Ko-fi, Stripe (shown as "Card · Apple Pay · Google Pay"), PayPal, GitHub Sponsors, Buy Me a Coffee, Liberapay. No IBAN on the page (owner, 2026-12-19): a bank transfer is offered on request by e-mail, a line shown only once `contactEmail` is set. Wero is not offered until it has donation links where the owner lives. Its footer link reads "Donate" / "Spenden" / "Donare" on every page except `/support` | **On** (owner, 2026-12-19): live as soon as one address in `site.donate` is filled, without waiting for the tax answer (O-46); the owner takes that risk. A service shows only with its address. Donations live on the website only, never in the app (O-51, amended 2026-12-17 and 2026-12-19) |
 
+Publisher (O-18): filled with the owner's name, Daniel Karasani (owner, 2026-12-19); it shows on `/legal`, `/privacy` and in the footer.
+
 The empty slots in `site.ts` are:
-- publisher (O-18);
 - address (O-33);
 - contact e-mail (O-52);
 - Partita IVA (O-46);
-- the privacy date;
+- the privacy date (an ISO date; each language writes it its own way);
 - the donation pages (`site.donate`: Ko-fi, Stripe Payment Link, PayPal, GitHub Sponsors, Buy Me a Coffee, Liberapay; O-51).
 
 While a slot is empty, the page shows its name in a dashed slot. Never invent a value.
@@ -103,7 +104,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 ## 6. Copy
 
 - The text comes from `WEBSITE_COPY_UNIFIED.md`. Change wording there first, or say why here.
-- **German and Italian:** live in steps at `/de/` and `/it/`, with a language picker in the header and footer (owner, 2026-12-19). Drafted by Claude, informal *du* / *tu*, reviewed by the owner. Step 1: Home, Download, Support; step 2 (done): Features, Demo, Migrate, Roadmap, Guides; next: Privacy and Legal, then the example folders (they stay English until then, and the German and Italian pages say so). Terms and rules: `src/i18n/GLOSSARY.md`; the app's term lists in the public `octapse-translations` repository come first (owner, 2026-12-19), and the site only reads that repository. Note names are translated like the app's sample notes (`Wochenplan.md`, `Piano-settimanale.md`).
+- **German and Italian:** live in steps at `/de/` and `/it/`, with a language picker in the header and footer (owner, 2026-12-19). Drafted by Claude, informal *du* / *tu*, reviewed by the owner. Step 1: Home, Download, Support; step 2 (done): Features, Demo, Migrate, Roadmap, Guides; step 3 (done): Privacy and Legal, which change in meaning only in all three languages at once; next: the example folders (they stay English until then, and the German and Italian pages say so). Terms and rules: `src/i18n/GLOSSARY.md`; the app's term lists in the public `octapse-translations` repository come first (owner, 2026-12-19), and the site only reads that repository. Note names are translated like the app's sample notes (`Wochenplan.md`, `Piano-settimanale.md`).
 - **More languages, later:** Chinese (Simplified) and Albanian, each its own step after German and Italian are complete, from the same translations repository. English stays one version, written in British spelling (owner, 2026-12-19); the app's US/UK split does not carry over to the site. The app itself is English for now, so its button names stay English in the text.
 - **The 404 page:** it is the site's one live easter egg, in its Expert voice (`[[this-page]]`). Simple says in plain words that the page is missing. The page is English, with one line each in German and Italian leading to `/de` and `/it`.
 - **Two more eggs are planned:** `.md` twins of every page, and the console greeting. The greeting names `/index.md`, so it waits for the twins.

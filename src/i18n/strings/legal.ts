@@ -1,0 +1,233 @@
+// Text of /privacy and /legal (and their /de and /it twins). Legal wording: drafted by Claude, not checked by a
+// lawyer yet (gates.legalDraft); the Italian text is the one meant to become binding, so a change in meaning goes
+// into all three languages at once. Fields ending in Html hold {placeholders} that the page fills:
+// {donate} (link to /donate), {services} (names of the donation services in use), {retention} (slot),
+// {controller} and {contact} (owner values or slots), {privacy} and {support} (links).
+import type { Dict } from '../index';
+
+type PrivacyText = {
+  title: string;
+  description: string;
+  kicker: string;
+  h1: string;
+  ledeSimple: string;
+  ledeExpert: string;
+  aria: string;
+  draft: string;
+  shortH: string;
+  /** "In short" (Simple only); the sync line shows only with gates.syncBeta. */
+  short: { notes: string; sync: string; site: string; host: string; ask: string };
+  shortLabels: { notes: string; sync: string; site: string; host: string; ask: string };
+  shortNote: string;
+  fullH: string;
+  appH: string;
+  app: string;
+  appFolder: string;
+  appSync: string;
+  siteH: string;
+  donateHtml: string;
+  siteHtml: string;
+  bothH: string;
+  controllerHtml: string;
+  rights: string;
+  techH: string;
+  techHtml: string[];
+  changed: string;
+  slots: { retention: string; publisher: string; contact: string; date: string };
+  donateLink: string;
+};
+
+type LegalText = {
+  title: string;
+  description: string;
+  kicker: string;
+  h1: string;
+  ledeSimple: string;
+  ledeExpert: string;
+  aria: string;
+  draft: string;
+  labels: { publisher: string; address: string; mail: string };
+  slots: { publisher: string; address: string; contact: string };
+  simpleHtml: string;
+  expertHtml: string;
+  links: { privacy: string; privacyPolicy: string; support: string; supportPage: string };
+};
+
+const csp = '<code>Content-Security-Policy: default-src \'self\'</code>, <code>form-action \'none\'</code>';
+
+export const privacy: Dict<PrivacyText> = {
+  en: {
+    title: 'Privacy | Octapse',
+    description: 'What the Octapse app and website do with data.',
+    kicker: 'Privacy',
+    h1: 'Privacy',
+    ledeSimple: 'What happens to your data, in plain words first. The full text follows below.',
+    ledeExpert: 'The policy for the app and this website, followed by how the website enforces it.',
+    aria: 'Privacy policy',
+    draft: 'Draft: this text has not been checked by a lawyer yet. The Italian version will be the binding one.',
+    shortH: 'In short',
+    shortLabels: { notes: 'Your notes stay with you.', sync: 'Sync is your choice.', site: 'This website keeps nothing.', host: 'One company sees your visit.', ask: 'You can ask.' },
+    short: {
+      notes: 'They are files in the folder you pick on your phone or computer. The app has no account and sends nothing to us.',
+      sync: 'Only if you switch it on does the app send your notes, and only to the server you entered.',
+      site: 'No cookies, no tracking, nothing saved on your device. Dark mode and Simple or Expert are remembered only while this tab stays open.',
+      host: 'Cloudflare delivers these pages, so it sees your internet address, as any web host does.',
+      ask: 'Write to us to find out what data we hold about you, or to have it corrected or deleted.',
+    },
+    shortNote: 'This summary helps you read the text below; the full text is what counts.',
+    fullH: 'The full text',
+    appH: 'Part 1: The Octapse app',
+    app: 'Octapse does not collect, transmit or share personal data. It has no account, no analytics, no advertising and no crash reporting. Your notes stay in the folder you choose; Octapse reads and writes only there, plus its local cache and settings.',
+    appFolder: 'On Android, Octapse asks for access to the folder you choose for your notes.',
+    appSync: 'The internet permission is used only by the sync module, when you switch it on, and only to send notes to the server you entered.',
+    siteH: 'Part 2: This website',
+    donateHtml: 'If you choose to donate from the {donate}, the payment happens on the site of the service you pick ({services}), not here. That service passes on to the publisher what you enter there, such as your name, e-mail address, the amount and any message; the publisher uses it only to keep records of the payment as the law requires. Each service’s own privacy policy applies on its site.',
+    siteHtml: 'This site sets no cookies, stores nothing on your device and loads nothing from other sites. Cloudflare processes your IP address to deliver pages and protect against attacks (legitimate interest, GDPR Art. 6(1)(f)); it is kept for {retention}. Transfers to the US rely on the EU-US Data Privacy Framework.',
+    bothH: 'Both parts',
+    controllerHtml: 'Controller: {controller}, {contact}.',
+    rights: 'You can ask for access, correction or erasure of your data and object to its processing. You can also complain to the Garante per la protezione dei dati personali.',
+    techH: 'Technical details',
+    techHtml: [
+      `Every page is sent with ${csp} and <code>frame-ancestors 'none'</code>: the browser loads scripts, styles, fonts, images and frames from this site only.`,
+      '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> turns off camera, microphone and location.',
+      'The theme and the Simple/Expert choice live in the tab’s <code>window.name</code>: no cookie, no <code>localStorage</code> or <code>sessionStorage</code>, nothing written to disk, gone when the tab closes.',
+      'The build fails if any page loads a file from another host (<code>scripts/check-budget.mjs</code>); the site has no analytics or tracking script.',
+      'Example folders are zip files built with the site and served from it; downloading one is an ordinary page request.',
+    ],
+    changed: 'Last changed:',
+    slots: { retention: 'retention period', publisher: 'publisher', contact: 'contact address', date: 'date' },
+    donateLink: 'donate page',
+  },
+  de: {
+    title: 'Datenschutz | Octapse',
+    description: 'Was die Octapse-App und diese Website mit Daten tun.',
+    kicker: 'Datenschutz',
+    h1: 'Datenschutz',
+    ledeSimple: 'Was mit deinen Daten passiert, zuerst in einfachen Worten. Der vollständige Text folgt darunter.',
+    ledeExpert: 'Die Datenschutzerklärung für die App und diese Website, danach, wie die Website sie technisch umsetzt.',
+    aria: 'Datenschutzerklärung',
+    draft: 'Entwurf: Dieser Text wurde noch nicht anwaltlich geprüft. Verbindlich wird die italienische Fassung sein.',
+    shortH: 'Kurz gesagt',
+    shortLabels: { notes: 'Deine Notizen bleiben bei dir.', sync: 'Ob du synchronisierst, entscheidest du.', site: 'Diese Website speichert nichts.', host: 'Ein Unternehmen sieht deinen Besuch.', ask: 'Du kannst nachfragen.' },
+    short: {
+      notes: 'Sie sind Dateien in dem Ordner, den du auf deinem Handy oder Computer wählst. Die App hat kein Konto und schickt uns nichts.',
+      sync: 'Nur wenn du die Synchronisierung einschaltest, sendet die App deine Notizen, und nur an den Server, den du eingetragen hast.',
+      site: 'Keine Cookies, kein Tracking, nichts auf deinem Gerät gespeichert. Dunkelmodus und Einfach oder Experte bleiben nur gemerkt, solange dieser Tab offen ist.',
+      host: 'Cloudflare liefert diese Seiten aus und sieht deshalb deine Internetadresse, wie jeder Webhoster.',
+      ask: 'Schreib uns, wenn du wissen willst, welche Daten wir über dich haben, oder wenn sie berichtigt oder gelöscht werden sollen.',
+    },
+    shortNote: 'Diese Zusammenfassung hilft beim Lesen des Textes unten; maßgeblich ist der vollständige Text.',
+    fullH: 'Der vollständige Text',
+    appH: 'Teil 1: Die Octapse-App',
+    app: 'Octapse erhebt keine personenbezogenen Daten, überträgt keine und gibt keine weiter. Es gibt kein Konto, keine Analyse, keine Werbung und keine Absturzberichte. Deine Notizen bleiben in dem Ordner, den du wählst; Octapse liest und schreibt nur dort sowie in seinem lokalen Cache und seinen Einstellungen.',
+    appFolder: 'Unter Android bittet Octapse um Zugriff auf den Ordner, den du für deine Notizen wählst.',
+    appSync: 'Die Internet-Berechtigung nutzt nur das Synchronisierungsmodul, wenn du es einschaltest, und nur, um Notizen an den Server zu senden, den du eingetragen hast.',
+    siteH: 'Teil 2: Diese Website',
+    donateHtml: 'Wenn du über die {donate} spendest, findet die Zahlung auf der Website des Dienstes statt, den du wählst ({services}), nicht hier. Dieser Dienst gibt an den Herausgeber weiter, was du dort eingibst, etwa deinen Namen, deine E-Mail-Adresse, den Betrag und eine Nachricht; der Herausgeber nutzt diese Angaben nur, um die Zahlung so aufzubewahren, wie es das Gesetz verlangt. Auf der Website jedes Dienstes gilt dessen eigene Datenschutzerklärung.',
+    siteHtml: 'Diese Website setzt keine Cookies, speichert nichts auf deinem Gerät und lädt nichts von anderen Websites. Cloudflare verarbeitet deine IP-Adresse, um Seiten auszuliefern und vor Angriffen zu schützen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); sie wird für {retention} gespeichert. Übermittlungen in die USA stützen sich auf das EU-US Data Privacy Framework.',
+    bothH: 'Für beide Teile',
+    controllerHtml: 'Verantwortlich: {controller}, {contact}.',
+    rights: 'Du kannst Auskunft über deine Daten, ihre Berichtigung oder Löschung verlangen und der Verarbeitung widersprechen. Du kannst dich auch beim Garante per la protezione dei dati personali beschweren, der italienischen Datenschutzbehörde.',
+    techH: 'Technische Details',
+    techHtml: [
+      `Jede Seite wird mit ${csp} und <code>frame-ancestors 'none'</code> gesendet: Der Browser lädt Skripte, Stylesheets, Schriften, Bilder und Frames nur von dieser Website.`,
+      '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> schaltet Kamera, Mikrofon und Standort ab.',
+      'Das Farbschema und die Wahl Einfach/Experte liegen in <code>window.name</code> des Tabs: kein Cookie, kein <code>localStorage</code> oder <code>sessionStorage</code>, nichts auf die Festplatte geschrieben, weg, sobald der Tab geschlossen wird.',
+      'Der Build schlägt fehl, wenn eine Seite eine Datei von einem anderen Host lädt (<code>scripts/check-budget.mjs</code>); die Website hat kein Analyse- oder Tracking-Skript.',
+      'Beispielordner sind ZIP-Dateien, die mit der Website gebaut und von ihr ausgeliefert werden; einen herunterzuladen ist ein gewöhnlicher Seitenaufruf.',
+    ],
+    changed: 'Zuletzt geändert:',
+    slots: { retention: 'Speicherdauer', publisher: 'Herausgeber', contact: 'Kontaktadresse', date: 'Datum' },
+    donateLink: 'Spendenseite',
+  },
+  it: {
+    title: 'Privacy | Octapse',
+    description: 'Cosa fanno con i dati l’app Octapse e questo sito.',
+    kicker: 'Privacy',
+    h1: 'Privacy',
+    ledeSimple: 'Cosa succede ai tuoi dati, prima in parole semplici. Il testo completo segue qui sotto.',
+    ledeExpert: 'L’informativa per l’app e per questo sito, seguita da come il sito la applica tecnicamente.',
+    aria: 'Informativa sulla privacy',
+    draft: 'Bozza: questo testo non è ancora stato controllato da un avvocato. Questa versione italiana sarà quella vincolante.',
+    shortH: 'In breve',
+    shortLabels: { notes: 'Le tue note restano con te.', sync: 'La sincronizzazione la scegli tu.', site: 'Questo sito non conserva nulla.', host: 'Un’azienda vede la tua visita.', ask: 'Puoi chiedere.' },
+    short: {
+      notes: 'Sono file nella cartella che scegli sul telefono o sul computer. L’app non ha un account e non ci invia nulla.',
+      sync: 'Solo se la attivi l’app invia le tue note, e solo al server che hai indicato.',
+      site: 'Niente cookie, niente tracciamento, nulla salvato sul tuo dispositivo. Tema scuro e Semplice o Esperto vengono ricordati solo finché questa scheda resta aperta.',
+      host: 'Cloudflare consegna queste pagine, quindi vede il tuo indirizzo internet, come qualsiasi hosting.',
+      ask: 'Scrivici per sapere quali dati abbiamo su di te, o per farli correggere o cancellare.',
+    },
+    shortNote: 'Questo riassunto aiuta a leggere il testo qui sotto; fa fede il testo completo.',
+    fullH: 'Il testo completo',
+    appH: 'Parte 1: l’app Octapse',
+    app: 'Octapse non raccoglie, non trasmette e non condivide dati personali. Non ha account, analisi, pubblicità né segnalazioni di arresti anomali. Le tue note restano nella cartella che scegli; Octapse legge e scrive solo lì, oltre che nella propria cache locale e nelle impostazioni.',
+    appFolder: 'Su Android, Octapse chiede l’accesso alla cartella che scegli per le tue note.',
+    appSync: 'Il permesso di accesso a internet è usato solo dal modulo di sincronizzazione, quando lo attivi, e solo per inviare le note al server che hai indicato.',
+    siteH: 'Parte 2: questo sito',
+    donateHtml: 'Se scegli di donare dalla {donate}, il pagamento avviene sul sito del servizio che scegli ({services}), non qui. Quel servizio trasmette a chi pubblica Octapse ciò che inserisci lì, come nome, indirizzo e-mail, importo ed eventuale messaggio; chi pubblica Octapse li usa solo per conservare la registrazione del pagamento come richiesto dalla legge. Sul sito di ciascun servizio vale la sua informativa sulla privacy.',
+    siteHtml: 'Questo sito non imposta cookie, non salva nulla sul tuo dispositivo e non carica nulla da altri siti. Cloudflare tratta il tuo indirizzo IP per consegnare le pagine e proteggerle dagli attacchi (legittimo interesse, art. 6, par. 1, lett. f) del GDPR); è conservato per {retention}. I trasferimenti verso gli Stati Uniti si basano sul Data Privacy Framework UE-USA.',
+    bothH: 'Per entrambe le parti',
+    controllerHtml: 'Titolare del trattamento: {controller}, {contact}.',
+    rights: 'Puoi chiedere l’accesso ai tuoi dati, la loro rettifica o cancellazione e opporti al loro trattamento. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.',
+    techH: 'Dettagli tecnici',
+    techHtml: [
+      `Ogni pagina viene inviata con ${csp} e <code>frame-ancestors 'none'</code>: il browser carica script, fogli di stile, caratteri, immagini e frame solo da questo sito.`,
+      '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> disattiva fotocamera, microfono e posizione.',
+      'Il tema e la scelta Semplice/Esperto stanno in <code>window.name</code> della scheda: niente cookie, niente <code>localStorage</code> o <code>sessionStorage</code>, nulla scritto su disco, spariscono quando chiudi la scheda.',
+      'La build fallisce se una pagina carica un file da un altro host (<code>scripts/check-budget.mjs</code>); il sito non ha script di analisi o di tracciamento.',
+      'Le cartelle di esempio sono file zip creati insieme al sito e serviti da esso; scaricarne una è una normale richiesta di pagina.',
+    ],
+    changed: 'Ultima modifica:',
+    slots: { retention: 'periodo di conservazione', publisher: 'titolare', contact: 'indirizzo di contatto', date: 'data' },
+    donateLink: 'pagina delle donazioni',
+  },
+};
+
+export const legal: Dict<LegalText> = {
+  en: {
+    title: 'Legal notice | Octapse',
+    description: 'Publisher details.',
+    kicker: 'Legal notice',
+    h1: 'Legal notice',
+    ledeSimple: 'Every website has to say who runs it. These are the details for Octapse.',
+    ledeExpert: 'Publisher information required by Italian law (D.Lgs. 70/2003, art. 7).',
+    aria: 'Publisher',
+    draft: 'Draft: this text has not been checked by a lawyer yet. The Italian version (Note legali) will be the binding one.',
+    labels: { publisher: 'Publisher', address: 'Address', mail: 'E-mail' },
+    slots: { publisher: 'publisher', address: 'registered address', contact: 'contact address' },
+    simpleHtml: 'A question about the app, or something that does not work? The {support} says how to reach us. What happens to your data is on the {privacy}.',
+    expertHtml: 'Data protection: {privacy}. Questions and bug reports: {support}.',
+    links: { privacy: 'privacy page', privacyPolicy: 'privacy policy', support: 'support', supportPage: 'support page' },
+  },
+  de: {
+    title: 'Impressum | Octapse',
+    description: 'Angaben zum Herausgeber.',
+    kicker: 'Impressum',
+    h1: 'Impressum',
+    ledeSimple: 'Jede Website muss sagen, wer sie betreibt. Das sind die Angaben für Octapse.',
+    ledeExpert: 'Angaben zum Herausgeber nach italienischem Recht (D.Lgs. 70/2003, Art. 7).',
+    aria: 'Herausgeber',
+    draft: 'Entwurf: Dieser Text wurde noch nicht anwaltlich geprüft. Verbindlich wird die italienische Fassung (Note legali) sein.',
+    labels: { publisher: 'Herausgeber', address: 'Anschrift', mail: 'E-Mail' },
+    slots: { publisher: 'Herausgeber', address: 'Anschrift', contact: 'Kontaktadresse' },
+    simpleHtml: 'Eine Frage zur App, oder funktioniert etwas nicht? Auf der {support} steht, wie du uns erreichst. Was mit deinen Daten passiert, steht auf der {privacy}.',
+    expertHtml: 'Datenschutz: {privacy}. Fragen und Fehlermeldungen: {support}.',
+    links: { privacy: 'Datenschutzseite', privacyPolicy: 'Datenschutzerklärung', support: 'Support', supportPage: 'Support-Seite' },
+  },
+  it: {
+    title: 'Note legali | Octapse',
+    description: 'Dati di chi pubblica il sito.',
+    kicker: 'Note legali',
+    h1: 'Note legali',
+    ledeSimple: 'Ogni sito deve dire chi lo gestisce. Questi sono i dati per Octapse.',
+    ledeExpert: 'Informazioni su chi pubblica il sito, richieste dalla legge italiana (D.Lgs. 70/2003, art. 7).',
+    aria: 'Titolare del sito',
+    draft: 'Bozza: questo testo non è ancora stato controllato da un avvocato. Questa versione italiana sarà quella vincolante.',
+    labels: { publisher: 'Titolare del sito', address: 'Indirizzo', mail: 'E-mail' },
+    slots: { publisher: 'titolare', address: 'indirizzo', contact: 'indirizzo di contatto' },
+    simpleHtml: 'Hai una domanda sull’app, o qualcosa non funziona? La {support} spiega come raggiungerci. Cosa succede ai tuoi dati è scritto nella {privacy}.',
+    expertHtml: 'Protezione dei dati: {privacy}. Domande e segnalazioni di errori: {support}.',
+    links: { privacy: 'pagina sulla privacy', privacyPolicy: 'informativa sulla privacy', support: 'assistenza', supportPage: 'pagina di assistenza' },
+  },
+};

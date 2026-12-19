@@ -9,11 +9,11 @@ export const site = {
   indexable: false,
 
   // Owner decisions and slots that stay empty until decided (BRIEF.md §3).
-  publisher: '', // O-18: publisher name for the footer and /legal
+  publisher: 'Daniel Karasani', // O-18: publisher name for the footer, /legal and /privacy (owner, 2026-12-19)
   seat: '', // O-33: registered address
   contactEmail: '', // O-52: support and legal contact
   vatNumber: '', // O-46: Partita IVA, only once it exists
-  privacyLastChanged: '', // date of the last privacy text change, e.g. "17 December 2026"
+  privacyLastChanged: '', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
   // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
   // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
   // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.
