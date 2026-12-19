@@ -4,9 +4,13 @@ Three scripts that check the built site in a real browser. They are not part of 
 add nothing to `package.json`: they use the Playwright that Claude Code cloud sessions already have
 (elsewhere: `npx playwright install chromium`), and axe-core fetched for the run only.
 
+`a11y.cjs` and `layout.cjs` also run on every pull request and push to `main`, as the CI job `audit`
+(`.github/workflows/ci.yml`); they exit with an error on any finding, so the pull request shows red.
+`perf.cjs` stays a manual check: timings on shared CI machines vary too much to fail a build on.
+
 ```bash
 npm run build
-npx serve -l 4331 dist
+node scripts/audit/serve.cjs dist 4331   # or any static server with clean URLs
 ```
 
 | Script | Checks | Pass |
