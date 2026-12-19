@@ -2,53 +2,35 @@
 // Interactive Modular Sidebar switcher: toggle optional modules on/off to see sidebar items update live.
 // Lives in a clean dedicated section on /demo#modules while keeping / focused and uncluttered.
 // .mod-explain (Simple mode only) says in plain words what each extra does.
+// Text: src/i18n/strings/modules.ts; the status line the demo script writes sits in data-active / data-none.
+import { langOf } from '../i18n';
+import { modules } from '../i18n/strings/modules';
+
+const t = modules[langOf(Astro.url)];
 ---
 <div class="modules-box" data-reveal>
   <div class="modules-head">
     <div>
-      <p class="modules-title"><span class="only-simple">Choose your extras</span><span class="only-expert">Build your workspace: toggle what shows in your sidebar</span></p>
-      <p class="modules-hint"><span class="only-simple">Flip a switch and watch the menu below change</span><span class="only-expert">Flip switches below to see active menu views update live</span></p>
+      <p class="modules-title"><span class="only-simple">{t.titleSimple}</span><span class="only-expert">{t.titleExpert}</span></p>
+      <p class="modules-hint"><span class="only-simple">{t.hintSimple}</span><span class="only-expert">{t.hintExpert}</span></p>
     </div>
   </div>
   <div class="switch-grid">
-    <span class="mod-chip core"><span>Notes &amp; tasks</span><span class="core-badge">Core</span></span>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Day planner">
-      <span>Day planner</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Kanban & Eisenhower">
-      <span>Kanban &amp; Eisenhower</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Stylus ink">
-      <span>Stylus ink</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Whiteboard">
-      <span>Whiteboard</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Mind maps">
-      <span>Mind maps</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod="Link graph">
-      <span>Link graph</span><span class="toggle-track" aria-hidden="true"></span>
-    </button>
+    <span class="mod-chip core"><span>{t.core}</span><span class="core-badge">{t.coreBadge}</span></span>
+    {t.mods.map((m) => (
+      <button type="button" class="mod-chip" role="switch" aria-checked="false" data-mod={m}>
+        <span>{m}</span><span class="toggle-track" aria-hidden="true"></span>
+      </button>
+    ))}
   </div>
-  <div class="mod-preview" id="mod-preview" aria-label="Simulated active workspace sidebar items">
-    <span class="mp-label">Visible in sidebar:</span>
-    <span class="mp-chip core">Notes</span>
-    <span class="mp-chip core">Tasks</span>
-    <span class="mp-chip" data-mp="Day planner" hidden>Day planner</span>
-    <span class="mp-chip" data-mp="Kanban & Eisenhower" hidden>Kanban &amp; Eisenhower</span>
-    <span class="mp-chip" data-mp="Stylus ink" hidden>Stylus ink</span>
-    <span class="mp-chip" data-mp="Whiteboard" hidden>Whiteboard</span>
-    <span class="mp-chip" data-mp="Mind maps" hidden>Mind maps</span>
-    <span class="mp-chip" data-mp="Link graph" hidden>Link graph</span>
+  <div class="mod-preview" id="mod-preview" aria-label={t.previewAria}>
+    <span class="mp-label">{t.previewLabel}</span>
+    <span class="mp-chip core">{t.notes}</span>
+    <span class="mp-chip core">{t.tasks}</span>
+    {t.mods.map((m) => <span class="mp-chip" data-mp={m} hidden>{m}</span>)}
   </div>
-  <ul class="mod-explain only-simple" aria-label="What each extra does">
-    <li><b>Day planner:</b> today’s tasks on a timeline, with a timer.</li>
-    <li><b>Kanban &amp; Eisenhower:</b> tasks as cards you move between columns, or sorted by what is urgent and what is important.</li>
-    <li><b>Stylus ink:</b> handwriting and drawing with a tablet pen.</li>
-    <li><b>Whiteboard:</b> an open space to sketch boxes and arrows.</li>
-    <li><b>Mind maps:</b> the headings of a note, shown as a map.</li>
-    <li><b>Link graph:</b> a picture of how your notes connect.</li>
+  <ul class="mod-explain only-simple" aria-label={t.explainAria}>
+    {t.mods.map((m, i) => <li><b>{m}:</b> {t.explain[i]}</li>)}
   </ul>
-  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite"><span class="only-simple">Right now only notes and to-do lists are on. Extras that are off stay out of the menus.</span><span class="only-expert">Active now: Notes &amp; tasks only. Off modules stay hidden from menus and load nothing at start.</span></p>
+  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite" data-active={t.active} data-none={t.none}><span class="only-simple">{t.statusSimple}</span><span class="only-expert">{t.statusExpert}</span></p>
 </div>

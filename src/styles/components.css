@@ -189,6 +189,13 @@ a.card h3 { color: var(--accent); }
 .prose p { margin-bottom: 1rem; color: var(--fg-secondary); }
 .prose ul { padding-left: 1.2rem; margin: 0 0 1rem; color: var(--fg-secondary); }
 .prose li { margin-bottom: var(--space-2); }
+/* /donate: one row per service, the button and its one-line note side by side, stacked on phones. */
+.prose .donate-list { list-style: none; padding: 0; }
+.donate-list li { display: grid; grid-template-columns: 13rem 1fr; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+@media (max-width: 640px) {
+  .donate-list li { grid-template-columns: 1fr; gap: var(--space-1); margin-bottom: var(--space-4); }
+  .donate-list .btn { justify-self: start; }
+}
 .notice {
   border: 1px dashed var(--control); border-radius: var(--radius-md); background: var(--bg-subtle);
   padding: var(--space-3) var(--space-4); font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-5);

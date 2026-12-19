@@ -1,11 +1,18 @@
 ---
+// 404: Cloudflare serves this for every unknown path, in every language (BRIEF.md §4, §6).
+// Simple says in plain words what happened and where to go. Expert keeps the site's one live easter egg:
+// the missing page shown as an Octapse wiki-link to a note that does not exist yet.
+// The page itself is English; one line each in German and Italian leads to that language's home page.
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found | Octapse" description="This page does not exist." noindex>
   <section class="page-head">
     <p class="kicker">404</p>
-    <h1><code>[[this-page]]</code> does not exist yet.</h1>
-    <p class="lede">In Octapse, a link to a note that does not exist yet offers to create it. On this site, it only means the page is missing.</p>
-    <p class="link-row" style="justify-content: start"><a href="/">Home</a><a href="/download">Download</a></p>
+    <h1><span class="only-simple">This page does not exist.</span><span class="only-expert"><code>[[this-page]]</code> does not exist yet.</span></h1>
+    <p class="lede only-simple">The link may be old, or the address has a typo. Nothing is broken: start again from the home page.</p>
+    <p class="lede only-expert">In Octapse, a link to a note that does not exist yet offers to create it. On this site, it only means the page is missing.</p>
+    <p class="link-row" style="justify-content: start"><a href="/">Home</a><a href="/download">Download</a><a href="/support">Support</a></p>
+    <p class="small" lang="de">Diese Seite gibt es nicht. <a href="/de" hreflang="de">Zur deutschen Startseite</a></p>
+    <p class="small" lang="it">Questa pagina non esiste. <a href="/it" hreflang="it">Vai alla pagina iniziale in italiano</a></p>
   </section>
 </Base>

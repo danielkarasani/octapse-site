@@ -1,4 +1,6 @@
 // Interactive widget runtime loaded exclusively on /features (FeatureTabs cards: hints, Kanban, Eisenhower, graph, modules, atomic save).
+// Holds no words: the texts it writes come from data-* attributes in the page's language (FeatureTabs.astro,
+// src/i18n/strings/features.ts); {x}, {n} and {col} are filled in here. The English fallbacks are for safety only.
 
 const doc = document;
 const qs = <T extends Element>(sel: string, parent: ParentNode = doc) => parent.querySelector<T>(sel);
@@ -6,6 +8,7 @@ const all = <T extends Element>(sel: string, parent: ParentNode = doc) => [...pa
 const setText = (el: Element | null, text: string) => {
   if (el) el.textContent = text;
 };
+const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
 const isOn = (el: Element | null, attr = 'aria-pressed') => el?.getAttribute(attr) === 'true';
 const flip = (el: Element | null, attr = 'aria-pressed') => {
   if (!el) return false;
@@ -67,16 +70,19 @@ doc.addEventListener('click', (ev: Event) => {
     const box = el.closest('.mini') || doc;
     const allSw = all<HTMLElement>('[data-mod]', box);
     const active = allSw.filter((s) => isOn(s, 'aria-checked')).map((s) => s.dataset.mod);
+    const out = qs<HTMLElement>('[data-mod-out]', box);
+    const words: DOMStringMap = out?.dataset ?? {};
     setText(
-      qs('[data-mod-out]', box),
-      active.length ? `Active: ${active.join(', ')} (${allSw.length - active.length} off).` : 'Active: Notes & tasks only (optional modules off).',
+      out,
+      active.length
+        ? fill(words.tpl || 'Active: {x} ({n} off).', { x: active.join(', '), n: String(allSw.length - active.length) })
+        : words.none || 'Active: Notes & tasks only (optional modules off).',
     );
   } else if (('kb' in ds || ds.kbAdd) && mini) {
     const cols = ['next', 'doing', 'done'];
-    const names: Record<string, string> = { next: 'To do', doing: 'Doing', done: 'Done' };
     const cur = el.closest<HTMLElement>('[data-col]')?.dataset.col || '';
     const next = 'kb' in ds ? cols[(cols.indexOf(cur) + 1) % 3] : 'next';
-    const colEl = qs(`[data-col="${next}"]`, mini);
+    const colEl = qs<HTMLElement>(`[data-col="${next}"]`, mini);
     const opts = ds.kbAdd?.split('|');
     const card = opts ? Object.assign(doc.createElement('button'), { type: 'button', className: 'kb-card', textContent: opts[kbIdx++ % opts.length] }) : el;
     if (opts) card.dataset.kb = '';
@@ -84,11 +90,16 @@ doc.addEventListener('click', (ev: Event) => {
       colEl.append(card);
       card.classList.toggle('struck', next === 'done');
       all('[data-col]', mini).forEach((c) => setText(qs('[data-col-count]', c), String(all('[data-kb]', c).length)));
-      setText(qs('[data-kb-out]', mini), ds.kbAdd ? `Added "${card.textContent}".` : `Moved "${card.textContent}" to ${names[next]}.`);
+      const out = qs<HTMLElement>('[data-kb-out]', mini);
+      const words: DOMStringMap = out?.dataset ?? {};
+      const x = card.textContent || '';
+      setText(out, ds.kbAdd ? fill(words.added || 'Added "{x}".', { x }) : fill(words.moved || 'Moved "{x}" to {col}.', { x, col: colEl.dataset.name || next }));
     }
   } else if ('eisen' in ds) {
     const done = el.classList.toggle('done');
-    setText(qs('[data-kb-out]', scope), `${qs('strong', el)?.textContent}: ${qs('span', el)?.textContent} (${done ? 'done' : 'open'}).`);
+    const out = qs<HTMLElement>('[data-kb-out]', scope);
+    const state = (done ? out?.dataset.done : out?.dataset.open) || (done ? 'done' : 'open');
+    setText(out, `${qs('strong', el)?.textContent}: ${qs('span', el)?.textContent} (${state}).`);
   } else if ('gnode' in ds) {
     const key = ds.gnode || '';
     all<SVGElement>('[data-pair]', scope).forEach((e) => e.classList.toggle('on', (e.dataset.pair || '').split(',').includes(key)));

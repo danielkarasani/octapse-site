@@ -21,7 +21,10 @@ type Support = {
   beforeH: string;
   beforeHtml: string[]; // Simple list; hold {guides}, {download}, {demo}
   beforeExpertHtml: string; // holds {guides}
-  links: { guides: string; download: string; demo: string; slot: string };
+  translateH: string;
+  translateSimpleHtml: string; // holds {translate}
+  translateExpertHtml: string; // holds {translate}
+  links: { guides: string; download: string; demo: string; slot: string; translate: string };
 };
 
 export const support: Dict<Support> = {
@@ -58,7 +61,10 @@ export const support: Dict<Support> = {
       'The {demo} shows how things work, with nothing to install.',
     ],
     beforeExpertHtml: 'Before you write: the {guides} explain how to bring notes over and keep them on every device.',
-    links: { guides: 'guides', download: 'download page', demo: 'interactive demo', slot: 'contact address' },
+    translateH: 'Help translate Octapse',
+    translateSimpleHtml: 'Octapse is being translated into more languages. If a word sounds wrong or clumsy in yours, you can suggest a better one at {translate}. No programming needed.',
+    translateExpertHtml: 'The app’s texts, a term list per language and the style rules are in {translate} (MIT). Report a wrong text with the Translation error issue form, or change <code>locales/&lt;code&gt;/</code> and open a pull request; <code>CONTRIBUTING.md</code> explains how.',
+    links: { guides: 'guides', download: 'download page', demo: 'interactive demo', slot: 'contact address', translate: 'octapse-translations on GitHub' },
   },
   de: {
     title: 'Octapse Support',
@@ -93,7 +99,10 @@ export const support: Dict<Support> = {
       'Die {demo} zeigt, wie alles funktioniert, ganz ohne Installation.',
     ],
     beforeExpertHtml: 'Bevor du schreibst: Die {guides} erklären, wie du Notizen mitnimmst und sie auf allen Geräten hast.',
-    links: { guides: 'Anleitungen', download: 'Download-Seite', demo: 'interaktive Demo', slot: 'Kontaktadresse' },
+    translateH: 'Hilf beim Übersetzen von Octapse',
+    translateSimpleHtml: 'Octapse wird in weitere Sprachen übersetzt. Klingt ein Wort in deiner Sprache falsch oder holprig, kannst du unter {translate} ein besseres vorschlagen. Programmieren musst du dafür nicht.',
+    translateExpertHtml: 'Die Texte der App, eine Begriffsliste je Sprache und die Stilregeln liegen in {translate} (MIT). Melde einen falschen Text über das Issue-Formular „Translation error“ oder ändere <code>locales/&lt;code&gt;/</code> und öffne einen Pull-Request; <code>CONTRIBUTING.md</code> erklärt, wie.',
+    links: { guides: 'Anleitungen', download: 'Download-Seite', demo: 'interaktive Demo', slot: 'Kontaktadresse', translate: 'octapse-translations auf GitHub' },
   },
   it: {
     title: 'Assistenza Octapse',
@@ -107,7 +116,7 @@ export const support: Dict<Support> = {
     stepsHtml: [
       'Scrivi a {mail}.',
       'Racconta cosa volevi fare e cosa è successo invece.',
-      'Indica il tuo dispositivo, per esempio “telefono con Android 15” o “portatile con Fedora”.',
+      'Indica il tuo dispositivo, per esempio «telefono con Android 15» o «portatile con Fedora».',
       'Aggiungi la versione di Octapse: apri Settings, poi About, scegli Copy version info e incollala nel messaggio (per ora l’app è in inglese).',
     ],
     contactExpertHtml: 'Scrivi a {mail} indicando il dispositivo, la versione del sistema e la versione di Octapse (Settings › About › Copy version info).',
@@ -128,6 +137,9 @@ export const support: Dict<Support> = {
       'La {demo} mostra come funziona tutto, senza installare nulla.',
     ],
     beforeExpertHtml: 'Prima di scrivere: le {guides} spiegano come portare le note in Octapse e averle su ogni dispositivo.',
-    links: { guides: 'guide', download: 'pagina di download', demo: 'demo interattiva', slot: 'indirizzo di contatto' },
+    translateH: 'Aiuta a tradurre Octapse',
+    translateSimpleHtml: 'Octapse viene tradotto in altre lingue. Se una parola nella tua lingua suona sbagliata o goffa, puoi proporne una più adatta su {translate}. Non serve saper programmare.',
+    translateExpertHtml: 'I testi dell’app, un elenco dei termini per ogni lingua e le regole di stile sono in {translate} (MIT). Segnala un testo sbagliato con il modulo di issue «Translation error», oppure modifica <code>locales/&lt;code&gt;/</code> e apri una pull request; <code>CONTRIBUTING.md</code> spiega come.',
+    links: { guides: 'guide', download: 'pagina di download', demo: 'demo interattiva', slot: 'indirizzo di contatto', translate: 'octapse-translations su GitHub' },
   },
 };

@@ -14,8 +14,16 @@ export const site = {
   contactEmail: '', // O-52: support and legal contact
   vatNumber: '', // O-46: Partita IVA, only once it exists
   privacyLastChanged: '', // date of the last privacy text change, e.g. "17 December 2026"
-  // O-51: the owner's Ko-fi page, e.g. 'https://ko-fi.com/<name>'. Used only by /donate (gates.donate).
-  donateUrl: '',
+  // O-51 (amended 2026-12-19): the owner's pages on the four donation services, used only by /donate.
+  // Each button appears once its address is filled in; with all four empty, no /donate page and no footer link exist.
+  donate: {
+    kofi: '', // e.g. 'https://ko-fi.com/<name>'
+    buymeacoffee: '', // e.g. 'https://buymeacoffee.com/<name>'
+    paypal: '', // e.g. 'https://paypal.me/<name>'
+    liberapay: '', // e.g. 'https://liberapay.com/<name>'
+  },
+  // Public repository of the app's translations and term lists (MIT): "Help translate Octapse" in the footer and on /support.
+  translateUrl: 'https://github.com/danielkarasani/octapse-translations',
 };
 
 export const gates = {
@@ -35,11 +43,27 @@ export const gates = {
   trailer: false,
   // [G-law] Show the "Draft, not checked by a lawyer" notice on /privacy and /legal. Set false only after the check.
   legalDraft: true,
-  // [G-O-46] The /donate page and its footer link (O-51: donations live on the website only, never in the app).
-  // Turn on only after the tax answer (O-46) and with site.donateUrl filled. /support never links to it:
+  // [G-O-51] The /donate page and its footer link (donations live on the website only, never in the app).
+  // On by the owner's decision of 2026-12-19: live as soon as one address in site.donate is filled, without
+  // waiting for the tax answer (O-46; the owner takes that risk). /support never links to it:
   // Google Play's listing points there, and Play forbids leading to another way to pay.
-  donate: false,
+  donate: true,
 };
+
+/** The donation services in the order /donate shows them; only those with an address. */
+export const donateLinks = (
+  [
+    ['kofi', 'Ko-fi'],
+    ['buymeacoffee', 'Buy Me a Coffee'],
+    ['paypal', 'PayPal'],
+    ['liberapay', 'Liberapay'],
+  ] as const
+)
+  .map(([id, name]) => ({ id, name, url: site.donate[id] }))
+  .filter((d) => d.url);
+
+/** True when /donate is built and linked from the footer (gate on and at least one address). */
+export const donateOn = gates.donate && donateLinks.length > 0;
 
 export const nav = [
   { href: '/features', label: 'Features' },

@@ -223,7 +223,7 @@ export const home: Dict<Home> = {
     cards: [
       {
         h: 'PKM & schneller Editor',
-        pHtml: 'Live-Vorschau oder reines Markdown mit CodeMirror 6, bidirektionale <code>[[wikilinks]]</code>, Einbettungen, Rückverweise, unverlinkte Erwähnungen als Links übernehmen, Umbenennen mit minimalen Link-Änderungen, GFM-Tabellen, Fußnoten und Tastatur-Hinweismodus mit <code>Ctrl+J</code>.',
+        pHtml: 'Live-Vorschau oder reines Markdown mit CodeMirror 6, bidirektionale <code>[[wikilinks]]</code>, Einbettungen, Rückverweise, unverlinkte Erwähnungen als Links übernehmen, Umbenennen mit minimalen Link-Änderungen, GFM-Tabellen, Fußnoten und Tastatur-Hinweismodus mit <code>Strg+J</code>.',
         tags: ['SQLite FTS5 (100k Notizen)', 'Leseansicht', 'Abtrennbare Bereiche'],
       },
       {
@@ -326,7 +326,7 @@ export const home: Dict<Home> = {
     cards: [
       {
         h: 'PKM ed editor veloce',
-        pHtml: 'Anteprima dal vivo o Markdown grezzo con CodeMirror 6, <code>[[wikilinks]]</code> bidirezionali, incorporamenti, collegamenti in entrata, menzioni non collegate trasformate in link, rinomina con aggiornamento minimo dei link, tabelle GFM, note a piè di pagina e modalità suggerimenti da tastiera con <code>Ctrl+J</code>.',
+        pHtml: 'Anteprima dal vivo o Markdown grezzo con CodeMirror 6, <code>[[wikilinks]]</code> bidirezionali, incorporamenti, backlink, menzioni non collegate trasformate in link, rinomina con aggiornamento minimo dei link, tabelle GFM, note a piè di pagina e modalità suggerimenti da tastiera con <code>Ctrl+J</code>.',
         tags: ['SQLite FTS5 (100k note)', 'Vista di lettura', 'Riquadri separabili'],
       },
       {
@@ -368,7 +368,7 @@ export const home: Dict<Home> = {
       dueTitle: 'Clicca per cambiare la scadenza',
       today: 'Oggi',
       fri: 'Ven',
-      hint: 'Spunta la casella o clicca su “Oggi”, poi passa a “Cosa si salva su disco”.',
+      hint: 'Spunta la casella o clicca su «Oggi», poi passa a «Cosa si salva su disco».',
       status: 'File di testo semplice su disco. Si aggiornano solo i caratteri cambiati.',
       statusTpl: 'Riga 5: [{c}] @due({d}). Il resto non cambia.',
     },

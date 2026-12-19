@@ -3,39 +3,60 @@
 // Pairwise Ranking, Typst PDF preview (Beta), PDF highlights, Safe Rename/Replace with snapshots,
 // EXIF photo stripping & .zip backup restore, and Quick Capture + Lone files + Pop-out windows.
 // Simple mode: plain tab names, a .lab-say line per panel saying what to try, and everyday Typst templates.
+// Text: src/i18n/strings/apptools.ts; the texts the demo script writes are built here into data-* attributes.
+import { langOf } from '../i18n';
+import { appTools, type TypTemplate } from '../i18n/strings/apptools';
+
+const t = appTools[langOf(Astro.url)];
+const { rank: r, typ, pdf, ops, safe, quick: q } = t;
+const typVoice = ['', 'only-expert', 'only-expert', 'only-simple', 'only-simple', ''];
+const typFile = (x: TypTemplate) => `${x.name}.typ ${typ.plain}`;
+const typSrc = (x: TypTemplate) => `#set page(margin: 2cm)\n= ${x.title}\n${x.body}`;
+const typSay = (x: TypTemplate) =>
+  [
+    `typ-file=${typFile(x)}`,
+    `typ-src=${typSrc(x)}`,
+    `typ-title=${x.title}`,
+    `typ-sec=${x.sec}`,
+    `typ-eq=${x.eq}`,
+    `typ-note=${x.note}`,
+    `typ-status=${typ.loaded.replace('{file}', `${x.name}.typ`)}`,
+  ].join('||');
+const typ0 = typ.templates[0];
+const pdfFile = '![[Inverter-Datasheet.pdf#page=3]]';
 ---
 <div class="lab-shell" data-reveal style="--d:60ms">
-  <div class="tablist lab-tabs" role="tablist" aria-label="Built-in workflow tools">
-    <button type="button" role="tab" data-key="lab-rank" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true"><span class="only-simple">Choose what comes first</span><span class="only-expert">Pairwise ranking</span></button>
-    <button type="button" role="tab" data-key="lab-typst" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1"><span class="only-simple">Tidy PDFs</span><span class="only-expert">Typst PDF</span> <em class="lab-beta">Beta</em></button>
-    <button type="button" role="tab" data-key="lab-pdf" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1"><span class="only-simple">PDF highlights</span><span class="only-expert">PDF reader</span> <em class="lab-planned">After v0.1.0</em></button>
-    <button type="button" role="tab" data-key="lab-ops" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1"><span class="only-simple">Rename safely</span><span class="only-expert">Rename &amp; replace</span></button>
-    <button type="button" role="tab" data-key="lab-safe" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1"><span class="only-simple">Photo privacy &amp; backups</span><span class="only-expert">EXIF &amp; backups</span></button>
-    <button type="button" role="tab" data-key="lab-quick" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">Quick capture</button>
+  <div class="tablist lab-tabs" role="tablist" aria-label={t.tabsAria}>
+    <button type="button" role="tab" data-key="lab-rank" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true"><span class="only-simple">{t.tabs.rankS}</span><span class="only-expert">{t.tabs.rankE}</span></button>
+    <button type="button" role="tab" data-key="lab-typst" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.typS}</span><span class="only-expert">{t.tabs.typE}</span> <em class="lab-beta">{t.beta}</em></button>
+    <button type="button" role="tab" data-key="lab-pdf" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.pdfS}</span><span class="only-expert">{t.tabs.pdfE}</span> <em class="lab-planned">{t.planned}</em></button>
+    <button type="button" role="tab" data-key="lab-ops" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.opsS}</span><span class="only-expert">{t.tabs.opsE}</span></button>
+    <button type="button" role="tab" data-key="lab-safe" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.safeS}</span><span class="only-expert">{t.tabs.safeE}</span></button>
+    <button type="button" role="tab" data-key="lab-quick" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">{t.tabs.quick}</button>
   </div>
 
   <!-- 1. Pairwise Ranking & Tier Board -->
   <div class="lab-panel" role="tabpanel" id="lab-p-rank" aria-labelledby="lab-t-rank"
-    data-pairs="Draft thesis outline|Review Q1 budget;Finish lecture notes|Balance S3 takt;Size microgrid BESS|Verify API runbook">
-    <p class="lab-say only-simple">Too much to do? Compare just two tasks at a time and pick the one that matters more. Octapse sorts them into a first group and a later group.</p>
+    data-pairs={r.pairs.map((p) => p.join('|')).join(';')}>
+    <p class="lab-say only-simple">{r.say}</p>
     <div class="lab-grid" data-spot>
       <div class="mini">
         <div class="mini-top">
-          <span class="tree-h" id="rank-step">Pair 1 of 3: Pick higher priority</span>
-          <button type="button" class="fmt-chip fmt-btn" id="rank-reset" data-say="rank-out=Compare two items at a time to build ordered tiers without complex scores.">Reset</button>
+          <span class="tree-h" id="rank-step" data-tpl={r.stepTpl} data-done={r.stepDone}>{r.step0}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="rank-reset" data-say={`rank-out=${r.intro}`}>{r.reset}</button>
         </div>
         <div class="rank-duel">
-          <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">Draft thesis outline</button>
-          <button type="button" class="btn-sm" id="rank-s" data-rank-pick="s">Same</button>
-          <button type="button" class="rank-card" id="rank-b" data-rank-pick="b">Review Q1 budget</button>
+          <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">{r.pairs[0][0]}</button>
+          <button type="button" class="btn-sm" id="rank-s" data-rank-pick="s">{r.same}</button>
+          <button type="button" class="rank-card" id="rank-b" data-rank-pick="b">{r.pairs[0][1]}</button>
         </div>
-        <p class="mini-status" id="rank-out" aria-live="polite">Compare two items at a time to build ordered tiers without complex scores.</p>
+        <p class="mini-status" id="rank-out" aria-live="polite" data-done={r.outDone}>{r.intro}</p>
       </div>
       <div class="mini">
-        <p class="tree-h"><span class="only-simple">Your sorted list</span><span class="only-expert">Live Tier Board (saved in ranking note)</span></p>
+        <p class="tree-h"><span class="only-simple">{r.boardS}</span><span class="only-expert">{r.boardE}</span></p>
         <div class="tier-cols">
-          <div><p class="kb-head"><b><span class="only-simple">First</span><span class="only-expert">Tier A</span></b></p><div class="tier-list" id="rank-ta"><span class="small-hint" data-empty>Pick a pair to rank</span></div></div>
-          <div><p class="kb-head"><b><span class="only-simple">Later</span><span class="only-expert">Tier B</span></b></p><div class="tier-list" id="rank-tb"><span class="small-hint" data-empty>Lower priority items appear here</span></div></div>
+          <div><p class="kb-head"><b><span class="only-simple">{r.firstS}</span><span class="only-expert">{r.firstE}</span></b></p><div class="tier-list" id="rank-ta"><span class="small-hint" data-empty>{r.emptyA}</span></div></div>
+          <div><p class="kb-head"><b><span class="only-simple">{r.laterS}</span><span class="only-expert">{r.laterE}</span></b></p><div class="tier-list" id="rank-tb"><span class="small-hint" data-empty>{r.emptyB}</span></div></div>
         </div>
       </div>
     </div>
@@ -43,137 +64,127 @@
 
   <!-- 2. Typst Scientific Document & Offline PDF Export (Beta) -->
   <div class="lab-panel" role="tabpanel" id="lab-p-typst" aria-labelledby="lab-t-typst" hidden tabindex="0">
-    <p class="lab-say only-simple">You write plain text on the left; Octapse lays it out as a clean page on the right. Pick an example, then press <b>Export PDF</b>.</p>
+    <p class="lab-say only-simple" set:html={typ.sayHtml} />
     <div class="vis-sub-bar">
-      <div class="seg disk-seg" role="group" aria-label="Typst template">
-        <button type="button" class="mode-btn" data-say="typ-file=Thesis-Chapter.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Entropy &amp; Heat Engines&#10;Carnot limit: $\eta = 1 - T_C / T_H$.||typ-title=Entropy &amp; Heat Engines||typ-sec=1. Reversible Cycle||typ-eq=eta_Carnot = 1 - T_C / T_H = 48.2%||typ-note=Cold reservoir 293 K, hot source 566 K in lab trial 04.||typ-status=Loaded Thesis-Chapter.typ preview." aria-pressed="true">Thesis Chapter</button>
-        <button type="button" class="mode-btn only-expert" data-say="typ-file=Energy-Brief.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Microgrid Peak Shaving&#10;BESS bank caps evening import at $P_&quot;cap&quot; = 62 &quot;kW&quot;$.||typ-title=Microgrid Peak Shaving||typ-sec=1. Dispatch Balance||typ-eq=P_bat(t) = P_PV(t) - P_load(t) &middot; cap 62 kW||typ-note=Peak grid draw drops 34.7% across evening hours.||typ-status=Loaded Energy-Brief.typ preview." aria-pressed="false">Energy Brief</button>
-        <button type="button" class="mode-btn only-expert" data-say="typ-file=Beam-Sheet.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Simply Supported Span&#10;For $w = 12 &quot;kN/m&quot;$ over $6 &quot;m&quot;$, $M_&quot;max&quot; = 54 &quot;kN&quot; dot.c &quot;m&quot;$.||typ-title=Simply Supported Span||typ-sec=1. Bending Check||typ-eq=M_max = w L^2 / 8 = 54.0 kN·m||typ-note=With point load +P = 24 kN at midspan, M_max reaches 90.0 kN·m.||typ-status=Loaded Beam-Sheet.typ preview." aria-pressed="false">Beam Sheet</button>
-        <button type="button" class="mode-btn only-simple" data-say="typ-file=Book-Review.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Book Club Notes&#10;_A quiet novel about duty and what it costs._||typ-title=Book Club Notes||typ-sec=Our March novel||typ-eq=Rating: 4 of 5 · 245 pages||typ-note=Best read slowly; the last chapter changes how the first one reads.||typ-status=Loaded Book-Review.typ preview." aria-pressed="false">Book Review</button>
-        <button type="button" class="mode-btn only-simple" data-say="typ-file=Trip-Guide.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Three Days in Lisbon&#10;- Day 1: Alfama, tram 28, sunset at the viewpoint||typ-title=Three Days in Lisbon||typ-sec=Day 1 · Alfama||typ-eq=Tram 28 · Castle · Sunset viewpoint||typ-note=Print it, or keep the PDF on your phone for the trip.||typ-status=Loaded Trip-Guide.typ preview." aria-pressed="false">Trip Guide</button>
-        <button type="button" class="mode-btn" data-say="typ-file=Econ-Memo.typ (plain text)||typ-src=#set page(margin: 2cm)&#10;= Quarterly Break-Even&#10;Fixed $F = 40&quot;k&quot;$, margin $P - V = 50 &quot;/u&quot;$.||typ-title=Quarterly Break-Even||typ-sec=1. CVP Sensitivity||typ-eq=Q_BE = 40,000 / (120 - 70) = 800 units||typ-note=Cutting variable cost 15% reduces break-even to 661 units.||typ-status=Loaded Econ-Memo.typ preview." aria-pressed="false">Econ Memo</button>
+      <div class="seg disk-seg" role="group" aria-label={typ.groupAria}>
+        {typ.templates.map((x, i) => (
+          <button type="button" class:list={['mode-btn', typVoice[i]]} data-say={typSay(x)} aria-pressed={i === 0 ? 'true' : 'false'}>{x.btn}</button>
+        ))}
       </div>
-      <button type="button" class="btn-sm btn-sm-primary" id="typ-export">Export PDF</button>
+      <button type="button" class="btn-sm btn-sm-primary" id="typ-export">{typ.export}</button>
     </div>
     <div class="lab-grid" data-spot>
-      <div class="mini"><p class="tree-h" id="typ-file">Thesis-Chapter.typ (plain text)</p><pre class="raw-lines"><code id="typ-src">#set page(margin: 2cm)
-= Entropy &amp; Heat Engines
-Carnot limit: $\eta = 1 - T_C / T_H$.</code></pre></div>
+      <div class="mini"><p class="tree-h" id="typ-file">{typFile(typ0)}</p><pre class="raw-lines"><code id="typ-src">{typSrc(typ0)}</code></pre></div>
       <div class="mini typ-page">
-        <p class="tree-h">Live Typst Preview</p>
-        <p class="note-title" id="typ-title">Entropy &amp; Heat Engines</p>
-        <p class="small-hint" id="typ-sec">1. Reversible Cycle</p>
-        <div class="eq-box"><code id="typ-eq">eta_Carnot = 1 - T_C / T_H = 48.2%</code></div>
-        <p class="note-body" id="typ-note">Cold reservoir 293 K, hot source 566 K in lab trial 04.</p>
-        <p class="mini-status" id="typ-status" aria-live="polite">Offline New Computer Modern engine ready (zero cloud compile).</p>
+        <p class="tree-h">{typ.previewH}</p>
+        <p class="note-title" id="typ-title">{typ0.title}</p>
+        <p class="small-hint" id="typ-sec">{typ0.sec}</p>
+        <div class="eq-box"><code id="typ-eq">{typ0.eq}</code></div>
+        <p class="note-body" id="typ-note">{typ0.note}</p>
+        <p class="mini-status" id="typ-status" aria-live="polite" data-tpl={typ.exported}>{typ.ready}</p>
       </div>
     </div>
   </div>
 
   <!-- 3. Large PDF Reader & Page-Linked Markdown Highlights (Planned after v0.1.0) -->
   <div class="lab-panel" role="tabpanel" id="lab-p-pdf" aria-labelledby="lab-t-pdf" hidden tabindex="0">
-    <p class="lab-say only-simple">Coming after the first version: click a sentence in a PDF to copy it into your notes, with a link back to its page.</p>
-    <p class="small-hint" style="margin-bottom:0.7rem;">Planned post-v0.1.0 preview: click a passage to see how page-linked Markdown citations will work.</p>
+    <p class="lab-say only-simple">{pdf.say}</p>
+    <p class="small-hint" style="margin-bottom:0.7rem;">{pdf.hint}</p>
     <div class="lab-grid" data-spot>
       <div class="mini">
-        <p class="tree-h">Inverter-Datasheet.pdf &middot; Page 3 (click a passage to highlight)</p>
-        <button type="button" class="pdf-line" data-pdf-hl="Peak MPPT efficiency reaches 96.4% at 400 V AC.">Peak MPPT efficiency reaches 96.4% at 400 V AC.</button>
-        <button type="button" class="pdf-line" data-pdf-hl="Thermal derating starts above 45 C ambient.">Thermal derating starts above 45 C ambient.</button>
-        <button type="button" class="pdf-line" data-pdf-hl="Total harmonic distortion stays under 2.5% THD.">Total harmonic distortion stays under 2.5% THD.</button>
+        <p class="tree-h">{pdf.pageH}</p>
+        {pdf.lines.map((l) => <button type="button" class="pdf-line" data-pdf-hl={l}>{l}</button>)}
       </div>
       <div class="mini">
-        <p class="tree-h">Microgrid-PV.md &middot; Sidecar Highlights</p>
-        <pre class="raw-lines"><code id="pdf-notes"><span class="raw-dim">## PDF Citations</span>
-- Base rating 120 kWp ![[Inverter-Datasheet.pdf#page=3]]</code></pre>
+        <p class="tree-h">{pdf.notesH}</p>
+        <pre class="raw-lines"><code id="pdf-notes"><span class="raw-dim">{pdf.notesHead}</span>
+- {pdf.notesLine} {pdfFile}</code></pre>
       </div>
     </div>
   </div>
 
   <!-- 4. Safe Bulk Rename, Search & Replace with Undo Snapshot -->
   <div class="lab-panel" role="tabpanel" id="lab-p-ops" aria-labelledby="lab-t-ops" hidden tabindex="0">
-    <p class="lab-say only-simple">Renaming a note? Octapse updates every note that points to it, shows you the changes first, and keeps a copy so you can undo.</p>
+    <p class="lab-say only-simple">{ops.say}</p>
     <div class="vis-sub-bar">
-      <div class="seg disk-seg" role="group" aria-label="Choose bulk operation">
-        <button type="button" class="mode-btn" data-dis="ops-undo" data-say="ops-diff=Weekly-Plan.md:     Review [[Unit-Economics]] -> [[Q4-Economics]]&#10;Microgrid-PV.md:    Target margin from [[Unit-Economics#CVP]] -> [[Q4-Economics#CVP]]&#10;Workspace.canvas:   node -> Economics/Q4-Economics.md (pending snapshot)||ops-status=Preview only: zero bytes changed until applied (snapshot saved before write)." aria-pressed="true">Rename: Unit-Economics &rarr; Q4-Economics</button>
-        <button type="button" class="mode-btn" data-dis="ops-undo" data-say="ops-diff=Weekly-Plan.md:     Release target v0.9 -> v1.0&#10;Microgrid-PV.md:    Inverter spec v0.9 -> v1.0&#10;PID-Tuning.md:      Bench log v0.9 -> v1.0||ops-status=Preview only: zero bytes changed until applied (snapshot saved before write)." aria-pressed="false">Replace: v0.9 &rarr; v1.0</button>
+      <div class="seg disk-seg" role="group" aria-label={ops.groupAria}>
+        {ops.ops.map((o, i) => (
+          <button type="button" class="mode-btn" data-dis="ops-undo" data-say={`ops-diff=${o.diff}||ops-status=${ops.preview}`} aria-pressed={i === 0 ? 'true' : 'false'}>{o.btn}</button>
+        ))}
       </div>
       <div class="eng-toolbar">
-        <button type="button" class="btn-sm btn-sm-primary" id="ops-apply" data-en="ops-undo" data-say="ops-status=Applied cleanly across 3 files with one undo snapshot.">Apply with snapshot</button>
-        <button type="button" class="btn-sm" id="ops-undo" data-dis="ops-undo" data-say="ops-status=Reverted snapshot. All 3 files restored byte for byte." disabled>Undo snapshot</button>
+        <button type="button" class="btn-sm btn-sm-primary" id="ops-apply" data-en="ops-undo" data-say={`ops-status=${ops.applied}`}>{ops.apply}</button>
+        <button type="button" class="btn-sm" id="ops-undo" data-dis="ops-undo" data-say={`ops-status=${ops.undone}`} disabled>{ops.undo}</button>
       </div>
     </div>
     <div class="mini">
-      <p class="tree-h">3 matching files (minimal link update preview)</p>
-      <pre class="raw-lines"><code id="ops-diff">Weekly-Plan.md:     Review [[Unit-Economics]] -&gt; [[Q4-Economics]]
-Microgrid-PV.md:    Target margin from [[Unit-Economics#CVP]] -&gt; [[Q4-Economics#CVP]]
-Workspace.canvas:   node -&gt; Economics/Q4-Economics.md</code></pre>
-      <p class="mini-status" id="ops-status" aria-live="polite">Preview only: zero bytes changed until applied (snapshot saved before write).</p>
+      <p class="tree-h">{ops.filesH}</p>
+      <pre class="raw-lines"><code id="ops-diff">{ops.diff0}</code></pre>
+      <p class="mini-status" id="ops-status" aria-live="polite">{ops.preview}</p>
     </div>
   </div>
 
   <!-- 5. Photo EXIF Stripping & .zip Backup Restore -->
   <div class="lab-panel" role="tabpanel" id="lab-p-safe" aria-labelledby="lab-t-safe" hidden tabindex="0">
-    <p class="lab-say only-simple">Photos from your phone can carry the place they were taken. Octapse can remove it when you add a photo, and it keeps backups you can restore.</p>
+    <p class="lab-say only-simple">{safe.say}</p>
     <div class="lab-grid" data-spot>
       <div class="mini">
-        <p class="tree-h">Photo import privacy</p>
+        <p class="tree-h">{safe.photoH}</p>
         <button type="button" class="mini-sw-row" role="switch" aria-checked="true" id="exif-sw"
           data-tog="checked"
-          data-on="exif-meta=site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before file write."
-          data-off="exif-meta=Warning: GPS 45.46N 9.19E &amp; camera EXIF kept in file.">
-          <span>Strip GPS &amp; camera details</span><span class="toggle-track" aria-hidden="true"></span>
+          data-on={`exif-meta=${safe.on}`}
+          data-off={`exif-meta=${safe.off}`}>
+          <span>{safe.sw}</span><span class="toggle-track" aria-hidden="true"></span>
         </button>
-        <p class="atomic-bar" id="exif-meta" aria-live="polite">site-panel-04.jpg: GPS 45.46N 9.19E &amp; camera EXIF stripped before file write.</p>
+        <p class="atomic-bar" id="exif-meta" aria-live="polite">{safe.on}</p>
       </div>
       <div class="mini">
         <div class="mini-top">
-          <span class="tree-h">Scheduled .zip backups</span>
+          <span class="tree-h">{safe.backupsH}</span>
           <button type="button" class="fmt-chip fmt-btn" id="bak-prev"
             data-en="bak-go"
-            data-say="bak-list=Weekly-Plan.md (modified) · Thermodynamics-L04.md (modified) · PID-Tuning.md (unchanged)||bak-status=Diff ready: 2 files changed since 2026-12-16.">Preview 2026-12-16.zip</button>
+            data-say={`bak-list=${safe.list}||bak-status=${safe.diffReady}`}>{safe.preview}</button>
         </div>
-        <p class="small-hint" id="bak-list">Click preview to inspect changes before restoring.</p>
+        <p class="small-hint" id="bak-list">{safe.listInit}</p>
         <div class="focus-actions" style="margin-top:0.65rem;justify-content:flex-start;">
-          <button type="button" class="btn-sm btn-sm-primary" id="bak-go" data-en="bak-undo" data-say="bak-status=Restored 2 files from 2026-12-16.zip (Undo snapshot ready)." disabled>Restore with Undo</button>
-          <button type="button" class="btn-sm" id="bak-undo" data-dis="bak-undo" data-say="bak-status=Restore undone cleanly." disabled>Undo</button>
+          <button type="button" class="btn-sm btn-sm-primary" id="bak-go" data-en="bak-undo" data-say={`bak-status=${safe.restored}`} disabled>{safe.restore}</button>
+          <button type="button" class="btn-sm" id="bak-undo" data-dis="bak-undo" data-say={`bak-status=${safe.undone}`} disabled>{safe.undo}</button>
         </div>
-        <p class="mini-status" id="bak-status" aria-live="polite">Automatic .zip snapshots stay local inside your backup folder.</p>
+        <p class="mini-status" id="bak-status" aria-live="polite">{safe.statusInit}</p>
       </div>
     </div>
   </div>
 
   <!-- 6. Quick Capture, Lone .md Files & Pop-out Windows -->
   <div class="lab-panel" role="tabpanel" id="lab-p-quick" aria-labelledby="lab-t-quick" hidden tabindex="0">
-    <p class="lab-say only-simple">Type a thought and press <b>Capture</b>: it lands in your inbox note in one step, from the computer or from the share menu on Android.</p>
+    <p class="lab-say only-simple" set:html={q.sayHtml} />
     <div class="lab-grid" data-spot>
       <div class="mini">
-        <p class="tree-h">One-step Quick Capture (Desktop &amp; Android share)</p>
+        <p class="tree-h">{q.h}</p>
         <div class="qc-row">
-          <input type="text" id="qc-input" class="side-filter" value="Book train tickets @due(2026-12-20)" aria-label="Quick capture note text">
-          <button type="button" class="btn-sm btn-sm-primary" id="qc-add">Capture</button>
+          <input type="text" id="qc-input" class="side-filter" value={q.hints[0].val} aria-label={q.inputAria}>
+          <button type="button" class="btn-sm btn-sm-primary" id="qc-add">{q.capture}</button>
         </div>
         <div class="hints">
-          <button type="button" class="hint-btn" data-val="qc-input=Book train tickets @due(2026-12-20)">Personal task</button>
-          <button type="button" class="hint-btn" data-val="qc-input=Thesis citation: Carnot 1824 Ch.2">Study note</button>
-          <button type="button" class="hint-btn" data-val="qc-input=Site reading: 61.8 kW @due(2026-12-18)">Field log</button>
+          {q.hints.map((h) => <button type="button" class="hint-btn" data-val={`qc-input=${h.val}`}>{h.label}</button>)}
         </div>
-        <pre class="raw-lines" style="margin-top:0.6rem;"><code id="qc-log"><span class="raw-dim"># Inbox.md</span>
-- 09:12 Quick capture ready</code></pre>
+        <pre class="raw-lines" style="margin-top:0.6rem;"><code id="qc-log"><span class="raw-dim">{q.logHead}</span>
+- 09:12 {q.logLine}</code></pre>
       </div>
       <div class="mini">
-        <p class="tree-h">Single files &amp; Pop-out windows</p>
+        <p class="tree-h">{q.loneH}</p>
         <div class="lone-bar">
-          <span class="small-hint" id="lone-msg">Opened on its own: Draft.md</span>
-          <button type="button" class="fmt-chip fmt-btn" id="lone-btn" data-say="lone-msg=Folder opened: Projects/Draft.md (tabs &amp; search ready)||lone-btn=Opened folder">Open notes folder</button>
+          <span class="small-hint" id="lone-msg">{q.loneMsg}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="lone-btn" data-say={`lone-msg=${q.loneDone}||lone-btn=${q.loneDoneBtn}`}>{q.loneBtn}</button>
         </div>
         <div class="lone-bar" style="margin-top:0.6rem;">
-          <span class="small-hint" id="pop-msg">Desktop multi-window editing</span>
+          <span class="small-hint" id="pop-msg">{q.popMsg}</span>
           <button type="button" class="fmt-chip fmt-btn" id="pop-btn" aria-pressed="false"
             data-tog="pressed"
-            data-on="pop-msg=Pop-out window active: Editor-only pane (F11 / drops enabled)"
-            data-off="pop-msg=Desktop multi-window editing">Pop-out note window</button>
+            data-on={`pop-msg=${q.popOn}`}
+            data-off={`pop-msg=${q.popMsg}`}>{q.popBtn}</button>
         </div>
-        <p class="mini-status">Open standalone <code>.md</code> files directly from your file manager or pop notes out beside code.</p>
+        <p class="mini-status" set:html={q.statusHtml} />
       </div>
     </div>
   </div>

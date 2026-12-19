@@ -2,89 +2,41 @@
 // Rebalanced 6-category workflow explorer covering Everyday, Study, Work & Writing,
 // Software & Dev, Engineering (Energy, Mechanical, Industrial & Control), and Economics.
 // title/desc/modules are the Expert voice; s = the Simple voice (plain words), shown by default.
-const fields = [
-  {
-    id: 'prod',
-    s: { title: 'Plan your week, trips and meals in one place.', desc: 'Write shopping lists, packing lists and a short diary. Tick off a task in any note and it also shows as done in your list for today.', modules: ['Notes & to-do lists', 'Day planner', 'Photo privacy'] },
-    tabLabel: 'Everyday & Personal',
-    label: 'Everyday & Personal',
-    title: 'Organise weekly plans, trips, recipes, and daily time logs in plain text.',
-    desc: 'Write checklists, shopping notes, and daily journals in plain Markdown. Check off a task inside any note and it syncs to your Today queue and daily ## Time log.',
-    files: ['Weekly-Plan.md', 'Dolomites-Hike.md', 'Daily/2026-12-17.md'],
-    modules: ['Core Notes & Tasks', 'Day planner', 'Photo privacy'],
-    jumps: [{ label: 'Open Weekly-Plan.md in preview', go: 'h-t1', note: 'weekly' }],
-  },
-  {
-    id: 'study',
-    s: { title: 'Keep lecture notes, sketches and thesis sources together.', desc: 'Type your notes next to a drawing made with a tablet pen, lay out your sources on a board, and turn a chapter into a tidy PDF, all without internet.', modules: ['Notes & maths', 'Pen drawing', 'Tidy PDFs (Beta)'] },
-    tabLabel: 'Study & Research',
-    label: 'Study & Research',
-    title: 'Keep lecture equations, tablet ink sketches, and thesis sources together.',
-    desc: 'Type lecture notes beside pressure-sensitive .ink.svg diagrams, map literature on .canvas boards, and export clean Typst PDFs completely offline.',
-    files: ['Thermodynamics-L04.md', 'Lecture-Sketch.ink.svg', 'Literature-Map.canvas'],
-    modules: ['Core + Maths', 'Stylus ink', 'Typst PDF (Beta)'],
-    jumps: [{ label: 'Open Thermodynamics-L04.md', go: 'h-t1', note: 'study' }],
-  },
-  {
-    id: 'writing',
-    s: { title: 'Plan chapters, follow up on meetings and write without distractions.', desc: 'Write a long manuscript or a team brief, move action items across a board of columns, and see your chapter headings as a map.', modules: ['Writing without distractions', 'Boards', 'Mind maps'] },
-    tabLabel: 'Work & Writing',
-    label: 'Work, Writing & Creative',
-    title: 'Outline chapters, manage meeting actions, and write in calm Focus mode.',
-    desc: 'Draft long-form manuscripts or team briefs, move action items across #status/ Kanban columns, and inspect structure live in Mind map view.',
-    files: ['Book-Outline.md', 'Product-Launch.md', 'Story-Board.canvas'],
-    modules: ['Focus mode', 'Kanban boards', 'Mind maps'],
-    jumps: [
-      { label: 'Open Book-Outline.md', go: 'h-t1', note: 'writing' },
-      { label: 'Open Mind map view', go: 'h-t3,v-t2' },
-    ],
-  },
-  {
-    id: 'dev',
-    s: { title: 'Keep plans, how-to notes and diagrams beside your code.', desc: 'Write notes with code examples, link related notes by name, and sketch how the parts of a system fit together on a whiteboard.', modules: ['Notes', 'Whiteboard', 'Map of links'] },
-    tabLabel: 'Software & Dev',
-    label: 'Software & Architecture',
-    title: 'Keep RFCs, local runbooks, and architecture sketches right next to your code.',
-    desc: 'Write clean architecture notes with code blocks, link modules with [[wikilinks]], and sketch system diagrams on the offline Whiteboard island.',
-    files: ['API-Architecture.md', 'Runbooks.md', 'System-Board.excalidraw'],
-    modules: ['Plain .md core', 'Whiteboard', 'Local graph'],
-    jumps: [
-      { label: 'Open API-Architecture.md', go: 'h-t1', note: 'dev' },
-      { label: 'Open Whiteboard view', go: 'h-t3,v-t4' },
-    ],
-  },
+// Text: src/i18n/strings/fields.ts (German and Italian in src/i18n/data/fields.*.ts); ids, files and jumps stay here.
+import { langOf } from '../i18n';
+import { fieldsUi, type FieldId } from '../i18n/strings/fields';
+
+const t = fieldsUi[langOf(Astro.url)];
+const base: { id: FieldId; files: string[]; jumps: { go: string; note?: string }[] }[] = [
+  { id: 'prod', files: ['Weekly-Plan.md', 'Dolomites-Hike.md', 'Daily/2026-12-17.md'], jumps: [{ go: 'h-t1', note: 'weekly' }] },
+  { id: 'study', files: ['Thermodynamics-L04.md', 'Lecture-Sketch.ink.svg', 'Literature-Map.canvas'], jumps: [{ go: 'h-t1', note: 'study' }] },
+  { id: 'writing', files: ['Book-Outline.md', 'Product-Launch.md', 'Story-Board.canvas'], jumps: [{ go: 'h-t1', note: 'writing' }, { go: 'h-t3,v-t2' }] },
+  { id: 'dev', files: ['API-Architecture.md', 'Runbooks.md', 'System-Board.excalidraw'], jumps: [{ go: 'h-t1', note: 'dev' }, { go: 'h-t3,v-t4' }] },
   {
     id: 'energy',
-    s: { title: 'Calculations, drawings and checklists for an engineering project.', desc: 'Keep formulas, tables of measurements and improvement notes next to your drawings, saved as ordinary picture files that open in any web browser.', modules: ['Notes & maths', 'Pen drawing', 'Pinboard & boards'] },
-    tabLabel: 'Engineering',
-    label: 'Energy, Mechanical, Industrial & Control',
-    title: 'Combine microgrid sizing, beam loads, takt balance, and PID loops in one folder.',
-    desc: 'Store transfer functions, structural tables, and assembly-line Kaizen notes alongside verified open .ink.svg diagrams readable in ten years.',
     files: ['Microgrid-Dispatch.ink.svg', 'Beam-SFD-BMD.ink.svg', 'Line-Balance-VSM.ink.svg', 'PID-Loop.ink.svg'],
-    modules: ['Core Notes + Maths', 'Stylus ink', 'Canvas & Kanban'],
-    jumps: [
-      { label: 'Energy Dispatch', go: 'h-t3,v-t1,d-t-energy' },
-      { label: 'Beam Moment', go: 'h-t3,v-t1,d-t-mech' },
-      { label: 'Line Balance', go: 'h-t3,v-t1,d-t-ind' },
-      { label: 'PID Loop', go: 'h-t3,v-t1,d-t-control' },
-    ],
+    jumps: [{ go: 'h-t3,v-t1,d-t-energy' }, { go: 'h-t3,v-t1,d-t-mech' }, { go: 'h-t3,v-t1,d-t-ind' }, { go: 'h-t3,v-t1,d-t-control' }],
   },
-  {
-    id: 'econ',
-    s: { title: 'Connect budget assumptions, cost models and research notes.', desc: 'Link your sources by name, work out when a plan starts paying for itself, outline an article as a map, and share a clean report.', modules: ['Linked notes', 'Mind maps', 'Tidy PDFs (Beta)'] },
-    tabLabel: 'Economics & Finance',
-    label: 'Economics & Finance',
-    title: 'Link quarterly assumptions, break-even models, and research memos offline.',
-    desc: 'Cross-link sources with [[wikilinks]], model cost-volume-profit sensitivity, outline articles in Mind map view, and export clean client reports.',
-    files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.ink.svg'],
-    modules: ['Core Wikilinks', 'Mind maps', 'Typst PDF (Beta)'],
-    jumps: [{ label: 'Open Market-BreakEven.ink.svg', go: 'h-t3,v-t1,d-t-econ' }],
-  },
+  { id: 'econ', files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.ink.svg'], jumps: [{ go: 'h-t3,v-t1,d-t-econ' }] },
 ];
+const fields = base.map((f) => {
+  const x = t.fields[f.id];
+  return {
+    ...f,
+    files: f.files.map((n) => t.fileNames?.[n] ?? n),
+    tabLabel: x.tab,
+    label: x.label,
+    title: x.title,
+    desc: x.desc,
+    modules: x.modules,
+    s: { title: x.sTitle, desc: x.sDesc, modules: x.sModules },
+    jumps: f.jumps.map((j, i) => ({ ...j, label: x.jumps[i] })),
+  };
+});
 ---
 <div class="field-box" aria-labelledby="fe-demo-h" data-reveal>
 
-  <div class="tablist field-tabs" role="tablist" aria-label="Use cases by field">
+  <div class="tablist field-tabs" role="tablist" aria-label={t.tabsAria}>
     {fields.map((f, i) => (
       <button type="button" role="tab" data-key={f.id} id={`fe-t-${f.id}`} aria-controls={`fe-p-${f.id}`}
         aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{f.tabLabel}</button>
@@ -112,11 +64,11 @@ const fields = [
       </div>
       <div class="field-meta">
         <div>
-          <p class="tree-h">Files in folder</p>
+          <p class="tree-h">{t.filesH}</p>
           <div class="chip-row">{f.files.map((file) => <code class="os-chip">{file}</code>)}</div>
         </div>
         <div>
-          <p class="tree-h">Tools used</p>
+          <p class="tree-h">{t.toolsH}</p>
           <div class="chip-row only-simple">{f.s.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
           <div class="chip-row only-expert">{f.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
         </div>

@@ -1,28 +1,29 @@
 ---
 // Footer: every page's links in the page's language (localize keeps untranslated pages English),
 // the three languages, the no-tracking line and the publisher line.
-import { footerNav, site, gates } from '../config/site';
+import { footerNav, site, donateOn } from '../config/site';
 import { langOf, basePath, localize, switchTo, langs, langNames, langTags } from '../i18n';
 import { chrome } from '../i18n/strings/chrome';
 const lang = langOf(Astro.url);
 const t = chrome[lang];
 const year = new Date().getFullYear();
-// /support is the address the store listings carry, so it never shows the donation link (gates.donate).
+// /support is the address the store listings carry, so it never shows the donation link (donateOn, site.ts).
 const onSupport = basePath(Astro.url) === '/support';
-const donate = gates.donate && site.donateUrl && !onSupport;
+const donate = donateOn && !onSupport;
 ---
 <footer class="site-foot">
   <div class="wrap">
     <nav aria-label={t.footNav}>
       <ul>
         {footerNav.map((item) => <li><a href={localize(item.href, lang)}>{t.foot[item.href]}</a></li>)}
-        {donate && <li><a href="/donate">{t.donate}</a></li>}
+        {donate && <li><a href={localize('/donate', lang)}>{t.donate}</a></li>}
       </ul>
     </nav>
     <p class="foot-langs"><span>{t.langList}:</span>
       {langs.map((l) => (
         <a href={switchTo(Astro.url, l)} hreflang={langTags[l]} lang={langTags[l]} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a>
       ))}
+      <span aria-hidden="true">·</span> <a href={site.translateUrl}>{t.helpTranslate}</a>
     </p>
     <p class="no-track">{t.noTrack}</p>
     {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}

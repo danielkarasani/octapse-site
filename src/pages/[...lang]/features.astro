@@ -1,0 +1,76 @@
+---
+// Features page (/features, /de/features, /it/features): four feature tabs + comparison + link to /demo. Every
+// block has a Simple voice (plain words, the default) and an Expert voice (full technical detail), switched in the
+// header (core.ts §3). Text: src/i18n/strings/features.ts (tabs: src/i18n/data/features.{de,it}.ts).
+import Base from '../../layouts/Base.astro';
+import FeatureTabs from '../../components/FeatureTabs.astro';
+import Endframe from '../../components/Endframe.astro';
+import '../../styles/features.css';
+import { gates } from '../../config/site';
+import { langOf, langPaths, localize } from '../../i18n';
+import { featuresPage } from '../../i18n/strings/features';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = featuresPage[lang];
+const demo = localize('/demo', lang);
+const fill = (cell: string) =>
+  cell.replace('{excalidraw}', gates.appNames ? ', <code>.excalidraw</code>' : '').replace('{sync}', gates.syncBeta ? t.syncHtml : '');
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+    <nav class="page-jump" aria-label={t.jump}>
+      <a href="#areas">{t.jumpAreas}</a>
+      <a href="#compare">{t.jumpCompare}</a>
+      <a href={demo}>{t.jumpDemo}</a>
+    </nav>
+  </section>
+
+  <section id="areas" aria-labelledby="areas-h">
+    <h2 id="areas-h" class="sr-only">{t.areasH}</h2>
+    <p class="notice only-simple" set:html={t.noticeSimpleHtml} />
+    <FeatureTabs idPrefix="fp" />
+  </section>
+
+  <section id="compare" aria-labelledby="cmp-h">
+    <div class="section-head">
+      <h2 id="cmp-h"><span class="only-simple">{t.cmpSimpleH}</span><span class="only-expert">{t.cmpExpertH}</span></h2>
+      <p class="section-sub only-simple">{t.subSimple}</p>
+      <p class="section-sub only-expert">{gates.appNames ? t.subExpertNamed : t.subExpert}</p>
+    </div>
+    <div class="table-wrap only-simple" tabindex="0" role="region" aria-label={t.simpleTable}>
+      <table class="compare">
+        <thead><tr>{t.simpleHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {t.simpleRows.map(([h, ...cells]) => <tr><th scope="row">{h}</th>{cells.map((c) => <td>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap only-expert" tabindex="0" role="region" aria-label={t.expertTable}>
+      <table class="compare">
+        <thead><tr>{[...t.expertHead, gates.appNames ? t.appsColNamed : t.appsCol].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {t.expertRowsHtml.map(([h, ...cells]) => <tr><th scope="row">{h}</th>{cells.map((c) => <td set:html={fill(c)} />)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="explore-bar" data-reveal>
+      <div>
+        <strong>{t.exploreH}</strong>
+        <span class="only-simple">{t.exploreSimple}</span>
+        <span class="only-expert">{t.exploreExpert}</span>
+      </div>
+      <a class="btn btn-quiet" href={demo}>{t.exploreBtn}</a>
+    </div>
+  </section>
+
+  <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
+</Base>
+<script>
+  import '../../scripts/features.ts';
+</script>

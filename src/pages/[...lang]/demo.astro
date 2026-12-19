@@ -1,0 +1,77 @@
+---
+// Dedicated interactive playground (/demo, /de/demo, /it/demo) housing the live workspace mockup, 6-field explorer,
+// modular sidebar switcher, and 6 workflow tools. Kept off / so first-time visitors see a clean overview first.
+// Every block has a Simple voice (plain words and a "how to try it" guide, the default) and an Expert voice
+// (file formats and specifications), switched in the header (core.ts §3). Text: src/i18n/strings/demo.ts.
+import Base from '../../layouts/Base.astro';
+import Workspace from '../../components/Workspace.astro';
+import FieldExplorer from '../../components/FieldExplorer.astro';
+import ModulesSandbox from '../../components/ModulesSandbox.astro';
+import AppToolsLab from '../../components/AppToolsLab.astro';
+import Endframe from '../../components/Endframe.astro';
+import '../../styles/demo.css';
+import { langOf, langPaths } from '../../i18n';
+import { demo } from '../../i18n/strings/demo';
+
+export const getStaticPaths = langPaths;
+const t = demo[langOf(Astro.url)];
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+    <nav class="page-jump" aria-label={t.jumpAria}>
+      <a href="#workspace"><span class="only-simple">{t.jump[0][0]}</span><span class="only-expert">{t.jump[0][1]}</span></a>
+      <a href="#fields"><span class="only-simple">{t.jump[1][0]}</span><span class="only-expert">{t.jump[1][1]}</span></a>
+      <a href="#modules"><span class="only-simple">{t.jump[2][0]}</span><span class="only-expert">{t.jump[2][1]}</span></a>
+      <a href="#tools-lab"><span class="only-simple">{t.jump[3][0]}</span><span class="only-expert">{t.jump[3][1]}</span></a>
+    </nav>
+  </section>
+
+  <section id="workspace" aria-labelledby="ws-demo-h">
+    <h2 id="ws-demo-h" class="sr-only">{t.wsH}</h2>
+    <p class="notice only-simple" set:html={t.noticeHtml} />
+    <ol class="demo-steps only-simple" aria-label={t.stepsAria}>
+      {t.stepsHtml.map((s) => <li set:html={s} />)}
+    </ol>
+    <Workspace />
+  </section>
+
+  <section class="band band-alt" id="fields" aria-labelledby="fe-demo-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="fe-demo-h"><span class="only-simple">{t.fields.hSimple}</span><span class="only-expert">{t.fields.hExpert}</span></h2>
+        <p class="section-sub only-simple">{t.fields.subSimple}</p>
+        <p class="section-sub only-expert">{t.fields.subExpert}</p>
+      </div>
+      <FieldExplorer />
+    </div>
+  </section>
+
+  <section id="modules" aria-labelledby="mod-demo-h">
+    <div class="section-head" data-reveal>
+      <h2 id="mod-demo-h"><span class="only-simple">{t.modules.hSimple}</span><span class="only-expert">{t.modules.hExpert}</span></h2>
+      <p class="section-sub only-simple">{t.modules.subSimple}</p>
+      <p class="section-sub only-expert">{t.modules.subExpert}</p>
+    </div>
+    <ModulesSandbox />
+  </section>
+
+  <section class="band band-alt" id="tools-lab" aria-labelledby="tools-demo-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="tools-demo-h"><span class="only-simple">{t.tools.hSimple}</span><span class="only-expert">{t.tools.hExpert}</span></h2>
+        <p class="section-sub only-simple">{t.tools.subSimple}</p>
+        <p class="section-sub only-expert">{t.tools.subExpert}</p>
+      </div>
+      <AppToolsLab />
+    </div>
+  </section>
+
+  <Endframe headline={t.endHeadline} secondaryHref="/features" secondaryLabel={t.endSecondary} />
+</Base>
+<script>
+  import '../../scripts/demo.ts';
+</script>
