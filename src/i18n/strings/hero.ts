@@ -98,7 +98,7 @@ export const hero: Dict<Hero> = {
       folderTitle: 'Your work stays right on your device.',
       folderCopy: 'Octapse does not lock notes inside a hidden cloud account. Pick a folder on your computer or phone — every note, sketch, and photo lives there as a normal file.',
       bullets: ['Saved on your own device', 'Opens in any plain text editor', 'Never locked behind an account'],
-      folderAria: 'Diagram showing My Notes folder holding Trip-Plan.md, Reading-List.md, Sketch.svg, and Photos',
+      folderAria: 'Diagram showing My Notes folder holding Trip-Plan.md, Reading.md, Sketch.svg, and Photos',
       folderHead: 'My Notes /',
       files: ['Trip-Plan.md', 'Reading.md', 'Sketch.svg', 'Photos /'],
       cap: 'Interactive preview — try checking a task, peeking at the saved file, or sketching above.',
