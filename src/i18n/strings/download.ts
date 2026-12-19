@@ -36,6 +36,8 @@ type Download = {
   endSecondary: string;
   // <DownloadCards />
   status: Record<'available' | 'later' | 'planned', string>;
+  /** Shown only on the card of the visitor's own system (core.ts adds .here). */
+  yours: string;
   laterSimple: string;
   laterExpert: string;
   minAndroid: string; // {v}
@@ -80,6 +82,7 @@ export const download: Dict<Download> = {
     endPrimary: 'Try live demo',
     endSecondary: 'How to switch',
     status: { available: 'Available', later: 'Later', planned: 'After launch' },
+    yours: 'Your device',
     laterSimple: 'Later: Windows 10 and 11, once it has been tested on real computers.',
     laterExpert: 'Later: Windows 10 and 11, once it passes its first-start check on real machines.',
     minAndroid: 'Android {v} or newer.',
@@ -122,6 +125,7 @@ export const download: Dict<Download> = {
     endPrimary: 'Demo ausprobieren',
     endSecondary: 'So steigst du um',
     status: { available: 'Erhältlich', later: 'Später', planned: 'Nach dem Start' },
+    yours: 'Dein Gerät',
     laterSimple: 'Später: Windows 10 und 11, sobald es auf echten Computern getestet ist.',
     laterExpert: 'Später: Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
     minAndroid: 'Android {v} oder neuer.',
@@ -169,6 +173,7 @@ export const download: Dict<Download> = {
     endPrimary: 'Prova la demo',
     endSecondary: 'Come passare a Octapse',
     status: { available: 'Disponibile', later: 'Più avanti', planned: 'Dopo il lancio' },
+    yours: 'Il tuo dispositivo',
     laterSimple: 'Più avanti: Windows 10 e 11, dopo le prove su computer veri.',
     laterExpert: 'Più avanti: Windows 10 e 11, quando supera il test del primo avvio su macchine reali.',
     minAndroid: 'Android {v} o successivo.',
