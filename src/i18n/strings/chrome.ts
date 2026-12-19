@@ -43,7 +43,7 @@ export const chrome: Dict<Chrome> = {
     footNav: 'Footer',
     nav: { '/features': 'Features', '/demo': 'Demo', '/download': 'Download', '/migrate': 'Migrate', '/roadmap': 'Roadmap' },
     foot: {
-      '/features': 'Features', '/demo': 'Interactive demo', '/download': 'Download', '/migrate': 'Migrate', '/roadmap': 'Roadmap', '/guides': 'Guides', '/support': 'Support', '/privacy': 'Privacy', '/legal': 'Legal notice',
+      '/features': 'Features', '/demo': 'Interactive demo', '/download': 'Download', '/migrate': 'Migrate', '/roadmap': 'Roadmap', '/whats-new': "What's new", '/guides': 'Guides', '/support': 'Support', '/privacy': 'Privacy', '/legal': 'Legal notice',
     },
     depth: 'Explanation depth',
     simple: 'Simple',
@@ -78,7 +78,7 @@ export const chrome: Dict<Chrome> = {
     footNav: 'Fußzeile',
     nav: { '/features': 'Funktionen', '/demo': 'Demo', '/download': 'Download', '/migrate': 'Umsteigen', '/roadmap': 'Roadmap' },
     foot: {
-      '/features': 'Funktionen', '/demo': 'Interaktive Demo', '/download': 'Download', '/migrate': 'Umsteigen', '/roadmap': 'Roadmap', '/guides': 'Anleitungen', '/support': 'Support', '/privacy': 'Datenschutz', '/legal': 'Impressum',
+      '/features': 'Funktionen', '/demo': 'Interaktive Demo', '/download': 'Download', '/migrate': 'Umsteigen', '/roadmap': 'Roadmap', '/whats-new': 'Neuigkeiten', '/guides': 'Anleitungen', '/support': 'Support', '/privacy': 'Datenschutz', '/legal': 'Impressum',
     },
     depth: 'Erklärtiefe',
     simple: 'Einfach',
@@ -113,7 +113,7 @@ export const chrome: Dict<Chrome> = {
     footNav: 'Piè di pagina',
     nav: { '/features': 'Funzioni', '/demo': 'Demo', '/download': 'Download', '/migrate': 'Migrazione', '/roadmap': 'Roadmap' },
     foot: {
-      '/features': 'Funzioni', '/demo': 'Demo interattiva', '/download': 'Download', '/migrate': 'Migrazione', '/roadmap': 'Roadmap', '/guides': 'Guide', '/support': 'Assistenza', '/privacy': 'Privacy', '/legal': 'Note legali',
+      '/features': 'Funzioni', '/demo': 'Demo interattiva', '/download': 'Download', '/migrate': 'Migrazione', '/roadmap': 'Roadmap', '/whats-new': 'Novità', '/guides': 'Guide', '/support': 'Assistenza', '/privacy': 'Privacy', '/legal': 'Note legali',
     },
     depth: 'Livello di spiegazione',
     simple: 'Semplice',
@@ -148,7 +148,7 @@ export const chrome: Dict<Chrome> = {
     footNav: 'Fundi i faqes',
     nav: { '/features': 'Veçoritë', '/demo': 'Demo', '/download': 'Shkarkimi', '/migrate': 'Kalimi', '/roadmap': 'Plani' },
     foot: {
-      '/features': 'Veçoritë', '/demo': 'Demo interaktive', '/download': 'Shkarkimi', '/migrate': 'Kalimi', '/roadmap': 'Plani', '/guides': 'Udhëzuesit', '/support': 'Ndihma', '/privacy': 'Privatësia', '/legal': 'Njoftim ligjor',
+      '/features': 'Veçoritë', '/demo': 'Demo interaktive', '/download': 'Shkarkimi', '/migrate': 'Kalimi', '/roadmap': 'Plani', '/whats-new': 'Çfarë ka të re', '/guides': 'Udhëzuesit', '/support': 'Ndihma', '/privacy': 'Privatësia', '/legal': 'Njoftim ligjor',
     },
     depth: 'Thellësia e shpjegimit',
     simple: 'E thjeshtë',
@@ -183,7 +183,7 @@ export const chrome: Dict<Chrome> = {
     footNav: '页脚',
     nav: { '/features': '功能', '/demo': '演示', '/download': '下载', '/migrate': '迁移', '/roadmap': '路线图' },
     foot: {
-      '/features': '功能', '/demo': '交互式演示', '/download': '下载', '/migrate': '迁移', '/roadmap': '路线图', '/guides': '指南', '/support': '支持', '/privacy': '隐私', '/legal': '法律声明',
+      '/features': '功能', '/demo': '交互式演示', '/download': '下载', '/migrate': '迁移', '/roadmap': '路线图', '/whats-new': '更新内容', '/guides': '指南', '/support': '支持', '/privacy': '隐私', '/legal': '法律声明',
     },
     depth: '讲解深度',
     simple: '简单',
