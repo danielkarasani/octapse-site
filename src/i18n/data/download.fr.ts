@@ -1,0 +1,55 @@
+// French text of the Download page and its cards (src/i18n/strings/download.ts), same shape as English.
+// Drafted by Claude. Address: impersonal and infinitive where natural, "vous" otherwise, never "tu".
+// Terms: octapse-translations glossary/fr.md first, then src/i18n/GLOSSARY.md.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Télécharger Octapse pour {where}',
+  description: 'Octapse pour {where}. Les notes restent de simples fichiers Markdown dans un dossier de votre choix.',
+  kicker: 'Téléchargement',
+  h1: 'Télécharger Octapse',
+  ledeSimple: 'Choisissez votre appareil ci-dessous. Vos notes restent dans un dossier de votre choix, et si vous supprimez un jour Octapse, elles restent où elles sont.',
+  ledeExpert: 'Une app par plateforme. Les notes restent dans un dossier de votre choix ; désinstaller Octapse les laisse où elles sont.',
+  platformsH: 'Plateformes',
+  noticeSimple: 'Pas encore prêt : les boutons de téléchargement apparaîtront ici avec la première version publique. D’ici là, cette page montre ce qui sera proposé.',
+  noticeExpert: 'Aperçu avant publication : les liens directs vers les paquets et les sommes de contrôle SHA-256 seront en ligne avec la première version publique v0.1.0.',
+  pickH: 'Vous ne savez pas lequel choisir ?',
+  androidHtml: '<b>Téléphone ou tablette Android :</b> prendre le fichier <code>.apk</code> et l’ouvrir sur l’appareil (Android demande une fois s’il faut l’autoriser)',
+  storeLive: ', ou installer Octapse depuis Google Play.',
+  storeSoon: '. Octapse arrive aussi sur Google Play.',
+  linuxHtml: '<b>Ordinateur sous Linux :</b> Fedora prend le <code>.rpm</code>, Ubuntu et Debian prennent le <code>.deb</code>. Vous ne savez pas quel Linux vous avez ? Prenez l’<code>.AppImage</code> : un seul fichier qui se lance directement, sans installation.',
+  elseLabel: 'Autre chose :',
+  notYetWin: 'Windows arrive plus tard ; Mac, iPhone et iPad après le lancement.',
+  notYetApple: 'Mac, iPhone et iPad arrivent après le lancement.',
+  afterHtml: '<b>Après l’installation :</b> ouvrir Octapse et choisir un dossier pour les notes, ou en créer un nouveau. On peut aussi partir d’un des {folders}.',
+  checkSimpleH: 'Facultatif : vérifier qu’un fichier est authentique',
+  checkExpertH: 'Vérifier un téléchargement',
+  checkSimpleHtml: 'Chaque fichier est accompagné d’un long code, sa somme de contrôle. Si le code de votre fichier correspond au code publié, le fichier est arrivé complet et intact. La plupart des gens peuvent sauter cette étape ; passez à <strong>Expert</strong> en haut de la page pour les étapes.',
+  checkExpertHtml: 'Comparer le SHA-256 du fichier avec celui indiqué dans <code>SHA256SUMS</code>{sums}. Sous Linux : <code>sha256sum fichier</code>.',
+  notes: 'Notes de version',
+  notesFor: ' de {tag}',
+  endHeadline: 'Vous avez déjà des notes Markdown ?',
+  endSub: 'Ouvrir n’importe quel dossier existant dans Octapse, sans convertir ni importer de fichiers.',
+  endSimpleHeadline: 'Vous rangez déjà vos notes dans un dossier ?',
+  endSimpleSub: 'Ouvrez le dossier que vous avez déjà. Rien n’est converti, et rien n’est déplacé.',
+  endPrimary: 'Essayer la démo',
+  endSecondary: 'Comment changer d’app',
+  status: { available: 'Disponible', later: 'Plus tard', planned: 'Après le lancement' },
+  yours: 'Votre appareil',
+  laterSimple: 'Plus tard : Windows 10 et 11, une fois testé sur de vrais ordinateurs.',
+  laterExpert: 'Plus tard : Windows 10 et 11, une fois le test de premier démarrage réussi sur de vraies machines.',
+  minAndroid: 'Android {v} ou plus récent.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'en cas de doute', '.apk': 'téléphone ou tablette' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'la plupart des distributions', '.apk': 'téléphones et tablettes', '.exe': 'programme d’installation' },
+  summaries: {
+    linux: 'Pour Fedora et d’autres distributions.',
+    android: 'Téléphones et tablettes, aussi avec stylet. Pour un dossier de notes hors du stockage privé de l’app, Android demande l’autorisation « Accès à tous les fichiers ».',
+    windows: 'Windows 10 et 11.',
+    apple: 'Prévu, pas encore de date.',
+  },
+  storeNotes: { android: 'Bientôt sur Google Play.' },
+  getOn: 'Disponible sur {store}',
+  follow: 'Suivre les nouvelles versions',
+};
+
+export const foldersLink = 'dossiers d’exemple';

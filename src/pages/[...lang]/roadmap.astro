@@ -1,0 +1,51 @@
+---
+// Roadmap (/roadmap, /de/roadmap, /it/roadmap): v0.1.0, after v0.1.0, never. Every block has a Simple voice (plain
+// words, the default) and an Expert voice, switched in the header (core.ts §3). Both voices carry the same gates,
+// so neither promises more. Text: src/i18n/strings/roadmap.ts.
+import Base from '../../layouts/Base.astro';
+import Endframe from '../../components/Endframe.astro';
+import { gates } from '../../config/site';
+import { langOf, langPaths } from '../../i18n';
+import { roadmap } from '../../i18n/strings/roadmap';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = roadmap[lang];
+const apps = (s: string, v?: 'simple' | 'expert') =>
+  s.replace('{apps}', gates.appNames ? (v === 'expert' ? t.appsExpertHtml : t.appsSimpleHtml) : '');
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-label={t.sectionLabel}>
+    <div class="entries three" data-spot>
+      <div class="info-card" data-reveal>
+        <div><span class="status-pill is-live">v0.1.0</span></div>
+        <h2 class="h3-size"><span class="only-simple">{t.firstSimpleH}</span><span class="only-expert">{t.firstExpertH}</span></h2>
+        {t.firstSimpleHtml.map((s) => <p class="only-simple" set:html={s} />)}
+        <p class="only-expert" set:html={t.firstExpertHtml} />
+        <p class="only-simple">{t.pdfSimple} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncSimple} <span class="module-tag beta">Beta</span></>}</p>
+        <p class="only-expert">{t.pdfExpert} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncExpert} <span class="module-tag beta">Beta</span></>}</p>
+        <p class="small">{t.platforms.replace('{win}', gates.windows ? t.thenWin : '')}</p>
+      </div>
+      <div class="info-card" data-reveal style="--d:60ms">
+        <div><span class="status-pill is-next">{t.after}</span></div>
+        <h2 class="h3-size"><span class="only-simple">{t.nextSimpleH}</span><span class="only-expert">{t.nextExpertH}</span></h2>
+        <ol class="next">
+          {t.next.map((i) => <li class={i.v ? `only-${i.v}` : undefined} set:html={apps(i.html, i.v)} />)}
+        </ol>
+      </div>
+      <div class="info-card" data-reveal style="--d:120ms">
+        <div><span class="status-pill is-never">{t.never}</span></div>
+        <h2 class="h3-size">{t.neverH}</h2>
+        <p class="only-simple">{t.neverSimple}</p>
+        <p class="only-expert">{t.neverExpert}</p>
+      </div>
+    </div>
+  </section>
+  <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
+</Base>

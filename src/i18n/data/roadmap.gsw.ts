@@ -1,0 +1,52 @@
+// Swiss German (Schwiizerdütsch) text of /roadmap (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: informal "du", wording without address where natural.
+// Terms: octapse-translations glossary/gsw.md first (its spelling binds), then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Roadmap | Octapse',
+  description: 'Was i Octapse v0.1.0 drin isch und was als Nächschts chunnt.',
+  kicker: 'Roadmap',
+  h1: 'Was chunnt, was spöter chunnt, was nie chunnt.',
+  ledeSimple: 'Kei versprochni Datum: Jede Teil chunnt, wänn er uf echte Handys und Computer guet lauft.',
+  ledeExpert: 'Kei Datum: Jede Punkt chunnt, wänn er uf echte Gerät funktioniert.',
+  sectionLabel: 'Roadmap',
+  after: 'Nach v0.1.0',
+  never: 'Nie',
+  firstSimpleH: 'I de erschte Version',
+  firstExpertH: 'Drin i v0.1.0',
+  firstSimpleHtml: [
+    '<b>D Grundlage:</b> Notize als gwöhnlichi Dateie gspeicheret, Links zwüsche Notize, Suech und To-do-Lischte mit Fälligkeitsdatum und Wiederholige.',
+    '<b>Extras zum Iischalte:</b> en Tagesplaner, Boards, e «Was zerscht»-Aasicht und e Hüt-Lischte, e Charte vo dine Links, Pinnwänd, Mindmaps, es Whiteboard, Handschrift mit emne Stift und Matheformle.',
+    '<b>Au debii:</b> Backups, wo du chasch wiederherstelle, zuesätzlichi Fänschter und Schnällnotize.',
+  ],
+  firstExpertHtml: 'Eifachi <code>.md</code>-Ordner, de Editor, Rückverwiis, Suech, Ufgabe und wiederkehrendi Ufgabe, de optionale Planer, Kanban, Eisenhower und Hüt, Graph, Canvas, Mindmaps, Whiteboard, Handschrift mit em Stift, KaTeX, Sicherigspunkt und Backups, abtrennbari Fänschter und Schnällnotiz.',
+  pdfSimple: 'Suuberi PDFs',
+  syncSimple: 'Sync zwüsche dine Gerät über en Speicherdienst, wo du wählsch',
+  pdfExpert: 'Typst- und PDF-Export',
+  syncExpert: 'WebDAV-Sync',
+  platforms: 'Zerscht Linux und Android{win}.',
+  thenWin: ', dänn Windows',
+  nextSimpleH: 'Chunnt spöter, als Updates',
+  nextExpertH: 'Chunnt als Nächschts, als Updates',
+  next: [
+    { html: '<b>macOS, iPhone und iPad</b>, mit Unterstützig für de Apple Pencil.' },
+    { v: 'simple', html: '<b>E Grafik dur Zieh ändere</b>: Verschieb en Punkt uf emne Diagramm in emne Dokument, und d Zahle im Text ändered sich.' },
+    { v: 'expert', html: '<b>Typst-Grafikeditor</b>: Ziehpünkt uf ere grenderete Grafik ändered d Zahle i ihrer <code>.typ</code>-Quelle.' },
+    { v: 'simple', html: '<b>PDFs diräkt i Octapse läse</b>: si dursueche, zu emne Kapitel oder ere Syte springe und Notize näb jedem PDF ha.' },
+    { v: 'expert', html: '<b>Iibaute PDF-Reader</b>: Suech, Gliderig, Links uf e Syte und Notize näb jedem PDF.' },
+    { v: 'simple', html: '<b>Lernkarte</b>, i dine Notize gschribe, zum offline uf em Handy lerne.' },
+    { v: 'expert', html: '<b>Lernkarte</b>, i dine Notize gschribe, offline uf em Handy repetiert.' },
+    { v: 'simple', html: '<b>Websyte i dini Notize speichere</b> und anderi Programm uf dim Gerät Notize la dezuefüege. Uus, bis du s iischaltisch, und ohni Konto.' },
+    { v: 'expert', html: '<b>Lokali API und Web-Clipper</b>, standardmässig uus, ohni Konto.' },
+    { v: 'simple', html: '<b>Notize us andere Apps übernäh</b>{apps}, mit Vorschau, vorher emne Backup und Rückgängig.' },
+    { v: 'expert', html: '<b>Importer</b>{apps}, mit Vorschau, vorher emne Sicherigspunkt und Rückgängig.' },
+  ],
+  appsSimpleHtml: ' wie Evernote und Notion',
+  appsExpertHtml: ' für Evernote (<code>.enex</code>) und Notion',
+  neverH: 'Was Octapse nie baut',
+  neverSimple: 'Es Format, wo nur Octapse cha läse, es Pflicht-Konto, Überwache vo dem, was du machsch, Pünkt und Serie, wo dich söled draa binde, oder Änderige a dine Notize hinder dim Rugge.',
+  neverExpert: 'E gschlosseni Datebank, es Pflicht-Konto, Telemetrie oder Tracking, Serie oder Abzeiche, oder stilli Umschriibige vo dine Notize.',
+  endHeadline: 'Wotsch d Wärchzüg live uusprobiere?',
+  endSecondary: 'Interaktivi Demo öffne',
+};

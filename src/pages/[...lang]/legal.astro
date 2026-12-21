@@ -1,0 +1,37 @@
+---
+// /legal (and /de/legal Impressum, /it/legal Note legali): legal notice under Italian D.Lgs. 70/2003 art. 7.
+// Empty slots stay until the owner fills them in src/config/site.ts (address, VAT number).
+// The publisher details show in BOTH voices; Simple and Expert differ only in the lede and the closing pointers.
+// Text: src/i18n/strings/legal.ts.
+import Base from '../../layouts/Base.astro';
+import { site, gates } from '../../config/site';
+import { langOf, langPaths, localize } from '../../i18n';
+import { legal } from '../../i18n/strings/legal';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = legal[lang];
+const slot = (v: string, name: string) => v || `[${name}]`;
+const link = (path: string, text: string) => `<a href="${localize(path, lang)}">${text}</a>`;
+const fill = (s: string, privacyText: string, supportText: string) =>
+  s.replace('{privacy}', link('/privacy', privacyText)).replace('{support}', link('/support', supportText));
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section class="prose" aria-label={t.aria}>
+    {gates.legalDraft && <p class="notice">{t.draft}</p>}
+    <dl class="facts">
+      <dt>{t.labels.publisher}</dt><dd>{slot(site.publisher, t.slots.publisher)}</dd>
+      <dt>{t.labels.address}</dt><dd>{slot(site.seat, t.slots.address)}</dd>
+      <dt>{t.labels.mail}</dt><dd>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : `[${t.slots.contact}]`}</dd>
+      {site.vatNumber && <><dt>Partita IVA</dt><dd>{site.vatNumber}</dd></>}
+    </dl>
+    <p class="only-simple" set:html={fill(t.simpleHtml, t.links.privacy, t.links.supportPage)} />
+    <p class="only-expert" set:html={fill(t.expertHtml, t.links.privacyPolicy, t.links.support)} />
+  </section>
+</Base>

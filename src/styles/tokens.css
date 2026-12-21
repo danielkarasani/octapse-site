@@ -1,0 +1,116 @@
+/* Octapse website tokens: crisp neutral surfaces with Icon Ocean Blue (#0B69D4 light / #38BDF8 dark)
+   and restrained warm coral-amber sparks, derived from the app vector icon. Every colour is written once as
+   light-dark(light, dark) and follows the visitor's system theme until the theme button toggles data-theme
+   on <html> for the current page view (no storage). Rules: DESIGN_SYSTEM.md. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: light-dark(#FFFFFF, #0D1117);
+  --bg-subtle: light-dark(#F5F7FA, #141922);
+  --bg-elev: light-dark(#FFFFFF, #161C26);
+  --bg-hover: light-dark(#EDF1F7, #1E2633);
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.84), rgba(13, 17, 23, 0.84));
+  --code-bg: light-dark(#EEF2F6, #1B222E);
+
+  /* Text and borders */
+  --fg: light-dark(#0F172A, #F1F5F9);
+  --fg-secondary: light-dark(#334155, #CBD5E1);
+  --muted: light-dark(#475569, #94A3B8);
+  --faint: light-dark(#475569, #94A3B8);
+  --border: light-dark(#E2E8F0, #252E3D);
+  --border-strong: light-dark(#CBD5E1, #334155);
+  --control: light-dark(#64748B, #64748B);
+
+  /* Accent and links */
+  --accent: light-dark(#0B69D4, #38BDF8);
+  --accent-hover: light-dark(#0956B2, #7DD3FC);
+  --accent-soft: light-dark(#EBF4FF, #102A3E);
+  --on-accent: light-dark(#FFFFFF, #0B1220);
+  --link: light-dark(#0B69D4, #38BDF8);
+  --unresolved: light-dark(#64748B, #94A3B8);
+
+  /* Semantic accents */
+  --spark-bg: light-dark(#FFF3ED, #2D1B14);
+  --spark-fg: light-dark(#C2410C, #FB923C);
+  --ok: light-dark(#15803D, #4ADE80);
+  --ok-soft: light-dark(#ECFDF5, #0F291E);
+  --warn: light-dark(#B45309, #FBBF24);
+  --hl-bg: light-dark(#FFF3ED, #2D1B14);
+  --hl-fg: light-dark(#C2410C, #FB923C);
+  --mark: light-dark(#FEF08A, #3F3606);
+  --pen: light-dark(#1E3A5F, #93C5FD);
+  --callout: light-dark(#0B69D4, #38BDF8);
+  --callout-bg: light-dark(#EBF4FF, #102A3E);
+
+  /* Shadows */
+  --shadow-window:
+    0 1px 2px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.45)),
+    0 20px 44px -16px light-dark(rgba(15, 23, 42, 0.14), rgba(0, 0, 0, 0.65));
+  --shadow-hero:
+    0 2px 4px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.5)),
+    0 28px 68px -20px light-dark(rgba(11, 105, 212, 0.18), rgba(0, 0, 0, 0.78));
+  --shadow-card:
+    0 1px 2px light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.32)),
+    0 8px 24px -12px light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.48));
+  --shadow-lift:
+    0 4px 10px light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.42)),
+    0 18px 38px -14px light-dark(rgba(11, 105, 212, 0.16), rgba(0, 0, 0, 0.62));
+  --shadow-btn: 0 1px 2px light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.42));
+  --shadow: var(--shadow-card);
+
+  /* Type: native system sans-serif and monospace only */
+  --sans: system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace;
+
+  /* Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h3: 1.125rem;
+  --text-h2: clamp(1.65rem, 3vw, 2.25rem);
+  --text-h1: clamp(2.05rem, 4.1vw, 3.05rem);
+  --leading: 1.6;
+  --leading-tight: 1.15;
+  --measure: 58ch;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-section: clamp(3rem, 6.5vw, 5rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max-width: 1120px;
+
+  /* Radii and lines */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --hairline: 1px solid var(--border);
+
+  /* Motion */
+  --dur-fast: 0.15s;
+  --dur: 0.2s;
+  --dur-slow: 0.55s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Touch target */
+  --target: 44px;
+}
+
+/* Chinese and Japanese share many characters but draw them differently, so each names its own system fonts
+   (simplified Chinese, then Japanese forms). Whole pages and single words marked lang="zh-Hans" or lang="ja",
+   such as their names in the language menu, pick them; Latin letters keep the fonts above. */
+:lang(zh) { --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Segoe UI", Cantarell, "Noto Sans", sans-serif; }
+:lang(ja) { --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", "Segoe UI", Cantarell, "Noto Sans", sans-serif; }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

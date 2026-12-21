@@ -1,0 +1,43 @@
+// Bosnian (bs) strings of the parts every page shares: header, footer, call to action and closing band.
+// Drafted by Claude. Informal "ti"; terms from octapse-translations glossary/bs.md and src/i18n/GLOSSARY.md.
+import type { Chrome } from '../strings/chrome';
+
+export const chrome: Chrome = {
+  home: 'Octapse, početna stranica',
+  mainNav: 'Glavna navigacija',
+  footNav: 'Podnožje',
+  nav: { '/features': 'Funkcije', '/demo': 'Demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja' },
+  foot: {
+    '/features': 'Funkcije', '/demo': 'Interaktivni demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja', '/whats-new': 'Novosti', '/guides': 'Vodiči', '/support': 'Podrška', '/contribute': 'Doprinesi', '/privacy': 'Privatnost', '/legal': 'Pravne informacije',
+  },
+  depth: 'Dubina objašnjenja',
+  simple: 'Jednostavno',
+  expert: 'Stručno',
+  toDark: 'Prebaci na tamnu temu',
+  toLight: 'Prebaci na svijetlu temu',
+  language: 'Jezik',
+  langList: 'Jezik',
+  donate: 'Doniraj',
+  noTrack: 'Ova stranica ne koristi kolačiće i ne prati posjetioce.',
+  helpTranslate: 'Pomozi prevesti Octapse',
+  fixTranslation: 'Greška u ovom prijevodu? Javi nam na GitHubu',
+  draftNote: 'Ovaj prijevod još nije pregledao izvorni govornik.',
+  and: 'i',
+  download: 'Preuzmi',
+  downloadPlanned: 'Planirana preuzimanja',
+  downloadFor: 'Preuzmi za {os}',
+  tryDemo: 'Isprobaj demo',
+  tryInteractive: 'Isprobaj interaktivni demo',
+  allDownloads: 'Sva preuzimanja',
+  noAccount: 'Bez računa, radi bez interneta',
+  available: 'Dostupno za',
+  comingTo: 'U pripremi za',
+  endHeadline: 'Tvoje bilješke, u tvom folderu, napravljene da ostanu tvoje.',
+  rail: 'Osnovne garancije',
+  railFiles: 'Obične datoteke koje su tvoje',
+  railOffline: 'Radi bez interneta',
+  railNoAccount: 'Bez računa i bez praćenja',
+  notes: ['Sedmični plan.md', 'Putovanje u Lisabon', 'Diplomski rad.md', 'Recepti', 'Klijenti.md', 'Pripreme za časove', 'Laboratorijski dnevnik', 'Nacrt romana'],
+  hintSimple: 'Prikaz jednostavnim riječima. Za tehničke detalje prebaci na „Stručno“ na vrhu stranice.',
+  hintExpert: 'Stručni prikaz: specifikacije, PKM, Kanban, Eisenhower i detalji datoteka do nivoa bajta. Za jednostavne riječi prebaci na „Jednostavno“ na vrhu.',
+};

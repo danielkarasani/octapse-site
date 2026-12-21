@@ -1,0 +1,55 @@
+// Portuguese (Brazil) text of /download, with the release notes of src/data/releases.json and the "example folders" link.
+// Drafted by Claude. Address: "você" implied, imperatives and impersonal wording.
+// Terms: octapse-translations glossary/pt-BR.md, then src/i18n/GLOSSARY.md.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Baixe o Octapse para {where}',
+  description: 'Baixe o Octapse para {where}. As notas continuam sendo arquivos Markdown simples numa pasta que você escolhe.',
+  kicker: 'Download',
+  h1: 'Baixe o Octapse',
+  ledeSimple: 'Escolha seu dispositivo abaixo. Suas notas ficam numa pasta que você escolhe e, se um dia você remover o Octapse, elas continuam onde estão.',
+  ledeExpert: 'Um app por plataforma. Suas notas ficam numa pasta que você escolhe; desinstalar o Octapse as deixa onde estão.',
+  platformsH: 'Plataformas',
+  noticeSimple: 'Ainda não está pronto: os botões de download aparecem aqui com a primeira versão pública. Até lá, esta página mostra o que será oferecido.',
+  noticeExpert: 'Prévia de pré-lançamento: os links diretos dos pacotes e os checksums SHA-256 entram no ar com a primeira versão pública, v0.1.0.',
+  pickH: 'Não sabe qual você precisa?',
+  androidHtml: '<b>Celular ou tablet Android:</b> pegue o arquivo <code>.apk</code> e abra-o no seu dispositivo (o Android pergunta uma vez se deve permitir)',
+  storeLive: ', ou baixe o Octapse no Google Play.',
+  storeSoon: '. O Octapse também vai chegar ao Google Play.',
+  linuxHtml: '<b>Computador com Linux:</b> o Fedora usa o <code>.rpm</code>, Ubuntu e Debian usam o <code>.deb</code>. Não sabe qual Linux você tem? Pegue o <code>.AppImage</code>: um único arquivo que você inicia direto, sem instalar.',
+  elseLabel: 'Outro sistema:',
+  notYetWin: 'O Windows vem depois; Mac, iPhone e iPad, após o lançamento.',
+  notYetApple: 'Mac, iPhone e iPad vêm após o lançamento.',
+  afterHtml: '<b>Depois de instalar:</b> abra o Octapse e escolha uma pasta para suas notas, ou crie uma nova. Também dá para começar por uma das {folders}.',
+  checkSimpleH: 'Opcional: confira se um arquivo é autêntico',
+  checkExpertH: 'Como verificar um download',
+  checkSimpleHtml: 'Cada arquivo vem com um código longo, o checksum. Se o código do seu arquivo for igual ao publicado, o arquivo chegou completo e sem alterações. A maioria das pessoas pode pular esta parte; para os passos, mude para <strong>Especialista</strong> no topo.',
+  checkExpertHtml: 'Compare o SHA-256 do arquivo com o que consta em <code>SHA256SUMS</code>{sums}. No Linux: <code>sha256sum arquivo</code>.',
+  notes: 'Notas da versão',
+  notesFor: ' de {tag}',
+  endHeadline: 'Já tem notas em Markdown?',
+  endSub: 'Aponte o Octapse para qualquer pasta existente, sem converter nem importar arquivos.',
+  endSimpleHeadline: 'Já guarda notas numa pasta?',
+  endSimpleSub: 'Abra a pasta que você já tem. Nada é convertido e nada é movido.',
+  endPrimary: 'Experimentar a demo',
+  endSecondary: 'Como migrar',
+  status: { available: 'Disponível', later: 'Depois', planned: 'Após o lançamento' },
+  yours: 'Seu dispositivo',
+  laterSimple: 'Depois: Windows 10 e 11, assim que tiver sido testado em computadores reais.',
+  laterExpert: 'Depois: Windows 10 e 11, assim que passar na verificação da primeira inicialização em máquinas reais.',
+  minAndroid: 'Android {v} ou mais recente.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'na dúvida', '.apk': 'celular ou tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'a maioria das distribuições', '.apk': 'celulares e tablets', '.exe': 'instalador' },
+  summaries: {
+    linux: 'Para Fedora e outras distribuições.',
+    android: 'Celulares e tablets, também com caneta. Para uma pasta de notas fora do armazenamento privado do app, o Android exige a permissão “Acesso a todos os arquivos”.',
+    windows: 'Windows 10 e 11.',
+    apple: 'Planejado, ainda sem data.',
+  },
+  storeNotes: { android: 'Em breve no Google Play.' },
+  getOn: 'Disponível no {store}',
+  follow: 'Acompanhar novas versões',
+};
+
+export const foldersLink = 'pastas de exemplo';

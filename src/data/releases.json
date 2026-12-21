@@ -1,0 +1,55 @@
+{
+  "_readme": "Download links for /download and the home page. Fill url, size and sha256 per file when a release is public (owner decision O-19). A file with an empty url is listed without a link. status: available | later | planned.",
+  "publicDownloads": false,
+  "releaseTag": "",
+  "releasesPage": "",
+  "releaseNotes": "",
+  "checksumsUrl": "",
+  "platforms": [
+    {
+      "id": "linux",
+      "name": "Linux",
+      "status": "available",
+      "lead": true,
+      "summary": "For Fedora and other distributions.",
+      "files": [
+        { "label": ".rpm", "note": "Fedora", "url": "", "size": "", "sha256": "" },
+        { "label": ".deb", "note": "Debian, Ubuntu", "url": "", "size": "", "sha256": "" },
+        { "label": ".AppImage", "note": "most distributions", "url": "", "size": "", "sha256": "" }
+      ],
+      "store": { "name": "Flathub", "url": "", "note": "" }
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "status": "available",
+      "lead": true,
+      "summary": "Phones and tablets, including stylus input. For a notes folder outside the app’s private storage, Android asks you to allow “All files access”.",
+      "minVersion": "",
+      "files": [
+        { "label": ".apk", "note": "phones and tablets", "url": "", "size": "", "sha256": "" }
+      ],
+      "store": { "name": "Google Play", "url": "", "note": "Coming to Google Play." }
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "status": "later",
+      "lead": false,
+      "summary": "Windows 10 and 11.",
+      "files": [
+        { "label": ".exe", "note": "installer", "url": "", "size": "", "sha256": "" }
+      ],
+      "store": { "name": "Microsoft Store", "url": "", "note": "" }
+    },
+    {
+      "id": "apple",
+      "name": "macOS, iPhone, iPad",
+      "status": "planned",
+      "lead": false,
+      "summary": "Planned, no date yet.",
+      "files": [],
+      "store": null
+    }
+  ]
+}

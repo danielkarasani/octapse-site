@@ -1,0 +1,43 @@
+// Spanish (es) strings of the parts every page shares: header, footer, call to action and closing band.
+// Drafted by Claude. Neutral Spanish, informal "tú"; terms from octapse-translations glossary/es.md and GLOSSARY.md.
+import type { Chrome } from '../strings/chrome';
+
+export const chrome: Chrome = {
+  home: 'Octapse, inicio',
+  mainNav: 'Principal',
+  footNav: 'Pie de página',
+  nav: { '/features': 'Funciones', '/demo': 'Demo', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta' },
+  foot: {
+    '/features': 'Funciones', '/demo': 'Demo interactiva', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta', '/whats-new': 'Novedades', '/guides': 'Guías', '/support': 'Soporte', '/contribute': 'Colaborar', '/privacy': 'Privacidad', '/legal': 'Aviso legal',
+  },
+  depth: 'Nivel de detalle',
+  simple: 'Sencillo',
+  expert: 'Experto',
+  toDark: 'Cambiar al tema oscuro',
+  toLight: 'Cambiar al tema claro',
+  language: 'Idioma',
+  langList: 'Idioma',
+  donate: 'Donar',
+  noTrack: 'Este sitio no usa cookies ni rastreo.',
+  helpTranslate: 'Ayuda a traducir Octapse',
+  fixTranslation: '¿Has encontrado un error en esta traducción? Avísanos en GitHub',
+  draftNote: 'Esta traducción aún no ha sido revisada por hablantes nativos.',
+  and: 'y',
+  download: 'Descargar',
+  downloadPlanned: 'Descargas previstas',
+  downloadFor: 'Descargar para {os}',
+  tryDemo: 'Probar la demo',
+  tryInteractive: 'Probar la demo interactiva',
+  allDownloads: 'Todas las descargas',
+  noAccount: 'Sin cuenta, funciona sin conexión',
+  available: 'Disponible para',
+  comingTo: 'En camino para',
+  endHeadline: 'Tus notas, en tu carpeta, hechas para seguir siendo tuyas.',
+  rail: 'Garantías básicas',
+  railFiles: 'Archivos simples que son tuyos',
+  railOffline: 'Funciona sin conexión',
+  railNoAccount: 'Sin cuenta ni rastreo',
+  notes: ['Plan semanal.md', 'Viaje a Lisboa', 'Tesis.md', 'Recetas', 'Clientes.md', 'Planes de clase', 'Cuaderno de laboratorio', 'Borrador de novela'],
+  hintSimple: 'Vista en lenguaje sencillo. Para los detalles técnicos, cambia a «Experto» arriba en la página.',
+  hintExpert: 'Vista experta: especificaciones, PKM, Kanban, Eisenhower y detalles de los archivos a nivel de bytes. Cambia a «Sencillo» arriba para leerlo en lenguaje llano.',
+};

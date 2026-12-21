@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets: the built site in dist/, no Worker script.
+// Build: npm run build · Deploy: npx wrangler deploy (Workers Builds runs both). See DEPLOY.md.
+{
+  "name": "octapse-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /features serves features.html; /features.html redirects to /features.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get dist/404.html with status 404.
+    "not_found_handling": "404-page"
+  }
+}

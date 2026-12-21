@@ -1,0 +1,5 @@
+---
+interface Props { class?: string; }
+const { class: className = 'brand-mark' } = Astro.props;
+---
+<img src="/mark.svg?v=2" alt="" width="32" height="32" class={className} aria-hidden="true" decoding="async" />

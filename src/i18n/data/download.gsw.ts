@@ -1,0 +1,55 @@
+// Swiss German (Schwiizerdütsch) text of /download and <DownloadCards /> (src/i18n/strings/download.ts), same shape
+// as English; file notes, summaries and the store note repeat src/data/releases.json. Drafted by Claude.
+// Address: informal "du". Terms: octapse-translations glossary/gsw.md first (its spelling binds), then src/i18n/GLOSSARY.md.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Octapse für {where} abelade',
+  description: 'Hol dir Octapse für {where}. D Notize bliibed eifachi Markdown-Dateie in emne Ordner, wo du wählsch.',
+  kicker: 'Download',
+  h1: 'Octapse abelade',
+  ledeSimple: 'Wähl unde dis Gerät. Dini Notize bliibed in emne Ordner, wo du wählsch, und wänn du Octapse irgendwänn wieder entfernsch, bliibed dini Notize, wo si sind.',
+  ledeExpert: 'Ei App für jedi Plattform. Dini Notize bliibed in emne Ordner, wo du wählsch; wänn du Octapse deinstallierisch, bliibed si, wo si sind.',
+  platformsH: 'Plattforme',
+  noticeSimple: 'No nöd parat: D Download-Chnöpf erschiined da mit de erschte öffentliche Version. Bis dänn zeigt die Syte, was es dänn git.',
+  noticeExpert: 'Vorschau vor em Release: Diräkti Paket-Links und SHA-256-Prüefsumme chömed mit em erschte öffentliche Release v0.1.0.',
+  pickH: 'Nöd sicher, was du bruuchsch?',
+  androidHtml: '<b>Android-Handy oder -Tablet:</b> nimm d <code>.apk</code>-Datei und öffne si uf dim Gerät (Android fragt eimal, öbs das erlaube söll)',
+  storeLive: ', oder hol dir Octapse über Google Play.',
+  storeSoon: '. Octapse chunnt au uf Google Play.',
+  linuxHtml: '<b>Computer mit Linux:</b> Fedora nimmt s <code>.rpm</code>, Ubuntu und Debian nämed s <code>.deb</code>. Nöd sicher, weles Linux du häsch? Nimm s <code>.AppImage</code>: ei Datei, wo du diräkt startisch, ohni Installiere.',
+  elseLabel: 'Öppis anders:',
+  notYetWin: 'Windows chunnt spöter; Mac, iPhone und iPad nach em Start.',
+  notYetApple: 'Mac, iPhone und iPad chömed nach em Start.',
+  afterHtml: '<b>Nach em Installiere:</b> öffne Octapse und wähl en Ordner für dini Notize, oder mach en neue. Du chasch au mit eim vo de {folders} aafange.',
+  checkSimpleH: 'Optional: prüefe, öb e Datei echt isch',
+  checkExpertH: 'So prüefsch en Download',
+  checkSimpleHtml: 'Zu jedere Datei ghört en lange Code, ihri Prüefsumme. Wänn de Code vo dinere Datei mit em veröffentlichte überiistimmt, isch d Datei vollständig und unveränderet aacho. Di meiste chönd das überspringe; für d Schritt obe uf <strong>Expert</strong> wächsle.',
+  checkExpertHtml: 'Vergliich de SHA-256 vo de Datei mit dem i <code>SHA256SUMS</code>{sums}. Uf Linux: <code>sha256sum file</code>.',
+  notes: 'Release Notes',
+  notesFor: ' für {tag}',
+  endHeadline: 'Häsch scho Markdown-Notize?',
+  endSub: 'Zeig Octapse en beliebige bestehende Ordner, ohni Dateie z konvertiere oder z importiere.',
+  endSimpleHeadline: 'Häsch dini Notize scho in emne Ordner?',
+  endSimpleSub: 'Öffne de Ordner, wo du scho häsch. Nüt wird konvertiert und nüt wird verschobe.',
+  endPrimary: 'Demo uusprobiere',
+  endSecondary: 'So stiigsch um',
+  status: { available: 'Verfüegbar', later: 'Spöter', planned: 'Nach em Start' },
+  yours: 'Dis Gerät',
+  laterSimple: 'Spöter: Windows 10 und 11, sobald es uf echte Computer tested isch.',
+  laterExpert: 'Spöter: Windows 10 und 11, sobald es de Test bim erschte Start uf echte Rächner bestande het.',
+  minAndroid: 'Android {v} oder neuer.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'wänn unsicher', '.apk': 'Handy oder Tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'di meiste Distributione', '.apk': 'Handys und Tablets', '.exe': 'Installer' },
+  summaries: {
+    linux: 'Für Fedora und anderi Distributione.',
+    android: 'Handys und Tablets, au mit Stift-Iigab. Für en Notizordner usserhalb vom private App-Speicher verlangt Android d Bewilligung «Zuegriff uf alli Dateie».',
+    windows: 'Windows 10 und 11.',
+    apple: 'Plant, no ohni Datum.',
+  },
+  storeNotes: { android: 'Chunnt uf Google Play.' },
+  getOn: 'Hol es uf {store}',
+  follow: 'Neui Releases verfolge',
+};
+
+export const foldersLink = 'Biispielordner';

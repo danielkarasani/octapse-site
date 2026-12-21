@@ -1,0 +1,232 @@
+---
+// Compact interactive Octapse preview directly inside the homepage hero.
+// Wraps <Shot id="hero-notes" eager> and gates dummy chrome behind {drawn} so real captures swap cleanly.
+// Obeys DESIGN_SYSTEM.md §10: zero heading tags (h1-h6), article, or aside elements inside app drawings.
+// Text: src/i18n/strings/hero.ts → expert; the texts the home page script writes after a click sit in data-* attributes.
+import Shot from './Shot.astro';
+import { shots } from '../data/shots';
+import '../styles/hero-preview.css';
+import { langOf, localize } from '../i18n';
+import { hero } from '../i18n/strings/hero';
+
+const lang = langOf(Astro.url);
+const t = hero[lang].expert;
+const { everyday: ev, study: st, writing: wr, tech } = t.tabs;
+const link = (name: string) => `<span class="hp-link-chip">[[${name}]]</span>`;
+const drawn = !shots['hero-notes'];
+---
+<figure data-md-skip class="hero-stage-wrap" aria-label={t.figure} data-scroll-lift>
+  {drawn && (
+    <div class="hp-dev-bar" id="hp-dev-bar" role="group" aria-label={t.devBar}>
+      <button type="button" class="hp-dev-btn" data-dev="desktop" aria-pressed="true">{t.devices.desktop}</button>
+      <button type="button" class="hp-dev-btn" data-dev="tablet" aria-pressed="false">{t.devices.tablet}</button>
+      <button type="button" class="hp-dev-btn" data-dev="phone" aria-pressed="false">{t.devices.phone}</button>
+    </div>
+  )}
+
+  <div class="hero-stage" id="hero-stage">
+    {drawn && (
+      <div class="hp-head">
+        <div class="hp-loc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span id="hp-path">{ev.path}</span>
+        </div>
+
+        <div class="hp-tabs" id="hp-tabs" role="tablist" aria-label={t.tabsAria}>
+          <button type="button" role="tab" id="hp-t-everyday" aria-controls="hp-p-everyday" aria-selected="true"
+            data-path={ev.path}
+            data-status={ev.status}
+            data-nav="everyday">{ev.label}</button>
+          <button type="button" role="tab" id="hp-t-study" aria-controls="hp-p-study" aria-selected="false" tabindex="-1"
+            data-path={st.path}
+            data-status={st.status}
+            data-nav="study">{st.label}</button>
+          <button type="button" role="tab" id="hp-t-writing" aria-controls="hp-p-writing" aria-selected="false" tabindex="-1"
+            data-path={wr.path}
+            data-status={wr.status}
+            data-nav="writing">{wr.label}</button>
+          <button type="button" role="tab" id="hp-t-tech" aria-controls="hp-p-tech" aria-selected="false" tabindex="-1"
+            data-path={tech.path}
+            data-status={tech.status}
+            data-nav="tech">{tech.label}</button>
+        </div>
+
+        <div class="hp-ctls">
+          <button type="button" class="hp-ctl" id="hp-mode-btn" aria-pressed="false" data-on={t.preview} data-off={t.raw}>{t.raw}</button>
+          <button type="button" class="hp-ctl" id="hp-focus-btn" aria-pressed="false">{t.focus}</button>
+        </div>
+      </div>
+    )}
+
+    <Shot id="hero-notes" eager>
+      <div class="hp-body">
+        <div class="hp-side" aria-label={t.sideAria}>
+          <p class="hp-side-lbl">{t.sideLbl}</p>
+          <button type="button" class="hp-nav-btn active" data-hp-go="hp-t-everyday"><span>{ev.file}</span><code>{ev.badge}</code></button>
+          <button type="button" class="hp-nav-btn" data-hp-go="hp-t-study"><span>{st.file}</span><code>{st.badge}</code></button>
+          <button type="button" class="hp-nav-btn" data-hp-go="hp-t-writing"><span>{wr.file}</span><code>{wr.badge}</code></button>
+          <button type="button" class="hp-nav-btn" data-hp-go="hp-t-tech"><span>{tech.file}</span><code>{tech.badge}</code></button>
+          <div class="hp-side-tags" aria-hidden="true">
+            {t.tags.map((tag) => <span class="hp-tag">{tag}</span>)}
+          </div>
+        </div>
+
+        <div class="hp-main">
+          <!-- 1. Everyday & Personal -->
+          <div class="hp-panel" role="tabpanel" id="hp-p-everyday" aria-labelledby="hp-t-everyday">
+            <div data-hp-view="preview">
+              <p class="hp-note-title">{t.everyday.title}</p>
+              <p class="hp-note-p" set:html={t.everyday.pHtml.replace('{link}', link('2026-12-18'))} />
+              <ul class="hp-tasks">
+                <li class="hp-task">
+                  <label><input type="checkbox" checked disabled><span class="hp-task-txt">{t.everyday.tasks[0]}</span><span class="hp-pill hp-pill-ok">{t.done}</span></label>
+                </li>
+                <li class="hp-task">
+                  <label><input type="checkbox" id="hp-cb-1"><span class="hp-task-txt">{t.everyday.tasks[1]}</span></label>
+                  <button type="button" class="hp-due-btn" id="hp-due-btn" aria-pressed="false" title={t.dueTitle} data-on={t.fri} data-off={t.today}>{t.today}</button>
+                </li>
+                <li class="hp-task">
+                  <label><input type="checkbox" id="hp-cb-2"><span class="hp-task-txt">{t.everyday.tasks[2]}</span></label>
+                </li>
+              </ul>
+              <div class="hp-live-row">
+                <label class="sr-only" for="hp-live-in">{t.everyday.liveLabel}</label>
+                <input type="text" id="hp-live-in" class="hp-live-in" value={t.everyday.liveValue} maxlength="48" autocomplete="off">
+                <span class="hp-live-badge">{t.everyday.liveBadge}</span>
+              </div>
+              <p class="hp-hint" id="hp-everyday-hint">{t.everyday.hint}</p>
+            </div>
+            <div data-hp-view="raw">
+              <pre class="hp-raw"><code><span class="hp-dim"># {t.everyday.title}</span>
+{t.everyday.rawP}
+
+<span class="hp-dim">- [x]</span> {t.everyday.tasks[0]} <span class="hp-dim">@due(2026-12-15)</span>
+- [<span class="hp-hl" id="hp-raw-cb1">&nbsp;</span>] {t.everyday.tasks[1]} <span class="hp-dim">@due(</span><span class="hp-hl hp-hl-txt" id="hp-raw-due">2026-12-18</span><span class="hp-dim">)</span>
+- [<span class="hp-hl" id="hp-raw-cb2">&nbsp;</span>] {t.everyday.tasks[2]} <span class="hp-dim">@due(2026-12-21)</span>
+- [ ] <span class="hp-hl hp-hl-txt" id="hp-raw-live">{t.everyday.liveValue}</span></code></pre>
+            </div>
+          </div>
+
+          <!-- 2. Study & Research -->
+          <div class="hp-panel" role="tabpanel" id="hp-p-study" aria-labelledby="hp-t-study" hidden tabindex="0">
+            <div data-hp-view="preview">
+              <p class="hp-note-title">{t.study.title}</p>
+              <div class="hp-split-card">
+                <div>
+                  <div class="hp-eq"><code>&eta;<sub>Carnot</sub> = 1 &minus; T<sub>C</sub> / T<sub>H</sub></code></div>
+                  <p class="hp-note-p">{t.study.p}</p>
+                  <ul class="hp-tasks">
+                    <li class="hp-task">
+                      <label><input type="checkbox" id="hp-cb-study"><span class="hp-task-txt">{t.study.task}</span></label>
+                    </li>
+                  </ul>
+                </div>
+                <div class="hp-sketch">
+                  <svg id="hp-ink-svg" viewBox="0 0 220 105" role="img" aria-label={t.study.inkAria}>
+                    <line class="hp-svg-axis" x1="24" y1="12" x2="24" y2="88"/>
+                    <line class="hp-svg-axis" x1="24" y1="88" x2="204" y2="88"/>
+                    <path class="hp-svg-curve" d="M54,26 Q92,38 140,42 Q158,64 178,72 Q115,66 76,54 Q62,38 54,26 Z"/>
+                    <text class="hp-svg-lbl" x="10" y="20">P</text>
+                    <text class="hp-svg-lbl" x="196" y="99">V</text>
+                    <text class="hp-svg-acc" x="96" y="27">{t.study.isotherm}</text>
+                    <text class="hp-svg-lbl" x="114" y="81">T_C</text>
+                    <g id="hp-ink-user"></g>
+                  </svg>
+                  <div class="hp-sketch-bar">
+                    <span class="hp-sketch-cap">{t.study.sketchFile} &middot; {t.study.drawHere}</span>
+                    <button type="button" class="hp-ink-clear" id="hp-ink-clear" hidden>{t.study.clear}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-hp-view="raw">
+              <pre class="hp-raw"><code><span class="hp-dim"># {t.study.rawTitle}</span>
+$$\eta_&#123;Carnot&#125; = 1 - \frac&#123;T_C&#125;&#123;T_H&#125;$$
+![[{t.study.sketchFile}]]
+
+- [<span class="hp-hl" id="hp-raw-study">&nbsp;</span>] {t.study.task}</code></pre>
+              <pre class="hp-raw hp-raw-ink-box" id="hp-raw-ink-wrap" hidden><code class="hp-hl hp-hl-txt" id="hp-raw-ink" data-file={t.study.sketchFile}></code></pre>
+            </div>
+          </div>
+
+          <!-- 3. Work & Writing -->
+          <div class="hp-panel" role="tabpanel" id="hp-p-writing" aria-labelledby="hp-t-writing" hidden tabindex="0">
+            <div data-hp-view="preview">
+              <p class="hp-note-title">{t.writing.title}</p>
+              <p class="hp-note-p" set:html={t.writing.pHtml.replace('{link}', link(t.writing.meeting))} />
+              <ul class="hp-tasks">
+                <li class="hp-task">
+                  <label><input type="checkbox" checked disabled><span class="hp-task-txt">{t.writing.tasks[0]}</span><span class="hp-pill hp-pill-ok">{t.done}</span></label>
+                </li>
+                <li class="hp-task">
+                  <span class="hp-task-txt" style="padding:0.2rem 0;">{t.writing.tasks[1]}</span>
+                  <button type="button" class="hp-status-btn" id="hp-status-btn" data-st="next" title={t.writing.statusTitle}>#status/next</button>
+                </li>
+              </ul>
+              <div class="hp-meta-strip">
+                {t.writing.meta.map((m) => <span class="hp-meta-chip">{m}</span>)}
+              </div>
+            </div>
+            <div data-hp-view="raw">
+              <pre class="hp-raw"><code><span class="hp-dim"># {t.writing.title}</span>
+{t.writing.rawP.replace('{a}', `[[${t.writing.meeting}]]`).replace('{b}', `[[${t.writing.chapters}]]`)}
+
+<span class="hp-dim">- [x]</span> {t.writing.tasks[0]}
+- [ ] {t.writing.tasks[1]} <span class="hp-hl hp-hl-txt" id="hp-raw-status">#status/next</span></code></pre>
+            </div>
+          </div>
+
+          <!-- 4. Software & Engineering -->
+          <div class="hp-panel" role="tabpanel" id="hp-p-tech" aria-labelledby="hp-t-tech" hidden tabindex="0">
+            <div data-hp-view="preview">
+              <p class="hp-note-title">{t.tech.title}</p>
+              <div class="hp-split-card">
+                <div>
+                  <div class="hp-eq"><code>P<sub>bat</sub>(t) = P<sub>PV</sub>(t) &minus; P<sub>load</sub>(t) &minus; P<sub>grid</sub>(t)</code></div>
+                  <table class="hp-mini-tbl">
+                    <tr>{t.tech.head.map((h) => <th>{h}</th>)}</tr>
+                    {t.tech.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+                  </table>
+                </div>
+                <div class="hp-sketch">
+                  <svg viewBox="0 0 220 105" role="img" aria-label={t.tech.aria}>
+                    <line class="hp-svg-axis" x1="24" y1="12" x2="24" y2="88"/>
+                    <line class="hp-svg-axis" x1="24" y1="88" x2="204" y2="88"/>
+                    <path class="hp-svg-curve" d="M24,88 Q68,88 92,38 Q112,18 132,38 Q156,88 202,88"/>
+                    <path class="hp-svg-alt" d="M24,68 L138,68 L164,48 L202,66"/>
+                    <text class="hp-svg-acc" x="92" y="24">{t.tech.pv}</text>
+                    <text class="hp-svg-lbl" x="134" y="42">{t.tech.load}</text>
+                  </svg>
+                  <p class="hp-sketch-cap">Microgrid-Dispatch.ink.svg</p>
+                </div>
+              </div>
+            </div>
+            <div data-hp-view="raw">
+              <pre class="hp-raw"><code><span class="hp-dim"># {t.tech.title}</span>
+{t.tech.dispatch} ![[Microgrid-Dispatch.ink.svg]]
+$$P_&#123;bat&#125;(t) = P_&#123;PV&#125;(t) - P_&#123;load&#125;(t) - P_&#123;grid&#125;(t)$$
+{t.tech.rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Shot>
+
+    {drawn && (
+      <div class="hp-phone-bar" role="group" aria-label={t.phoneBar}>
+        <button type="button" class="hp-pnav active" data-hp-go="hp-t-everyday">{t.phone[0]}</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-writing">{t.phone[1]}</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-study">{t.phone[2]}</button>
+        <button type="button" class="hp-pnav" data-hp-go="hp-t-everyday" data-hp-cap="1">{t.phone[3]}</button>
+      </div>
+    )}
+
+    {drawn && (
+      <div class="hp-foot">
+        <span id="hp-foot-status">{ev.status}</span>
+        <a class="hp-foot-link" href={localize('/demo', lang)}>{t.footLink}</a>
+      </div>
+    )}
+  </div>
+  {drawn && <figcaption class="hp-cap">{t.cap}</figcaption>}
+</figure>

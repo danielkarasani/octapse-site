@@ -1,0 +1,52 @@
+// Polish text of the Roadmap page (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: informal "ty", impersonal or imperative where natural.
+// Terms: octapse-translations glossary/pl.md first, then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Plan rozwoju | Octapse',
+  description: 'Co trafia do Octapse v0.1.0 i co pojawi się później.',
+  kicker: 'Plan rozwoju',
+  h1: 'Co jest, co będzie i czego nie będzie nigdy.',
+  ledeSimple: 'Bez obiecanych dat: każda część pojawia się wtedy, gdy dobrze działa na prawdziwych telefonach i komputerach.',
+  ledeExpert: 'Bez dat: każdy element trafia do wydania, gdy działa na prawdziwych urządzeniach.',
+  sectionLabel: 'Plan rozwoju',
+  after: 'Po v0.1.0',
+  never: 'Nigdy',
+  firstSimpleH: 'W pierwszej wersji',
+  firstExpertH: 'W wydaniu v0.1.0',
+  firstSimpleHtml: [
+    '<b>Podstawy:</b> notatki zapisane jako zwykłe pliki, linki między notatkami, wyszukiwanie i listy zadań z terminami i powtórzeniami.',
+    '<b>Dodatki do włączenia:</b> planer dnia, tablice, widok „co najpierw” i lista „Dziś”, mapa Twoich linków, tablice z przypinkami, mapy myśli, biała tablica, pismo odręczne piórem i wzory matematyczne.',
+    '<b>Również w zestawie:</b> kopie zapasowe, które można przywrócić, dodatkowe okna i szybkie notatki.',
+  ],
+  firstExpertHtml: 'Foldery zwykłych plików <code>.md</code>, edytor, linki zwrotne, wyszukiwanie, zadania i zadania powtarzalne, opcjonalny planer, Kanban, Eisenhower i „Dziś”, graf, kanwa, mapy myśli, biała tablica, pismo odręczne rysikiem, KaTeX, migawki i kopie zapasowe, wysuwane okna i szybka notatka.',
+  pdfSimple: 'Schludne pliki PDF',
+  syncSimple: 'Synchronizacja między Twoimi urządzeniami przez wybrany przez Ciebie serwis do przechowywania plików',
+  pdfExpert: 'Typst i eksport do PDF',
+  syncExpert: 'Synchronizacja WebDAV',
+  platforms: 'Najpierw Linux i Android{win}.',
+  thenWin: ', potem Windows',
+  nextSimpleH: 'Pojawi się później, w aktualizacjach',
+  nextExpertH: 'W kolejnych aktualizacjach',
+  next: [
+    { html: '<b>macOS, iPhone i iPad</b>, z obsługą Apple Pencil.' },
+    { v: 'simple', html: '<b>Zmiana rysunku przez przeciąganie</b>: przesuń punkt na wykresie lub diagramie w dokumencie, a jego liczby zmienią się w tekście.' },
+    { v: 'expert', html: '<b>Edytor rysunków Typst</b>: uchwyty przeciągane na wyrenderowanym rysunku zmieniają liczby w jego źródle <code>.typ</code>.' },
+    { v: 'simple', html: '<b>Czytanie PDF-ów w Octapse</b>: przeszukuj je, przechodź do rozdziału lub strony i trzymaj notatki obok każdego z nich.' },
+    { v: 'expert', html: '<b>Wbudowany czytnik PDF</b>: wyszukiwanie, spis treści, linki do strony i notatki obok każdego PDF-a.' },
+    { v: 'simple', html: '<b>Fiszki</b> pisane w notatkach, do nauki offline na telefonie.' },
+    { v: 'expert', html: '<b>Fiszki</b> pisane w notatkach, powtarzane offline na telefonie.' },
+    { v: 'simple', html: '<b>Zapisywanie stron internetowych w notatkach</b> i dodawanie notatek przez inne programy na Twoim urządzeniu. Wyłączone, dopóki tego nie włączysz, bez konta.' },
+    { v: 'expert', html: '<b>Lokalne API i web clipper</b>, domyślnie wyłączone, bez konta.' },
+    { v: 'simple', html: '<b>Przenoszenie notatek z innych aplikacji</b>{apps}, z podglądem, kopią zapasową na początek i cofaniem.' },
+    { v: 'expert', html: '<b>Importery</b>{apps}, z podglądem, migawką na początek i cofaniem.' },
+  ],
+  appsSimpleHtml: ', takich jak Evernote i Notion',
+  appsExpertHtml: ' dla Evernote (<code>.enex</code>) i Notion',
+  neverH: 'Czego Octapse nigdy nie zbuduje',
+  neverSimple: 'Formatu, który czyta tylko Octapse, obowiązkowego konta, obserwowania tego, co robisz, punktów i serii, które mają Cię uzależnić, ani zmian w notatkach za Twoimi plecami.',
+  neverExpert: 'Zamkniętej bazy danych, obowiązkowego konta, telemetrii ani śledzenia, serii ani odznak, ani cichego przepisywania Twoich notatek.',
+  endHeadline: 'Chcesz wypróbować narzędzia na żywo?',
+  endSecondary: 'Otwórz interaktywne demo',
+};

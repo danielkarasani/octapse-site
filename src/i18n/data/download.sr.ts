@@ -1,0 +1,55 @@
+// Serbian (sr, Cyrillic) strings of /download and <DownloadCards />, plus the "example folders" link text. Drafted by Claude.
+// Informal "ти"; terms from octapse-translations glossary/sr.md and src/i18n/GLOSSARY.md.
+// File notes, summaries and the store note repeat src/data/releases.json, keyed the same.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Преузми Octapse за {where}',
+  description: 'Набави Octapse за {where}. Белешке остају обичне Markdown датотеке у фасцикли коју сам бираш.',
+  kicker: 'Преузимање',
+  h1: 'Преузми Octapse',
+  ledeSimple: 'Изабери свој уређај испод. Твоје белешке остају у фасцикли коју сам бираш, а ако икада уклониш Octapse, белешке остају где јесу.',
+  ledeExpert: 'Једна апликација за сваку платформу. Твоје белешке остају у фасцикли коју сам бираш; деинсталација Octapse-а их оставља где јесу.',
+  platformsH: 'Платформе',
+  noticeSimple: 'Још није спремно: дугмад за преузимање појавиће се овде са првом јавном верзијом. До тада ова страница показује шта ће бити понуђено.',
+  noticeExpert: 'Преглед пре издања: директне везе до пакета и SHA-256 контролни збирови биће објављени са првим јавним издањем v0.1.0.',
+  pickH: 'Не знаш коју верзију треба да узмеш?',
+  androidHtml: '<b>Android телефон или таблет:</b> узми датотеку <code>.apk</code> и отвори је на уређају (Android једном пита да ли то дозвољаваш)',
+  storeLive: ', или набави Octapse на Google Play-у.',
+  storeSoon: '. Octapse стиже и на Google Play.',
+  linuxHtml: '<b>Рачунар са Linux-ом:</b> за Fedora-у узми <code>.rpm</code>, за Ubuntu и Debian <code>.deb</code>. Не знаш који Linux имаш? Узми <code>.AppImage</code>: једну датотеку коју покрећеш директно, без инсталације.',
+  elseLabel: 'Нешто друго:',
+  notYetWin: 'Windows долази касније; Mac, iPhone и iPad после објављивања.',
+  notYetApple: 'Mac, iPhone и iPad долазе после објављивања.',
+  afterHtml: '<b>После инсталације:</b> отвори Octapse и изабери фасциклу за своје белешке или направи нову. Можеш да почнеш и од једне од ових фасцикли: {folders}.',
+  checkSimpleH: 'Није обавезно: провери да је датотека права',
+  checkExpertH: 'Како проверити преузету датотеку',
+  checkSimpleHtml: 'Уз сваку датотеку иде дугачак код, њен контролни збир. Ако се код твоје датотеке поклапа са објављеним, датотека је стигла цела и непромењена. Већина људи ово може да прескочи; кораке видиш кад горе пребациш на <strong>Стручно</strong>.',
+  checkExpertHtml: 'Упореди SHA-256 датотеке са вредношћу наведеном у <code>SHA256SUMS</code>{sums}. На Linux-у: <code>sha256sum датотека</code>.',
+  notes: 'Белешке о издању',
+  notesFor: ' за {tag}',
+  endHeadline: 'Већ имаш белешке у Markdown-у?',
+  endSub: 'Отвори у Octapse-у било коју постојећу фасциклу, без претварања или увоза датотека.',
+  endSimpleHeadline: 'Већ чуваш белешке у фасцикли?',
+  endSimpleSub: 'Отвори фасциклу коју већ имаш. Ништа се не претвара и ништа се не премешта.',
+  endPrimary: 'Испробај демо уживо',
+  endSecondary: 'Како да пређеш',
+  status: { available: 'Доступно', later: 'Касније', planned: 'После објављивања' },
+  yours: 'Твој уређај',
+  laterSimple: 'Касније: Windows 10 и 11, кад буде испробан на правим рачунарима.',
+  laterExpert: 'Касније: Windows 10 и 11, кад прође проверу првог покретања на правим машинама.',
+  minAndroid: 'Android {v} или новији.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'ако не знаш', '.apk': 'телефон или таблет' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'већина дистрибуција', '.apk': 'телефони и таблети', '.exe': 'инсталер' },
+  summaries: {
+    linux: 'За Fedora-у и друге дистрибуције.',
+    android: 'Телефони и таблети, укључујући унос оловком. За фасциклу са белешкама изван приватног простора апликације Android захтева дозволу „Приступ свим датотекама“.',
+    windows: 'Windows 10 и 11.',
+    apple: 'Планирано, још без датума.',
+  },
+  storeNotes: { android: 'Стиже на Google Play.' },
+  getOn: 'Преузми у продавници {store}',
+  follow: 'Прати нова издања',
+};
+
+export const foldersLink = 'примери фасцикли';

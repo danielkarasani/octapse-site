@@ -1,0 +1,52 @@
+// South Tyrolean (Südtirolerisch) text of /roadmap (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: informal "du", lower case.
+// Terms and spelling: octapse-translations glossary/bar-IT.md first, then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Roadmap | Octapse',
+  description: 'Wos in Octapse v0.1.0 drin isch und wos als Nächstes kimmp.',
+  kicker: 'Roadmap',
+  h1: 'Wos kimmp, wos als Nächstes kimmp, wos nie kimmp.',
+  ledeSimple: 'Koane versprochenen Termine: Jeder Teil kimmp, wenn er auf echten Handys und Computern guat geat.',
+  ledeExpert: 'Koane Termine: Jeder Punkt kimmp, wenn er auf echten Geräten geat.',
+  sectionLabel: 'Roadmap',
+  after: 'Noch v0.1.0',
+  never: 'Nie',
+  firstSimpleH: 'In der ersten Version',
+  firstExpertH: 'Drin in v0.1.0',
+  firstSimpleHtml: [
+    '<b>Die Grundlagen:</b> Notizn, gspeichert als gewöhnliche Dateien, Links zwischen Notizn, Suche und To-do-Listen mit Fälligkeitsdatum und Wiederholungen.',
+    '<b>Extras zum Einschaltn:</b> a Togesplaner, Boards, a „Wos zerst“-Ansicht und a Heit-Liste, a Karte va deine Links, Pinnwände, Mindmaps, a Whiteboard, Handschrift mit dem Stift und Matheformeln.',
+    '<b>Außerdem dabei:</b> Backups, die du wiederherstelln konnsch, zusätzliche Fenster und Schnellnotizn.',
+  ],
+  firstExpertHtml: 'Einfache <code>.md</code>-Ordner, der Editor, Backlinks, Suche, Aufgobn und wiederkehrende Aufgobn, der optionale Planer, Kanban, Eisenhower und Heit, Graph, Canvas, Mindmaps, Whiteboard, Handschrift mit Stift, KaTeX, Sicherungspunkte und Backups, Pop-out-Fenster und Schnellerfassung.',
+  pdfSimple: 'Saubere PDFs',
+  syncSimple: 'Synchronisierung zwischen deine Geräte iber an Speicherdienst, den du selber wählsch',
+  pdfExpert: 'Typst- und PDF-Export',
+  syncExpert: 'WebDAV-Synchronisierung',
+  platforms: 'Zerst Linux und Android{win}.',
+  thenWin: ', donoch Windows',
+  nextSimpleH: 'Kimmp später, als Updates',
+  nextExpertH: 'Kimmp als Nächstes, als Updates',
+  next: [
+    { html: '<b>macOS, iPhone und iPad</b>, mit Unterstützung fir den Apple Pencil.' },
+    { v: 'simple', html: '<b>A Abbildung durch Ziagn ändern</b>: Verschieb an Punkt in an Diagramm oder ana Grafik in an Dokument, und seine Zahlen ändern sich im Text.' },
+    { v: 'expert', html: '<b>Typst-Abbildungseditor</b>: Ziehpunkte an ana gerenderten Abbildung ändern die Zahlen in ihrer <code>.typ</code>-Quelle.' },
+    { v: 'simple', html: '<b>PDFs direkt in Octapse lesn</b>: Durchsuch sie, spring zu an Kapitel oder ana Seite und schreib dir zu jedem PDF Notizn daneben.' },
+    { v: 'expert', html: '<b>Eingebauter PDF-Reader</b>: Suche, Gliederung, Links auf a Seite und Notizn neben jedem PDF.' },
+    { v: 'simple', html: '<b>Karteikarten</b>, in deine Notizn gschriebn, zum Lernen offline auf dem Handy.' },
+    { v: 'expert', html: '<b>Karteikarten</b>, in deine Notizn gschriebn, offline auf dem Handy wiederholt.' },
+    { v: 'simple', html: '<b>Webseiten in deine Notizn speichern</b> und andere Programme auf deinem Gerät Notizn dazuatuan lossn. Aus, bis du es einschaltsch, und ohne Konto.' },
+    { v: 'expert', html: '<b>Lokale API und Web-Clipper</b>, standardmäßig aus, ohne Konto.' },
+    { v: 'simple', html: '<b>Notizn aus andere Apps mitnehmen</b>{apps}, mit Vorschau, vorher an Backup und der Möglichkeit, olles rückgängig zu mochn.' },
+    { v: 'expert', html: '<b>Importer</b>{apps}, mit Vorschau, vorher an Sicherungspunkt und Rückgängig.' },
+  ],
+  appsSimpleHtml: ' wia Evernote und Notion',
+  appsExpertHtml: ' fir Evernote (<code>.enex</code>) und Notion',
+  neverH: 'Wos Octapse nie baun werd',
+  neverSimple: 'A Format, des nur Octapse lesn konn, a Pflichtkonto, des Beobachtn va deinem Verhaltn, Punkte und Serien, die dich bei der Stange haltn solln, oder Änderungen an deine Notizn hinter deinem Rückn.',
+  neverExpert: 'A gschlossene Datenbank, a Pflichtkonto, Telemetrie oder Tracking, Streaks oder Abzeichen oder stilles Umschreibn va deine Notizn.',
+  endHeadline: 'Willsch du die Werkzeuge live ausprobiern?',
+  endSecondary: 'Interaktive Demo öffnen',
+};

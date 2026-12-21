@@ -1,0 +1,55 @@
+// South Tyrolean (Südtirolerisch) text of /download and <DownloadCards /> (src/i18n/strings/download.ts), same shape as English.
+// Drafted by Claude. Address: informal "du", lower case. File notes and summaries follow src/data/releases.json.
+// Terms and spelling: octapse-translations glossary/bar-IT.md first, then src/i18n/GLOSSARY.md.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Octapse fir {where} herunterladn',
+  description: 'Octapse fir {where}. Notizn bleibn einfache Markdown-Dateien in an Ordner, den du selber wählsch.',
+  kicker: 'Download',
+  h1: 'Octapse herunterladn',
+  ledeSimple: 'Wähl untn dein Gerät. Deine Notizn bleibn in an Ordner, den du aussuachsch. Und wenn du Octapse amol wegtuasch, bleibn deine Notizn, wo sie sein.',
+  ledeExpert: 'A App je Plattform. Deine Notizn bleibn in an Ordner, den du wählsch; deinstalliersch du Octapse, bleibn sie do.',
+  platformsH: 'Plattformen',
+  noticeSimple: 'No nit so weit: Die Download-Knöpfe kemmen do mit der ersten öffentlichen Version. Bis dahin zeigt die Seite, wos es gebn werd.',
+  noticeExpert: 'Vorschau vor dem Release: Direkte Paket-Links und SHA-256-Prüfsummen gehn mit dem ersten öffentlichen Release v0.1.0 online.',
+  pickH: 'Nit sicher, welche Datei du brauchsch?',
+  androidHtml: '<b>Android-Handy oder -Tablet:</b> Nimm die Datei <code>.apk</code> und öffne sie auf deinem Gerät (Android fragt amol, ob du des erlaubsch)',
+  storeLive: ', oder hol dir Octapse bei Google Play.',
+  storeSoon: '. Octapse kimmp auch zu Google Play.',
+  linuxHtml: '<b>Computer mit Linux:</b> Fir Fedora nimm die <code>.rpm</code>, fir Ubuntu und Debian die <code>.deb</code>. Du woaßt nit, wos fir a Linux du hosch? Nimm die <code>.AppImage</code>: a einzige Datei, die du direkt startesch, ohne Installation.',
+  elseLabel: 'Eppes anderes:',
+  notYetWin: 'Windows kimmp später, Mac, iPhone und iPad noch dem Start.',
+  notYetApple: 'Mac, iPhone und iPad kemmen noch dem Start.',
+  afterHtml: '<b>Noch der Installation:</b> Öffne Octapse und wähl an Ordner fir deine Notizn, oder leg an neuen an. Du konnsch auch mit an va die {folders} onfongen.',
+  checkSimpleH: 'Freiwillig: schaun, ob a Datei echt isch',
+  checkExpertH: 'So prüfsch du an Download',
+  checkSimpleHtml: 'Zu jeder Datei gibt’s an longen Code, ihre Prüfsumme. Stimmt der Code va deiner Datei mit dem veröffentlichten überein, isch die Datei vollständig und unverändert ankemmen. Die meisten kennen des überspringen; wechsl obn auf <strong>Experte</strong> fir die Schritte.',
+  checkExpertHtml: 'Vergleich die SHA-256 va der Datei mit dem Eintrag in <code>SHA256SUMS</code>{sums}. Unter Linux: <code>sha256sum datei</code>.',
+  notes: 'Versionshinweise',
+  notesFor: ' zu {tag}',
+  endHeadline: 'Schun Notizn in Markdown?',
+  endSub: 'Öffne mit Octapse jeden Ordner, den du schun hosch, ohne Dateien umzuwandeln oder zu importiern.',
+  endSimpleHeadline: 'Deine Notizn liegn schun in an Ordner?',
+  endSimpleSub: 'Öffne einfach den Ordner, den du schun hosch. Nix werd umgwandelt, nix verschobn.',
+  endPrimary: 'Demo ausprobiern',
+  endSecondary: 'So steigsch du um',
+  status: { available: 'Zu hobn', later: 'Später', planned: 'Noch dem Start' },
+  yours: 'Dein Gerät',
+  laterSimple: 'Später: Windows 10 und 11, sobald es auf echten Computern gtestet isch.',
+  laterExpert: 'Später: Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
+  minAndroid: 'Android {v} oder neuer.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'wenn unsicher', '.apk': 'Handy oder Tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'die meisten Distributionen', '.apk': 'Handys und Tablets', '.exe': 'Installationsprogramm' },
+  summaries: {
+    linux: 'Fir Fedora und andere Distributionen.',
+    android: 'Handys und Tablets, auch mit Stift. Fir an Notizordner außerhalb vom privaten App-Speicher verlangt Android die Berechtigung „Zugriff auf olle Dateien“.',
+    windows: 'Windows 10 und 11.',
+    apple: 'Geplant, no ohne Termin.',
+  },
+  storeNotes: { android: 'Kimmp zu Google Play.' },
+  getOn: 'Bei {store} holn',
+  follow: 'Neue Versionen verfolgn',
+};
+
+export const foldersLink = 'Beispielordner';

@@ -1,0 +1,73 @@
+// Chinese (Simplified) text of the /demo field tabs (<FieldExplorer />), keyed by field id; English: src/i18n/strings/fields.ts.
+// Note names follow the workspace preview (每周计划.md, 热力学-L04.md, 书稿大纲.md, API-架构.md); diagram files
+// keep their names. Terms: the app's glossary/zh-Hans.md. "你", full-width punctuation.
+import type { FieldId, FieldText } from '../strings/fields';
+
+export const fields: Record<FieldId, FieldText> = {
+  prod: {
+    tab: '日常与个人',
+    label: '日常与个人',
+    sTitle: '在一个地方安排一周、旅行和三餐。',
+    sDesc: '写购物清单、行李清单和简短的日记。在任何一条笔记里勾掉一个任务，它在今天的清单里也会显示为已完成。',
+    sModules: ['笔记和待办清单', '每日日程', '照片隐私'],
+    title: '用纯文本整理每周计划、旅行、菜谱和每日时间记录。',
+    desc: '用纯 Markdown 写清单、购物笔记和每日日记。在任意笔记里勾选任务，它会同步到“今天”队列和当天的 ## Time log。',
+    modules: ['核心：笔记与任务', '每日日程', '照片隐私'],
+    jumps: ['在预览中打开每周计划.md'],
+  },
+  study: {
+    tab: '学习与研究',
+    label: '学习与研究',
+    sTitle: '把课堂笔记、草图和论文资料放在一起。',
+    sDesc: '在平板手写笔画出的图旁边打字记笔记，把资料摆在一块板上，再把一个章节变成整洁的 PDF，全程不用联网。',
+    sModules: ['笔记和数学公式', '用笔绘图', '整洁的 PDF（Beta）'],
+    title: '把课堂公式、平板手写草图和论文资料放在一起。',
+    desc: '在支持压感的 .ink.svg 图表旁写课堂笔记，在 .canvas 画布上梳理文献，并完全离线导出整洁的 Typst PDF。',
+    modules: ['核心 + 数学公式', '手写笔迹', 'Typst PDF（Beta）'],
+    jumps: ['打开热力学-L04.md'],
+  },
+  writing: {
+    tab: '工作与写作',
+    label: '工作、写作与创作',
+    sTitle: '规划章节，跟进会议，不受打扰地写作。',
+    sDesc: '写一部长篇书稿或一份团队简报，在分栏的板上移动待办事项，把章节标题看成一张图。',
+    sModules: ['不受打扰地写作', '看板', '思维导图'],
+    title: '列出章节大纲，管理会议待办，在安静的专注模式里写作。',
+    desc: '起草长篇书稿或团队简报，在 #status/ 看板列之间移动待办事项，并在思维导图视图中实时查看结构。',
+    modules: ['专注模式', '看板', '思维导图'],
+    jumps: ['打开书稿大纲.md', '打开思维导图视图'],
+  },
+  dev: {
+    tab: '软件与开发',
+    label: '软件与架构',
+    sTitle: '把计划、操作说明和图表放在代码旁边。',
+    sDesc: '写带代码示例的笔记，按名称把相关笔记连起来，在白板上画出系统各部分如何配合。',
+    sModules: ['笔记', '白板', '链接关系图'],
+    title: '把 RFC、本地运行手册和架构草图放在代码旁边。',
+    desc: '用代码块写清晰的架构笔记，用 [[wikilinks]] 连接各个模块，并在离线白板上绘制系统图。',
+    modules: ['纯 .md 核心', '白板', '本地关系图谱'],
+    jumps: ['打开 API-架构.md', '打开白板视图'],
+  },
+  energy: {
+    tab: '工程',
+    label: '能源、机械、工业与控制',
+    sTitle: '一个工程项目的计算、图纸和检查清单。',
+    sDesc: '把公式、测量数据表和改进笔记放在图纸旁边，图纸存成普通的图片文件，任何浏览器都能打开。',
+    sModules: ['笔记和数学公式', '用笔绘图', '图钉板和看板'],
+    title: '在一个文件夹里汇集微电网选型、梁荷载、节拍平衡和 PID 回路。',
+    desc: '把传递函数、结构表格和装配线 Kaizen 笔记，与经过验证、格式开放、十年后仍可读取的 .ink.svg 图表存放在一起。',
+    modules: ['核心笔记 + 数学公式', '手写笔迹', '画布和看板'],
+    jumps: ['能源调度', '梁弯矩', '产线平衡', 'PID 回路'],
+  },
+  econ: {
+    tab: '经济与金融',
+    label: '经济与金融',
+    sTitle: '把预算假设、成本模型和研究笔记连在一起。',
+    sDesc: '按名称把资料连起来，算出一个计划什么时候开始回本，把文章提纲画成一张图，再分享一份整洁的报告。',
+    sModules: ['相互链接的笔记', '思维导图', '整洁的 PDF（Beta）'],
+    title: '离线连接季度假设、盈亏平衡模型和研究备忘录。',
+    desc: '用 [[wikilinks]] 交叉链接资料，建立本量利敏感性模型，在思维导图视图中列出文章大纲，并导出整洁的客户报告。',
+    modules: ['核心 Wikilinks', '思维导图', 'Typst PDF（Beta）'],
+    jumps: ['打开 Market-BreakEven.ink.svg'],
+  },
+};

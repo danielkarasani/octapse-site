@@ -1,0 +1,423 @@
+---
+// Five switchable, mathematically verified domain diagrams (.ink.svg) rendered with CSS tokens.
+// Interactive toolbar allows comparing scenarios (toggleable overlay), toggling annotations, and hiding the dot grid.
+// Text: src/i18n/strings/diagrams.ts; demo.ts copies the selected tab's data-* texts into the toolbar and footer.
+import { langOf } from '../i18n';
+import { diagrams } from '../i18n/strings/diagrams';
+
+const t = diagrams[langOf(Astro.url)];
+const { control, energy, mech, ind, econ } = t.tabs;
+---
+<div class="diag-shell" id="diag-shell">
+  <div class="vis-sub-bar">
+    <div class="seg disk-seg domain-seg" role="tablist" aria-label={t.seg}>
+      <button type="button" role="tab" id="d-t-control" aria-controls="d-p-control" aria-selected="true"
+        data-cmp-label={control.cmp}
+        data-file={control.file}
+        data-st-base={control.base}
+        data-st-cmp={control.cmpSt}>{control.label}</button>
+      <button type="button" role="tab" id="d-t-energy" aria-controls="d-p-energy" aria-selected="false" tabindex="-1"
+        data-cmp-label={energy.cmp}
+        data-file={energy.file}
+        data-st-base={energy.base}
+        data-st-cmp={energy.cmpSt}>{energy.label}</button>
+      <button type="button" role="tab" id="d-t-mech" aria-controls="d-p-mech" aria-selected="false" tabindex="-1"
+        data-cmp-label={mech.cmp}
+        data-file={mech.file}
+        data-st-base={mech.base}
+        data-st-cmp={mech.cmpSt}>{mech.label}</button>
+      <button type="button" role="tab" id="d-t-ind" aria-controls="d-p-ind" aria-selected="false" tabindex="-1"
+        data-cmp-label={ind.cmp}
+        data-file={ind.file}
+        data-st-base={ind.base}
+        data-st-cmp={ind.cmpSt}>{ind.label}</button>
+      <button type="button" role="tab" id="d-t-econ" aria-controls="d-p-econ" aria-selected="false" tabindex="-1"
+        data-cmp-label={econ.cmp}
+        data-file={econ.file}
+        data-st-base={econ.base}
+        data-st-cmp={econ.cmpSt}>{econ.label}</button>
+    </div>
+
+    <div class="eng-toolbar">
+      <button type="button" class="fmt-toggle" id="diag-cmp" aria-pressed="false">{control.cmp}</button>
+      <button type="button" class="fmt-toggle" id="diag-ann" aria-pressed="true" data-tog="pressed" data-cls="diag-stage:no-ann:inv">{t.annotations}</button>
+      <button type="button" class="fmt-toggle" id="diag-grid" aria-pressed="true" data-tog="pressed" data-cls="diag-stage:no-grid:inv">{t.grid}</button>
+    </div>
+  </div>
+
+  <div class="sketch-canvas" id="diag-stage">
+    <!-- 1. Control Systems: PID Block Diagram + Step Response -->
+    <div class="diag-panel" role="tabpanel" id="d-p-control" aria-labelledby="d-t-control">
+      <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label={t.ctrl.aria}>
+        <defs>
+          <marker id="arr-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
+          </marker>
+        </defs>
+        <text class="eng-sym" x="24" y="47">r(t)</text>
+        <line class="eng-wire" x1="22" y1="56" x2="98" y2="56" marker-end="url(#arr-ctrl)"/>
+        <circle class="eng-sum" cx="114" cy="56" r="13"/>
+        <text class="eng-sign" x="92" y="49">+</text>
+        <text class="eng-sign" x="102" y="81">&minus;</text>
+        <text class="eng-sym" x="145" y="46" text-anchor="middle">e(t)</text>
+        <line class="eng-wire" x1="127" y1="56" x2="163" y2="56" marker-end="url(#arr-ctrl)"/>
+        <rect class="eng-box eng-box-accent" x="166" y="34" width="154" height="44" rx="6"/>
+        <text class="eng-box-t" x="243" y="52">{t.ctrl.controller}</text>
+        <text class="eng-box-sub" x="243" y="68">Kp + Ki/s + Kd&middot;s</text>
+        <text class="eng-sym" x="345" y="46" text-anchor="middle">u(t)</text>
+        <line class="eng-wire" x1="320" y1="56" x2="369" y2="56" marker-end="url(#arr-ctrl)"/>
+        <rect class="eng-box" x="372" y="34" width="166" height="44" rx="6"/>
+        <text class="eng-box-t" x="455" y="52">{t.ctrl.plant}</text>
+        <text class="eng-box-sub" x="455" y="68">1 / (J s&sup2; + b s + k)</text>
+        <line class="eng-wire" x1="538" y1="56" x2="634" y2="56" marker-end="url(#arr-ctrl)"/>
+        <text class="eng-sym" x="646" y="60">y(t)</text>
+        <circle class="eng-node" cx="588" cy="56" r="3.5"/>
+        <polyline class="eng-wire" points="588,56 588,113 433,113" marker-end="url(#arr-ctrl)"/>
+        <rect class="eng-box" x="298" y="96" width="132" height="34" rx="6"/>
+        <text class="eng-box-t" x="364" y="117">Encoder H(s) = 1</text>
+        <polyline class="eng-wire" points="298,113 114,113 114,72" marker-end="url(#arr-ctrl)"/>
+
+        <line class="eng-div" x1="20" y1="142" x2="660" y2="142"/>
+        <text class="eng-plot-h" x="68" y="160">{t.ctrl.stepH}</text>
+        <line class="eng-curve" x1="382" y1="156" x2="404" y2="156"/>
+        <text class="eng-leg" x="410" y="160">{t.ctrl.legBase}</text>
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="542" y1="156" x2="564" y2="156"/>
+          <text class="eng-leg-cmp" x="570" y="160">{t.ctrl.legCmp}</text>
+        </g>
+
+        <line class="eng-axis" x1="68" y1="168" x2="68" y2="266"/>
+        <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
+        <text class="eng-ax-t" x="30" y="218">y(t)</text>
+        <text class="eng-tick" x="60" y="199" text-anchor="end">{t.ctrl.y1}</text>
+        <text class="eng-tick" x="60" y="234" text-anchor="end">{t.ctrl.y05}</text>
+        <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
+        <text class="eng-tick" x="68" y="282" text-anchor="middle">0</text>
+        <text class="eng-tick" x="161.3" y="282" text-anchor="middle">1</text>
+        <text class="eng-tick" x="254.7" y="282" text-anchor="middle">2</text>
+        <text class="eng-tick" x="348" y="282" text-anchor="middle">3</text>
+        <text class="eng-tick" x="441.3" y="282" text-anchor="middle">4</text>
+        <text class="eng-tick" x="534.7" y="282" text-anchor="middle">5</text>
+        <text class="eng-tick" x="628" y="282" text-anchor="middle">6</text>
+        <text class="eng-ax-t" x="644" y="270">t [s]</text>
+        <line class="eng-ref" x1="68" y1="196" x2="628" y2="196"/>
+
+        <g class="eng-ann">
+          <rect class="eng-band" x="68" y="193.5" width="560" height="5"/>
+          <text class="eng-ann-t" x="572" y="188">{t.ctrl.band}</text>
+          <line class="eng-dash" x1="193.2" y1="174.4" x2="193.2" y2="196"/>
+          <circle class="eng-peak" cx="193.2" cy="174.4" r="3.5"/>
+          <text class="eng-ann-t" x="202" y="175">{t.ctrl.mp}</text>
+          <line class="eng-dash" x1="494.5" y1="196" x2="494.5" y2="266"/>
+          <text class="eng-ann-t" x="499" y="257">{t.ctrl.ts}</text>
+        </g>
+
+        <path class="eng-curve" d="M68.0,266.0 L77.3,263.9 L86.7,258.3 L96.0,250.1 L105.3,240.1 L114.7,229.1 L124.0,218.1 L133.3,207.5 L142.7,198.0 L152.0,189.9 L161.3,183.5 L170.7,178.8 L180.0,175.8 L189.3,174.5 L198.7,174.6 L208.0,175.9 L217.3,178.1 L226.7,181.0 L236.0,184.3 L245.3,187.8 L254.7,191.1 L264.0,194.2 L273.3,196.9 L282.7,199.1 L292.0,200.8 L301.3,201.9 L310.7,202.5 L320.0,202.7 L329.3,202.4 L338.7,201.8 L348.0,201.0 L357.3,200.0 L366.7,199.0 L376.0,197.9 L385.3,196.9 L394.7,196.1 L404.0,195.3 L413.3,194.7 L422.7,194.3 L432.0,194.0 L441.3,193.9 L450.7,194.0 L460.0,194.1 L469.3,194.3 L478.7,194.6 L488.0,194.9 L497.3,195.3 L506.7,195.6 L516.0,195.9 L525.3,196.1 L534.7,196.3 L544.0,196.5 L553.3,196.6 L562.7,196.6 L572.0,196.6 L581.3,196.6 L590.7,196.5 L600.0,196.5 L609.3,196.4 L618.7,196.3 L628.0,196.2"/>
+        <g class="eng-cmp">
+          <path class="eng-curve-cmp" d="M68.0,266.0 L77.3,264.1 L86.7,259.1 L96.0,252.3 L105.3,244.6 L114.7,236.6 L124.0,228.8 L133.3,221.6 L142.7,215.2 L152.0,209.7 L161.3,205.1 L170.7,201.3 L180.0,198.4 L189.3,196.3 L198.7,194.7 L208.0,193.7 L217.3,193.1 L226.7,192.8 L236.0,192.8 L245.3,192.9 L254.7,193.2 L264.0,193.6 L273.3,193.9 L282.7,194.3 L292.0,194.6 L301.3,194.9 L310.7,195.2 L320.0,195.5 L329.3,195.7 L338.7,195.8 L348.0,195.9 L357.3,196.0 L366.7,196.1 L376.0,196.1 L385.3,196.1 L394.7,196.1 L404.0,196.1 L413.3,196.1 L422.7,196.1 L432.0,196.1 L441.3,196.1 L450.7,196.1 L460.0,196.1 L469.3,196.0 L478.7,196.0 L488.0,196.0 L497.3,196.0 L506.7,196.0 L516.0,196.0 L525.3,196.0 L534.7,196.0 L544.0,196.0 L553.3,196.0 L562.7,196.0 L572.0,196.0 L581.3,196.0 L590.7,196.0 L600.0,196.0 L609.3,196.0 L618.7,196.0 L628.0,196.0"/>
+          <circle class="eng-peak-cmp" cx="232.2" cy="192.8" r="3.5"/>
+          <text class="eng-ann-cmp" x="234" y="220">{t.ctrl.cmp}</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 2. Energy Engineering: 24h Microgrid PV + Load + BESS Peak Shaving -->
+    <div class="diag-panel" role="tabpanel" id="d-p-energy" aria-labelledby="d-t-energy" hidden tabindex="0">
+      <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label={t.energy.aria}>
+        <defs>
+          <marker id="arr-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
+          </marker>
+        </defs>
+        <rect class="eng-box" x="28" y="32" width="124" height="44" rx="6"/>
+        <text class="eng-box-t" x="90" y="50">{t.energy.pv}</text>
+        <text class="eng-box-sub" x="90" y="66">120 kWp DC</text>
+        <line class="eng-wire" x1="152" y1="54" x2="181" y2="54" marker-end="url(#arr-en)"/>
+
+        <rect class="eng-box" x="184" y="32" width="114" height="44" rx="6"/>
+        <text class="eng-box-t" x="241" y="50">{t.energy.inverter}</text>
+        <text class="eng-box-sub" x="241" y="66">{t.energy.inverterSub}</text>
+        <line class="eng-wire" x1="298" y1="54" x2="327" y2="54" marker-end="url(#arr-en)"/>
+
+        <rect class="eng-box eng-box-accent" x="330" y="32" width="126" height="44" rx="6"/>
+        <text class="eng-box-t" x="393" y="50">{t.energy.bus}</text>
+        <text class="eng-box-sub" x="393" y="66">{t.energy.busSub}</text>
+        <line class="eng-wire" x1="456" y1="54" x2="489" y2="54" marker-end="url(#arr-en)"/>
+
+        <rect class="eng-box" x="492" y="32" width="144" height="44" rx="6"/>
+        <text class="eng-box-t" x="564" y="50">{t.energy.load}</text>
+        <text class="eng-box-sub" x="564" y="66">{t.energy.loadSub}</text>
+
+        <circle class="eng-node" cx="393" cy="76" r="3"/>
+        <line class="eng-wire" x1="393" y1="76" x2="393" y2="92" marker-end="url(#arr-en)" marker-start="url(#arr-en)"/>
+        <rect class="eng-box" x="278" y="95" width="230" height="32" rx="6"/>
+        <text class="eng-box-t" x="393" y="115">{t.energy.bess}</text>
+
+        <line class="eng-div" x1="20" y1="138" x2="660" y2="138"/>
+        <text class="eng-plot-h" x="68" y="154">{t.energy.plotH}</text>
+        <line class="eng-curve" x1="286" y1="150" x2="306" y2="150"/>
+        <text class="eng-leg" x="312" y="154">{t.energy.legPv}</text>
+        <line class="eng-curve-muted" x1="378" y1="150" x2="398" y2="150"/>
+        <text class="eng-leg" x="404" y="154">{t.energy.legLoad}</text>
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="448" y1="150" x2="468" y2="150"/>
+          <text class="eng-leg-cmp" x="474" y="154">{t.energy.legCap}</text>
+        </g>
+
+        <line class="eng-axis" x1="68" y1="166" x2="68" y2="266"/>
+        <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
+        <text class="eng-ax-t" x="22" y="218">P [kW]</text>
+        <text class="eng-tick" x="60" y="169" text-anchor="end">120</text>
+        <text class="eng-tick" x="60" y="202.3" text-anchor="end">80</text>
+        <text class="eng-tick" x="60" y="235.7" text-anchor="end">40</text>
+        <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
+        <text class="eng-tick" x="68" y="282" text-anchor="middle">0</text>
+        <text class="eng-tick" x="161.3" y="282" text-anchor="middle">4</text>
+        <text class="eng-tick" x="254.7" y="282" text-anchor="middle">8</text>
+        <text class="eng-tick" x="348" y="282" text-anchor="middle">12</text>
+        <text class="eng-tick" x="441.3" y="282" text-anchor="middle">16</text>
+        <text class="eng-tick" x="534.7" y="282" text-anchor="middle">20</text>
+        <text class="eng-tick" x="628" y="282" text-anchor="middle">24</text>
+        <text class="eng-ax-t" x="644" y="270">t [h]</text>
+
+        <path class="eng-curve" d="M68.0,266.0 L79.7,266.0 L91.3,266.0 L103.0,266.0 L114.7,266.0 L126.3,266.0 L138.0,266.0 L149.7,266.0 L161.3,266.0 L173.0,266.0 L184.7,266.0 L196.3,266.0 L208.0,266.0 L219.7,260.8 L231.3,252.9 L243.0,243.8 L254.7,234.0 L266.3,224.1 L278.0,214.3 L289.7,205.1 L301.3,196.8 L313.0,189.6 L324.7,183.8 L336.3,179.5 L348.0,176.9 L359.7,176.0 L371.3,176.9 L383.0,179.5 L394.7,183.8 L406.3,189.6 L418.0,196.8 L429.7,205.1 L441.3,214.3 L453.0,224.1 L464.7,234.0 L476.3,243.8 L488.0,252.9 L499.7,260.8 L511.3,266.0 L523.0,266.0 L534.7,266.0 L546.3,266.0 L558.0,266.0 L569.7,266.0 L581.3,266.0 L593.0,266.0 L604.7,266.0 L616.3,266.0 L628.0,266.0"/>
+        <path class="eng-curve-muted" d="M68.0,239.3 L79.7,239.3 L91.3,239.3 L103.0,239.3 L114.7,239.3 L126.3,239.3 L138.0,239.3 L149.7,239.2 L161.3,239.0 L173.0,238.6 L184.7,237.9 L196.3,236.7 L208.0,234.7 L219.7,231.8 L231.3,228.0 L243.0,223.5 L254.7,218.8 L266.3,214.5 L278.0,211.3 L289.7,209.8 L301.3,210.1 L313.0,211.9 L324.7,214.7 L336.3,217.8 L348.0,220.6 L359.7,222.7 L371.3,224.1 L383.0,224.9 L394.7,225.3 L406.3,225.2 L418.0,224.5 L429.7,222.7 L441.3,219.4 L453.0,214.2 L464.7,207.4 L476.3,199.7 L488.0,192.6 L499.7,187.7 L511.3,186.1 L523.0,188.5 L534.7,194.4 L546.3,202.6 L558.0,211.6 L569.7,220.0 L581.3,226.9 L593.0,231.9 L604.7,235.3 L616.3,237.3 L628.0,238.4"/>
+
+        <g class="eng-ann">
+          <circle class="eng-peak" cx="359.7" cy="176.0" r="3.5"/>
+          <text class="eng-ann-t" x="370" y="176">{t.energy.pvPeak}</text>
+          <circle class="eng-node" cx="511.3" cy="186.1" r="3.2"/>
+          <text class="eng-tick" x="520" y="185">{t.energy.peak}</text>
+        </g>
+
+        <g class="eng-cmp">
+          <line class="eng-ref" x1="68" y1="214.3" x2="628" y2="214.3"/>
+          <path class="eng-curve-cmp" d="M453.0,214.3 L558.0,214.3"/>
+          <text class="eng-ann-cmp" x="80" y="208">{t.energy.cap}</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 3. Mechanical Engineering: Simply Supported Beam FBD + Bending Moment Diagram -->
+    <div class="diag-panel" role="tabpanel" id="d-p-mech" aria-labelledby="d-t-mech" hidden tabindex="0">
+      <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label={t.mech.aria}>
+        <defs>
+          <marker id="arr-mc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
+          </marker>
+        </defs>
+        <text class="eng-sym" x="200" y="34" text-anchor="middle">w = 12 kN/m</text>
+        <line class="eng-wire" x1="120" y1="42" x2="560" y2="42"/>
+        <line class="eng-wire" x1="120" y1="42" x2="120" y2="74" marker-end="url(#arr-mc)"/>
+        <line class="eng-wire" x1="193" y1="42" x2="193" y2="74" marker-end="url(#arr-mc)"/>
+        <line class="eng-wire" x1="267" y1="42" x2="267" y2="74" marker-end="url(#arr-mc)"/>
+        <line class="eng-wire" x1="413" y1="42" x2="413" y2="74" marker-end="url(#arr-mc)"/>
+        <line class="eng-wire" x1="487" y1="42" x2="487" y2="74" marker-end="url(#arr-mc)"/>
+        <line class="eng-wire" x1="560" y1="42" x2="560" y2="74" marker-end="url(#arr-mc)"/>
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="340" y1="28" x2="340" y2="74" marker-end="url(#arr-mc)"/>
+          <text class="eng-ann-cmp" x="352" y="33">P = 24 kN (x = 3 m)</text>
+        </g>
+
+        <rect class="eng-box eng-box-accent" x="120" y="77" width="440" height="12" rx="2"/>
+        <polygon class="eng-sum" points="120,89 111,105 129,105"/>
+        <circle class="eng-sum" cx="560" cy="97" r="8"/>
+        <text class="eng-tick" x="120" y="122" text-anchor="middle">RA = 36 kN</text>
+        <text class="eng-sym" x="340" y="122" text-anchor="middle">{t.mech.span}</text>
+        <text class="eng-tick" x="560" y="122" text-anchor="middle">RB = 36 kN</text>
+
+        <line class="eng-div" x1="20" y1="138" x2="660" y2="138"/>
+        <text class="eng-plot-h" x="68" y="155">{t.mech.plotH}</text>
+        <line class="eng-curve" x1="348" y1="151" x2="368" y2="151"/>
+        <text class="eng-leg" x="374" y="155">{t.mech.legUdl}</text>
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="452" y1="151" x2="472" y2="151"/>
+          <text class="eng-leg-cmp" x="478" y="155">{t.mech.legCmp}</text>
+        </g>
+
+        <line class="eng-axis" x1="68" y1="170" x2="68" y2="266"/>
+        <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
+        <text class="eng-ax-t" x="14" y="218">M(x)</text>
+        <text class="eng-tick" x="60" y="179" text-anchor="end">100</text>
+        <text class="eng-tick" x="60" y="224" text-anchor="end">50</text>
+        <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
+        <text class="eng-tick" x="68" y="282" text-anchor="middle">0</text>
+        <text class="eng-tick" x="161.3" y="282" text-anchor="middle">1</text>
+        <text class="eng-tick" x="254.7" y="282" text-anchor="middle">2</text>
+        <text class="eng-tick" x="348" y="282" text-anchor="middle">3</text>
+        <text class="eng-tick" x="441.3" y="282" text-anchor="middle">4</text>
+        <text class="eng-tick" x="534.7" y="282" text-anchor="middle">5</text>
+        <text class="eng-tick" x="628" y="282" text-anchor="middle">6</text>
+        <text class="eng-ax-t" x="644" y="270">x [m]</text>
+
+        <path class="eng-curve" d="M68.0,266.0 L86.7,259.7 L105.3,253.9 L124.0,248.5 L142.7,243.5 L161.3,239.0 L180.0,234.9 L198.7,231.2 L217.3,228.0 L236.0,225.2 L254.7,222.8 L273.3,220.9 L292.0,219.3 L310.7,218.3 L329.3,217.6 L348.0,217.4 L366.7,217.6 L385.3,218.3 L404.0,219.3 L422.7,220.9 L441.3,222.8 L460.0,225.2 L478.7,228.0 L497.3,231.2 L516.0,234.9 L534.7,239.0 L553.3,243.5 L572.0,248.5 L590.7,253.9 L609.3,259.7 L628.0,266.0"/>
+        <g class="eng-ann">
+          <circle class="eng-peak" cx="348.0" cy="217.4" r="3.5"/>
+          <text class="eng-ann-t" x="348" y="238" text-anchor="middle">{t.mech.mmax}</text>
+        </g>
+        <g class="eng-cmp">
+          <path class="eng-curve-cmp" d="M68.0,266.0 L86.7,257.6 L105.3,249.6 L124.0,242.0 L142.7,234.9 L161.3,228.2 L180.0,221.9 L198.7,216.1 L217.3,210.7 L236.0,205.7 L254.7,201.2 L273.3,197.1 L292.0,193.4 L310.7,190.2 L329.3,187.4 L348.0,185.0 L366.7,187.4 L385.3,190.2 L404.0,193.4 L422.7,197.1 L441.3,201.2 L460.0,205.7 L478.7,210.7 L497.3,216.1 L516.0,221.9 L534.7,228.2 L553.3,234.9 L572.0,242.0 L590.7,249.6 L609.3,257.6 L628.0,266.0"/>
+          <circle class="eng-peak-cmp" cx="348.0" cy="185.0" r="3.5"/>
+          <text class="eng-ann-cmp" x="362" y="183">{t.mech.mmaxCmp}</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4. Industrial Engineering: Assembly Line Takt vs Station Cycle Time -->
+    <div class="diag-panel" role="tabpanel" id="d-p-ind" aria-labelledby="d-t-ind" hidden tabindex="0">
+      <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label={t.ind.aria}>
+        <defs>
+          <marker id="arr-in" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
+          </marker>
+        </defs>
+        <rect class="eng-box" x="34" y="34" width="98" height="42" rx="6"/>
+        <text class="eng-box-t" x="83" y="52">{t.ind.st[0]}</text>
+        <text class="eng-box-sub" x="83" y="67">34 s</text>
+        <line class="eng-wire" x1="132" y1="55" x2="153" y2="55" marker-end="url(#arr-in)"/>
+
+        <rect class="eng-box" x="156" y="34" width="98" height="42" rx="6"/>
+        <text class="eng-box-t" x="205" y="52">{t.ind.st[1]}</text>
+        <text class="eng-box-sub" x="205" y="67">42 s</text>
+        <line class="eng-wire" x1="254" y1="55" x2="275" y2="55" marker-end="url(#arr-in)"/>
+
+        <rect class="eng-box eng-box-hot" x="278" y="34" width="98" height="42" rx="6"/>
+        <text class="eng-box-t" x="327" y="52">{t.ind.st[2]}</text>
+        <text class="eng-box-sub" x="327" y="67">{t.ind.bottle}</text>
+        <line class="eng-wire" x1="376" y1="55" x2="397" y2="55" marker-end="url(#arr-in)"/>
+
+        <rect class="eng-box" x="400" y="34" width="98" height="42" rx="6"/>
+        <text class="eng-box-t" x="449" y="52">{t.ind.st[3]}</text>
+        <text class="eng-box-sub" x="449" y="67">28 s</text>
+        <line class="eng-wire" x1="498" y1="55" x2="519" y2="55" marker-end="url(#arr-in)"/>
+
+        <rect class="eng-box" x="522" y="34" width="98" height="42" rx="6"/>
+        <text class="eng-box-t" x="571" y="52">{t.ind.st[4]}</text>
+        <text class="eng-box-sub" x="571" y="67">38 s</text>
+
+        <text class="eng-tick" x="340" y="102" text-anchor="middle">{t.ind.demand}</text>
+
+        <line class="eng-div" x1="20" y1="138" x2="660" y2="138"/>
+        <text class="eng-plot-h" x="68" y="154">{t.ind.plotH}</text>
+        <rect class="eng-bar" x="346" y="146" width="12" height="10" rx="2"/>
+        <text class="eng-leg" x="364" y="154">{t.ind.legBase}</text>
+        <g class="eng-cmp">
+          <rect class="eng-bar-cmp" x="488" y="146" width="12" height="10" rx="2"/>
+          <text class="eng-leg-cmp" x="506" y="154">{t.ind.legCmp}</text>
+        </g>
+
+        <line class="eng-axis" x1="68" y1="170" x2="68" y2="266"/>
+        <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
+        <text class="eng-ax-t" x="10" y="245">Ct [s]</text>
+        <text class="eng-tick" x="60" y="173" text-anchor="end">60</text>
+        <text class="eng-tick" x="60" y="197" text-anchor="end">45</text>
+        <text class="eng-tick" x="60" y="221" text-anchor="end">30</text>
+        <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
+
+        <rect class="eng-bar" x="102" y="211.6" width="38" height="54.4" rx="4"/>
+        <text class="eng-tick" x="121" y="207" text-anchor="middle">34s</text>
+        <text class="eng-tick" x="121" y="282" text-anchor="middle">{t.ind.st[0]}</text>
+
+        <rect class="eng-bar" x="210" y="198.8" width="38" height="67.2" rx="4"/>
+        <text class="eng-tick" x="229" y="194" text-anchor="middle">42s</text>
+        <text class="eng-tick" x="229" y="282" text-anchor="middle">{t.ind.st[1]}</text>
+
+        <rect class="eng-bar-hot" x="312" y="179.6" width="34" height="86.4" rx="4"/>
+        <text class="eng-tick" x="329" y="175" text-anchor="middle">54s</text>
+        <text class="eng-tick" x="336" y="282" text-anchor="middle">{t.ind.st[2]}</text>
+
+        <rect class="eng-bar" x="424" y="221.2" width="34" height="44.8" rx="4"/>
+        <text class="eng-tick" x="441" y="216" text-anchor="middle">28s</text>
+        <text class="eng-tick" x="448" y="282" text-anchor="middle">{t.ind.st[3]}</text>
+
+        <rect class="eng-bar" x="534" y="205.2" width="38" height="60.8" rx="4"/>
+        <text class="eng-tick" x="553" y="200" text-anchor="middle">38s</text>
+        <text class="eng-tick" x="553" y="282" text-anchor="middle">{t.ind.st[4]}</text>
+
+        <line class="eng-ref" x1="68" y1="194" x2="628" y2="194"/>
+        <g class="eng-ann">
+          <text class="eng-ann-t" x="580" y="187">Takt = 45 s</text>
+        </g>
+
+        <g class="eng-cmp">
+          <rect class="eng-bar-cmp" x="352" y="197.2" width="30" height="68.8" rx="4"/>
+          <text class="eng-ann-cmp" x="367" y="192" text-anchor="middle">43s</text>
+          <rect class="eng-bar-cmp" x="464" y="203.6" width="30" height="62.4" rx="4"/>
+          <text class="eng-ann-cmp" x="479" y="199" text-anchor="middle">39s</text>
+          <text class="eng-ann-cmp" x="82" y="178">{t.ind.balanced}</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 5. Economics & Finance: Cost-Volume-Profit Break-Even -->
+    <div class="diag-panel" role="tabpanel" id="d-p-econ" aria-labelledby="d-t-econ" hidden tabindex="0">
+      <svg class="eng-svg" viewBox="0 0 680 300" role="img" aria-label={t.econ.aria}>
+        <defs>
+          <marker id="arr-ec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" class="eng-head"/>
+          </marker>
+        </defs>
+        <rect class="eng-box" x="46" y="34" width="170" height="46" rx="6"/>
+        <text class="eng-box-t" x="131" y="52">{t.econ.fixed}</text>
+        <text class="eng-box-sub" x="131" y="68">{t.econ.fixedSub}</text>
+        <line class="eng-wire" x1="216" y1="57" x2="251" y2="57" marker-end="url(#arr-ec)"/>
+
+        <rect class="eng-box eng-box-accent" x="254" y="34" width="170" height="46" rx="6"/>
+        <text class="eng-box-t" x="339" y="52">{t.econ.price}</text>
+        <text class="eng-box-sub" x="339" y="68">{t.econ.priceSub}</text>
+        <line class="eng-wire" x1="424" y1="57" x2="459" y2="57" marker-end="url(#arr-ec)"/>
+
+        <rect class="eng-box" x="462" y="34" width="170" height="46" rx="6"/>
+        <text class="eng-box-t" x="547" y="52">{t.econ.variable}</text>
+        <text class="eng-box-sub" x="547" y="68">{t.econ.variableSub}</text>
+
+        <text class="eng-tick" x="340" y="106" text-anchor="middle">{t.econ.be}</text>
+
+        <line class="eng-div" x1="20" y1="138" x2="660" y2="138"/>
+        <text class="eng-plot-h" x="68" y="154">{t.econ.plotH}</text>
+        <line class="eng-curve" x1="306" y1="150" x2="326" y2="150"/>
+        <text class="eng-leg" x="332" y="154">{t.econ.rev}</text>
+        <line class="eng-curve-muted" x1="406" y1="150" x2="426" y2="150"/>
+        <text class="eng-leg" x="432" y="154">{t.econ.cost}</text>
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="490" y1="150" x2="510" y2="150"/>
+          <text class="eng-leg-cmp" x="516" y="154">{t.econ.tcCmp}</text>
+        </g>
+
+        <line class="eng-axis" x1="68" y1="166" x2="68" y2="266"/>
+        <line class="eng-axis" x1="68" y1="266" x2="634" y2="266"/>
+        <text class="eng-ax-t" x="28" y="218">k&euro;</text>
+        <text class="eng-tick" x="60" y="169" text-anchor="end">180</text>
+        <text class="eng-tick" x="60" y="202.3" text-anchor="end">120</text>
+        <text class="eng-tick" x="60" y="235.7" text-anchor="end">60</text>
+        <text class="eng-tick" x="60" y="269" text-anchor="end">0</text>
+        <text class="eng-tick" x="68" y="282" text-anchor="middle">0</text>
+        <text class="eng-tick" x="228" y="282" text-anchor="middle">400</text>
+        <text class="eng-tick" x="388" y="282" text-anchor="middle">800</text>
+        <text class="eng-tick" x="548" y="282" text-anchor="middle">1200</text>
+        <text class="eng-ax-t" x="676" y="270" text-anchor="end">{t.econ.axQ}</text>
+
+        <line class="eng-curve" x1="68.0" y1="266.0" x2="628.0" y2="172.7"/>
+        <line class="eng-curve-muted" x1="68.0" y1="243.8" x2="628.0" y2="189.3"/>
+
+        <g class="eng-ann">
+          <line class="eng-dash" x1="388.0" y1="212.7" x2="388.0" y2="266.0"/>
+          <circle class="eng-peak" cx="388.0" cy="212.7" r="3.5"/>
+          <text class="eng-ann-t" x="396" y="237">{t.econ.beAnn}</text>
+        </g>
+
+        <g class="eng-cmp">
+          <line class="eng-curve-cmp" x1="68.0" y1="243.8" x2="628.0" y2="197.5"/>
+          <line class="eng-dash" x1="332.5" y1="221.9" x2="332.5" y2="266.0"/>
+          <circle class="eng-peak-cmp" cx="332.5" cy="221.9" r="3.5"/>
+          <text class="eng-ann-cmp" x="180" y="207">{t.econ.beCmp}</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="editor-foot">
+    <span id="diag-file">{control.file}</span>
+    <span id="diag-status" aria-live="polite">{control.base}</span>
+  </div>
+</div>

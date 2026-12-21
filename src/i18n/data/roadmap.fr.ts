@@ -1,0 +1,52 @@
+// French text of /roadmap (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: impersonal and infinitive where natural, "vous" otherwise, never "tu".
+// Terms: octapse-translations glossary/fr.md first, then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Feuille de route | Octapse',
+  description: 'Ce que contient Octapse v0.1.0 et ce qui arrive ensuite.',
+  kicker: 'Feuille de route',
+  h1: 'Ce qui sort, ce qui vient ensuite, ce qui ne viendra jamais.',
+  ledeSimple: 'Aucune date promise : chaque partie sort quand elle fonctionne bien sur de vrais téléphones et ordinateurs.',
+  ledeExpert: 'Pas de dates : chaque élément sort quand il fonctionne sur de vrais appareils.',
+  sectionLabel: 'Feuille de route',
+  after: 'Après v0.1.0',
+  never: 'Jamais',
+  firstSimpleH: 'Dans la première version',
+  firstExpertH: 'Livré dans v0.1.0',
+  firstSimpleHtml: [
+    '<b>L’essentiel :</b> des notes enregistrées comme fichiers ordinaires, des liens entre les notes, la recherche et des listes de tâches avec échéances et répétitions.',
+    '<b>Des extras à activer :</b> un planificateur du jour, des tableaux, une vue « quoi d’abord » et une liste Aujourd’hui, une carte de vos liens, des tableaux d’affichage, des cartes mentales, un tableau blanc, l’écriture à la main au stylet et les formules mathématiques.',
+    '<b>Aussi inclus :</b> des sauvegardes à restaurer, des fenêtres en plus et des notes rapides.',
+  ],
+  firstExpertHtml: 'Dossiers de simples fichiers <code>.md</code>, l’éditeur, les rétroliens, la recherche, les tâches et tâches récurrentes, le Planificateur facultatif, Kanban, Eisenhower et Aujourd’hui, graphe, canevas, cartes mentales, tableau blanc, écriture manuscrite au stylet, KaTeX, instantanés et sauvegardes, fenêtres détachables et capture rapide.',
+  pdfSimple: 'Des PDF soignés',
+  syncSimple: 'Synchronisation entre vos appareils via un service de stockage de votre choix',
+  pdfExpert: 'Typst et export PDF',
+  syncExpert: 'Synchronisation WebDAV',
+  platforms: 'Linux et Android d’abord{win}.',
+  thenWin: ', puis Windows',
+  nextSimpleH: 'Plus tard, sous forme de mises à jour',
+  nextExpertH: 'Ensuite, sous forme de mises à jour',
+  next: [
+    { html: '<b>macOS, iPhone et iPad</b>, avec la prise en charge de l’Apple Pencil.' },
+    { v: 'simple', html: '<b>Modifier une figure en la faisant glisser</b> : déplacer un point d’un graphique ou d’un schéma dans un document, et ses valeurs changent dans le texte.' },
+    { v: 'expert', html: '<b>Éditeur de figures Typst</b> : faire glisser les poignées d’une figure rendue modifie les valeurs dans sa source <code>.typ</code>.' },
+    { v: 'simple', html: '<b>Lire des PDF dans Octapse</b> : y chercher, aller à un chapitre ou à une page, et garder des notes à côté de chacun.' },
+    { v: 'expert', html: '<b>Lecteur PDF intégré</b> : recherche, sommaire, liens vers une page et notes à côté de chaque PDF.' },
+    { v: 'simple', html: '<b>Des cartes de révision</b> écrites dans vos notes, pour réviser hors ligne sur le téléphone.' },
+    { v: 'expert', html: '<b>Cartes de révision</b> écrites dans les notes, révisées hors ligne sur le téléphone.' },
+    { v: 'simple', html: '<b>Enregistrer des pages web dans vos notes</b>, et laisser d’autres programmes de l’appareil ajouter des notes. Désactivé tant que vous ne l’activez pas, sans compte.' },
+    { v: 'expert', html: '<b>API locale et capture web</b>, désactivées par défaut, sans compte.' },
+    { v: 'simple', html: '<b>Reprendre les notes d’autres apps</b>{apps}, avec un aperçu, une sauvegarde préalable et l’annulation.' },
+    { v: 'expert', html: '<b>Importateurs</b>{apps}, avec un aperçu, un instantané préalable et l’annulation.' },
+  ],
+  appsSimpleHtml: ' comme Evernote et Notion',
+  appsExpertHtml: ' pour Evernote (<code>.enex</code>) et Notion',
+  neverH: 'Ce qu’Octapse ne fera jamais',
+  neverSimple: 'Un format que seul Octapse sait lire, un compte obligatoire, la surveillance de ce que vous faites, des points et des séries pour vous rendre accro, ou des modifications de vos notes dans votre dos.',
+  neverExpert: 'Une base de données fermée, un compte obligatoire, de la télémétrie ou du pistage, des séries ou des badges, ou des réécritures silencieuses de vos notes.',
+  endHeadline: 'Envie d’essayer les outils en direct ?',
+  endSecondary: 'Ouvrir la démo interactive',
+};

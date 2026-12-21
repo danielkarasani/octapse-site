@@ -1,0 +1,50 @@
+---
+// /contribute (and each language): the ways to help while the app's code is private: report a bug or an idea
+// (GitHub issues in the public download repository, or e-mail), translate, share a folder idea, try test versions
+// (shown only once releases.json publicDownloads is true) and tell others. Every card has a Simple voice (the
+// default) and an Expert voice, switched in the header (core.ts §3). Plain links only: no form, no widget, no
+// share buttons (BRIEF.md §4). Text: src/i18n/strings/contribute.ts.
+import Base from '../../layouts/Base.astro';
+import Endframe from '../../components/Endframe.astro';
+import { site } from '../../config/site';
+import releases from '../../data/releases.json';
+import { langOf, langPaths, langs, localize } from '../../i18n';
+import { contribute } from '../../i18n/strings/contribute';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = contribute[lang];
+const out = (href: string, text: string) => `<a href="${href}" rel="noopener">${text} ↗</a>`;
+const mail = site.contactEmail ? `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : `<span class="slot">${t.links.slot}</span>`;
+const fill = (s: string) =>
+  s.replace('{issue}', out(`${site.issuesUrl}/new`, t.links.issue))
+    .replace('{issues}', out(site.issuesUrl, t.links.issues))
+    .replace('{mail}', mail)
+    .replace('{support}', `<a href="${localize('/support', lang)}">${t.links.support}</a>`)
+    .replace('{translate}', out(site.translateUrl, t.links.translate))
+    .replace('{folders}', `<a href="${localize('/', lang)}#folders">${t.links.folders}</a>`)
+    .replace('{download}', `<a href="${localize('/download', lang)}">${t.links.download}</a>`)
+    .replace('{count}', String(langs.length)); // the site's languages, so the sentence stays true as languages join
+const keys = ['report', 'translate', 'folders', ...(releases.publicDownloads ? ['test'] : []), 'word'] as const;
+const cards = keys.map((k) => t.cards[k as keyof typeof t.cards]);
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section aria-label={t.listLabel}>
+    <ul class="two-cards contribute-cards" data-spot>
+      {cards.map((c) => (
+        <li class="info-card">
+          <h2>{c.h}</h2>
+          <p class="only-simple" set:html={fill(c.simpleHtml)} />
+          <p class="only-expert" set:html={fill(c.expertHtml)} />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
+</Base>

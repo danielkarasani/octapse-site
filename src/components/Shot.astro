@@ -1,0 +1,18 @@
+---
+// A media slot. With a capture set in src/data/shots.ts it shows the real picture at its fixed size;
+// without one it shows the drawn illustration passed as children. See DESIGN_SYSTEM.md §7.
+import { shots } from '../data/shots';
+interface Props { id: string; caption?: string; eager?: boolean; }
+const { id, caption, eager = false } = Astro.props;
+const shot = shots[id] ?? null;
+const loading = eager ? 'eager' : 'lazy';
+---
+{shot ? (
+  <figure class="shot">
+    <img class={shot.srcDark ? 'light-only' : undefined} src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={loading} decoding="async" />
+    {shot.srcDark && <img class="dark-only" src={shot.srcDark} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+) : (
+  <slot />
+)}

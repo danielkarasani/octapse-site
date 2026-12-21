@@ -1,0 +1,109 @@
+---
+// Calm, jargonless interactive preview shown on / in Simple mode.
+// Wrapped in <Shot id="hero-simple" eager> so a real app capture swaps in cleanly once finalized.
+// Three plain tabs: Write & Check Off, Sketch & Draw, and Your Folder. Text: src/i18n/strings/hero.ts → simple;
+// the texts the home page script writes after a click sit in data-* attributes here.
+import Shot from './Shot.astro';
+import { shots } from '../data/shots';
+import { langOf } from '../i18n';
+import { hero } from '../i18n/strings/hero';
+
+const lang = langOf(Astro.url);
+const t = hero[lang].simple;
+const drawn = !shots['hero-simple'];
+const peekTpl = `# ${t.noteTitle}\n\n- [{1}] ${t.task1}\n- [{2}] ${t.task2}`;
+---
+<figure data-md-skip class="simple-demo-wrap" aria-label={t.figure}>
+  <div class="sd-card" id="sd-card">
+    {drawn && (
+      <div class="sd-head">
+        <div class="seg sd-tabs" id="sd-tabs" role="tablist" aria-label={t.tabs}>
+          <button type="button" role="tab" id="sd-t-write" aria-controls="sd-p-write" aria-selected="true">{t.tabWrite}</button>
+          <button type="button" role="tab" id="sd-t-sketch" aria-controls="sd-p-sketch" aria-selected="false" tabindex="-1">{t.tabSketch}</button>
+          <button type="button" role="tab" id="sd-t-folder" aria-controls="sd-p-folder" aria-selected="false" tabindex="-1">{t.tabFolder}</button>
+        </div>
+      </div>
+    )}
+
+    <Shot id="hero-simple" eager>
+      <div class="sd-body">
+        <!-- Tab 1: Everyday note -> live Today count -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-write" aria-labelledby="sd-t-write">
+          <div class="sd-split">
+            <div class="sd-note">
+              <p class="sd-lbl">{t.noteLbl}</p>
+              <p class="sd-title">{t.noteTitle}</p>
+              <p class="sd-copy">{t.noteCopy}</p>
+              <ul class="task-list">
+                <li class="task-row">
+                  <label><input type="checkbox" id="sd-cb-1"><span class="task-text">{t.task1}</span></label>
+                </li>
+                <li class="task-row">
+                  <label><input type="checkbox" id="sd-cb-2"><span class="task-text">{t.task2}</span></label>
+                </li>
+              </ul>
+              <button type="button" class="sd-peek-btn" id="sd-peek-btn" aria-expanded="false" aria-controls="sd-peek-box" data-open={t.peekHide} data-closed={t.peek}>{t.peek}</button>
+              <pre class="raw-lines sd-peek-box" id="sd-peek-box" hidden><code id="sd-peek-code" data-tpl={peekTpl}>{peekTpl.replace('{1}', ' ').replace('{2}', ' ')}</code></pre>
+            </div>
+            <div class="sd-today">
+              <p class="sd-lbl">{t.todayLbl}</p>
+              <p class="sd-count" id="sd-count" aria-live="polite" data-none={t.countNone} data-one={t.countOne} data-other={t.countOther}>{t.countOther.replace('{n}', '2')}</p>
+              <ul class="sd-mini-list" id="sd-mini-list">
+                <li id="sd-m-1">{t.task1}</li>
+                <li id="sd-m-2">{t.task2}</li>
+              </ul>
+              <p class="sd-foot-note">{t.foot}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Simple drawing pad -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-sketch" aria-labelledby="sd-t-sketch" hidden tabindex="0">
+          <div class="sd-sketch-split">
+            <div>
+              <p class="sd-lbl">{t.padLbl}</p>
+              <p class="sd-title">{t.padTitle}</p>
+              <p class="sd-copy">{t.padCopy}</p>
+              <button type="button" class="btn-sm" id="sd-ink-clear" hidden>{t.clear}</button>
+            </div>
+            <div class="sd-pad-wrap">
+              <svg id="sd-ink-svg" viewBox="0 0 320 150" role="img" aria-label={t.padAria}>
+                <path class="sd-guide" d="M36 108 C86 64, 152 128, 224 52" />
+                <text class="sd-guide-txt" x="18" y="24">{t.padGuide}</text>
+                <g id="sd-ink-user"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Plain folder visual -->
+        <div class="sd-panel" role="tabpanel" id="sd-p-folder" aria-labelledby="sd-t-folder" hidden tabindex="0">
+          <div class="sd-folder-grid">
+            <div>
+              <p class="sd-lbl">{t.folderLbl}</p>
+              <p class="sd-title">{t.folderTitle}</p>
+              <p class="sd-copy">{t.folderCopy}</p>
+              <ul class="sd-bullets">
+                {t.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </div>
+            <svg viewBox="0 0 280 170" class="sd-folder-svg" role="img" aria-label={t.folderAria}>
+              <rect x="14" y="20" width="252" height="132" rx="14" class="fv-shell"/>
+              <path d="M14 34a14 14 0 0 1 14-14h58l14 16h166v14H14Z" class="fv-tab"/>
+              <text x="32" y="42" class="fv-head">{t.folderHead}</text>
+              <rect x="30" y="64" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="42" y="84" class="fv-lbl">{t.files[0]}</text>
+              <rect x="146" y="64" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="158" y="84" class="fv-lbl">{t.files[1]}</text>
+              <rect x="30" y="106" width="104" height="32" rx="8" class="fv-file fv-svg"/>
+              <text x="42" y="126" class="fv-lbl-acc">{t.files[2]}</text>
+              <rect x="146" y="106" width="104" height="32" rx="8" class="fv-file"/>
+              <text x="158" y="126" class="fv-lbl">{t.files[3]}</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </Shot>
+  </div>
+  {drawn && <figcaption class="sd-cap">{t.cap}</figcaption>}
+</figure>

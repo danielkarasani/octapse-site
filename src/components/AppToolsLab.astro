@@ -1,0 +1,192 @@
+---
+// Interactive Built-in Tools Lab showcasing real built Octapse capabilities:
+// Pairwise Ranking, Typst PDF preview (Beta), PDF highlights, Safe Rename/Replace with snapshots,
+// EXIF photo stripping & .zip backup restore, and Quick Capture + Lone files + Pop-out windows.
+// Simple mode: plain tab names, a .lab-say line per panel saying what to try, and everyday Typst templates.
+// Text: src/i18n/strings/apptools.ts; the texts the demo script writes are built here into data-* attributes.
+import { cjk, langOf } from '../i18n';
+import { appTools, type TypTemplate } from '../i18n/strings/apptools';
+
+const lang = langOf(Astro.url);
+const t = appTools[lang];
+const { rank: r, typ, pdf, ops, safe, quick: q } = t;
+const typVoice = ['', 'only-expert', 'only-expert', 'only-simple', 'only-simple', ''];
+const typFile = (x: TypTemplate) => `${x.name}.typ${cjk(lang) ? '' : ' '}${typ.plain}`;
+const typSrc = (x: TypTemplate) => `#set page(margin: 2cm)\n= ${x.title}\n${x.body}`;
+const typSay = (x: TypTemplate) =>
+  [
+    `typ-file=${typFile(x)}`,
+    `typ-src=${typSrc(x)}`,
+    `typ-title=${x.title}`,
+    `typ-sec=${x.sec}`,
+    `typ-eq=${x.eq}`,
+    `typ-note=${x.note}`,
+    `typ-status=${typ.loaded.replace('{file}', `${x.name}.typ`)}`,
+  ].join('||');
+const typ0 = typ.templates[0];
+const pdfFile = '![[Inverter-Datasheet.pdf#page=3]]';
+---
+<div class="lab-shell" data-reveal style="--d:60ms">
+  <div class="tablist lab-tabs" role="tablist" aria-label={t.tabsAria}>
+    <button type="button" role="tab" data-key="lab-rank" id="lab-t-rank" aria-controls="lab-p-rank" aria-selected="true"><span class="only-simple">{t.tabs.rankS}</span><span class="only-expert">{t.tabs.rankE}</span></button>
+    <button type="button" role="tab" data-key="lab-typst" id="lab-t-typst" aria-controls="lab-p-typst" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.typS}</span><span class="only-expert">{t.tabs.typE}</span> <em class="lab-beta">{t.beta}</em></button>
+    <button type="button" role="tab" data-key="lab-pdf" id="lab-t-pdf" aria-controls="lab-p-pdf" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.pdfS}</span><span class="only-expert">{t.tabs.pdfE}</span> <em class="lab-planned">{t.planned}</em></button>
+    <button type="button" role="tab" data-key="lab-ops" id="lab-t-ops" aria-controls="lab-p-ops" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.opsS}</span><span class="only-expert">{t.tabs.opsE}</span></button>
+    <button type="button" role="tab" data-key="lab-safe" id="lab-t-safe" aria-controls="lab-p-safe" aria-selected="false" tabindex="-1"><span class="only-simple">{t.tabs.safeS}</span><span class="only-expert">{t.tabs.safeE}</span></button>
+    <button type="button" role="tab" data-key="lab-quick" id="lab-t-quick" aria-controls="lab-p-quick" aria-selected="false" tabindex="-1">{t.tabs.quick}</button>
+  </div>
+
+  <!-- 1. Pairwise Ranking & Tier Board -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-rank" aria-labelledby="lab-t-rank"
+    data-pairs={r.pairs.map((p) => p.join('|')).join(';')}>
+    <p class="lab-say only-simple">{r.say}</p>
+    <div class="lab-grid" data-spot>
+      <div class="mini">
+        <div class="mini-top">
+          <span class="tree-h" id="rank-step" data-tpl={r.stepTpl} data-done={r.stepDone}>{r.step0}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="rank-reset" data-say={`rank-out=${r.intro}`}>{r.reset}</button>
+        </div>
+        <div class="rank-duel">
+          <button type="button" class="rank-card" id="rank-a" data-rank-pick="a">{r.pairs[0][0]}</button>
+          <button type="button" class="btn-sm" id="rank-s" data-rank-pick="s">{r.same}</button>
+          <button type="button" class="rank-card" id="rank-b" data-rank-pick="b">{r.pairs[0][1]}</button>
+        </div>
+        <p class="mini-status" id="rank-out" aria-live="polite" data-done={r.outDone}>{r.intro}</p>
+      </div>
+      <div class="mini">
+        <p class="tree-h"><span class="only-simple">{r.boardS}</span><span class="only-expert">{r.boardE}</span></p>
+        <div class="tier-cols">
+          <div><p class="kb-head"><b><span class="only-simple">{r.firstS}</span><span class="only-expert">{r.firstE}</span></b></p><div class="tier-list" id="rank-ta"><span class="small-hint" data-empty>{r.emptyA}</span></div></div>
+          <div><p class="kb-head"><b><span class="only-simple">{r.laterS}</span><span class="only-expert">{r.laterE}</span></b></p><div class="tier-list" id="rank-tb"><span class="small-hint" data-empty>{r.emptyB}</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Typst Scientific Document & Offline PDF Export (Beta) -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-typst" aria-labelledby="lab-t-typst" hidden tabindex="0">
+    <p class="lab-say only-simple" set:html={typ.sayHtml} />
+    <div class="vis-sub-bar">
+      <div class="seg disk-seg" role="group" aria-label={typ.groupAria}>
+        {typ.templates.map((x, i) => (
+          <button type="button" class:list={['mode-btn', typVoice[i]]} data-say={typSay(x)} aria-pressed={i === 0 ? 'true' : 'false'}>{x.btn}</button>
+        ))}
+      </div>
+      <button type="button" class="btn-sm btn-sm-primary" id="typ-export">{typ.export}</button>
+    </div>
+    <div class="lab-grid" data-spot>
+      <div class="mini"><p class="tree-h" id="typ-file">{typFile(typ0)}</p><pre class="raw-lines"><code id="typ-src">{typSrc(typ0)}</code></pre></div>
+      <div class="mini typ-page">
+        <p class="tree-h">{typ.previewH}</p>
+        <p class="note-title" id="typ-title">{typ0.title}</p>
+        <p class="small-hint" id="typ-sec">{typ0.sec}</p>
+        <div class="eq-box"><code id="typ-eq">{typ0.eq}</code></div>
+        <p class="note-body" id="typ-note">{typ0.note}</p>
+        <p class="mini-status" id="typ-status" aria-live="polite" data-tpl={typ.exported}>{typ.ready}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Large PDF Reader & Page-Linked Markdown Highlights (Planned after v0.1.0) -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-pdf" aria-labelledby="lab-t-pdf" hidden tabindex="0">
+    <p class="lab-say only-simple">{pdf.say}</p>
+    <p class="small-hint" style="margin-bottom:0.7rem;">{pdf.hint}</p>
+    <div class="lab-grid" data-spot>
+      <div class="mini">
+        <p class="tree-h">{pdf.pageH}</p>
+        {pdf.lines.map((l) => <button type="button" class="pdf-line" data-pdf-hl={l}>{l}</button>)}
+      </div>
+      <div class="mini">
+        <p class="tree-h">{pdf.notesH}</p>
+        <pre class="raw-lines"><code id="pdf-notes"><span class="raw-dim">{pdf.notesHead}</span>
+- {pdf.notesLine} {pdfFile}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Safe Bulk Rename, Search & Replace with Undo Snapshot -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-ops" aria-labelledby="lab-t-ops" hidden tabindex="0">
+    <p class="lab-say only-simple">{ops.say}</p>
+    <div class="vis-sub-bar">
+      <div class="seg disk-seg" role="group" aria-label={ops.groupAria}>
+        {ops.ops.map((o, i) => (
+          <button type="button" class="mode-btn" data-dis="ops-undo" data-say={`ops-diff=${o.diff}||ops-status=${ops.preview}`} aria-pressed={i === 0 ? 'true' : 'false'}>{o.btn}</button>
+        ))}
+      </div>
+      <div class="eng-toolbar">
+        <button type="button" class="btn-sm btn-sm-primary" id="ops-apply" data-en="ops-undo" data-say={`ops-status=${ops.applied}`}>{ops.apply}</button>
+        <button type="button" class="btn-sm" id="ops-undo" data-dis="ops-undo" data-say={`ops-status=${ops.undone}`} disabled>{ops.undo}</button>
+      </div>
+    </div>
+    <div class="mini">
+      <p class="tree-h">{ops.filesH}</p>
+      <pre class="raw-lines"><code id="ops-diff">{ops.diff0}</code></pre>
+      <p class="mini-status" id="ops-status" aria-live="polite">{ops.preview}</p>
+    </div>
+  </div>
+
+  <!-- 5. Photo EXIF Stripping & .zip Backup Restore -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-safe" aria-labelledby="lab-t-safe" hidden tabindex="0">
+    <p class="lab-say only-simple">{safe.say}</p>
+    <div class="lab-grid" data-spot>
+      <div class="mini">
+        <p class="tree-h">{safe.photoH}</p>
+        <button type="button" class="mini-sw-row" role="switch" aria-checked="true" id="exif-sw"
+          data-tog="checked"
+          data-on={`exif-meta=${safe.on}`}
+          data-off={`exif-meta=${safe.off}`}>
+          <span>{safe.sw}</span><span class="toggle-track" aria-hidden="true"></span>
+        </button>
+        <p class="atomic-bar" id="exif-meta" aria-live="polite">{safe.on}</p>
+      </div>
+      <div class="mini">
+        <div class="mini-top">
+          <span class="tree-h">{safe.backupsH}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="bak-prev"
+            data-en="bak-go"
+            data-say={`bak-list=${safe.list}||bak-status=${safe.diffReady}`}>{safe.preview}</button>
+        </div>
+        <p class="small-hint" id="bak-list">{safe.listInit}</p>
+        <div class="focus-actions" style="margin-top:0.65rem;justify-content:flex-start;">
+          <button type="button" class="btn-sm btn-sm-primary" id="bak-go" data-en="bak-undo" data-say={`bak-status=${safe.restored}`} disabled>{safe.restore}</button>
+          <button type="button" class="btn-sm" id="bak-undo" data-dis="bak-undo" data-say={`bak-status=${safe.undone}`} disabled>{safe.undo}</button>
+        </div>
+        <p class="mini-status" id="bak-status" aria-live="polite">{safe.statusInit}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Quick Capture, Lone .md Files & Pop-out Windows -->
+  <div class="lab-panel" role="tabpanel" id="lab-p-quick" aria-labelledby="lab-t-quick" hidden tabindex="0">
+    <p class="lab-say only-simple" set:html={q.sayHtml} />
+    <div class="lab-grid" data-spot>
+      <div class="mini">
+        <p class="tree-h">{q.h}</p>
+        <div class="qc-row">
+          <input type="text" id="qc-input" class="side-filter" value={q.hints[0].val} aria-label={q.inputAria}>
+          <button type="button" class="btn-sm btn-sm-primary" id="qc-add">{q.capture}</button>
+        </div>
+        <div class="hints">
+          {q.hints.map((h) => <button type="button" class="hint-btn" data-val={`qc-input=${h.val}`}>{h.label}</button>)}
+        </div>
+        <pre class="raw-lines" style="margin-top:0.6rem;"><code id="qc-log"><span class="raw-dim">{q.logHead}</span>
+- 09:12 {q.logLine}</code></pre>
+      </div>
+      <div class="mini">
+        <p class="tree-h">{q.loneH}</p>
+        <div class="lone-bar">
+          <span class="small-hint" id="lone-msg">{q.loneMsg}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="lone-btn" data-say={`lone-msg=${q.loneDone}||lone-btn=${q.loneDoneBtn}`}>{q.loneBtn}</button>
+        </div>
+        <div class="lone-bar" style="margin-top:0.6rem;">
+          <span class="small-hint" id="pop-msg">{q.popMsg}</span>
+          <button type="button" class="fmt-chip fmt-btn" id="pop-btn" aria-pressed="false"
+            data-tog="pressed"
+            data-on={`pop-msg=${q.popOn}`}
+            data-off={`pop-msg=${q.popMsg}`}>{q.popBtn}</button>
+        </div>
+        <p class="mini-status" set:html={q.statusHtml} />
+      </div>
+    </div>
+  </div>
+</div>

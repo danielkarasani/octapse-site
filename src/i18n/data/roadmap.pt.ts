@@ -1,0 +1,52 @@
+// Portuguese (Brazil) text of /roadmap.
+// Drafted by Claude. Address: "você" implied, imperatives and impersonal wording.
+// Terms: octapse-translations glossary/pt-BR.md, then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Roadmap | Octapse',
+  description: 'O que vem no Octapse v0.1.0 e o que vem a seguir.',
+  kicker: 'Roadmap',
+  h1: 'O que vem agora, o que vem depois, o que nunca virá.',
+  ledeSimple: 'Sem datas prometidas: cada parte sai quando funciona bem em celulares e computadores reais.',
+  ledeExpert: 'Sem datas: cada item sai quando funciona em dispositivos reais.',
+  sectionLabel: 'Roadmap',
+  after: 'Depois da v0.1.0',
+  never: 'Nunca',
+  firstSimpleH: 'Na primeira versão',
+  firstExpertH: 'Incluído na v0.1.0',
+  firstSimpleHtml: [
+    '<b>O básico:</b> notas salvas como arquivos comuns, links entre notas, busca e listas de tarefas com datas de vencimento e repetições.',
+    '<b>Extras que você ativa:</b> um planejador do dia, quadros, uma visualização “o que primeiro” e uma lista Hoje, um mapa dos seus links, murais, mapas mentais, um quadro branco, escrita à mão com caneta e fórmulas matemáticas.',
+    '<b>Também incluído:</b> backups que você pode restaurar, janelas extras e notas rápidas.',
+  ],
+  firstExpertHtml: 'Pastas de <code>.md</code> simples, o editor, backlinks, busca, tarefas e tarefas recorrentes, o planejador opcional, Kanban, Eisenhower e Hoje, grafo, canvas, mapas mentais, quadro branco, escrita à mão com caneta, KaTeX, instantâneos e backups, janelas destacáveis e captura rápida.',
+  pdfSimple: 'PDFs caprichados',
+  syncSimple: 'Sincronização entre seus dispositivos por um serviço de armazenamento que você escolhe',
+  pdfExpert: 'Typst e exportação de PDF',
+  syncExpert: 'Sincronização WebDAV',
+  platforms: 'Primeiro Linux e Android{win}.',
+  thenWin: ', depois Windows',
+  nextSimpleH: 'Mais adiante, como atualizações',
+  nextExpertH: 'A seguir, como atualizações',
+  next: [
+    { html: '<b>macOS, iPhone e iPad</b>, com suporte ao Apple Pencil.' },
+    { v: 'simple', html: '<b>Mude uma figura arrastando-a</b>: mova um ponto de um gráfico ou diagrama num documento, e os números dele mudam no texto.' },
+    { v: 'expert', html: '<b>Editor de figuras Typst</b>: alças arrastáveis numa figura renderizada mudam os números no código <code>.typ</code> dela.' },
+    { v: 'simple', html: '<b>Leia PDFs dentro do Octapse</b>: busque neles, pule para um capítulo ou página e mantenha notas ao lado de cada um.' },
+    { v: 'expert', html: '<b>Leitor de PDF integrado</b>: busca, sumário, links para uma página e notas ao lado de cada PDF.' },
+    { v: 'simple', html: '<b>Flashcards</b> escritos nas suas notas, para estudar offline no celular.' },
+    { v: 'expert', html: '<b>Flashcards</b> escritos nas suas notas, revisados offline no celular.' },
+    { v: 'simple', html: '<b>Salve páginas da web nas suas notas</b> e deixe outros programas do seu dispositivo adicionarem notas. Desativado até você ativar, sem conta.' },
+    { v: 'expert', html: '<b>API local e web clipper</b>, desativados por padrão, sem conta.' },
+    { v: 'simple', html: '<b>Traga notas de outros apps</b>{apps}, com pré-visualização, um backup antes e desfazer.' },
+    { v: 'expert', html: '<b>Importadores</b>{apps}, com pré-visualização, um instantâneo antes e desfazer.' },
+  ],
+  appsSimpleHtml: ' como Evernote e Notion',
+  appsExpertHtml: ' para Evernote (<code>.enex</code>) e Notion',
+  neverH: 'O que o Octapse nunca vai criar',
+  neverSimple: 'Um formato que só o Octapse consegue ler, uma conta obrigatória, vigiar o que você faz, pontos e sequências para prender você, ou mudanças nas suas notas sem você saber.',
+  neverExpert: 'Um banco de dados fechado, uma conta obrigatória, telemetria ou rastreamento, sequências ou selos, ou reescritas silenciosas das suas notas.',
+  endHeadline: 'Quer experimentar as ferramentas ao vivo?',
+  endSecondary: 'Abrir a demo interativa',
+};

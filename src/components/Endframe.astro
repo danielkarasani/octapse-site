@@ -1,0 +1,110 @@
+---
+// Closing band on every page that has one (home, /features, /demo, /download, /migrate, /roadmap, /guides):
+// an animated note graph behind the message. Lines draw in when the band scrolls into view, note chips drift
+// slowly and lean towards the pointer (--px/--py from core.ts §6). Pages differ only in headline, sub-line and links.
+// simpleHeadline / simpleSub, when given, are the Simple-mode voice; headline / sub then show in Expert mode only.
+// Without JS the graph is drawn complete; under reduced motion nothing moves (styles in endframe.css).
+import Logo from './Logo.astro';
+import '../styles/endframe.css';
+import ActionPair from './ActionPair.astro';
+import { gates } from '../config/site';
+import releases from '../data/releases.json';
+import { langOf } from '../i18n';
+import { chrome, platformList } from '../i18n/strings/chrome';
+// Defaults and the note chips come in the page's language (src/i18n/strings/chrome.ts); pages pass their own text.
+const lang = langOf(Astro.url);
+const t = chrome[lang];
+
+interface Props {
+  headline?: string;
+  sub?: string;
+  simpleHeadline?: string;
+  simpleSub?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  showMeta?: boolean;
+}
+
+const platforms = platformList(lang, gates.windows);
+const {
+  headline = t.endHeadline,
+  sub = '',
+  simpleHeadline = '',
+  simpleSub = '',
+  primaryHref = '/download',
+  primaryLabel = releases.publicDownloads ? t.download : t.downloadPlanned,
+  secondaryHref = '/demo',
+  secondaryLabel = t.tryInteractive,
+  showMeta = true,
+} = Astro.props;
+
+// Graph in a 1200 x 640 box. Labelled notes sit at the edges, clear of the centred text;
+// small dots form the inner ring, and every inner dot leads towards the centre (the logo).
+const notes = [
+  { x: 110, y: 120, label: t.notes[0] },
+  { x: 330, y: 52, label: t.notes[1] },
+  { x: 70, y: 370, label: t.notes[2] },
+  { x: 210, y: 575, label: t.notes[3] },
+  { x: 1090, y: 120, label: t.notes[4] },
+  { x: 880, y: 52, label: t.notes[5] },
+  { x: 1130, y: 370, label: t.notes[6] },
+  { x: 990, y: 575, label: t.notes[7] },
+];
+const dots = [
+  { x: 420, y: 160 }, { x: 780, y: 160 }, { x: 300, y: 320 }, { x: 900, y: 320 },
+  { x: 430, y: 490 }, { x: 770, y: 490 }, { x: 600, y: 90 }, { x: 600, y: 560 },
+];
+const c = { x: 600, y: 320 };
+// Each pair is [from, to]: outer notes to their inner dots, the inner ring, and spokes to the centre.
+const at = (i: number) => (i < notes.length ? notes[i] : i < notes.length + dots.length ? dots[i - notes.length] : c);
+const pairs = [
+  [0, 8], [1, 8], [1, 14], [5, 14], [5, 9], [4, 9], [2, 10], [0, 10], [6, 11], [4, 11],
+  [3, 12], [2, 12], [7, 13], [6, 13], [3, 15], [7, 15], [8, 14], [14, 9], [9, 11], [11, 13],
+  [13, 15], [15, 12], [12, 10], [10, 8], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16], [13, 16],
+];
+const links = pairs.map(([a, b]) => {
+  const p = at(a), q = at(b);
+  // A slight curve reads as a hand-drawn link rather than a technical diagram.
+  const mx = (p.x + q.x) / 2 + (q.y - p.y) * 0.08, my = (p.y + q.y) / 2 - (q.x - p.x) * 0.08;
+  return `M${p.x} ${p.y}Q${mx.toFixed(0)} ${my.toFixed(0)} ${q.x} ${q.y}`;
+});
+---
+<section class="endframe" aria-labelledby="end-h">
+  <div class="ef-scene" aria-hidden="true" data-reveal>
+      <svg class="ef-graph" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
+        {links.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+        {dots.map((d, i) => <circle cx={d.x} cy={d.y} r="4" style={`--i:${i}`} />)}
+      </svg>
+      <ul class="ef-notes">
+        {notes.map((n, i) => (
+          <li style={`left:${(n.x / 12).toFixed(2)}%;top:${(n.y / 6.4).toFixed(2)}%;--i:${i}`}>{n.label}</li>
+        ))}
+      </ul>
+  </div>
+  <div class="wrap">
+    <div class="endframe-inner" data-reveal>
+      <div class="endframe-mark" aria-hidden="true">
+        <Logo class="endframe-logo" />
+      </div>
+      <p class="kicker">{releases.publicDownloads ? t.available : t.comingTo} {platforms}</p>
+      <h2 id="end-h">{simpleHeadline ? <><span class="only-simple">{simpleHeadline}</span><span class="only-expert">{headline}</span></> : headline}</h2>
+      {simpleSub && <p class="endframe-sub only-simple">{simpleSub}</p>}
+      {sub && <p class:list={['endframe-sub', { 'only-expert': simpleSub }]}>{sub}</p>}
+      <ActionPair
+        primaryHref={primaryHref}
+        primaryLabel={primaryLabel}
+        secondaryHref={secondaryHref}
+        secondaryLabel={secondaryLabel}
+        showMeta={showMeta}
+      />
+      <ul class="endframe-rail" aria-label={t.rail}>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railFiles}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railOffline}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{t.railNoAccount}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>{platforms}</span></li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+# Runs on GitHub's standard hosted runner (ubuntu-latest), which costs nothing for this public repository
+# (owner decision, 2026-12-18). Never use a self-hosted runner here: a pull request from a fork would run a
+# stranger's code on the owner's servers. Never use a larger runner either: those are billed even when public.
+name: Build and Compliance Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  # The site audit (scripts/audit/README.md): axe-core on every page and language, reflow at 320 px and text at
+  # 200 %, a visible focus ring at every Tab stop. It fails the pull request on any finding. Playwright and
+  # axe-core are fetched for this job only (--no-save: nothing is added to package.json or shipped to visitors).
+  # Playwright (Apache-2.0) is pinned to the version the cloud sessions use; axe-core (MPL-2.0) to major 4.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright@1.63.0 axe-core@4
+      - run: npx playwright install --with-deps chromium
+      - name: Serve the build
+        run: |
+          node scripts/audit/serve.cjs dist 4331 &
+          for i in $(seq 1 20); do curl -sf http://localhost:4331/ >/dev/null && break; sleep 0.5; done
+      - run: node scripts/audit/a11y.cjs
+      - run: node scripts/audit/layout.cjs
+
+  # The one check the repository rule "check" requires before a merge to main (owner, 2026-12-20). It passes only
+  # when every job above passed; add a new job to `needs` so the rule keeps covering it.
+  check:
+    runs-on: ubuntu-latest
+    needs: [verify, audit]
+    if: always()
+    steps:
+      - name: All jobs passed
+        run: |
+          [ "${{ needs.verify.result }}" = success ] && [ "${{ needs.audit.result }}" = success ] || { echo "verify: ${{ needs.verify.result }}, audit: ${{ needs.audit.result }}"; exit 1; }

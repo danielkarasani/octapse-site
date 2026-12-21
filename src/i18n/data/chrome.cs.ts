@@ -1,0 +1,43 @@
+// Czech (cs) strings of the parts every page shares: header, footer, call to action and closing band.
+// Drafted by Claude. Informal "ty"; terms from octapse-translations glossary/cs.md and src/i18n/GLOSSARY.md.
+import type { Chrome } from '../strings/chrome';
+
+export const chrome: Chrome = {
+  home: 'Octapse, úvodní stránka',
+  mainNav: 'Hlavní',
+  footNav: 'Zápatí',
+  nav: { '/features': 'Funkce', '/demo': 'Demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje' },
+  foot: {
+    '/features': 'Funkce', '/demo': 'Interaktivní demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje', '/whats-new': 'Novinky', '/guides': 'Návody', '/support': 'Podpora', '/contribute': 'Zapoj se', '/privacy': 'Soukromí', '/legal': 'Právní informace',
+  },
+  depth: 'Hloubka vysvětlení',
+  simple: 'Jednoduše',
+  expert: 'Odborně',
+  toDark: 'Přepnout na tmavý motiv',
+  toLight: 'Přepnout na světlý motiv',
+  language: 'Jazyk',
+  langList: 'Jazyk',
+  donate: 'Podpořit',
+  noTrack: 'Tento web nepoužívá cookies ani sledování.',
+  helpTranslate: 'Pomoz přeložit Octapse',
+  fixTranslation: 'Chyba v tomto překladu? Napiš nám na GitHubu',
+  draftNote: 'Tento překlad zatím nezkontroloval rodilý mluvčí.',
+  and: 'a',
+  download: 'Stáhnout',
+  downloadPlanned: 'Plánovaná stažení',
+  downloadFor: 'Stáhnout pro {os}',
+  tryDemo: 'Vyzkoušet demo',
+  tryInteractive: 'Vyzkoušet interaktivní demo',
+  allDownloads: 'Všechna stažení',
+  noAccount: 'Bez účtu, funguje offline',
+  available: 'K dispozici pro',
+  comingTo: 'Připravuje se pro',
+  endHeadline: 'Tvoje poznámky, ve tvé složce, napořád tvoje.',
+  rail: 'Základní záruky',
+  railFiles: 'Obyčejné soubory, které patří tobě',
+  railOffline: 'Funguje offline',
+  railNoAccount: 'Bez účtu a bez sledování',
+  notes: ['Týdenní plán.md', 'Výlet do Lisabonu', 'Diplomová práce.md', 'Recepty', 'Klienti.md', 'Přípravy na hodiny', 'Laboratorní deník', 'Koncept románu'],
+  hintSimple: 'Zobrazení v jednoduché řeči. Technické podrobnosti najdeš po přepnutí na „Odborně“ nahoře na stránce.',
+  hintExpert: 'Odborné zobrazení: specifikace, PKM, Kanban, Eisenhower a podrobnosti souborů až na úroveň bajtů. Chceš-li text v jednoduché řeči, přepni nahoře na „Jednoduše“.',
+};

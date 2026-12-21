@@ -1,0 +1,55 @@
+// Turkish text of /download and <DownloadCards /> (src/i18n/strings/download.ts), same shape as English;
+// file notes, summaries and the store note translate src/data/releases.json.
+// Drafted by Claude. Address: informal "sen". Terms: octapse-translations glossary/tr.md, then src/i18n/GLOSSARY.md.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Octapse indirmeleri: {where}',
+  description: '{where} için Octapse. Notlar, seçtiğin bir klasörde sade Markdown dosyaları olarak kalır.',
+  kicker: 'İndir',
+  h1: 'Octapse uygulamasını indir',
+  ledeSimple: 'Aşağıdan cihazını seç. Notların seçtiğin bir klasörde durur; bir gün Octapse uygulamasını kaldırırsan notların olduğu yerde kalır.',
+  ledeExpert: 'Her platform için bir uygulama. Notların seçtiğin bir klasörde durur; Octapse uygulamasını kaldırmak onlara dokunmaz.',
+  platformsH: 'Platformlar',
+  noticeSimple: 'Henüz hazır değil: indirme düğmeleri ilk herkese açık sürümle burada görünecek. O zamana kadar bu sayfa neyin sunulacağını gösteriyor.',
+  noticeExpert: 'Yayın öncesi önizleme: doğrudan paket bağlantıları ve SHA-256 sağlama toplamları ilk herkese açık v0.1.0 sürümüyle yayına girecek.',
+  pickH: 'Hangisine ihtiyacın olduğundan emin değil misin?',
+  androidHtml: '<b>Android telefon ya da tablet:</b> <code>.apk</code> dosyasını al ve cihazında aç (Android buna izin verilip verilmeyeceğini bir kez sorar)',
+  storeLive: ' ya da uygulamayı Google Play üzerinden edin.',
+  storeSoon: '. Octapse ayrıca Google Play’e de geliyor.',
+  linuxHtml: '<b>Linux yüklü bilgisayar:</b> Fedora için <code>.rpm</code>, Ubuntu ve Debian için <code>.deb</code>. Hangi Linux’u kullandığından emin değil misin? <code>.AppImage</code> dosyasını al: kurmadan doğrudan başlattığın tek bir dosya.',
+  elseLabel: 'Başka bir şey:',
+  notYetWin: 'Windows daha sonra gelecek; Mac, iPhone ve iPad çıkıştan sonra.',
+  notYetApple: 'Mac, iPhone ve iPad çıkıştan sonra gelecek.',
+  afterHtml: '<b>Kurduktan sonra:</b> Octapse uygulamasını aç ve notların için bir klasör seç ya da yeni bir klasör oluştur. Hazır bir klasörle de başlayabilirsin: {folders}.',
+  checkSimpleH: 'İsteğe bağlı: bir dosyanın gerçek olduğundan emin ol',
+  checkExpertH: 'Bir indirme nasıl doğrulanır',
+  checkSimpleHtml: 'Her dosyanın yanında uzun bir kod, yani sağlama toplamı bulunur. Dosyanın kodu yayımlanan kodla aynıysa dosya eksiksiz ve değişmeden gelmiştir. Çoğu kişi bu adımı atlayabilir; adımlar için sayfanın üstünden <strong>Uzman</strong> görünümüne geç.',
+  checkExpertHtml: 'Dosyanın SHA-256 değerini <code>SHA256SUMS</code>{sums} içinde verilen değerle karşılaştır. Linux’ta: <code>sha256sum dosya</code>.',
+  notes: 'Sürüm notları',
+  notesFor: ' ({tag})',
+  endHeadline: 'Zaten Markdown notların var mı?',
+  endSub: 'Octapse ile var olan herhangi bir klasörü aç; dosyaları dönüştürmen ya da içe aktarman gerekmez.',
+  endSimpleHeadline: 'Notlarını zaten bir klasörde mi tutuyorsun?',
+  endSimpleSub: 'Elindeki klasörü aç. Hiçbir şey dönüştürülmez, hiçbir şey taşınmaz.',
+  endPrimary: 'Canlı demoyu dene',
+  endSecondary: 'Nasıl geçilir',
+  status: { available: 'Mevcut', later: 'Daha sonra', planned: 'Çıkıştan sonra' },
+  yours: 'Senin cihazın',
+  laterSimple: 'Daha sonra: Windows 10 ve 11, gerçek bilgisayarlarda denendikten sonra.',
+  laterExpert: 'Daha sonra: Windows 10 ve 11, gerçek makinelerde ilk açılış denetiminden geçtikten sonra.',
+  minAndroid: 'Android {v} ya da daha yenisi.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'emin değilsen', '.apk': 'telefon ya da tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'çoğu dağıtım', '.apk': 'telefonlar ve tabletler', '.exe': 'kurulum programı' },
+  summaries: {
+    linux: 'Fedora ve diğer dağıtımlar için.',
+    android: 'Telefonlar ve tabletler, kalemle giriş dahil. Uygulamanın özel depolaması dışındaki bir not klasörü için Android “Tüm dosyalara erişim” iznini ister.',
+    windows: 'Windows 10 ve 11.',
+    apple: 'Planlandı, henüz tarih yok.',
+  },
+  storeNotes: { android: 'Google Play’e geliyor.' },
+  getOn: '{store} üzerinden edin',
+  follow: 'Yeni sürümleri takip et',
+};
+
+export const foldersLink = 'örnek klasörler';

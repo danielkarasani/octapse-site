@@ -1,0 +1,91 @@
+---
+// Real app screenshot placeholder gallery (Desktop, Tablet + Stylus, Phone).
+// Swap in final PNG/WebP captures by setting gallery-desktop, gallery-tablet, and gallery-phone in src/data/shots.ts.
+// Text in the page's language from src/i18n/strings/gallery.ts; links go through localize().
+import Shot from './Shot.astro';
+import { langOf, localize } from '../i18n';
+import { gallery } from '../i18n/strings/gallery';
+const lang = langOf(Astro.url);
+const t = gallery[lang];
+---
+<div class="shot-grid" role="region" aria-label={t.region} tabindex="0" data-reveal>
+  <figure class="shot-card">
+    <Shot id="gallery-desktop">
+      <div class="shot-ph shot-ph-desktop" role="img" aria-label={t.desktop.aria}>
+        <div class="ph-chrome">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="ph-layout">
+          <div class="ph-side">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="ph-main">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <span>{t.desktop.badge}</span>
+            </div>
+            <p class="ph-note">{t.desktop.note}</p>
+          </div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>{t.desktop.title}</strong>
+      <span>{t.desktop.caption}</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot-card">
+    <Shot id="gallery-tablet">
+      <div class="shot-ph shot-ph-tablet" role="img" aria-label={t.tablet.aria}>
+        <div class="ph-chrome ph-chrome-center">
+          <span class="ph-cam"></span>
+        </div>
+        <div class="ph-layout ph-layout-split">
+          <div class="ph-main">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              <span>{t.tablet.badge}</span>
+            </div>
+            <p class="ph-note">{t.tablet.note}</p>
+          </div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>{t.tablet.title}</strong>
+      <span>{t.tablet.caption}</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot-card">
+    <Shot id="gallery-phone">
+      <div class="shot-ph shot-ph-phone" role="img" aria-label={t.phone.aria}>
+        <div class="ph-phone-shell">
+          <div class="ph-notch"></div>
+          <div class="ph-phone-body">
+            <div class="ph-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+              <span>{t.phone.badge}</span>
+            </div>
+            <p class="ph-note">{t.phone.note}</p>
+          </div>
+          <div class="ph-phone-bar"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </Shot>
+    <figcaption>
+      <strong>{t.phone.title}</strong>
+      <span>{t.phone.caption}</span>
+    </figcaption>
+  </figure>
+</div>
+
+<div class="spec-status" data-reveal>
+  <p set:html={t.statusHtml} />
+  <div class="spec-links">
+    <a href={localize('/roadmap', lang)}>{t.roadmap} &rarr;</a>
+    <a href={localize('/features', lang)}>{t.features} &rarr;</a>
+    <a href={localize('/migrate', lang)}>{t.migrate} &rarr;</a>
+  </div>
+</div>

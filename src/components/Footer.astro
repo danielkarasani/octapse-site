@@ -1,0 +1,40 @@
+---
+// Footer: every page's links in the page's language (localize keeps untranslated pages English),
+// a language picker (the header's list, opening in place),
+// on translated pages a link to report a translation error, the no-tracking line and the publisher line.
+import { footerNav, site, donateOn } from '../config/site';
+import { langOf, basePath, localize, langNames, langTags, colon, nativeChecked } from '../i18n';
+import { chrome } from '../i18n/strings/chrome';
+import LangList from './LangList.astro';
+const lang = langOf(Astro.url);
+const t = chrome[lang];
+const year = new Date().getFullYear();
+// /support is the address the store listings carry, so it never shows the donation link (donateOn, site.ts).
+const onSupport = basePath(Astro.url) === '/support';
+const donate = donateOn && !onSupport;
+// Translated pages: a prefilled issue in the translations repository's "Translation error" form, naming this page.
+const page = Astro.url.pathname.replace(/(\/index)?\.html$/, ''); // the address visitors see, without .html
+const fixUrl = lang === 'en' ? '' : `${site.translateUrl}/issues/new?${new URLSearchParams({
+  template: 'translation-error.yml', title: `[site/${lang}] ${page}`, language: langTags[lang], where: `Website: ${site.url}${page}`,
+})}`;
+---
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label={t.footNav}>
+      <ul>
+        {footerNav.map((item) => <li><a href={localize(item.href, lang)}>{t.foot[item.href]}</a></li>)}
+        {donate && <li><a href={localize('/donate', lang)}>{t.donate}</a></li>}
+      </ul>
+    </nav>
+    <div class="foot-langs">
+      <details class="lang-pick foot-pick">
+        <summary>{t.langList}{colon[lang]} <span lang={langTags[lang]}>{langNames[lang]}</span></summary>
+        <LangList />
+      </details>
+      <a href={site.translateUrl}>{t.helpTranslate}</a>
+    </div>
+    {fixUrl && <p class="foot-fix">{!nativeChecked.includes(lang) && <span>{t.draftNote} </span>}<a href={fixUrl}>{t.fixTranslation}</a></p>}
+    <p class="no-track">{t.noTrack}</p>
+    {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
+  </div>
+</footer>

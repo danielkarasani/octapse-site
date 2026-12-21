@@ -1,0 +1,55 @@
+// Bosnian (bs) strings of /download and <DownloadCards />, plus the "example folders" link text. Drafted by Claude.
+// Informal "ti"; terms from octapse-translations glossary/bs.md and src/i18n/GLOSSARY.md.
+// File notes, summaries and the store note repeat src/data/releases.json, keyed the same.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Preuzmi Octapse za {where}',
+  description: 'Preuzmi Octapse za {where}. Bilješke ostaju obične Markdown datoteke u folderu koji odabereš.',
+  kicker: 'Preuzimanje',
+  h1: 'Preuzmi Octapse',
+  ledeSimple: 'Ispod odaberi svoj uređaj. Tvoje bilješke ostaju u folderu koji odabereš, a ako ikad ukloniš Octapse, bilješke ostaju tamo gdje jesu.',
+  ledeExpert: 'Jedna aplikacija za svaku platformu. Tvoje bilješke ostaju u folderu koji odabereš; deinstalacija aplikacije Octapse ostavlja ih tamo gdje jesu.',
+  platformsH: 'Platforme',
+  noticeSimple: 'Još nije spremno: dugmad za preuzimanje pojavit će se ovdje s prvom javnom verzijom. Do tada ova stranica pokazuje šta će biti ponuđeno.',
+  noticeExpert: 'Pregled prije izlaska: direktne veze do paketa i SHA-256 kontrolni zbirovi bit će objavljeni s prvim javnim izdanjem v0.1.0.',
+  pickH: 'Ne znaš šta ti treba?',
+  androidHtml: '<b>Android telefon ili tablet:</b> uzmi datoteku <code>.apk</code> i otvori je na uređaju (Android jednom pita da li to dozvoljavaš)',
+  storeLive: ', ili preuzmi Octapse s Google Playa.',
+  storeSoon: '. Octapse uskoro stiže i na Google Play.',
+  linuxHtml: '<b>Računar s Linuxom:</b> za Fedoru uzmi <code>.rpm</code>, za Ubuntu i Debian <code>.deb</code>. Ne znaš koji Linux imaš? Uzmi <code>.AppImage</code>: jednu datoteku koju pokrećeš direktno, bez instaliranja.',
+  elseLabel: 'Nešto drugo:',
+  notYetWin: 'Windows dolazi kasnije; Mac, iPhone i iPad nakon izlaska.',
+  notYetApple: 'Mac, iPhone i iPad dolaze nakon izlaska.',
+  afterHtml: '<b>Nakon instalacije:</b> otvori Octapse i odaberi folder za svoje bilješke ili napravi novi. Možeš početi i od jednog od {folders}.',
+  checkSimpleH: 'Neobavezno: provjeri da je datoteka izvorna',
+  checkExpertH: 'Kako provjeriti preuzetu datoteku',
+  checkSimpleHtml: 'Uz svaku datoteku ide dugi kod, njen kontrolni zbir. Ako se kod tvoje datoteke poklapa s objavljenim, datoteka je stigla cijela i neizmijenjena. Većina ljudi ovo može preskočiti; za korake prebaci na <strong>Stručno</strong> na vrhu.',
+  checkExpertHtml: 'Uporedi SHA-256 datoteke s onim navedenim u <code>SHA256SUMS</code>{sums}. Na Linuxu: <code>sha256sum file</code>.',
+  notes: 'Bilješke o izdanju',
+  notesFor: ' za {tag}',
+  endHeadline: 'Već imaš Markdown bilješke?',
+  endSub: 'Usmjeri Octapse na bilo koji postojeći folder, bez pretvaranja ili uvoza datoteka.',
+  endSimpleHeadline: 'Već čuvaš bilješke u folderu?',
+  endSimpleSub: 'Otvori folder koji već imaš. Ništa se ne pretvara i ništa se ne premješta.',
+  endPrimary: 'Isprobaj demo',
+  endSecondary: 'Kako preći',
+  status: { available: 'Dostupno', later: 'Kasnije', planned: 'Nakon izlaska' },
+  yours: 'Tvoj uređaj',
+  laterSimple: 'Kasnije: Windows 10 i 11, kad bude isproban na pravim računarima.',
+  laterExpert: 'Kasnije: Windows 10 i 11, kad prođe provjeru prvog pokretanja na stvarnim mašinama.',
+  minAndroid: 'Android {v} ili noviji.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'ako ne znaš', '.apk': 'telefon ili tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'većina distribucija', '.apk': 'telefoni i tableti', '.exe': 'instalacijski program' },
+  summaries: {
+    linux: 'Za Fedoru i druge distribucije.',
+    android: 'Telefoni i tableti, uključujući unos olovkom. Za folder s bilješkama izvan privatne pohrane aplikacije Android traži dozvolu „Pristup svim datotekama“.',
+    windows: 'Windows 10 i 11.',
+    apple: 'Planirano, još bez datuma.',
+  },
+  storeNotes: { android: 'Uskoro na Google Playu.' },
+  getOn: 'Preuzmi iz trgovine {store}',
+  follow: 'Prati nova izdanja',
+};
+
+export const foldersLink = 'primjera foldera';

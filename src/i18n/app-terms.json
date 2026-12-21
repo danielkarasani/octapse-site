@@ -1,0 +1,3281 @@
+{
+ "source": "https://github.com/danielkarasani/octapse-translations (MIT), glossary/",
+ "commit": "dd24f6c",
+ "terms": [
+  "Vault",
+  "Note",
+  "Backlink",
+  "Link",
+  "Embed",
+  "Tag",
+  "Mention",
+  "Task",
+  "Due date",
+  "Capture",
+  "Inbox",
+  "Daily note",
+  "Today",
+  "Planner",
+  "Reminder",
+  "Kanban board",
+  "Eisenhower matrix",
+  "Canvas",
+  "Whiteboard",
+  "Mind map",
+  "Graph",
+  "Ink",
+  "Template",
+  "Module",
+  "Sync",
+  "Backup",
+  "Snapshot",
+  "Search",
+  "Command palette",
+  "Quick switcher",
+  "Focus"
+ ],
+ "langs": {
+  "de": {
+   "Vault": {
+    "word": "Notizordner",
+    "forms": [
+     "Notizordner"
+    ],
+    "not": [
+     "Tresor"
+    ]
+   },
+   "Note": {
+    "word": "Notiz",
+    "forms": [
+     "Notizen"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Rückverweis",
+    "forms": [
+     "Rückverweise"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Link",
+    "forms": [
+     "Links"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Einbettung",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Tag",
+    "forms": [
+     "Tags"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Erwähnung",
+    "forms": [
+     "Erwähnungen"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Aufgabe",
+    "forms": [
+     "Aufgaben"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Fälligkeitsdatum",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Erfassen",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Eingang",
+    "forms": [],
+    "not": [
+     "Posteingang"
+    ]
+   },
+   "Daily note": {
+    "word": "Tagesnotiz",
+    "forms": [
+     "Tagesnotizen"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Heute",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Erinnerung",
+    "forms": [
+     "Erinnerungen"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban-Board",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhower-Matrix",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Canvas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Whiteboard",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mindmap",
+    "forms": [
+     "Mindmaps"
+    ],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graph",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Handschrift",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Vorlage",
+    "forms": [
+     "Vorlagen"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "Module"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Synchronisierung",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Backup",
+    "forms": [
+     "Backups"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Sicherungspunkt",
+    "forms": [
+     "Sicherungspunkte"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "Suche",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Befehlspalette",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Schnellwechsel",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Fokus",
+    "forms": [],
+    "not": []
+   }
+  },
+  "it": {
+   "Vault": {
+    "word": "Vault",
+    "forms": [
+     "vault"
+    ],
+    "not": [
+     "cassaforte",
+     "archivio"
+    ]
+   },
+   "Note": {
+    "word": "Nota",
+    "forms": [
+     "note"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Backlink",
+    "forms": [
+     "backlink"
+    ],
+    "not": []
+   },
+   "Capture": {
+    "word": "Cattura",
+    "forms": [],
+    "not": [
+     "acquisizione"
+    ]
+   },
+   "Inbox": {
+    "word": "Posta in arrivo",
+    "forms": [],
+    "not": [
+     "Inbox"
+    ]
+   },
+   "Task": {
+    "word": "Attività",
+    "forms": [
+     "attività"
+    ],
+    "not": [
+     "compito",
+     "task"
+    ]
+   },
+   "Due date": {
+    "word": "Scadenza",
+    "forms": [],
+    "not": []
+   },
+   "Link": {
+    "word": "Link",
+    "forms": [],
+    "not": []
+   },
+   "Embed": {
+    "word": "Incorporamento",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Tag",
+    "forms": [
+     "tag"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Menzione",
+    "forms": [
+     "menzioni"
+    ],
+    "not": []
+   },
+   "Daily note": {
+    "word": "Nota del giorno",
+    "forms": [],
+    "not": [
+     "nota quotidiana",
+     "diario"
+    ]
+   },
+   "Today": {
+    "word": "Oggi",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Pianificatore",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Promemoria",
+    "forms": [],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Bacheca Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Matrice di Eisenhower",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Canvas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Lavagna",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mappa mentale",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Grafo",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Inchiostro",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Modello",
+    "forms": [
+     "modelli"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modulo",
+    "forms": [
+     "moduli"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Sincronizzazione",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Backup",
+    "forms": [
+     "backup"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Istantanea",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "Ricerca",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Riquadro comandi",
+    "forms": [],
+    "not": [
+     "tavolozza"
+    ]
+   },
+   "Quick switcher": {
+    "word": "Cambio rapido",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Focus",
+    "forms": [],
+    "not": []
+   }
+  },
+  "sq": {
+   "Vault": {
+    "word": "depo",
+    "forms": [],
+    "not": []
+   },
+   "Note": {
+    "word": "shënim",
+    "forms": [
+     "shënime"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "lidhje kthyese",
+    "forms": [
+     "lidhje kthyese"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "lidhje",
+    "forms": [],
+    "not": []
+   },
+   "Embed": {
+    "word": "përfshirje",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "etiketë",
+    "forms": [
+     "etiketa"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "përmendje",
+    "forms": [],
+    "not": []
+   },
+   "Task": {
+    "word": "detyrë",
+    "forms": [
+     "detyra"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "afat",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "shënim i shpejtë",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "kutia hyrëse",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "shënimi i ditës",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "Sot",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "planifikuesi",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "kujtesë",
+    "forms": [
+     "kujtesa"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "tabelë Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "matrica Eisenhower",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "kanavacë",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "tabelë e bardhë",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "hartë mendore",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "grafi",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "shkrim me dorë",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "shabllon",
+    "forms": [
+     "shabllone"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "modul",
+    "forms": [
+     "module"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "sinkronizim",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "kopje rezervë",
+    "forms": [
+     "kopje rezervë"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "pamje e çastit",
+    "forms": [
+     "pamje të çastit"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "kërkim",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "paleta e komandave",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "kalimi i shpejtë",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "përqendrim",
+    "forms": [],
+    "not": []
+   }
+  },
+  "zh": {
+   "Vault": {
+    "word": "笔记库",
+    "forms": [],
+    "not": [
+     "保险库",
+     "仓库"
+    ]
+   },
+   "Note": {
+    "word": "笔记",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "反向链接",
+    "forms": [],
+    "not": []
+   },
+   "Link": {
+    "word": "链接",
+    "forms": [],
+    "not": []
+   },
+   "Embed": {
+    "word": "嵌入",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "标签",
+    "forms": [],
+    "not": []
+   },
+   "Mention": {
+    "word": "提及",
+    "forms": [],
+    "not": []
+   },
+   "Task": {
+    "word": "任务",
+    "forms": [],
+    "not": []
+   },
+   "Due date": {
+    "word": "截止日期",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "速记",
+    "forms": [],
+    "not": [
+     "捕获",
+     "抓取"
+    ]
+   },
+   "Inbox": {
+    "word": "收集箱",
+    "forms": [],
+    "not": [
+     "收件箱"
+    ]
+   },
+   "Daily note": {
+    "word": "日记",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "今天",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "日程",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "提醒",
+    "forms": [],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "看板",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "四象限",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "画布",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "白板",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "思维导图",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "关系图谱",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "手写",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "模板",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "模块",
+    "forms": [],
+    "not": []
+   },
+   "Sync": {
+    "word": "同步",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "备份",
+    "forms": [],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "快照",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "搜索",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "命令面板",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "快速切换",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "专注",
+    "forms": [],
+    "not": []
+   }
+  },
+  "fr": {
+   "Vault": {
+    "word": "coffre",
+    "forms": [
+     "coffres"
+    ],
+    "not": [
+     "coffre-fort"
+    ]
+   },
+   "Note": {
+    "word": "note",
+    "forms": [
+     "notes"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "rétrolien",
+    "forms": [
+     "rétroliens"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "lien",
+    "forms": [
+     "liens"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "incorporation",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "tag",
+    "forms": [
+     "tags"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "mention",
+    "forms": [
+     "mentions"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "tâche",
+    "forms": [
+     "tâches"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "échéance",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "capture",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "boîte d’entrée",
+    "forms": [],
+    "not": [
+     "boîte de réception"
+    ]
+   },
+   "Daily note": {
+    "word": "note du jour",
+    "forms": [
+     "notes du jour"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Aujourd’hui",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planificateur",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "rappel",
+    "forms": [
+     "rappels"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "tableau Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "matrice d’Eisenhower",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "canevas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "tableau blanc",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "carte mentale",
+    "forms": [
+     "cartes mentales"
+    ],
+    "not": []
+   },
+   "Graph": {
+    "word": "graphe",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "écriture manuscrite",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "modèle",
+    "forms": [
+     "modèles"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "module",
+    "forms": [
+     "modules"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "synchronisation",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "sauvegarde",
+    "forms": [
+     "sauvegardes"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "instantané",
+    "forms": [
+     "instantanés"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "recherche",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "palette de commandes",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "sélecteur rapide",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "concentration",
+    "forms": [],
+    "not": []
+   }
+  },
+  "es": {
+   "Vault": {
+    "word": "carpeta de notas",
+    "forms": [
+     "carpetas de notas"
+    ],
+    "not": [
+     "bóveda"
+    ]
+   },
+   "Note": {
+    "word": "nota",
+    "forms": [
+     "notas"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "retroenlace",
+    "forms": [
+     "retroenlaces"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "enlace",
+    "forms": [
+     "enlaces"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "incrustación",
+    "forms": [
+     "incrustaciones"
+    ],
+    "not": []
+   },
+   "Tag": {
+    "word": "etiqueta",
+    "forms": [
+     "etiquetas"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "mención",
+    "forms": [
+     "menciones"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "tarea",
+    "forms": [
+     "tareas"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "fecha límite",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "captura",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Bandeja de entrada",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "nota diaria",
+    "forms": [
+     "notas diarias"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Hoy",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planificador",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "recordatorio",
+    "forms": [
+     "recordatorios"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "tablero Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "matriz de Eisenhower",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "lienzo",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "pizarra",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "mapa mental",
+    "forms": [
+     "mapas mentales"
+    ],
+    "not": []
+   },
+   "Graph": {
+    "word": "grafo",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "tinta",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "plantilla",
+    "forms": [
+     "plantillas"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "módulo",
+    "forms": [
+     "módulos"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "sincronización",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "copia de seguridad",
+    "forms": [
+     "copias de seguridad"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "instantánea",
+    "forms": [
+     "instantáneas"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "búsqueda",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "paleta de comandos",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "cambio rápido",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "enfoque",
+    "forms": [],
+    "not": []
+   }
+  },
+  "pt": {
+   "Vault": {
+    "word": "Pasta de notas",
+    "forms": [
+     "pastas de notas"
+    ],
+    "not": [
+     "cofre"
+    ]
+   },
+   "Note": {
+    "word": "Nota",
+    "forms": [
+     "notas"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Backlink",
+    "forms": [
+     "backlinks"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Link",
+    "forms": [
+     "links"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Incorporação",
+    "forms": [
+     "incorporações"
+    ],
+    "not": []
+   },
+   "Tag": {
+    "word": "Tag",
+    "forms": [
+     "tags"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Menção",
+    "forms": [
+     "menções"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Tarefa",
+    "forms": [
+     "tarefas"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Data de vencimento",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Captura",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Caixa de entrada",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "Nota diária",
+    "forms": [
+     "notas diárias"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Hoje",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planejador",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Lembrete",
+    "forms": [
+     "lembretes"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Quadro Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Matriz de Eisenhower",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Canvas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Quadro branco",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mapa mental",
+    "forms": [
+     "mapas mentais"
+    ],
+    "not": []
+   },
+   "Graph": {
+    "word": "Grafo",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Escrita à mão",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Modelo",
+    "forms": [
+     "modelos"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Módulo",
+    "forms": [
+     "módulos"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Sincronização",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Backup",
+    "forms": [
+     "backups"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Instantâneo",
+    "forms": [
+     "instantâneos"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "Busca",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Paleta de comandos",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Troca rápida",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Foco",
+    "forms": [],
+    "not": []
+   }
+  },
+  "pl": {
+   "Vault": {
+    "word": "folder notatek",
+    "forms": [],
+    "not": [
+     "skarbiec"
+    ]
+   },
+   "Note": {
+    "word": "notatka",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "link zwrotny",
+    "forms": [
+     "linki zwrotne"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "link",
+    "forms": [
+     "linki"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "osadzenie",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "tag",
+    "forms": [
+     "tagi"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "wzmianka",
+    "forms": [
+     "wzmianki"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "zadanie",
+    "forms": [
+     "zadania"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "termin",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "szybka notatka",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "skrzynka",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "notatka dzienna",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "Dziś",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "przypomnienie",
+    "forms": [
+     "przypomnienia"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "tablica Kanban",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "macierz Eisenhowera",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "kanwa",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "biała tablica",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "mapa myśli",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "graf",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "pismo odręczne",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "szablon",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "moduł",
+    "forms": [
+     "moduły"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "synchronizacja",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "kopia zapasowa",
+    "forms": [
+     "kopie zapasowe"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "migawka",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "wyszukiwanie",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "paleta poleceń",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "szybkie przełączanie",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "skupienie",
+    "forms": [],
+    "not": []
+   }
+  },
+  "cs": {
+   "Vault": {
+    "word": "Úložiště",
+    "forms": [],
+    "not": [
+     "trezor"
+    ]
+   },
+   "Note": {
+    "word": "Poznámka",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Zpětný odkaz",
+    "forms": [
+     "zpětné odkazy",
+     "zpětných odkazů"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Odkaz",
+    "forms": [
+     "odkazy"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Vložení",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Štítek",
+    "forms": [
+     "štítků"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Zmínka",
+    "forms": [
+     "zmínky",
+     "zmínek"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Úkol",
+    "forms": [
+     "úkolů"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Termín",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Rychlý zápis",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Inbox",
+    "forms": [],
+    "not": [
+     "schránka"
+    ]
+   },
+   "Daily note": {
+    "word": "Denní poznámka",
+    "forms": [
+     "denní poznámky"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Dnes",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Plánovač",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Připomínka",
+    "forms": [
+     "připomínky"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban nástěnka",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhowerova matice",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Plátno",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Tabule",
+    "forms": [],
+    "not": [
+     "nástěnka"
+    ]
+   },
+   "Mind map": {
+    "word": "Myšlenková mapa",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graf",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Rukopis",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Šablona",
+    "forms": [
+     "šablony"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "moduly"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Synchronizace",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Záloha",
+    "forms": [
+     "zálohy"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Snímek",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "Hledání",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Paleta příkazů",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Rychlé přepínání",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Soustředění",
+    "forms": [],
+    "not": []
+   }
+  },
+  "tr": {
+   "Vault": {
+    "word": "Not klasörü",
+    "forms": [],
+    "not": [
+     "kasa"
+    ]
+   },
+   "Note": {
+    "word": "Not",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Geri bağlantı",
+    "forms": [
+     "noun in headings:"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Bağlantı",
+    "forms": [],
+    "not": []
+   },
+   "Embed": {
+    "word": "Gömme",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Etiket",
+    "forms": [],
+    "not": []
+   },
+   "Mention": {
+    "word": "Anma",
+    "forms": [],
+    "not": []
+   },
+   "Task": {
+    "word": "Görev",
+    "forms": [],
+    "not": []
+   },
+   "Due date": {
+    "word": "Bitiş tarihi",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Hızlı not",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Gelen kutusu",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "Günlük not",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "Bugün",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planlayıcı",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Hatırlatıcı",
+    "forms": [
+     "Hatırlatıcılar"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban panosu",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhower matrisi",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Tuval",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Beyaz tahta",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Zihin haritası",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Grafik",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "El yazısı",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Şablon",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "Modül",
+    "forms": [],
+    "not": []
+   },
+   "Sync": {
+    "word": "Eşitleme",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Yedek",
+    "forms": [],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Geri dönüş noktası",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "Arama",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Komut paleti",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Hızlı geçiş",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Odak",
+    "forms": [],
+    "not": []
+   }
+  },
+  "ja": {
+   "Vault": {
+    "word": "ノートフォルダ",
+    "forms": [],
+    "not": []
+   },
+   "Note": {
+    "word": "ノート",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "バックリンク",
+    "forms": [],
+    "not": []
+   },
+   "Link": {
+    "word": "リンク",
+    "forms": [],
+    "not": []
+   },
+   "Embed": {
+    "word": "埋め込み",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "タグ",
+    "forms": [],
+    "not": []
+   },
+   "Mention": {
+    "word": "メンション",
+    "forms": [],
+    "not": []
+   },
+   "Task": {
+    "word": "タスク",
+    "forms": [],
+    "not": []
+   },
+   "Due date": {
+    "word": "期限",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "クイックキャプチャ",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Inbox",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "デイリーノート",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "今日",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "プランナー",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "リマインダー",
+    "forms": [],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "かんばんボード",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "アイゼンハワー・マトリクス",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "キャンバス",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "ホワイトボード",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "マインドマップ",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "グラフ",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "手書き",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "テンプレート",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "モジュール",
+    "forms": [],
+    "not": []
+   },
+   "Sync": {
+    "word": "同期",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "バックアップ",
+    "forms": [],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "スナップショット",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "検索",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "コマンドパレット",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "クイックスイッチャー",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "フォーカス",
+    "forms": [],
+    "not": []
+   }
+  },
+  "ru": {
+   "Vault": {
+    "word": "хранилище",
+    "forms": [],
+    "not": [
+     "сейф",
+     "хранилище паролей"
+    ]
+   },
+   "Note": {
+    "word": "заметка",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "обратная ссылка",
+    "forms": [
+     "обратные ссылки"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "ссылка",
+    "forms": [
+     "ссылки"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "вставка",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "тег",
+    "forms": [
+     "теги"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "упоминание",
+    "forms": [],
+    "not": []
+   },
+   "Task": {
+    "word": "задача",
+    "forms": [
+     "задачи"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "срок",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "быстрая заметка",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "«Входящие»",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "ежедневная заметка",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "Сегодня",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Планировщик",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "напоминание",
+    "forms": [
+     "напоминания"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "доска Канбан",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "матрица Эйзенхауэра",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "холст",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "белая доска",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "карта мыслей",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "граф",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "рукописный ввод",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "шаблон",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "модуль",
+    "forms": [
+     "модули"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "синхронизация",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "резервная копия",
+    "forms": [
+     "резервные копии"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "снимок",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "поиск",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "палитра команд",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "быстрый переход",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "фокус",
+    "forms": [],
+    "not": []
+   }
+  },
+  "uk": {
+   "Vault": {
+    "word": "сховище",
+    "forms": [],
+    "not": []
+   },
+   "Note": {
+    "word": "нотатка",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "зворотне посилання",
+    "forms": [
+     "зворотні посилання"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "посилання",
+    "forms": [
+     "посилання"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "вставка",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "тег",
+    "forms": [
+     "теги"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "згадка",
+    "forms": [
+     "згадки"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "завдання",
+    "forms": [
+     "завдання"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "термін",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "швидка нотатка",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "вхідні",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "щоденна нотатка",
+    "forms": [],
+    "not": []
+   },
+   "Today": {
+    "word": "Сьогодні",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Планувальник",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "нагадування",
+    "forms": [
+     "нагадування"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "дошка Канбан",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "матриця Ейзенхауера",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "полотно",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "біла дошка",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "ментальна карта",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "граф",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "рукописне введення",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "шаблон",
+    "forms": [],
+    "not": []
+   },
+   "Module": {
+    "word": "модуль",
+    "forms": [
+     "модулі"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "синхронізація",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "резервна копія",
+    "forms": [
+     "резервні копії"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "знімок",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "пошук",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "палітра команд",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "швидке перемикання",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "фокус",
+    "forms": [],
+    "not": []
+   }
+  },
+  "sr": {
+   "Vault": {
+    "word": "складиште",
+    "forms": [],
+    "not": [
+     "сеф"
+    ]
+   },
+   "Note": {
+    "word": "белешка",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "повратна веза",
+    "forms": [
+     "повратне везе",
+     "повратних веза"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "веза",
+    "forms": [
+     "везе",
+     "веза"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "уграђени садржај",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "ознака",
+    "forms": [
+     "ознаке"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "помен",
+    "forms": [
+     "помени"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "задатак",
+    "forms": [
+     "задатака"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "рок",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "брза белешка",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "пријемно сандуче",
+    "forms": [],
+    "not": []
+   },
+   "Daily note": {
+    "word": "дневна белешка",
+    "forms": [
+     "дневне белешке"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Данас",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "планер",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "подсетник",
+    "forms": [
+     "подсетници"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "канбан табла",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Ајзенхауерова матрица",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "платно",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "бела табла",
+    "forms": [],
+    "not": [
+     "табла"
+    ]
+   },
+   "Mind map": {
+    "word": "мапа ума",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "граф",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "рукопис",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "шаблон",
+    "forms": [
+     "шаблони"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "модул",
+    "forms": [
+     "модули"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "синхронизација",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "резервна копија",
+    "forms": [
+     "резервне копије"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "снимак",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "претрага",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "палета команди",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "брзо пребацивање",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "фокус",
+    "forms": [],
+    "not": []
+   }
+  },
+  "hr": {
+   "Vault": {
+    "word": "Spremište",
+    "forms": [],
+    "not": [
+     "trezor"
+    ]
+   },
+   "Note": {
+    "word": "Bilješka",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Povratna poveznica",
+    "forms": [
+     "povratne poveznice",
+     "povratnih poveznica"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Poveznica",
+    "forms": [
+     "poveznice",
+     "poveznica"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Ugrađeni sadržaj",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Oznaka",
+    "forms": [
+     "oznaka"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Spomen",
+    "forms": [
+     "spomeni"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Zadatak",
+    "forms": [
+     "zadaci",
+     "zadataka"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Rok",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Brzi zapis",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Inbox",
+    "forms": [],
+    "not": [
+     "pristigla pošta"
+    ]
+   },
+   "Daily note": {
+    "word": "Dnevna bilješka",
+    "forms": [
+     "dnevne bilješke"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Danas",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Podsjetnik",
+    "forms": [
+     "podsjetnici"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban ploča",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhowerova matrica",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Platno",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Bijela ploča",
+    "forms": [],
+    "not": [
+     "ploča"
+    ]
+   },
+   "Mind map": {
+    "word": "Mentalna mapa",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graf",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Rukopis",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Predložak",
+    "forms": [
+     "predlošci"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "moduli"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Sinkronizacija",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Sigurnosna kopija",
+    "forms": [
+     "sigurnosne kopije"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Snimka",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "Pretraživanje",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Paleta naredbi",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Brzi prelazak",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Fokus",
+    "forms": [],
+    "not": []
+   }
+  },
+  "bs": {
+   "Vault": {
+    "word": "Spremište",
+    "forms": [],
+    "not": [
+     "trezor"
+    ]
+   },
+   "Note": {
+    "word": "Bilješka",
+    "forms": [],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Povratna veza",
+    "forms": [
+     "povratne veze",
+     "povratnih veza"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Veza",
+    "forms": [
+     "veze"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Ugradnja",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Oznaka",
+    "forms": [
+     "oznaka"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Spominjanje",
+    "forms": [
+     "spominjanja"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Zadatak",
+    "forms": [
+     "zadataka"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Rok",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Brzi unos",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Inbox",
+    "forms": [],
+    "not": [
+     "prijemno sanduče"
+    ]
+   },
+   "Daily note": {
+    "word": "Dnevna bilješka",
+    "forms": [
+     "dnevne bilješke"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Danas",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Podsjetnik",
+    "forms": [
+     "podsjetnici"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban ploča",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhowerova matrica",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Platno",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Bijela tabla",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mapa uma",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graf",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Rukopis",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Šablon",
+    "forms": [
+     "šabloni"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "moduli"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Sinhronizacija",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Sigurnosna kopija",
+    "forms": [
+     "sigurnosne kopije"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Snimak",
+    "forms": [],
+    "not": []
+   },
+   "Search": {
+    "word": "Pretraga",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Paleta naredbi",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Brzo prebacivanje",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Fokus",
+    "forms": [],
+    "not": []
+   }
+  },
+  "gsw": {
+   "Vault": {
+    "word": "Notizordner",
+    "forms": [
+     "Notizordner"
+    ],
+    "not": [
+     "Tresor"
+    ]
+   },
+   "Note": {
+    "word": "Notiz",
+    "forms": [
+     "Notize"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Rückverwiis",
+    "forms": [
+     "Rückverwiis"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Link",
+    "forms": [
+     "Links"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Iibettig",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Tag",
+    "forms": [
+     "Tags"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Erwähnig",
+    "forms": [
+     "Erwähnige"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Ufgab",
+    "forms": [
+     "Ufgabe"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Fälligkeitsdatum",
+    "forms": [],
+    "not": []
+   },
+   "Capture": {
+    "word": "Schnällnotiz",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Iigang",
+    "forms": [],
+    "not": [
+     "Poschtiigang"
+    ]
+   },
+   "Daily note": {
+    "word": "Tagesnotiz",
+    "forms": [
+     "Tagesnotize"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Hüt",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Erinnerig",
+    "forms": [
+     "Erinnerige"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban-Board",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhower-Matrix",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Canvas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Whiteboard",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mindmap",
+    "forms": [
+     "Mindmaps"
+    ],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graph",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Handschrift",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Vorlag",
+    "forms": [
+     "Vorlage"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "Module"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Sync",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Backup",
+    "forms": [
+     "Backups"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Sicherigspunkt",
+    "forms": [
+     "Sicherigspunkt"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "Suech",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Befehlspalette",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Schnällwächsel",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Fokus",
+    "forms": [],
+    "not": []
+   }
+  },
+  "bar-it": {
+   "Vault": {
+    "word": "Notizordner",
+    "forms": [
+     "Notizordner"
+    ],
+    "not": [
+     "Tresor"
+    ]
+   },
+   "Note": {
+    "word": "Notiz",
+    "forms": [
+     "Notizn"
+    ],
+    "not": []
+   },
+   "Backlink": {
+    "word": "Backlink",
+    "forms": [
+     "Backlinks"
+    ],
+    "not": []
+   },
+   "Link": {
+    "word": "Link",
+    "forms": [
+     "Links"
+    ],
+    "not": []
+   },
+   "Embed": {
+    "word": "Einbettung",
+    "forms": [],
+    "not": []
+   },
+   "Tag": {
+    "word": "Tag",
+    "forms": [
+     "Tags"
+    ],
+    "not": []
+   },
+   "Mention": {
+    "word": "Erwähnung",
+    "forms": [
+     "Erwähnungen"
+    ],
+    "not": []
+   },
+   "Task": {
+    "word": "Aufgobe",
+    "forms": [
+     "Aufgobn"
+    ],
+    "not": []
+   },
+   "Due date": {
+    "word": "Fälligkeitsdatum",
+    "forms": [
+     "Fälligkeitsdaten"
+    ],
+    "not": []
+   },
+   "Capture": {
+    "word": "Schnellerfassung",
+    "forms": [],
+    "not": []
+   },
+   "Inbox": {
+    "word": "Eingang",
+    "forms": [],
+    "not": [
+     "Posteingang"
+    ]
+   },
+   "Daily note": {
+    "word": "Togesnotiz",
+    "forms": [
+     "Togesnotizn"
+    ],
+    "not": []
+   },
+   "Today": {
+    "word": "Heit",
+    "forms": [],
+    "not": []
+   },
+   "Planner": {
+    "word": "Planer",
+    "forms": [],
+    "not": []
+   },
+   "Reminder": {
+    "word": "Erinnerung",
+    "forms": [
+     "Erinnerungen"
+    ],
+    "not": []
+   },
+   "Kanban board": {
+    "word": "Kanban-Board",
+    "forms": [],
+    "not": []
+   },
+   "Eisenhower matrix": {
+    "word": "Eisenhower-Matrix",
+    "forms": [],
+    "not": []
+   },
+   "Canvas": {
+    "word": "Canvas",
+    "forms": [],
+    "not": []
+   },
+   "Whiteboard": {
+    "word": "Whiteboard",
+    "forms": [],
+    "not": []
+   },
+   "Mind map": {
+    "word": "Mindmap",
+    "forms": [],
+    "not": []
+   },
+   "Graph": {
+    "word": "Graph",
+    "forms": [],
+    "not": []
+   },
+   "Ink": {
+    "word": "Handschrift",
+    "forms": [],
+    "not": []
+   },
+   "Template": {
+    "word": "Vorlage",
+    "forms": [
+     "Vorlagn"
+    ],
+    "not": []
+   },
+   "Module": {
+    "word": "Modul",
+    "forms": [
+     "Module"
+    ],
+    "not": []
+   },
+   "Sync": {
+    "word": "Synchronisierung",
+    "forms": [],
+    "not": []
+   },
+   "Backup": {
+    "word": "Backup",
+    "forms": [
+     "Backups"
+    ],
+    "not": []
+   },
+   "Snapshot": {
+    "word": "Sicherungspunkt",
+    "forms": [
+     "Sicherungspunkte"
+    ],
+    "not": []
+   },
+   "Search": {
+    "word": "Suche",
+    "forms": [],
+    "not": []
+   },
+   "Command palette": {
+    "word": "Befehlspalette",
+    "forms": [],
+    "not": []
+   },
+   "Quick switcher": {
+    "word": "Schnellwechsel",
+    "forms": [],
+    "not": []
+   },
+   "Focus": {
+    "word": "Fokus",
+    "forms": [],
+    "not": []
+   }
+  }
+ }
+}

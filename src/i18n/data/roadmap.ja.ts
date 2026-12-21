@@ -1,0 +1,52 @@
+// Japanese text of /roadmap (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: no pronoun for the reader, polite です/ます in sentences, plain labels.
+// Terms: octapse-translations glossary/ja.md first, then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'ロードマップ | Octapse',
+  description: 'Octapse v0.1.0に入るものと、その次に来るもの。',
+  kicker: 'ロードマップ',
+  h1: '入るもの、次に来るもの、決して作らないもの。',
+  ledeSimple: '日付の約束はしません。それぞれの部分は、実際のスマートフォンやパソコンでうまく動くようになった時点で公開されます。',
+  ledeExpert: '日付はありません。各項目は、実機で動作した時点で公開されます。',
+  sectionLabel: 'ロードマップ',
+  after: 'v0.1.0以降',
+  never: '作らない',
+  firstSimpleH: '最初のバージョンに入るもの',
+  firstExpertH: 'v0.1.0に含まれるもの',
+  firstSimpleHtml: [
+    '<b>基本：</b>普通のファイルとして保存されるノート、ノート同士のリンク、検索、期限と繰り返しのあるやることリスト。',
+    '<b>自分でオンにする追加機能：</b>デイプランナー、ボード、「何を先にやるか」の表示と今日のリスト、リンクの地図、ピンボード、マインドマップ、ホワイトボード、ペンでの手書き、数式。',
+    '<b>ほかにも：</b>復元できるバックアップ、追加のウィンドウ、クイックメモ。',
+  ],
+  firstExpertHtml: '普通の<code>.md</code>フォルダ、エディター、バックリンク、検索、タスクと繰り返しタスク、オプションのプランナー、かんばん、アイゼンハワー・マトリクスと今日、グラフ、キャンバス、マインドマップ、ホワイトボード、スタイラスの手書き、KaTeX、スナップショットとバックアップ、ウィンドウの切り離し、クイックキャプチャ。',
+  pdfSimple: '整ったPDF',
+  syncSimple: '自分で選んだストレージサービスを通じたデバイス間の同期',
+  pdfExpert: 'TypstとPDFエクスポート',
+  syncExpert: 'WebDAV同期',
+  platforms: 'まずLinuxとAndroid{win}。',
+  thenWin: '、次にWindows',
+  nextSimpleH: '今後、アップデートで追加',
+  nextExpertH: '次に来るもの（アップデートで提供）',
+  next: [
+    { html: '<b>macOS、iPhone、iPad</b>。Apple Pencilにも対応。' },
+    { v: 'simple', html: '<b>図をドラッグして変更</b>：文書の中のグラフや図の点を動かすと、本文の数値も変わります。' },
+    { v: 'expert', html: '<b>Typstの図エディター</b>：描画された図のハンドルをドラッグすると、<code>.typ</code>ソースの数値が変わります。' },
+    { v: 'simple', html: '<b>Octapseの中でPDFを読む</b>：PDFを検索し、章やページに移動し、それぞれの横にメモを残せます。' },
+    { v: 'expert', html: '<b>内蔵のPDFリーダー</b>：検索、目次、ページへのリンク、各PDFの横に置くノート。' },
+    { v: 'simple', html: 'ノートに書いた<b>単語カード</b>で、スマートフォンでオフラインで勉強できます。' },
+    { v: 'expert', html: 'ノートに書いた<b>フラッシュカード</b>を、スマートフォンでオフラインで復習。' },
+    { v: 'simple', html: '<b>ウェブページをノートに保存</b>したり、デバイス上のほかのプログラムからノートを追加したりできます。自分でオンにするまではオフで、アカウントは不要です。' },
+    { v: 'expert', html: '<b>ローカルAPIとウェブクリッパー</b>。初期設定ではオフ、アカウント不要。' },
+    { v: 'simple', html: '<b>ほかのアプリからノートを移す</b>{apps}。プレビューを確認でき、先にバックアップを取り、元に戻すこともできます。' },
+    { v: 'expert', html: '<b>インポーター</b>{apps}。プレビュー、事前のスナップショット、元に戻す機能付き。' },
+  ],
+  appsSimpleHtml: '（EvernoteやNotionなど）',
+  appsExpertHtml: '（Evernote（<code>.enex</code>）とNotion向け）',
+  neverH: 'Octapseが決して作らないもの',
+  neverSimple: 'Octapseにしか読めない形式、必須のアカウント、操作の監視、やめられなくするためのポイントや連続記録、知らないうちにノートを書き換えること。',
+  neverExpert: '閉じたデータベース、必須のアカウント、テレメトリーやトラッキング、連続記録やバッジ、ノートを知らせずに書き換えること。',
+  endHeadline: 'ツールをその場で試してみませんか。',
+  endSecondary: 'インタラクティブデモを開く',
+};

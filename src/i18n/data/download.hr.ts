@@ -1,0 +1,55 @@
+// Croatian (hr) strings of /download and <DownloadCards />, plus the "example folders" link text. Drafted by Claude.
+// Informal "ti"; terms from octapse-translations glossary/hr.md and src/i18n/GLOSSARY.md.
+// File notes, summaries and the store note repeat src/data/releases.json, keyed the same.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Preuzmi Octapse za {where}',
+  description: 'Nabavi Octapse za {where}. Bilješke ostaju obične Markdown datoteke u mapi koju odabereš.',
+  kicker: 'Preuzimanje',
+  h1: 'Preuzmi Octapse',
+  ledeSimple: 'Odaberi svoj uređaj u nastavku. Bilješke ostaju u mapi koju odabereš, a ako jednom ukloniš Octapse, bilješke ostaju gdje jesu.',
+  ledeExpert: 'Jedna aplikacija za svaku platformu. Bilješke ostaju u mapi koju odabereš; deinstalacija Octapsea ostavlja ih gdje jesu.',
+  platformsH: 'Platforme',
+  noticeSimple: 'Još nije spremno: gumbi za preuzimanje pojavit će se ovdje s prvom javnom verzijom. Do tada ova stranica pokazuje što će biti ponuđeno.',
+  noticeExpert: 'Pretpregled prije izdanja: izravne poveznice na pakete i SHA-256 kontrolni zbrojevi bit će dostupni s prvim javnim izdanjem v0.1.0.',
+  pickH: 'Ne znaš koji ti treba?',
+  androidHtml: '<b>Android mobitel ili tablet:</b> uzmi datoteku <code>.apk</code> i otvori je na uređaju (Android jednom pita smije li je dopustiti)',
+  storeLive: ' ili nabavi Octapse na Google Playu.',
+  storeSoon: '. Octapse uskoro stiže i na Google Play.',
+  linuxHtml: '<b>Računalo s Linuxom:</b> za Fedoru uzmi <code>.rpm</code>, za Ubuntu i Debian <code>.deb</code>. Ne znaš koji Linux imaš? Uzmi <code>.AppImage</code>: jednu datoteku koju pokrećeš izravno, bez instalacije.',
+  elseLabel: 'Nešto drugo:',
+  notYetWin: 'Windows dolazi kasnije; Mac, iPhone i iPad nakon izlaska.',
+  notYetApple: 'Mac, iPhone i iPad dolaze nakon izlaska.',
+  afterHtml: '<b>Nakon instalacije:</b> otvori Octapse i odaberi mapu za svoje bilješke ili napravi novu. Možeš krenuti i od jednog od primjera (vidi: {folders}).',
+  checkSimpleH: 'Neobavezno: provjeri je li datoteka izvorna',
+  checkExpertH: 'Kako provjeriti preuzetu datoteku',
+  checkSimpleHtml: 'Svaka datoteka dolazi s dugim kodom, kontrolnim zbrojem. Ako se kod tvoje datoteke podudara s objavljenim, datoteka je stigla cijela i nepromijenjena. Većina ljudi ovo može preskočiti; korake ćeš naći pod <strong>Stručno</strong> na vrhu stranice.',
+  checkExpertHtml: 'Usporedi SHA-256 datoteke s onim navedenim u <code>SHA256SUMS</code>{sums}. Na Linuxu: <code>sha256sum datoteka</code>.',
+  notes: 'Napomene uz izdanje',
+  notesFor: ' za {tag}',
+  endHeadline: 'Već imaš bilješke u Markdownu?',
+  endSub: 'Usmjeri Octapse na bilo koju postojeću mapu bez pretvaranja ili uvoza datoteka.',
+  endSimpleHeadline: 'Već čuvaš bilješke u mapi?',
+  endSimpleSub: 'Otvori mapu koju već imaš. Ništa se ne pretvara i ništa se ne premješta.',
+  endPrimary: 'Isprobaj demo',
+  endSecondary: 'Kako prijeći',
+  status: { available: 'Dostupno', later: 'Kasnije', planned: 'Nakon izlaska' },
+  yours: 'Tvoj uređaj',
+  laterSimple: 'Kasnije: Windows 10 i 11, kad budu isprobani na stvarnim računalima.',
+  laterExpert: 'Kasnije: Windows 10 i 11, kad prođu provjeru prvog pokretanja na stvarnim računalima.',
+  minAndroid: 'Android {v} ili noviji.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'ako ne znaš', '.apk': 'mobitel ili tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'većina distribucija', '.apk': 'mobiteli i tableti', '.exe': 'instalacijski program' },
+  summaries: {
+    linux: 'Za Fedoru i druge distribucije.',
+    android: 'Mobiteli i tableti, uključujući unos olovkom. Za mapu s bilješkama izvan privatne pohrane aplikacije Androidu treba dopuštenje „Pristup svim datotekama“.',
+    windows: 'Windows 10 i 11.',
+    apple: 'Planirano, još bez datuma.',
+  },
+  storeNotes: { android: 'Uskoro na Google Playu.' },
+  getOn: 'Dostupno u trgovini {store}',
+  follow: 'Prati nova izdanja',
+};
+
+export const foldersLink = 'primjeri mapa';

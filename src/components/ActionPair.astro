@@ -1,0 +1,45 @@
+---
+// Unified 2-button CTA pair + optional sub-row directly underneath so primary action, secondary action,
+// and platform link never mix styles on a single uneven line.
+// Labels default to the page's language (src/i18n/strings/chrome.ts); links lead to the same language where translated.
+import { gates } from '../config/site';
+import releases from '../data/releases.json';
+import { langOf, localize, inParens } from '../i18n';
+import { chrome, platformList } from '../i18n/strings/chrome';
+const lang = langOf(Astro.url);
+const t = chrome[lang];
+
+interface Props {
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  showMeta?: boolean;
+}
+const {
+  primaryHref = '/download',
+  primaryLabel = releases.publicDownloads ? t.download : t.downloadPlanned,
+  secondaryHref = '/demo',
+  secondaryLabel = t.tryDemo,
+  showMeta = true,
+} = Astro.props;
+const platforms = platformList(lang, gates.windows);
+// Before the first public release (releases.json publicDownloads) nothing can be downloaded: the button reads
+// "Planned downloads", core.ts leaves it alone, and the sub-row names the platforms without a link.
+const live = releases.publicDownloads;
+const toDownload = primaryHref === '/download' && live;
+const dlFor = gates.windows ? 'linux android windows' : 'linux android';
+---
+<div class="cta-group">
+  <div class="cta-row">
+    <a class="btn btn-primary" href={localize(primaryHref, lang)} data-dl={toDownload ? dlFor : undefined} data-dl-label={toDownload ? t.downloadFor : undefined}>{primaryLabel}</a>
+    <a class="btn btn-quiet" href={localize(secondaryHref, lang)}>{secondaryLabel}</a>
+  </div>
+  {showMeta && (
+    <p class="cta-sub">
+      {live ? <a href={localize('/download', lang)}>{t.allDownloads}{inParens(lang, platforms)}</a> : <span>{platforms}</span>}
+      <span aria-hidden="true">&middot;</span>
+      <span>{t.noAccount}</span>
+    </p>
+  )}
+</div>

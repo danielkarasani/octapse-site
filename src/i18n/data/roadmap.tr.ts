@@ -1,0 +1,52 @@
+// Turkish text of /roadmap (src/i18n/strings/roadmap.ts), same shape as English.
+// Drafted by Claude. Address: informal "sen", imperatives and impersonal forms where they read naturally.
+// Terms: octapse-translations glossary/tr.md first (snapshot → geri dönüş noktası), then src/i18n/GLOSSARY.md.
+import type { Roadmap } from '../strings/roadmap';
+
+export const roadmap: Roadmap = {
+  title: 'Yol haritası | Octapse',
+  description: 'Octapse v0.1.0 ile neler geliyor, sırada neler var.',
+  kicker: 'Yol haritası',
+  h1: 'Neler geliyor, sırada ne var, ne asla olmayacak.',
+  ledeSimple: 'Tarih sözü yok: her bölüm, gerçek telefonlarda ve bilgisayarlarda iyi çalıştığında çıkar.',
+  ledeExpert: 'Tarih yok: her öğe gerçek cihazlarda çalıştığında çıkar.',
+  sectionLabel: 'Yol haritası',
+  after: 'v0.1.0 sonrası',
+  never: 'Asla',
+  firstSimpleH: 'İlk sürümde',
+  firstExpertH: 'v0.1.0 ile geliyor',
+  firstSimpleHtml: [
+    '<b>Temeller:</b> sıradan dosyalar olarak kaydedilen notlar, notlar arası bağlantılar, arama ve bitiş tarihli, yinelenen yapılacaklar listeleri.',
+    '<b>Senin açtığın ekstralar:</b> günlük planlayıcı, panolar, “önce ne” görünümü ve Bugün listesi, bağlantılarının haritası, mantar panolar, zihin haritaları, beyaz tahta, kalemle el yazısı ve matematik formülleri.',
+    '<b>Ayrıca:</b> geri yükleyebileceğin yedekler, ek pencereler ve hızlı notlar.',
+  ],
+  firstExpertHtml: 'Sade <code>.md</code> klasörleri, düzenleyici, geri bağlantılar, arama, görevler ve yinelenen görevler, isteğe bağlı planlayıcı, Kanban, Eisenhower ve Bugün, grafik, tuval, zihin haritaları, beyaz tahta, kalemle el yazısı, KaTeX, geri dönüş noktaları ve yedekler, ayrılabilen pencereler ve hızlı not.',
+  pdfSimple: 'Düzgün PDF’ler',
+  syncSimple: 'Seçtiğin bir depolama hizmeti üzerinden cihazların arasında eşitleme',
+  pdfExpert: 'Typst ve PDF dışa aktarımı',
+  syncExpert: 'WebDAV eşitleme',
+  platforms: 'Önce Linux ve Android{win}.',
+  thenWin: ', ardından Windows',
+  nextSimpleH: 'Daha sonra, güncellemelerle',
+  nextExpertH: 'Sırada, güncellemelerle',
+  next: [
+    { html: '<b>macOS, iPhone ve iPad</b>, Apple Pencil desteğiyle.' },
+    { v: 'simple', html: '<b>Bir şekli sürükleyerek değiştir</b>: bir belgedeki grafik ya da şemada bir noktayı taşı, metindeki sayıları da değişsin.' },
+    { v: 'expert', html: '<b>Typst şekil düzenleyici</b>: işlenmiş bir şekil üzerindeki tutamaçları sürüklemek, onun <code>.typ</code> kaynağındaki sayıları değiştirir.' },
+    { v: 'simple', html: '<b>PDF’leri Octapse içinde oku</b>: içlerinde ara, bir bölüme ya da sayfaya atla ve her birinin yanında not tut.' },
+    { v: 'expert', html: '<b>Yerleşik PDF okuyucu</b>: arama, ana hat, bir sayfaya bağlantılar ve her PDF’nin yanında notlar.' },
+    { v: 'simple', html: 'Notlarına yazılan, telefonunda çevrimdışı çalışabileceğin <b>bilgi kartları</b>.' },
+    { v: 'expert', html: 'Notlarına yazılan, telefonunda çevrimdışı tekrar edilen <b>bilgi kartları</b>.' },
+    { v: 'simple', html: '<b>Web sayfalarını notlarına kaydet</b> ve cihazındaki başka programların not eklemesine izin ver. Sen açana kadar kapalı, hesap gerekmez.' },
+    { v: 'expert', html: '<b>Yerel API ve web kırpıcı</b>, varsayılan olarak kapalı, hesap gerekmez.' },
+    { v: 'simple', html: '<b>Notlarını başka uygulamalardan getir</b>{apps}; önizlemeyle, önce bir yedekle ve geri alma imkânıyla.' },
+    { v: 'expert', html: '<b>İçe aktarıcılar</b>{apps}; önizleme, önce bir geri dönüş noktası ve geri alma ile.' },
+  ],
+  appsSimpleHtml: ' (örneğin Evernote ve Notion)',
+  appsExpertHtml: ' (Evernote <code>.enex</code> ve Notion için)',
+  neverH: 'Octapse uygulamasında asla olmayacaklar',
+  neverSimple: 'Yalnızca Octapse uygulamasının okuyabildiği bir biçim, zorunlu bir hesap, ne yaptığını izlemek, seni bağımlı tutacak puanlar ve seriler ya da notlarında senden habersiz yapılan değişiklikler.',
+  neverExpert: 'Kapalı bir veritabanı, zorunlu bir hesap, telemetri ya da izleme, seriler ya da rozetler veya notlarının sessizce yeniden yazılması.',
+  endHeadline: 'Araçları canlı denemek ister misin?',
+  endSecondary: 'Etkileşimli demoyu aç',
+};

@@ -1,0 +1,63 @@
+---
+// "Folder ideas" gallery on the homepage: everyday examples of what one Octapse folder can hold.
+// Filtering is pure CSS (radio chips + :has(), rules in home.css), so it works with JavaScript off.
+// Browsers without :has() simply show every card. The pointer spotlight (--x/--y) is set by core.ts §6.
+// Each card links its example folder, a .zip built from samples/<slug>/ (src/data/samples.ts, src/pages/[...lang]/samples/).
+// Text in the page's language: English cards from src/data/folders.ts, German and Italian from
+// src/i18n/strings/folders.ts (cards in src/i18n/data/folders.de.ts, .it.ts). Each language links its own
+// downloads: /samples/… in English, /de/samples/… and /it/samples/… with the translated notes.
+import { folderGroups, folders, type FolderIdea } from '../data/folders';
+import '../styles/folders.css';
+import { langOf } from '../i18n';
+import { foldersUi } from '../i18n/strings/folders';
+const lang = langOf(Astro.url);
+const t = foldersUi[lang];
+const cards = folders.map((f: FolderIdea) => ({ ...f, ...t.cards[f.slug] }));
+const count = (s: string) => s.replace('{n}', String(folders.length));
+const named = (s: string, name: string) => s.replace('{name}', name);
+const zipHref = (file: string) => `${lang === 'en' ? '' : `/${lang}`}/samples/${file}.zip`;
+
+// The extension decides the little file dot colour: note, sketch, or attachment.
+const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWith('.md') ? 'md' : 'att');
+---
+<div class="fi">
+  <fieldset class="fi-filter" data-reveal>
+    <legend class="sr-only">{t.legend}</legend>
+    {folderGroups.map((g, i) => (
+      <>
+        <input type="radio" name="fi-group" id={`fi-${g.id}`} value={g.id} checked={i === 0} class="sr-only" />
+        <label for={`fi-${g.id}`}>{t.groups[g.id] ?? g.label}</label>
+      </>
+    ))}
+    <input type="radio" name="fi-group" id="fi-all" value="all" class="sr-only" />
+    <label for="fi-all">{count(t.all)}</label>
+  </fieldset>
+
+  <ul class="fi-grid" role="list" aria-label={t.gridLabel} tabindex="0" data-spot>
+    {cards.map((f) => (
+      <li class="fi-card" data-g={f.group}>
+        <div class="fi-top">
+          <svg class="fi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>
+          <h3>{f.name}</h3>
+          <span class="fi-who">{f.who}</span>
+        </div>
+        <p>{f.desc}</p>
+        <ul class="fi-files" aria-label={named(t.filesLabel, f.name)}>
+          {f.files.map((file) => <li data-k={kind(file)}>{file}</li>)}
+        </ul>
+        <div class="fi-foot">
+          <span class="fi-tool only-expert">{f.tool}</span>
+          <a class="fi-get" href={zipHref(f.slug)} download aria-label={named(t.getLabel, f.name)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>{t.get}
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="fi-legend" aria-hidden="true"><span><i></i>{t.kindNote}</span><span><i class="ink"></i>{t.kindSketch}</span><span><i class="att"></i>{t.kindAttachment}</span></p>
+  <p class="fi-samples">
+    <span class="only-simple">{t.samplesSimple}</span>
+    <span class="only-expert" set:html={t.samplesExpertHtml} />
+    <a class="link-arrow" href={zipHref('octapse-examples')} download>{count(t.getAll)}</a>
+  </p>
+</div>

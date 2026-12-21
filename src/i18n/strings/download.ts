@@ -1,0 +1,319 @@
+// Strings of /download and <DownloadCards /> in every language (src/i18n/index.ts). English file notes, platform
+// summaries and the store note come from src/data/releases.json; German, Italian, Albanian and Chinese repeat them here, keyed the same.
+// Fields ending in Html may hold <code>, <b> and <a>; they are rendered with set:html.
+import type { Dict } from '../index';
+import { download as download_fr, foldersLink as foldersLink_fr } from '../data/download.fr';
+import { download as download_es, foldersLink as foldersLink_es } from '../data/download.es';
+import { download as download_pt, foldersLink as foldersLink_pt } from '../data/download.pt';
+import { download as download_pl, foldersLink as foldersLink_pl } from '../data/download.pl';
+import { download as download_cs, foldersLink as foldersLink_cs } from '../data/download.cs';
+import { download as download_tr, foldersLink as foldersLink_tr } from '../data/download.tr';
+import { download as download_ja, foldersLink as foldersLink_ja } from '../data/download.ja';
+import { download as download_ru, foldersLink as foldersLink_ru } from '../data/download.ru';
+import { download as download_uk, foldersLink as foldersLink_uk } from '../data/download.uk';
+import { download as download_sr, foldersLink as foldersLink_sr } from '../data/download.sr';
+import { download as download_hr, foldersLink as foldersLink_hr } from '../data/download.hr';
+import { download as download_bs, foldersLink as foldersLink_bs } from '../data/download.bs';
+import { download as download_gsw, foldersLink as foldersLink_gsw } from '../data/download.gsw';
+import { download as download_barit, foldersLink as foldersLink_barit } from '../data/download.bar-it';
+
+export type Download = {
+  title: string; // {where} = the platforms
+  description: string;
+  kicker: string;
+  h1: string;
+  ledeSimple: string;
+  ledeExpert: string;
+  platformsH: string;
+  noticeSimple: string;
+  noticeExpert: string;
+  pickH: string;
+  androidHtml: string; // followed by storeLive or storeSoon
+  storeLive: string;
+  storeSoon: string;
+  linuxHtml: string;
+  elseLabel: string;
+  notYetWin: string; // Windows not released yet
+  notYetApple: string; // Windows released
+  afterHtml: string; // {folders} = link to the example folders
+  checkSimpleH: string;
+  checkExpertH: string;
+  checkSimpleHtml: string;
+  checkExpertHtml: string; // {sums} = optional link to SHA256SUMS
+  notes: string; // "Release notes"
+  notesFor: string; // " for v0.1.0": {tag}
+  endHeadline: string;
+  endSub: string;
+  endSimpleHeadline: string;
+  endSimpleSub: string;
+  endPrimary: string;
+  endSecondary: string;
+  // <DownloadCards />
+  status: Record<'available' | 'later' | 'planned', string>;
+  /** Shown only on the card of the visitor's own system (core.ts adds .here). */
+  yours: string;
+  laterSimple: string;
+  laterExpert: string;
+  minAndroid: string; // {v}
+  plain: Record<string, string>; // Simple file notes, keyed by file label
+  fileNotes: Record<string, string>; // Expert file notes (English: releases.json)
+  summaries: Record<string, string>; // platform summaries (English: releases.json)
+  storeNotes: Record<string, string>; // store notes keyed by platform id (English: releases.json)
+  getOn: string; // {store}
+  follow: string;
+};
+
+export const download: Dict<Download> = {
+  en: {
+    title: 'Download Octapse for {where}',
+    description: 'Get Octapse for {where}. Notes stay plain Markdown files in a folder you choose.',
+    kicker: 'Download',
+    h1: 'Download Octapse',
+    ledeSimple: 'Pick your device below. Your notes stay in a folder you choose, and if you ever remove Octapse, your notes stay where they are.',
+    ledeExpert: 'One app for each platform. Your notes stay in a folder you choose; uninstalling Octapse leaves them where they are.',
+    platformsH: 'Platforms',
+    noticeSimple: 'Not ready yet: the download buttons appear here with the first public version. Until then, this page shows what will be offered.',
+    noticeExpert: 'Pre-release preview: direct package links and SHA-256 checksums will go live with the first public v0.1.0 release.',
+    pickH: 'Not sure which one you need?',
+    androidHtml: '<b>Android phone or tablet:</b> take the <code>.apk</code> file and open it on your device (Android asks once whether to allow it)',
+    storeLive: ', or get Octapse from Google Play.',
+    storeSoon: '. Octapse is also coming to Google Play.',
+    linuxHtml: '<b>Computer with Linux:</b> Fedora takes the <code>.rpm</code>, Ubuntu and Debian take the <code>.deb</code>. Not sure which Linux you have? Take the <code>.AppImage</code>: one file you start directly, without installing.',
+    elseLabel: 'Something else:',
+    notYetWin: 'Windows comes later; Mac, iPhone and iPad after launch.',
+    notYetApple: 'Mac, iPhone and iPad come after launch.',
+    afterHtml: '<b>After installing:</b> open Octapse and pick a folder for your notes, or make a new one. You can also start from one of the {folders}.',
+    checkSimpleH: 'Optional: make sure a file is genuine',
+    checkExpertH: 'How to check a download',
+    checkSimpleHtml: 'Each file comes with a long code, its checksum. If your file’s code matches the published one, the file arrived complete and unchanged. Most people can skip this; switch to <strong>Expert</strong> at the top for the steps.',
+    checkExpertHtml: "Compare the file's SHA-256 with the one listed in <code>SHA256SUMS</code>{sums}. On Linux: <code>sha256sum file</code>.",
+    notes: 'Release notes',
+    notesFor: ' for {tag}',
+    endHeadline: 'Already have Markdown notes?',
+    endSub: 'Point Octapse at any existing folder without converting or importing files.',
+    endSimpleHeadline: 'Already keep notes in a folder?',
+    endSimpleSub: 'Open the folder you already have. Nothing is converted, and nothing is moved.',
+    endPrimary: 'Try live demo',
+    endSecondary: 'How to switch',
+    status: { available: 'Available', later: 'Later', planned: 'After launch' },
+    yours: 'Your device',
+    laterSimple: 'Later: Windows 10 and 11, once it has been tested on real computers.',
+    laterExpert: 'Later: Windows 10 and 11, once it passes its first-start check on real machines.',
+    minAndroid: 'Android {v} or newer.',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'if unsure', '.apk': 'phone or tablet' },
+    fileNotes: {},
+    summaries: {},
+    storeNotes: {},
+    getOn: 'Get it on {store}',
+    follow: 'Follow new releases',
+  },
+  de: {
+    title: 'Octapse für {where} herunterladen',
+    description: 'Octapse für {where}. Notizen bleiben einfache Markdown-Dateien in einem Ordner deiner Wahl.',
+    kicker: 'Download',
+    h1: 'Octapse herunterladen',
+    ledeSimple: 'Wähle unten dein Gerät. Deine Notizen bleiben in einem Ordner, den du aussuchst. Und wenn du Octapse einmal entfernst, bleiben deine Notizen, wo sie sind.',
+    ledeExpert: 'Eine App pro Plattform. Deine Notizen bleiben in einem Ordner deiner Wahl; deinstallierst du Octapse, bleiben sie dort.',
+    platformsH: 'Plattformen',
+    noticeSimple: 'Noch nicht so weit: Die Download-Knöpfe erscheinen hier mit der ersten öffentlichen Version. Bis dahin zeigt diese Seite, was es geben wird.',
+    noticeExpert: 'Vorschau vor dem Release: Direkte Paket-Links und SHA-256-Prüfsummen gehen mit dem ersten öffentlichen Release v0.1.0 online.',
+    pickH: 'Nicht sicher, welche Datei du brauchst?',
+    androidHtml: '<b>Android-Handy oder -Tablet:</b> Nimm die Datei <code>.apk</code> und öffne sie auf deinem Gerät (Android fragt einmal, ob du das erlaubst)',
+    storeLive: ', oder hol dir Octapse bei Google Play.',
+    storeSoon: '. Octapse kommt auch zu Google Play.',
+    linuxHtml: '<b>Computer mit Linux:</b> Für Fedora nimm die <code>.rpm</code>, für Ubuntu und Debian die <code>.deb</code>. Du weißt nicht, welches Linux du hast? Nimm die <code>.AppImage</code>: eine einzige Datei, die du direkt startest, ohne Installation.',
+    elseLabel: 'Etwas anderes:',
+    notYetWin: 'Windows kommt später, Mac, iPhone und iPad nach dem Start.',
+    notYetApple: 'Mac, iPhone und iPad kommen nach dem Start.',
+    afterHtml: '<b>Nach der Installation:</b> Öffne Octapse und wähle einen Ordner für deine Notizen, oder leg einen neuen an. Du kannst auch mit einem der {folders} beginnen.',
+    checkSimpleH: 'Freiwillig: prüfen, ob eine Datei echt ist',
+    checkExpertH: 'So prüfst du einen Download',
+    checkSimpleHtml: 'Zu jeder Datei gibt es einen langen Code, ihre Prüfsumme. Stimmt der Code deiner Datei mit dem veröffentlichten überein, ist die Datei vollständig und unverändert angekommen. Die meisten können das überspringen; wechsle oben auf <strong>Experte</strong> für die Schritte.',
+    checkExpertHtml: 'Vergleiche die SHA-256 der Datei mit dem Eintrag in <code>SHA256SUMS</code>{sums}. Unter Linux: <code>sha256sum datei</code>.',
+    notes: 'Versionshinweise',
+    notesFor: ' zu {tag}',
+    endHeadline: 'Schon Notizen in Markdown?',
+    endSub: 'Öffne mit Octapse jeden vorhandenen Ordner, ohne Dateien umzuwandeln oder zu importieren.',
+    endSimpleHeadline: 'Deine Notizen liegen schon in einem Ordner?',
+    endSimpleSub: 'Öffne einfach den Ordner, den du schon hast. Nichts wird umgewandelt, nichts verschoben.',
+    endPrimary: 'Demo ausprobieren',
+    endSecondary: 'So steigst du um',
+    status: { available: 'Erhältlich', later: 'Später', planned: 'Nach dem Start' },
+    yours: 'Dein Gerät',
+    laterSimple: 'Später: Windows 10 und 11, sobald es auf echten Computern getestet ist.',
+    laterExpert: 'Später: Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
+    minAndroid: 'Android {v} oder neuer.',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'wenn unsicher', '.apk': 'Handy oder Tablet' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'die meisten Distributionen', '.apk': 'Handys und Tablets', '.exe': 'Installationsprogramm' },
+    summaries: {
+      linux: 'Für Fedora und andere Distributionen.',
+      android: 'Handys und Tablets, auch mit Stift. Für einen Notizordner außerhalb des privaten App-Speichers verlangt Android die Berechtigung „Zugriff auf alle Dateien“.',
+      windows: 'Windows 10 und 11.',
+      apple: 'Geplant, noch ohne Termin.',
+    },
+    storeNotes: { android: 'Kommt zu Google Play.' },
+    getOn: 'Bei {store} holen',
+    follow: 'Neuen Versionen folgen',
+  },
+  it: {
+    title: 'Scarica Octapse per {where}',
+    description: 'Octapse per {where}. Le note restano semplici file Markdown in una cartella che scegli tu.',
+    kicker: 'Download',
+    h1: 'Scarica Octapse',
+    ledeSimple: 'Scegli qui sotto il tuo dispositivo. Le tue note restano in una cartella che scegli tu, e se un giorno rimuovi Octapse, le note restano dove sono.',
+    ledeExpert: "Un'app per ogni piattaforma. Le note restano in una cartella a tua scelta; disinstallando Octapse rimangono lì.",
+    platformsH: 'Piattaforme',
+    noticeSimple: 'Non ancora pronto: i pulsanti di download compariranno qui con la prima versione pubblica. Fino ad allora questa pagina mostra cosa verrà offerto.',
+    noticeExpert: 'Anteprima pre-release: i link diretti ai pacchetti e i checksum SHA-256 arriveranno con la prima release pubblica v0.1.0.',
+    pickH: 'Non sai quale ti serve?',
+    androidHtml: '<b>Telefono o tablet Android:</b> prendi il file <code>.apk</code> e aprilo sul dispositivo (Android chiede una volta se permetterlo)',
+    storeLive: ', oppure scarica Octapse da Google Play.',
+    storeSoon: '. Octapse arriverà anche su Google Play.',
+    linuxHtml: "<b>Computer con Linux:</b> per Fedora prendi il <code>.rpm</code>, per Ubuntu e Debian il <code>.deb</code>. Non sai quale Linux hai? Prendi l'<code>.AppImage</code>: un unico file che avvii direttamente, senza installarlo.",
+    elseLabel: 'Altro:',
+    notYetWin: 'Windows arriva più avanti; Mac, iPhone e iPad dopo il lancio.',
+    notYetApple: 'Mac, iPhone e iPad arrivano dopo il lancio.',
+    afterHtml: "<b>Dopo l'installazione:</b> apri Octapse e scegli una cartella per le tue note, oppure creane una nuova. Puoi anche partire da una delle {folders}.",
+    checkSimpleH: 'Facoltativo: verifica che un file sia autentico',
+    checkExpertH: 'Come verificare un download',
+    checkSimpleHtml: 'Ogni file ha un lungo codice, il suo checksum. Se il codice del tuo file coincide con quello pubblicato, il file è arrivato completo e intatto. Quasi tutti possono saltare questo passaggio; passa a <strong>Esperto</strong> in alto per i passaggi.',
+    checkExpertHtml: "Confronta l'SHA-256 del file con quello elencato in <code>SHA256SUMS</code>{sums}. Su Linux: <code>sha256sum file</code>.",
+    notes: 'Note di rilascio',
+    notesFor: ' di {tag}',
+    endHeadline: 'Hai già note in Markdown?',
+    endSub: 'Apri con Octapse qualsiasi cartella esistente, senza convertire né importare file.',
+    endSimpleHeadline: 'Tieni già le note in una cartella?',
+    endSimpleSub: 'Apri la cartella che hai già. Niente viene convertito, niente viene spostato.',
+    endPrimary: 'Prova la demo',
+    endSecondary: 'Come passare a Octapse',
+    status: { available: 'Disponibile', later: 'Più avanti', planned: 'Dopo il lancio' },
+    yours: 'Il tuo dispositivo',
+    laterSimple: 'Più avanti: Windows 10 e 11, dopo le prove su computer veri.',
+    laterExpert: 'Più avanti: Windows 10 e 11, quando supera il test del primo avvio su macchine reali.',
+    minAndroid: 'Android {v} o successivo.',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'nel dubbio', '.apk': 'telefono o tablet' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'quasi tutte le distribuzioni', '.apk': 'telefoni e tablet', '.exe': 'programma di installazione' },
+    summaries: {
+      linux: 'Per Fedora e altre distribuzioni.',
+      android: 'Telefoni e tablet, anche con penna. Per una cartella delle note fuori dall’archiviazione privata dell’app, Android richiede l’autorizzazione «Accesso a tutti i file».',
+      windows: 'Windows 10 e 11.',
+      apple: 'In programma, ancora senza data.',
+    },
+    storeNotes: { android: 'In arrivo su Google Play.' },
+    getOn: 'Scarica da {store}',
+    follow: 'Segui le nuove versioni',
+  },
+  sq: {
+    title: 'Shkarkoni Octapse për {where}',
+    description: 'Merrni Octapse për {where}. Shënimet mbeten skedarë të thjeshtë Markdown në një dosje që zgjidhni ju.',
+    kicker: 'Shkarkimi',
+    h1: 'Shkarkoni Octapse',
+    ledeSimple: 'Zgjidhni pajisjen tuaj më poshtë. Shënimet tuaja mbeten në një dosje që zgjidhni ju, dhe nëse e hiqni ndonjëherë Octapse, shënimet mbeten aty ku janë.',
+    ledeExpert: 'Një aplikacion për çdo platformë. Shënimet tuaja mbeten në një dosje që zgjidhni ju; çinstalimi i Octapse i lë aty ku janë.',
+    platformsH: 'Platformat',
+    noticeSimple: 'Ende jo gati: butonat e shkarkimit shfaqen këtu me versionin e parë publik. Deri atëherë, kjo faqe tregon çfarë do të ofrohet.',
+    noticeExpert: 'Parapamje para versionit të parë: lidhjet e drejtpërdrejta të paketave dhe shumat e kontrollit SHA-256 do të dalin me versionin e parë publik v0.1.0.',
+    pickH: 'Nuk jeni të sigurt cilin ju duhet?',
+    androidHtml: '<b>Telefon ose tablet Android:</b> merrni skedarin <code>.apk</code> dhe hapeni në pajisjen tuaj (Android pyet një herë nëse ta lejojë)',
+    storeLive: ', ose merreni Octapse nga Google Play.',
+    storeSoon: '. Octapse do të vijë edhe në Google Play.',
+    linuxHtml: '<b>Kompjuter me Linux:</b> për Fedora merrni <code>.rpm</code>, për Ubuntu dhe Debian merrni <code>.deb</code>. Nuk e dini cilin Linux keni? Merrni <code>.AppImage</code>: një skedar i vetëm që e nisni drejtpërdrejt, pa instalim.',
+    elseLabel: 'Diçka tjetër:',
+    notYetWin: 'Windows vjen më vonë; Mac, iPhone dhe iPad pas lançimit.',
+    notYetApple: 'Mac, iPhone dhe iPad vijnë pas lançimit.',
+    afterHtml: '<b>Pas instalimit:</b> hapni Octapse dhe zgjidhni një dosje për shënimet tuaja, ose krijoni një të re. Mund të nisni edhe nga një prej {folders}.',
+    checkSimpleH: 'Opsionale: sigurohuni që një skedar është origjinal',
+    checkExpertH: 'Si të kontrolloni një shkarkim',
+    checkSimpleHtml: 'Çdo skedar vjen me një kod të gjatë, shumën e tij të kontrollit. Nëse kodi i skedarit tuaj përputhet me atë të publikuar, skedari ka mbërritur i plotë dhe i pandryshuar. Shumica e njerëzve mund ta kapërcejnë këtë; kaloni te <strong>Ekspert</strong> në krye për hapat.',
+    checkExpertHtml: 'Krahasoni SHA-256 të skedarit me atë që është në listën <code>SHA256SUMS</code>{sums}. Në Linux: <code>sha256sum file</code>.',
+    notes: 'Shënimet e versionit',
+    notesFor: ' për {tag}',
+    endHeadline: 'Keni tashmë shënime Markdown?',
+    endSub: 'Hapni me Octapse çdo dosje ekzistuese, pa konvertuar ose importuar skedarë.',
+    endSimpleHeadline: 'I mbani tashmë shënimet në një dosje?',
+    endSimpleSub: 'Hapni dosjen që keni tashmë. Asgjë nuk konvertohet dhe asgjë nuk zhvendoset.',
+    endPrimary: 'Provoni demonstrimin',
+    endSecondary: 'Si të kaloni në Octapse',
+    status: { available: 'Në dispozicion', later: 'Më vonë', planned: 'Pas lançimit' },
+    yours: 'Pajisja juaj',
+    laterSimple: 'Më vonë: Windows 10 dhe 11, pasi të jetë provuar në kompjuterë të vërtetë.',
+    laterExpert: 'Më vonë: Windows 10 dhe 11, pasi të kalojë kontrollin e nisjes së parë në makina reale.',
+    minAndroid: 'Android {v} ose më i ri.',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'nëse nuk jeni të sigurt', '.apk': 'telefon ose tablet' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'shumica e shpërndarjeve', '.apk': 'telefona dhe tabletë', '.exe': 'programi i instalimit' },
+    summaries: {
+      linux: 'Për Fedora dhe shpërndarje të tjera.',
+      android: 'Telefona dhe tabletë, edhe me laps elektronik. Për një dosje shënimesh jashtë hapësirës private të aplikacionit, Android-i kërkon lejen „Qasje te të gjithë skedarët“.',
+      windows: 'Windows 10 dhe 11.',
+      apple: 'Në plan, ende pa datë.',
+    },
+    storeNotes: { android: 'Së shpejti në Google Play.' },
+    getOn: 'Merreni në {store}',
+    follow: 'Ndiqni versionet e reja',
+  },
+  zh: {
+    title: '下载适用于 {where} 的 Octapse',
+    description: '获取适用于 {where} 的 Octapse。笔记始终是你所选文件夹里的纯 Markdown 文件。',
+    kicker: '下载',
+    h1: '下载 Octapse',
+    ledeSimple: '在下面选择你的设备。你的笔记保存在你选择的文件夹里；即使哪天删除了 Octapse，笔记也留在原处。',
+    ledeExpert: '每个平台一个应用。笔记保存在你选择的文件夹里；卸载 Octapse 后，它们仍留在原处。',
+    platformsH: '平台',
+    noticeSimple: '还没准备好：第一个公开版本发布时，下载按钮会出现在这里。在此之前，本页展示将要提供的内容。',
+    noticeExpert: '发布前预览：直接的安装包链接和 SHA-256 校验和将随第一个公开版本 v0.1.0 上线。',
+    pickH: '不确定该选哪个？',
+    androidHtml: '<b>Android 手机或平板：</b>下载 <code>.apk</code> 文件，在设备上打开它（Android 会询问一次是否允许）',
+    storeLive: '，或者从 Google Play 获取 Octapse。',
+    storeSoon: '。Octapse 也即将上架 Google Play。',
+    linuxHtml: '<b>装 Linux 的电脑：</b>Fedora 用 <code>.rpm</code>，Ubuntu 和 Debian 用 <code>.deb</code>。不确定自己用的是哪种 Linux？选 <code>.AppImage</code>：一个文件，直接启动，无需安装。',
+    elseLabel: '其他设备：',
+    notYetWin: 'Windows 稍后推出；Mac、iPhone 和 iPad 在正式发布之后。',
+    notYetApple: 'Mac、iPhone 和 iPad 在正式发布之后推出。',
+    afterHtml: '<b>安装之后：</b>打开 Octapse，为笔记选择一个文件夹，或者新建一个。你也可以从一个{folders}开始。',
+    checkSimpleH: '可选：确认文件真实可靠',
+    checkExpertH: '如何校验下载的文件',
+    checkSimpleHtml: '每个文件都有一串很长的代码，叫作校验和。如果你的文件的代码与公布的一致，说明文件完整无损、没有被改动。大多数人可以跳过这一步；想看具体步骤，请在顶部切换到<strong>专家</strong>。',
+    checkExpertHtml: '把文件的 SHA-256 与 <code>SHA256SUMS</code>{sums} 中列出的值进行比较。在 Linux 上：<code>sha256sum 文件名</code>。',
+    notes: '版本说明',
+    notesFor: '（{tag}）',
+    endHeadline: '已经有 Markdown 笔记了？',
+    endSub: '让 Octapse 直接打开任何现有文件夹，无需转换或导入文件。',
+    endSimpleHeadline: '你的笔记已经放在一个文件夹里？',
+    endSimpleSub: '打开你已有的文件夹即可。不会转换任何内容，也不会移动任何东西。',
+    endPrimary: '试用在线演示',
+    endSecondary: '如何迁移',
+    status: { available: '可用', later: '稍后', planned: '正式发布后' },
+    yours: '你的设备',
+    laterSimple: '稍后：Windows 10 和 11，在真实电脑上测试过之后推出。',
+    laterExpert: '稍后：Windows 10 和 11，在真实机器上通过首次启动检查之后推出。',
+    minAndroid: '需要 Android {v} 或更高版本。',
+    plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu、Debian', '.AppImage': '不确定时选这个', '.apk': '手机或平板' },
+    fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian、Ubuntu', '.AppImage': '大多数发行版', '.apk': '手机和平板', '.exe': '安装程序' },
+    summaries: {
+      linux: '适用于 Fedora 和其他发行版。',
+      android: '手机和平板，也支持手写笔输入。若把笔记放在应用私有存储之外的文件夹，Android 会要求授予“所有文件访问权限”。',
+      windows: 'Windows 10 和 11。',
+      apple: '已在计划中，暂无日期。',
+    },
+    storeNotes: { android: '即将上架 Google Play。' },
+    getOn: '在 {store} 获取',
+    follow: '关注新版本',
+  },
+  fr: download_fr,
+  es: download_es,
+  pt: download_pt,
+  pl: download_pl,
+  cs: download_cs,
+  tr: download_tr,
+  ja: download_ja,
+  ru: download_ru,
+  uk: download_uk,
+  sr: download_sr,
+  hr: download_hr,
+  bs: download_bs,
+  gsw: download_gsw,
+  'bar-it': download_barit,
+};
+
+/** The link text of the example folders inside afterHtml. */
+export const foldersLink: Dict<string> = { en: 'example folders', de: 'Beispielordner', it: 'cartelle di esempio', sq: 'dosjeve shembull', zh: '示例文件夹', fr: foldersLink_fr, es: foldersLink_es, pt: foldersLink_pt, pl: foldersLink_pl, cs: foldersLink_cs, tr: foldersLink_tr, ja: foldersLink_ja, ru: foldersLink_ru, uk: foldersLink_uk, sr: foldersLink_sr, hr: foldersLink_hr, bs: foldersLink_bs, gsw: foldersLink_gsw, 'bar-it': foldersLink_barit };

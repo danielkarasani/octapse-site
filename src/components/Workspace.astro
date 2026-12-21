@@ -1,0 +1,496 @@
+---
+// Hero workspace preview: Notes & links (Files/Tags/Links sidebar, 4-state tasks, Command Palette, Focus mode),
+// Planner & focus (day queue reorder, presets, weekly quest, calm heatmap, Time log), and
+// Ink, maps & canvas (5-domain SVG diagrams, Mind map, Canvas board, offline Whiteboard).
+// Text: src/i18n/strings/workspace.ts; the texts demo.ts writes after a click sit in data-* attributes here.
+import Shot from './Shot.astro';
+import DomainDiagrams from './DomainDiagrams.astro';
+import { gates } from '../config/site';
+import { shots } from '../data/shots';
+import '../styles/illustrations.css';
+import { langOf, langTags } from '../i18n';
+import { workspace } from '../i18n/strings/workspace';
+
+const lang = langOf(Astro.url);
+const t = workspace[lang];
+const { notes: n, plan: p, vis: v } = t;
+const drawn = !shots['hero-notes'] || !shots['hero-planner'] || !shots['hero-visual'];
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fill = (html: string, parts: Record<string, string>) => html.replace(/\{(\w+)\}/g, (m, k) => parts[k] ?? m);
+const stem = (file: string) => file.replace(/\.md$/, '');
+const btn = (attrs: string, text: string) => `<button type="button" class="note-link-btn" ${attrs}>${esc(text)}</button>`;
+const num = (x: number) => x.toLocaleString(langTags[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const count = (done: number, total: number) => t.count.replace('{done}', String(done)).replace('{total}', String(total));
+const linked = (k: number) => t.linked.replace('{n}', String(k));
+const heat = (d: string, m: number) => p.heat.replace('{d}', d).replace('{m}', String(m));
+const hl = (i: number, tok: string) => `[<span class="raw-hl" data-src-task="${i}">${tok}</span>]`;
+const dim = (s: string) => `<span class="raw-dim">${esc(s)}</span>`;
+
+type Id = keyof typeof n;
+const ids: Id[] = ['weekly', 'study', 'writing', 'dev', 'energy', 'pid', 'econ', 'daily'];
+// data-group values are fixed identifiers, the same in every language.
+const groupKey: Record<Id, string> = { weekly: 'Personal', study: 'Study', writing: 'Writing', dev: 'Dev', energy: 'Energy', pid: 'Engineering', econ: 'Economics', daily: 'Daily' };
+const tags: [Id, string, number][] = [
+  ['weekly', '#project/q1', 2], ['study', '#course/thermo', 1], ['writing', '#draft/chapters', 3], ['dev', '#rfc/local-api', 1],
+  ['energy', '#field/energy', 1], ['pid', '#field/control', 1], ['econ', '#field/econ', 1], ['daily', '#status/doing', 2],
+];
+const econLink = `[[${stem(n.econ.file)}]]`;
+const promote = `bl-head=${linked(3)}||bl-out=${t.promoted.replace('{link}', econLink).replace('{file}', n.weekly.file)}||weekly-ul-btn=${econLink}||weekly-ul-src=${econLink}`;
+const toWeekly = btn('data-note="weekly"', stem(n.weekly.file));
+const dispatch = btn('data-go="h-t3,d-t-energy"', 'Microgrid-Dispatch.ink.svg');
+const wk = t.weekly;
+const weeklySrc = [
+  dim(wk.srcH), esc(wk.srcLine), fill(wk.srcReviewHtml, { mention: `<span id="weekly-ul-src">${esc(t.mention)}</span>` }), '',
+  `- ${hl(0, 'x')} ${esc(wk.tasks[0])} @due(2026-12-15)`,
+  `- ${hl(1, '&nbsp;')} ${esc(wk.tasks[1])} @due(2026-12-17)`,
+  `- ${hl(2, '&nbsp;')} ${esc(wk.tasks[2])} @due(2026-12-19)`,
+].join('\n');
+const st = t.study;
+const studySrc = [dim(st.srcH), `${esc(st.sketchLbl)} ![[${esc(st.sketch)}]]`, '$$\\eta_{Carnot} = 1 - \\frac{T_C}{T_H}$$', `- [ ] ${esc(st.task)} @due(2026-12-21)`].join('\n');
+const wr = t.writing;
+const writingSrc = [dim(`# ${wr.title}`), `## ${esc(wr.chapters[0][0])} - ${esc(wr.chapters[0][1])} #status/done`, `## ${esc(wr.chapters[1][0])} - ${esc(wr.chapters[1][1])} #status/doing`, `- [ ] ${esc(wr.task)}`].join('\n');
+const dv = t.dev;
+const devSrc = [dim(`# ${dv.title}`), `${esc(dv.boardLbl)} [[${esc(dv.boardLink)}]]`, '```text', esc(dv.eq.split(' → ').slice(0, 3).join(' -> ')), '```', `- [x] ${esc(dv.task)}`].join('\n');
+const en = t.energy;
+const energySrc = [
+  dim(`# ${en.title}`), `${esc(en.dispatchLbl)} ![[Microgrid-Dispatch.ink.svg]]`, '$$P_{bat}(t) = P_{PV}(t) - P_{load}(t) - P_{grid}(t)$$',
+  ...[en.head, ...en.rows].map((r) => `| ${r.map(esc).join(' | ')} |`),
+].join('\n');
+const pd = t.pid;
+const pidSrc = [
+  dim(`# ${pd.title}`), `${esc(pd.loopLbl)} ![[PID-Loop.ink.svg]]`, `${esc(pd.beamLbl)} ![[Beam-SFD-BMD.ink.svg]]`,
+  '$$u(t) = K_p e(t) + K_i \\int e(\\tau)\\,d\\tau + K_d \\dot{e}(t)$$', `- ${hl(3, '&nbsp;')} ${esc(pd.taskSrc)} @due(2026-12-17)`,
+].join('\n');
+const ec = t.econ;
+const econSrc = [dim(`# ${ec.title}`), `${esc(ec.chartLbl)} ![[Market-BreakEven.ink.svg]]`, esc(ec.katex), ...ec.lines.map(esc)].join('\n');
+const logLines = t.daily.log.map(([time, what]) => `- ${time} ${what}`).join('\n');
+const dailySrc = `${dim('# 2026-12-17')}\n${dim('## Time log')}\n${esc(logLines)}`;
+const queue: [string, string, string, string][] = [
+  ['1', wk.tasks[1], `${stem(n.weekly.file)} · @est(45m) · ↻ ${p.recurs}`, 'q-item now'],
+  ['2', wk.tasks[2], `${stem(n.weekly.file)} · @est(30m)`, 'q-item'],
+  ['3', pd.task, `${stem(n.pid.file)} · @est(60m)`, 'q-item'],
+  ['0', wk.tasks[0], `${stem(n.weekly.file)} · ${p.done}`, 'q-item done'],
+];
+const heatLvl = [2, 1, 3, 2, 0, 1, 0];
+const heatMins = [50, 25, 95, 85, 0, 30, 0];
+const mapNotes: Id[] = ['weekly', 'energy', 'pid'];
+const cvTypes = ['note', 'ink', 'ink', 'econ'];
+const colors = ['ocean', 'amber', 'green'];
+---
+<figure data-md-skip class="app-showcase" aria-label={t.figure}>
+  <div class="app-frame spot" id="app-frame">
+    <div class="win-header">
+      <div class="win-loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span id="win-path">{n.weekly.path}</span>
+      </div>
+      <div class="seg" role="tablist" aria-label={t.views}>
+        <button type="button" role="tab" id="h-t1" aria-controls="h-p1" aria-selected="true">{t.tabs[0]}</button>
+        <button type="button" role="tab" data-key="planner" id="h-t2" aria-controls="h-p2" aria-selected="false" tabindex="-1">{t.tabs[1]}</button>
+        <button type="button" role="tab" id="h-t3" aria-controls="h-p3" aria-selected="false" tabindex="-1">{t.tabs[2]}</button>
+      </div>
+      <div class="win-controls">
+        <button type="button" class="hdr-btn" id="cmd-btn" data-cmd="t" aria-expanded="false" aria-controls="cmd-drawer"><kbd>{t.cmdKey}</kbd> {t.commands}</button>
+        <button type="button" class="hdr-btn" id="focus-btn" data-focus-mode data-tog="pressed" data-cls="app-frame:is-focus" aria-pressed="false">{t.focus}</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Command Palette / Quick Switcher (Ctrl+K / > commands) -->
+    <div class="cmd-drawer" id="cmd-drawer" hidden>
+      <div class="cmd-top">
+        <input type="search" id="cmd-input" class="side-filter" placeholder={t.cmdPlaceholder} aria-label={t.cmdAria}>
+        <button type="button" class="hdr-btn" data-cmd="0">{t.close}</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label={t.cmdListAria}>
+        {ids.filter((id) => id !== 'daily').map((id) => (
+          <>{' '}<button type="button" class="cmd-row" data-cmd-row data-cmd-q={n[id].q} data-go="h-t1" data-note={id}><span>{n[id].path}</span><small>{t.openNote}</small></button></>
+        ))}
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q={t.cmd.focusQ} data-go="focus-btn"><span>{t.cmd.focus}</span><small><kbd>F11</kbd></small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q={t.cmd.sourceQ} data-go="h-t1,vm-src"><span>{t.cmd.source}</span><small><kbd>{t.cmd.sourceKey}</kbd></small></button>
+        <button type="button" class="cmd-row" data-cmd-row data-cmd-q={t.cmd.diagramsQ} data-go="h-t3,v-t1"><span>{t.cmd.diagrams}</span><small>{t.cmd.visual}</small></button>
+        <a class="cmd-row" data-cmd-row data-cmd-q={t.cmd.rankQ} href="#tools-lab"><span>{t.cmd.rank}</span><small>{t.cmd.below}</small></a>
+      </div>
+    </div>
+
+    <!-- Tab 1: Files/Tags/Links sidebar, formatting actions, 4-state tasks, Preview/Source, live file diff -->
+    <div class="win-panel" role="tabpanel" id="h-p1" aria-labelledby="h-t1">
+      <Shot id="hero-notes" eager>
+        <div class="notes-split">
+          <div class="win-sidebar" aria-label={t.sideAria}>
+            <div class="sb-tabs" role="group" aria-label={t.sbAria}>
+              <button type="button" class="sb-tab" data-sb-tab="files" data-panes="data-sb-pane:files" aria-pressed="true">{t.sb[0]}</button>
+              <button type="button" class="sb-tab" data-sb-tab="tags" data-panes="data-sb-pane:tags" aria-pressed="false">{t.sb[1]}</button>
+              <button type="button" class="sb-tab" data-sb-tab="links" data-panes="data-sb-pane:links" aria-pressed="false">{t.sb[2]}</button>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="files">
+              <input type="search" id="side-filter" class="side-filter" placeholder={t.filterPh} aria-label={t.filterAria}>
+              {ids.map((id) => (
+                <>
+                  {' '}<p class="side-group" data-group={groupKey[id]}>{t.groups[id]}</p>{' '}
+                  <button type="button" class={id === 'weekly' ? 'side-btn active' : 'side-btn'} data-note={id} data-path={n[id].path} data-search={n[id].search}>{n[id].file}</button>
+                </>
+              ))}
+              <p class="side-empty" id="side-empty" hidden>{t.sideEmpty}</p>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="tags" hidden>
+              <p class="side-group"><span class="only-simple">{t.tagsSimple}</span><span class="only-expert">{t.tagsExpert}</span></p>
+              {tags.map(([id, tag, k]) => (
+                <>{' '}<button type="button" class="side-btn" data-tag-note={id} data-note={id} data-pick="[data-tag-note]" data-say={`tag-out=${tag} (${k})`}>{tag} <em>{k}</em></button></>
+              ))}
+              <p class="small-hint sb-note" id="tag-out">{t.tagHint}</p>
+            </div>
+
+            <div class="sb-pane" data-sb-pane="links" hidden>
+              <p class="side-group" id="bl-head">{linked(2)}</p>
+              <button type="button" class="side-btn" data-note="daily">{n.daily.file}</button>
+              <button type="button" class="side-btn" data-note="econ">{n.econ.file}</button>
+              <p class="side-group"><span class="only-simple">{t.unlinkedSimple}</span><span class="only-expert">{t.unlinkedExpert}</span></p>
+              <div class="ul-row" id="ul-row">
+                <span class="small-hint">{t.mention}</span>
+                <button type="button" class="fmt-chip fmt-btn" id="promote-link" data-promote-link
+                  data-hide="ul-row"
+                  data-say={promote}>{t.linkBtn}</button>
+              </div>
+              <p class="small-hint sb-note" id="bl-out">{t.blHint}</p>
+            </div>
+          </div>
+
+          <div class="win-editor" id="win-editor">
+            <div class="format-bar">
+              <div class="fmt-group">
+                <button type="button" class="fmt-chip fmt-btn" data-act="task" aria-pressed="false">{t.fmt.task}</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="callout" data-tog="pressed" data-cls="win-editor:show-callout" aria-pressed="false">{t.fmt.callout}</button>
+                <button type="button" class="fmt-chip fmt-btn" data-act="math" data-tog="pressed" data-cls="win-editor:hl-math" aria-pressed="false">&sum; {t.fmt.maths}</button>
+                <span class="fmt-chip" aria-hidden="true">{t.fmt.link}</span>
+              </div>
+              <div class="mode-seg" role="group" aria-label={t.modeAria}>
+                <button type="button" class="mode-btn" data-note-mode="preview" data-panes="data-view:preview" aria-pressed="true">{t.preview}</button>
+                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false"><span class="only-simple">{t.plainSimple}</span><span class="only-expert">{t.plainExpert}</span></button>
+              </div>
+            </div>
+
+            <!-- Note 1 (Default): the weekly plan -->
+            <div class="note-pane" data-note-panel="weekly">
+              <div data-view="preview">
+                <p class="note-title">{wk.title}</p>
+                <p class="note-body" set:html={fill(wk.bodyHtml, { mention: btn('id="weekly-ul-btn" data-note="econ"', t.mention), dispatch })} />
+                <div class="callout dyn-callout"><b>{wk.tipH}</b><p set:html={wk.tipHtml} /></div>
+                <ul class="task-list">
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="0" checked><span class="task-text">{wk.tasks[0]}</span><span class="pill pill-ok">{t.pill.done}</span></label></li>
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="1"><span class="task-text">{wk.tasks[1]}</span><span class="pill pill-today">{t.pill.today}</span></label></li>
+                  <li class="task-row">
+                    <label><input type="checkbox" class="hero-cb" data-task="2"><span class="task-text">{wk.tasks[2]}</span></label>
+                    <button type="button" class="pill-btn st-btn" data-task-state="0" data-states={t.states.join('|')} title={t.stTitle}>[ ] {t.states[0]}</button>
+                  </li>
+                  <li class="task-row dyn-task" id="ws-extra-task" hidden><label><input type="checkbox" class="hero-cb" data-task="4"><span class="task-text">{wk.tasks[3]}</span><span class="pill pill-today">{t.pill.added}</span></label></li>
+                </ul>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={weeklySrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 1b: the thermodynamics lecture -->
+            <div class="note-pane" data-note-panel="study" hidden>
+              <div data-view="preview">
+                <p class="note-title">{st.title}</p>
+                <p class="note-body" set:html={fill(st.bodyHtml, { sketch: `<span class="note-link">${esc(st.sketch)}</span>`, weekly: toWeekly })} />
+                <div class="callout dyn-callout"><b>{st.calloutH}</b><p>{st.callout}</p></div>
+                <div class="eq-box" aria-label={st.eqAria}>
+                  <code set:html={st.eqHtml} />
+                </div>
+                <table class="mini-param">
+                  <tr>{st.head.map((c) => <th>{c}</th>)}</tr>
+                  {st.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={studySrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 1c: the book outline -->
+            <div class="note-pane" data-note-panel="writing" hidden>
+              <div data-view="preview">
+                <p class="note-title">{wr.title}</p>
+                <p class="note-body" set:html={fill(wr.bodyHtml, { weekly: toWeekly })} />
+                <div class="callout dyn-callout"><b>{wr.calloutH}</b><p>{wr.callout}</p></div>
+                <table class="mini-param">
+                  <tr>{wr.head.map((c) => <th>{c}</th>)}</tr>
+                  <tr><td>{wr.chapters[0][0]} &mdash; {wr.chapters[0][1]}</td><td><span class="pill pill-ok">{t.pill.done}</span></td><td>{wr.chapters[0][2]}</td></tr>
+                  <tr><td>{wr.chapters[1][0]} &mdash; {wr.chapters[1][1]}</td><td><span class="pill pill-today">{t.pill.draft}</span></td><td>{wr.chapters[1][2]}</td></tr>
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={writingSrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 1d: the API architecture -->
+            <div class="note-pane" data-note-panel="dev" hidden>
+              <div data-view="preview">
+                <p class="note-title">{dv.title}</p>
+                <p class="note-body" set:html={fill(dv.bodyHtml, { board: btn('data-go="h-t3,v-t4"', dv.board) })} />
+                <div class="callout dyn-callout"><b>{dv.calloutH}</b><p>{dv.callout}</p></div>
+                <div class="eq-box" aria-label={dv.eqAria}>
+                  <code>{dv.eq}</code>
+                </div>
+                <p class="note-body">{dv.body2}</p>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={devSrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 2: the microgrid sizing -->
+            <div class="note-pane" data-note-panel="energy" hidden>
+              <div data-view="preview">
+                <p class="note-title">{en.title}</p>
+                <p class="note-body" set:html={fill(en.bodyHtml, { dispatch, econ: btn('data-note="econ"', stem(n.econ.file)) })} />
+                <div class="callout dyn-callout"><b>{en.calloutH}</b><p>{en.callout}</p></div>
+                <div class="eq-box" aria-label={en.eqAria}>
+                  <code>P<sub>bat</sub>(t) = P<sub>PV</sub>(t) &minus; P<sub>load</sub>(t) &minus; P<sub>grid</sub>(t)</code>
+                </div>
+                <table class="mini-param">
+                  <tr>{en.head.map((c) => <th>{c}</th>)}</tr>
+                  {en.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={energySrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 3: the PID tuning -->
+            <div class="note-pane" data-note-panel="pid" hidden>
+              <div data-view="preview">
+                <p class="note-title">{pd.title}</p>
+                <p class="note-body" set:html={fill(pd.bodyHtml, { loop: btn('data-go="h-t3,d-t-control"', 'PID-Loop.ink.svg'), beam: btn('data-go="h-t3,d-t-mech"', 'Beam-SFD-BMD.ink.svg') })} />
+                <div class="callout dyn-callout"><b>{pd.calloutH}</b><p>{pd.callout}</p></div>
+                <div class="eq-box" aria-label={pd.eqAria}>
+                  <code>u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> &int; e(&tau;) d&tau; + K<sub>d</sub> &#279;(t)</code>
+                </div>
+                <ul class="task-list">
+                  <li class="task-row"><label><input type="checkbox" class="hero-cb" data-task="3"><span class="task-text">{pd.task}</span><span class="pill pill-today">{t.pill.today}</span></label></li>
+                </ul>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={pidSrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 4: the unit economics -->
+            <div class="note-pane" data-note-panel="econ" hidden>
+              <div data-view="preview">
+                <p class="note-title">{ec.title}</p>
+                <p class="note-body" set:html={fill(ec.bodyHtml, { be: btn('data-go="h-t3,d-t-econ"', 'Market-BreakEven.ink.svg'), vsm: btn('data-go="h-t3,d-t-ind"', 'Line-Balance-VSM.ink.svg') })} />
+                <div class="callout dyn-callout"><b>{ec.calloutH}</b><p>{ec.callout}</p></div>
+                <div class="eq-box" aria-label={ec.eqAria}>
+                  <code set:html={ec.eqHtml} />
+                </div>
+                <table class="mini-param">
+                  <tr>{ec.head.map((c) => <th>{c}</th>)}</tr>
+                  {ec.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+                </table>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code set:html={econSrc} /></pre>
+              </div>
+            </div>
+
+            <!-- Note 5: the daily note -->
+            <div class="note-pane" data-note-panel="daily" hidden>
+              <div data-view="preview">
+                <p class="note-title">{t.daily.title}</p>
+                <p class="note-body" set:html={t.daily.bodyHtml} />
+                <ul class="daily-log" id="daily-log-list">
+                  {t.daily.log.map(([time, what]) => <li><code>{time}</code> {what}</li>)}
+                </ul>
+              </div>
+              <div data-view="source" hidden>
+                <pre class="raw-lines"><code id="daily-log-raw" set:html={dailySrc} /></pre>
+              </div>
+            </div>
+
+            <div class="editor-foot">
+              <span id="hero-count" data-tpl={t.count}>{count(1, 3)}</span>
+              <span class="only-simple">{t.footSimple}</span><span class="only-expert">{t.footExpert}</span>
+            </div>
+          </div>
+        </div>
+      </Shot>
+    </div>
+
+    <!-- Tab 2: Today queue (recurrence + reorder), Focus Timer, Weekly Quest, 7-day heatmap & Time log -->
+    <div class="win-panel" role="tabpanel" id="h-p2" aria-labelledby="h-t2" hidden tabindex="0">
+      <Shot id="hero-planner">
+        <div class="ws-plan">
+          <div class="queue">
+            <div class="queue-head">
+              <div>
+                <p class="tree-h"><span class="only-simple">{p.todaySimple}</span><span class="only-expert">{p.todayExpert}</span></p>
+                <p class="small-hint"><span class="only-simple">{p.hintSimple}</span><span class="only-expert">{p.hintExpert}</span></p>
+              </div>
+            </div>
+            <ol class="q-list" id="q-list">
+              {queue.map(([task, title, meta, cls]) => (
+                <>{' '}<li class={cls} data-qtitle={title}>
+                  <input type="checkbox" class="hero-cb" data-task={task} checked={task === '0'} aria-label={title}>
+                  <button type="button" class="q-btn"><span class="q-title">{title}</span><small>{meta}</small></button>
+                  <span class="q-move">
+                    <button type="button" class="q-arr" data-qmove="-1" aria-label={p.up}>&#8593;</button>
+                    <button type="button" class="q-arr" data-qmove="1" aria-label={p.down}>&#8595;</button>
+                  </span>
+                </li></>
+              ))}
+            </ol>
+            <p class="queue-foot" id="tasks-count" data-tpl={t.count}>{count(1, 4)}</p>
+          </div>
+
+          <div class="focus">
+            <div class="mode-seg" role="group" aria-label={p.presetAria}>
+              <button type="button" class="mode-btn" data-preset="25" aria-pressed="true">25 / 5</button>
+              <button type="button" class="mode-btn" data-preset="50" aria-pressed="false">50 / 10</button>
+              <button type="button" class="mode-btn" data-preset="90" aria-pressed="false">90 / 20</button>
+              <button type="button" class="mode-btn" data-preset="sw" aria-pressed="false">{p.stopwatch}</button>
+            </div>
+            <div class="dial">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                <circle cx="60" cy="60" r="52" class="ring-fg" id="ws-ring"/>
+              </svg>
+              <p class="clock" id="ws-clock">18:42<small id="ws-mode-label" data-on={p.stopwatch} data-off={p.pomodoro}>{p.pomodoro}</small></p>
+            </div>
+            <p class="focus-task" id="ws-focus-task">{wk.tasks[1]}</p>
+            <div class="focus-actions">
+              <button type="button" class="btn-sm btn-sm-primary" id="ws-toggle" data-on={p.pause} data-off={p.start}>{p.start}</button>
+              <button type="button" class="btn-sm" id="ws-reset">{p.reset}</button>
+              <button type="button" class="btn-sm" id="ws-log-btn">{p.log}</button>
+            </div>
+
+            <div class="quest-bar" id="ws-quest" data-hrs="3.5">
+              <span id="ws-quest-txt" data-tpl={p.quest}>{p.quest.replace('{h}', num(3.5))}</span>
+              <div class="quest-track"><span class="quest-fill" id="ws-quest-fill" style="width:70%"></span></div>
+            </div>
+
+            <div class="ws-heat-wrap" aria-label={p.heatAria}>
+              <div class="ws-heat" id="ws-heat">
+                {p.days.map(([letter, name], i) => i === 3 ? (
+                  <>{' '}<button type="button" class={`heat-cell lvl-${heatLvl[i]} today`} id="ws-heat-today" data-mins="85" data-tpl={p.heat.replace('{d}', p.today)} data-say={`ws-heat-out=${heat(p.today, heatMins[i])}`}>{letter}</button></>
+                ) : (
+                  <>{' '}<button type="button" class={`heat-cell lvl-${heatLvl[i]}`} data-say={`ws-heat-out=${heat(name, heatMins[i])}`}>{letter}</button></>
+                ))}
+              </div>
+              <p class="small-hint" id="ws-heat-out" aria-live="polite">{heat(p.today, 85)}</p>
+            </div>
+
+            <pre class="log"><code id="ws-log" data-tpl={p.logLine}>{`## Time log\n${logLines}`}</code></pre>
+          </div>
+        </div>
+      </Shot>
+    </div>
+
+    <!-- Tab 3: Multi-domain .ink.svg diagrams, Mind map, Canvas board & Offline Whiteboard -->
+    <div class="win-panel sketch-panel" role="tabpanel" id="h-p3" aria-labelledby="h-t3" hidden tabindex="0">
+      <Shot id="hero-visual">
+        <div class="vis-bar">
+          <div class="seg disk-seg" role="tablist" aria-label={v.aria}>
+            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true"><span class="only-simple">{v.drawingsSimple}</span><span class="only-expert">{v.drawingsExpert}</span></button>
+            <button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false" tabindex="-1">{v.mindmap}</button>
+            <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1"><span class="only-simple">{v.pinSimple}</span><span class="only-expert">{v.canvasExpert}</span></button>
+            <button type="button" role="tab" id="v-t4" aria-controls="v-p4" aria-selected="false" tabindex="-1">{v.whiteboard}</button>
+          </div>
+          <span class="pill">{v.modsPill}</span>
+        </div>
+
+        <div class="vis-sub" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
+          <DomainDiagrams />
+        </div>
+
+        <div class="vis-sub" role="tabpanel" id="v-p2" aria-labelledby="v-t2" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <div class="seg disk-seg" role="group" aria-label={v.mmAria}>
+              {v.maps.map((m, i) => (
+                <>{' '}<button type="button" class="mode-btn" data-say={`mm-root=${m.root}||${m.b.map((b, k) => `mm-b${k + 1}=${b}`).join('||')}||mm-info=${m.info}`} aria-pressed={i === 0 ? 'true' : 'false'}>{n[mapNotes[i]].file}</button></>
+              ))}
+            </div>
+            <button type="button" class="fmt-toggle" id="mm-fold" aria-pressed="false" data-tog="pressed" data-cls="mm-tree:collapsed" data-on={`mm-fold=${v.foldOn}`} data-off={`mm-fold=${v.foldOff}`}>{v.foldOff}</button>
+          </div>
+          <div class="mm-layout">
+            <div class="mm-tree" id="mm-tree">
+              <button type="button" class="mm-node root active" data-mm data-pick="[data-mm]" data-say={`mm-info=${v.maps[0].info}`} id="mm-root">{v.maps[0].root}</button>
+              <div class="mm-branches" id="mm-branches">
+                {v.nodes.map((info, k) => (
+                  <>{' '}<button type="button" class="mm-node" data-mm data-pick="[data-mm]" data-say={`mm-info=${info}`} id={`mm-b${k + 1}`}>{v.maps[0].b[k]}</button></>
+                ))}
+              </div>
+            </div>
+            <p class="vis-readout" id="mm-info" aria-live="polite">{v.mmInitial}</p>
+          </div>
+          <div class="editor-foot">
+            <span>{v.mmFoot[0]}</span>
+            <span>{v.mmFoot[1]}</span>
+          </div>
+        </div>
+
+        <div class="vis-sub" role="tabpanel" id="v-p3" aria-labelledby="v-t3" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <div class="seg disk-seg" role="group" aria-label={v.cvAria}>
+              {['all', 'note', 'ink', 'econ'].map((f, i) => (
+                <>{' '}<button type="button" class="mode-btn" data-attr={`cv-board:data-f:${f}`} aria-pressed={i === 0 ? 'true' : 'false'}>{v.filters[i]}</button></>
+              ))}
+            </div>
+          </div>
+          <div class="cv-board" id="cv-board" data-f="all">
+            {v.cards.map((c, i) => (
+              <>
+                {' '}{i > 0 && <span class="cv-arrow" aria-hidden="true">&rarr;</span>}{i > 0 && ' '}<button type="button" class={i === 2 ? 'cv-card active' : 'cv-card'} data-cv-type={cvTypes[i]} data-cv data-pick="[data-cv]" data-say={`cv-info=${c.info}`}>
+                  <strong>{c.name}</strong>
+                  <span>{c.meta}</span>
+                </button>
+              </>
+            ))}
+          </div>
+          <p class="vis-readout" id="cv-info" aria-live="polite">{v.cards[2].info}</p>
+          <div class="editor-foot">
+            <span>{v.cvFoot[0]}</span>
+            <span>{v.cvFoot[1]}</span>
+          </div>
+        </div>
+
+        <div class="vis-sub" role="tabpanel" id="v-p4" aria-labelledby="v-t4" hidden tabindex="0">
+          <div class="vis-sub-bar">
+            <span class="small-hint">{v.stroke}</span>
+            <div class="eng-toolbar" role="group" aria-label={v.wbAria}>
+              {colors.map((c, i) => (
+                <>{' '}<button type="button" class="fmt-toggle" data-attr={`wb-target:data-c:${c}`} data-say={`wb-out=${v.wbSay.replace('{c}', v.colors[i])}`} aria-pressed={i === 0 ? 'true' : 'false'}>{v.colors[i]}</button></>
+              ))}
+            </div>
+          </div>
+          <div class="wb-stage">
+            <div class="wb-flow">
+              <div class="wb-box"><strong>{v.boxes[0][0]}</strong><span>{v.boxes[0][1]}</span></div>
+              <span class="cv-arrow" aria-hidden="true">&rarr;</span>
+              <div class="wb-box wb-target" id="wb-target">
+                <strong>{v.boxes[1][0]}</strong>
+                <span>{v.boxes[1][1]}</span>
+                <button type="button" class="note-link-btn" data-go="h-t1" data-note="weekly">[[{stem(n.weekly.file)}]]</button>
+              </div>
+              <span class="cv-arrow" aria-hidden="true">&rarr;</span>
+              <div class="wb-box"><strong>{v.boxes[2][0]}</strong><span>{v.boxes[2][1]}</span></div>
+            </div>
+            <p class="vis-readout" id="wb-out">{v.wbOut}</p>
+          </div>
+          <div class="editor-foot">
+            <span>{v.wbFoot.replace('{board}', gates.appNames ? 'Architecture.excalidraw' : v.board)}</span>
+            <span>{v.wbFoot2}</span>
+          </div>
+        </div>
+      </Shot>
+    </div>
+  </div>
+  {drawn && <figcaption class="cap-under"><span class="only-simple">{t.capSimple}</span><span class="only-expert" set:html={t.capExpertHtml} /></figcaption>}
+</figure>

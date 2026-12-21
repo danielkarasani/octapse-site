@@ -1,0 +1,43 @@
+// Serbian (sr, Cyrillic) strings of the parts every page shares: header, footer, call to action and closing band.
+// Drafted by Claude. Informal "ти"; terms from octapse-translations glossary/sr.md and src/i18n/GLOSSARY.md.
+import type { Chrome } from '../strings/chrome';
+
+export const chrome: Chrome = {
+  home: 'Octapse, почетна страница',
+  mainNav: 'Главни мени',
+  footNav: 'Подножје',
+  nav: { '/features': 'Функције', '/demo': 'Демо', '/download': 'Преузимање', '/migrate': 'Прелазак', '/roadmap': 'План развоја' },
+  foot: {
+    '/features': 'Функције', '/demo': 'Интерактивни демо', '/download': 'Преузимање', '/migrate': 'Прелазак', '/roadmap': 'План развоја', '/whats-new': 'Новости', '/guides': 'Водичи', '/support': 'Подршка', '/contribute': 'Укључи се', '/privacy': 'Приватност', '/legal': 'Правне информације',
+  },
+  depth: 'Дубина објашњења',
+  simple: 'Једноставно',
+  expert: 'Стручно',
+  toDark: 'Пребаци на тамну тему',
+  toLight: 'Пребаци на светлу тему',
+  language: 'Језик',
+  langList: 'Језик',
+  donate: 'Подржи',
+  noTrack: 'Овај сајт не користи колачиће ни праћење.',
+  helpTranslate: 'Помози у превођењу Octapse-а',
+  fixTranslation: 'Грешка у овом преводу? Јави нам на GitHub-у',
+  draftNote: 'Овај превод још није прегледао изворни говорник.',
+  and: 'и',
+  download: 'Преузми',
+  downloadPlanned: 'Планирана преузимања',
+  downloadFor: 'Преузми за {os}',
+  tryDemo: 'Испробај демо уживо',
+  tryInteractive: 'Испробај интерактивни демо',
+  allDownloads: 'Сва преузимања',
+  noAccount: 'Без налога, ради без интернета',
+  available: 'Доступно за',
+  comingTo: 'У припреми за',
+  endHeadline: 'Твоје белешке, у твојој фасцикли, створене да остану твоје.',
+  rail: 'Основне гаранције',
+  railFiles: 'Обичне датотеке које су твоје',
+  railOffline: 'Ради без интернета',
+  railNoAccount: 'Без налога и без праћења',
+  notes: ['Недељни план.md', 'Пут у Лисабон', 'Дипломски рад.md', 'Рецепти', 'Клијенти.md', 'Планови часова', 'Лабораторијски дневник', 'Нацрт романа'],
+  hintSimple: 'Приказ једноставним језиком. Техничке детаље видећеш кад горе на страници пребациш на „Стручно“.',
+  hintExpert: 'Стручни приказ: спецификације, PKM, канбан, Ајзенхауер и детаљи датотека до нивоа бајтова. За једноставан језик пребаци горе на „Једноставно“.',
+};

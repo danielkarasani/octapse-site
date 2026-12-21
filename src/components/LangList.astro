@@ -1,0 +1,26 @@
+---
+// The list of languages, shared by the header picker and the footer: each language in its own name and, below,
+// its name in the page's language (Intl.DisplayNames at build time; nothing of it runs in the browser).
+// Links go to the same page in that language where it is translated (switchTo).
+import { langOf, switchTo, langs, langNames, langTags } from '../i18n';
+const lang = langOf(Astro.url);
+// Menu order: languages that are near each other sit together, so a visitor finds theirs by region.
+const menuOrder = ['en', 'de', 'gsw', 'bar-it', 'it', 'fr', 'es', 'pt', 'pl', 'cs', 'hr', 'bs', 'sr', 'ru', 'uk', 'sq', 'tr', 'zh', 'ja'];
+const menu = [...menuOrder.filter((l) => (langs as readonly string[]).includes(l)), ...langs.filter((l) => !menuOrder.includes(l))] as typeof langs[number][];
+// ICU has no South Tyrolean locale, so that page names languages in German.
+const shownIn = lang === 'bar-it' ? 'de' : langTags[lang];
+const names = new Intl.DisplayNames([shownIn], { type: 'language', fallback: 'none' });
+const regions = new Intl.DisplayNames([shownIn], { type: 'region' });
+// The two dialects have no name in most locales: "German (Switzerland)", "German (Italy)" instead.
+const dialectRegion: Record<string, string> = { gsw: 'CH', 'bar-it': 'IT' };
+const inPageLang = (l: string) => {
+  const own = names.of(l.split('-')[0]);
+  const name = own && own !== l.split('-')[0] && !dialectRegion[l] ? own : l in dialectRegion ? `${names.of('de')} (${regions.of(dialectRegion[l])})` : '';
+  return name && name.toLowerCase() !== langNames[l as typeof lang].toLowerCase() ? name : '';
+};
+---
+<ul>
+  {menu.map((l) => (
+    <li><a href={switchTo(Astro.url, l)} hreflang={langTags[l]} aria-current={l === lang ? 'true' : undefined}><span lang={langTags[l]}>{langNames[l]}</span>{l !== lang && inPageLang(l) && <small>{inPageLang(l)}</small>}</a></li>
+  ))}
+</ul>

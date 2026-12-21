@@ -1,0 +1,96 @@
+---
+// Every page: head (title, description, canonical, robots), inline brand SVG sprite, header, main, footer, and site script.
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/ambient.css';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Header from '../components/Header.astro';
+import LangHint from '../components/LangHint.astro';
+import Footer from '../components/Footer.astro';
+import { site, gates } from '../config/site';
+import { whatsNew } from '../i18n/strings/whatsnew';
+import { langOf, basePath, translated, langs, langTags, ogLocales, switchTo } from '../i18n';
+import { greeting } from '../i18n/strings/greeting';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: boolean;
+  noindex?: boolean; // always kept out of search, with no canonical address (the 404 page)
+}
+const { title, description, jsonLd = false, noindex = false } = Astro.props;
+const lang = langOf(Astro.url);
+// A translated page names its other languages (hreflang); English is the x-default.
+const alternates = translated.has(basePath(Astro.url)) ? langs.map((l) => ({ l, href: new URL(switchTo(Astro.url, l), site.url).href })) : [];
+// Feed discovery (feed.xml.ts) on every page once What's new is shown; the title is the page's kicker.
+const feedTitle = Object.fromEntries(langs.map((l) => [l, whatsNew[l].kicker]));
+// Link preview image: pages in ogPages have their own card (public/og/<page>[-<lang>].jpg), every other page the
+// home card (public/og[-<lang>].jpg). All are made by scripts/og/make-og.cjs; keep its `pages` list in step.
+const ogPages = ['/features', '/demo', '/download', '/contribute'];
+const ogBase = basePath(Astro.url);
+const ogSuffix = lang === 'en' ? '' : `-${lang}`;
+const ogImage = ogPages.includes(ogBase) ? `${site.url}/og${ogBase}${ogSuffix}.jpg` : `${site.url}/og${ogSuffix}.jpg`;
+if (!existsSync(join(process.cwd(), 'public', new URL(ogImage).pathname))) throw new Error(`Link preview image missing: public${new URL(ogImage).pathname} (run scripts/og/make-og.cjs)`);
+const skipLabel = { en: 'Skip to content', de: 'Zum Inhalt springen', it: 'Vai al contenuto', sq: 'Kalo te përmbajtja', zh: '跳到正文', fr: 'Aller au contenu', es: 'Saltar al contenido', pt: 'Pular para o conteúdo', pl: 'Przejdź do treści', cs: 'Přejít na obsah', tr: 'İçeriğe geç', ja: '本文へ移動', ru: 'Перейти к содержанию', uk: 'Перейти до змісту', sr: 'Пређи на садржај', hr: 'Prijeđi na sadržaj', bs: 'Pređi na sadržaj', gsw: 'Zum Inhalt', 'bar-it': 'Zum Inholt' }[lang];
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(path, site.url).href;
+// This page as Markdown (scripts/make-md.mjs writes it next to the built page; core.ts §8 names it in the console).
+const mdTwin = path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Octapse',
+  operatingSystem: gates.windows ? 'Linux, Android, Windows' : 'Linux, Android',
+  applicationCategory: 'ProductivityApplication',
+};
+---
+<!DOCTYPE html>
+<html lang={langTags[lang]} class="no-js" data-mode="simple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{title}</title>
+<meta name="description" content={description}>
+{!noindex && <link rel="canonical" href={canonical}>}
+{!noindex && alternates.map(({ l, href }) => <link rel="alternate" hreflang={langTags[l]} href={href}>)}
+{!noindex && alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href}>}
+{(noindex || !site.indexable) && <meta name="robots" content="noindex">}
+{!noindex && <link rel="alternate" type="text/markdown" href={mdTwin} data-say={greeting[lang]}>}
+{gates.whatsNew && <link rel="alternate" type="application/atom+xml" title={`Octapse: ${feedTitle[lang]}`} href={lang === 'en' ? '/feed.xml' : `/${lang}/feed.xml`}>}
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:locale" content={ogLocales[lang]}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+{!noindex && <meta property="og:url" content={canonical}>}
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Before first paint: drop no-js and restore this tab's theme and Simple/Expert choice from window.name
+     (tab memory only, written by core.ts; ";h=0" marks a hidden language hint, §7; nothing is stored on the device). -->
+<script is:inline>(function(r,m){r.classList.remove('no-js');m=/^octapse:t=(dark|light|);m=(simple|expert)(;h=0)?$/.exec(window.name);if(m){if(m[1])r.dataset.theme=m[1];r.dataset.mode=m[2]}})(document.documentElement)</script>
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</head>
+<body>
+<a class="skip" href="#main">{skipLabel}</a>
+<Header />
+<LangHint />
+<main id="main">
+<slot />
+</main>
+<Footer />
+<div id="glow" aria-hidden="true"></div>
+<script>
+  import '../scripts/core.ts';
+</script>
+</body>
+</html>

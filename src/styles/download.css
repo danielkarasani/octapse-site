@@ -1,0 +1,46 @@
+/* Platform download grid styles (imported only by DownloadCards.astro).
+   Values come strictly from tokens.css. */
+
+.dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
+.dl { display: flex; flex-direction: column; padding: var(--space-5); border: var(--hairline); border-radius: var(--radius-lg); background: var(--bg-elev); }
+.dl.lead { box-shadow: var(--shadow-card); background: var(--bg); }
+.dl.muted h3 { color: var(--muted); }
+/* The visitor's own system (core.ts adds .here): one accent frame, drawn as border plus a 1px ring so it reads
+   as a single 2px line with no gap, and a small "Your device" line under the name. */
+.dl.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-card); }
+.dl-yours { display: none; }
+.dl.here .dl-yours { display: block; margin: -0.25rem 0 0.5rem; font: 600 var(--text-xs) var(--sans); color: var(--accent); }
+.dl-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
+.dl-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--bg-subtle); border: var(--hairline);
+  display: grid; place-items: center; color: var(--accent);
+}
+.dl.muted .dl-icon { color: var(--muted); }
+.dl-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.dl h3 { margin-bottom: 0.5rem; }
+.dl > p { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.5rem; }
+.files { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); }
+.files a, .files span.file {
+  display: flex; justify-content: space-between; gap: var(--space-2); align-items: center; min-height: var(--target);
+  padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  color: var(--fg); text-decoration: none; font-size: var(--text-sm);
+}
+.files a:hover { border-color: var(--accent); background: var(--accent-soft); }
+/* Not downloadable yet: quiet filled rows, no border, so the card does not look like a stack of boxes. */
+.files span.file { border-color: transparent; background: var(--bg-subtle); color: var(--muted); }
+.files span.file b { color: var(--fg); }
+.files b { font: 600 0.9rem var(--mono); }
+.files a span, .files span.file span { text-align: right; }
+.sha { font: 0.7rem var(--mono); color: var(--muted); word-break: break-all; margin: 0; }
+.dl .store { margin-top: auto; padding-top: var(--space-3); }
+
+@media (max-width: 980px) {
+  .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dl-grid { grid-template-columns: 1fr; }
+}
+
+/* Simple mode: "Not sure which one you need?" guide right under the cards (download.astro) */
+.dl-pick { margin-top: var(--space-6); }
+.dl-pick h3 { margin-bottom: var(--space-4); }

@@ -1,0 +1,63 @@
+---
+// /privacy (and /de/privacy, /it/privacy): the legal text (binding version: Italian, once checked; gates.legalDraft)
+// shows in BOTH voices and is never hidden. Simple adds a plain "In short" summary above it; Expert adds "Technical
+// details" below it, each fact backed by public/_headers, src/scripts/core.ts (window.name) or scripts/check-budget.mjs.
+// Text: src/i18n/strings/legal.ts.
+import Base from '../../layouts/Base.astro';
+import { site, gates, donateOn, donateLinks } from '../../config/site';
+import { langOf, langPaths, langTags, localize } from '../../i18n';
+import { privacy } from '../../i18n/strings/legal';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = privacy[lang];
+const slot = (name: string) => `<span class="slot">${name}</span>`;
+const contact = site.contactEmail ? `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : slot(t.slots.contact);
+const fill = (s: string) =>
+  s.replace('{donate}', `<a href="${localize('/donate', lang)}">${t.donateLink}</a>`)
+    .replace('{services}', donateLinks.map((d) => d.name).join(', '))
+    .replace('{retention}', slot(t.slots.retention))
+    .replace('{controller}', site.publisher || slot(t.slots.publisher))
+    .replace('{contact}', contact);
+// site.privacyLastChanged is an ISO date (2026-12-19); each language writes it its own way.
+const changed = site.privacyLastChanged
+  ? new Intl.DateTimeFormat(langTags[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(site.privacyLastChanged))
+  : '';
+const keys = ['notes', 'sync', 'site', 'host', 'ask'] as const;
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede only-simple">{t.ledeSimple}</p>
+    <p class="lede only-expert">{t.ledeExpert}</p>
+  </section>
+  <section class="prose" aria-label={t.aria}>
+    {gates.legalDraft && <p class="notice">{t.draft}</p>}
+    <div class="only-simple">
+      <h2>{t.shortH}</h2>
+      <ul>
+        {keys.filter((k) => k !== 'sync' || gates.syncBeta).map((k) => <li><strong>{t.shortLabels[k]}</strong> {t.short[k]}</li>)}
+      </ul>
+      <p class="small">{t.shortNote}</p>
+      <h2>{t.fullH}</h2>
+    </div>
+    <h2>{t.appH}</h2>
+    <p>{t.app}</p>
+    <ul>
+      <li>{t.appFolder}</li>
+      {gates.syncBeta && <li>{t.appSync}</li>}
+    </ul>
+    <h2>{t.siteH}</h2>
+    {donateOn && <p set:html={fill(t.donateHtml)} />}
+    <p set:html={fill(t.siteHtml)} />
+    <h2>{t.bothH}</h2>
+    <p set:html={fill(t.controllerHtml)} />
+    <p>{t.rights}</p>
+    <div class="only-expert">
+      <h2>{t.techH}</h2>
+      <ul>{t.techHtml.map((s) => <li set:html={s} />)}</ul>
+    </div>
+    <p class="small">{t.changed} {changed || <span class="slot">{t.slots.date}</span>}</p>
+  </section>
+</Base>

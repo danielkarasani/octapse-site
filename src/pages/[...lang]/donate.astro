@@ -1,0 +1,47 @@
+---
+// /donate (and /de/donate, /it/donate): the only place that asks for support (O-51: the website only, never the app).
+// One button per service whose address is set in site.donate; built only when donateOn (src/config/site.ts),
+// otherwise no page exists. Plain links, no widget, no script and nothing loaded from the services (BRIEF.md §4).
+// Never linked from /support. Text: src/i18n/strings/donate.ts.
+import Base from '../../layouts/Base.astro';
+import { site, donateLinks, donateOn } from '../../config/site';
+import { langOf, langPaths, localize } from '../../i18n';
+import { donate } from '../../i18n/strings/donate';
+
+export const getStaticPaths = () => (donateOn ? langPaths() : []);
+const lang = langOf(Astro.url);
+const t = donate[lang];
+const fill = (s: string) =>
+  s.replace('{support}', `<a href="${localize('/support', lang)}">${t.links.support}</a>`)
+    .replace('{translate}', `<a href="${site.translateUrl}">${t.links.translate}</a>`)
+    .replace('{privacy}', `<a href="${localize('/privacy', lang)}">${t.links.privacy}</a>`);
+---
+<Base title={t.title} description={t.description}>
+  <section class="page-head">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+  </section>
+  <section class="prose" aria-labelledby="donate-choose">
+    <h2 id="donate-choose">{t.chooseH}</h2>
+    <ul class="donate-list">
+      {donateLinks.map((d, i) => (
+        <li>
+          <a class={i === 0 ? 'btn btn-primary' : 'btn btn-quiet'} href={d.url} rel="noopener">{t.labels[d.id] ?? d.name} ↗</a>
+          <span class="small">{t.notes[d.id]}</span>
+        </li>
+      ))}
+    </ul>
+    {site.contactEmail && <p set:html={t.bankHtml.replace('{mail}', `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>`)} />}
+    <p>{t.payNote}</p>
+    <p>{t.nothingBack}</p>
+    <h2>{t.otherH}</h2>
+    <ul>
+      <li>{t.tell}</li>
+      <li set:html={fill(t.reportHtml)} />
+      <li set:html={fill(t.translateHtml)} />
+    </ul>
+    <p>{t.thanks}</p>
+    <p class="small" set:html={fill(t.privacyHtml)} />
+  </section>
+</Base>

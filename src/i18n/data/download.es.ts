@@ -1,0 +1,55 @@
+// Spanish (es) strings of /download and <DownloadCards />, plus the "example folders" link text. Drafted by Claude.
+// Neutral Spanish, informal "tú"; terms from octapse-translations glossary/es.md and src/i18n/GLOSSARY.md.
+// File notes, summaries and the store note repeat src/data/releases.json, keyed the same.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Descarga Octapse para {where}',
+  description: 'Consigue Octapse para {where}. Las notas siguen siendo archivos Markdown simples en una carpeta que eliges tú.',
+  kicker: 'Descargar',
+  h1: 'Descarga Octapse',
+  ledeSimple: 'Elige tu dispositivo abajo. Tus notas se quedan en una carpeta que eliges tú, y si algún día quitas Octapse, tus notas siguen donde estaban.',
+  ledeExpert: 'Una app para cada plataforma. Tus notas se quedan en una carpeta que eliges tú; desinstalar Octapse las deja donde están.',
+  platformsH: 'Plataformas',
+  noticeSimple: 'Aún no está lista: los botones de descarga aparecerán aquí con la primera versión pública. Hasta entonces, esta página muestra lo que se ofrecerá.',
+  noticeExpert: 'Vista previa antes del lanzamiento: los enlaces directos a los paquetes y las sumas de comprobación SHA-256 se publicarán con la primera versión pública v0.1.0.',
+  pickH: '¿No sabes cuál necesitas?',
+  androidHtml: '<b>Teléfono o tableta Android:</b> descarga el archivo <code>.apk</code> y ábrelo en tu dispositivo (Android pregunta una vez si quieres permitirlo)',
+  storeLive: ', o consigue Octapse en Google Play.',
+  storeSoon: '. Octapse también llegará a Google Play.',
+  linuxHtml: '<b>Computadora u ordenador con Linux:</b> Fedora usa el <code>.rpm</code>; Ubuntu y Debian, el <code>.deb</code>. ¿No sabes qué Linux tienes? Descarga el <code>.AppImage</code>: un solo archivo que se abre directamente, sin instalar nada.',
+  elseLabel: 'Otro sistema:',
+  notYetWin: 'Windows llegará más adelante; Mac, iPhone y iPad, después del lanzamiento.',
+  notYetApple: 'Mac, iPhone y iPad llegarán después del lanzamiento.',
+  afterHtml: '<b>Después de instalar:</b> abre Octapse y elige una carpeta para tus notas, o crea una nueva. También puedes empezar con una de las {folders}.',
+  checkSimpleH: 'Opcional: comprueba que un archivo es auténtico',
+  checkExpertH: 'Cómo comprobar una descarga',
+  checkSimpleHtml: 'Cada archivo viene con un código largo, su suma de comprobación. Si el código de tu archivo coincide con el publicado, el archivo llegó completo y sin cambios. La mayoría puede saltarse esto; cambia a <strong>Experto</strong> arriba para ver los pasos.',
+  checkExpertHtml: 'Compara el SHA-256 del archivo con el que figura en <code>SHA256SUMS</code>{sums}. En Linux: <code>sha256sum archivo</code>.',
+  notes: 'Notas de la versión',
+  notesFor: ' de {tag}',
+  endHeadline: '¿Ya tienes notas en Markdown?',
+  endSub: 'Abre con Octapse cualquier carpeta existente, sin convertir ni importar archivos.',
+  endSimpleHeadline: '¿Ya guardas tus notas en una carpeta?',
+  endSimpleSub: 'Abre la carpeta que ya tienes. No se convierte nada y no se mueve nada.',
+  endPrimary: 'Probar la demo',
+  endSecondary: 'Cómo cambiarte',
+  status: { available: 'Disponible', later: 'Más adelante', planned: 'Tras el lanzamiento' },
+  yours: 'Tu dispositivo',
+  laterSimple: 'Más adelante: Windows 10 y 11, cuando se haya probado en equipos reales.',
+  laterExpert: 'Más adelante: Windows 10 y 11, cuando supere su prueba de primer arranque en máquinas reales.',
+  minAndroid: 'Android {v} o posterior.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'en caso de duda', '.apk': 'teléfono o tableta' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'la mayoría de distribuciones', '.apk': 'teléfonos y tabletas', '.exe': 'instalador' },
+  summaries: {
+    linux: 'Para Fedora y otras distribuciones.',
+    android: 'Teléfonos y tabletas, también con lápiz óptico. Para una carpeta de notas fuera del almacenamiento privado de la app, Android pide el permiso «Acceso a todos los archivos».',
+    windows: 'Windows 10 y 11.',
+    apple: 'Planificado, aún sin fecha.',
+  },
+  storeNotes: { android: 'Llegará a Google Play.' },
+  getOn: 'Disponible en {store}',
+  follow: 'Seguir las nuevas versiones',
+};
+
+export const foldersLink = 'carpetas de ejemplo';

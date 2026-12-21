@@ -1,0 +1,55 @@
+// Czech (cs) strings of /download and <DownloadCards />, plus the "example folders" link text. Drafted by Claude.
+// Informal "ty"; terms from octapse-translations glossary/cs.md and src/i18n/GLOSSARY.md.
+// File notes, summaries and the store note repeat src/data/releases.json, keyed the same.
+import type { Download } from '../strings/download';
+
+export const download: Download = {
+  title: 'Stáhni Octapse pro {where}',
+  description: 'Získej Octapse pro {where}. Poznámky zůstávají obyčejnými soubory Markdown ve složce, kterou si vybereš.',
+  kicker: 'Stáhnout',
+  h1: 'Stáhni Octapse',
+  ledeSimple: 'Níže vyber své zařízení. Tvoje poznámky zůstávají ve složce, kterou si vybereš, a když Octapse někdy odstraníš, poznámky zůstanou tam, kde jsou.',
+  ledeExpert: 'Jedna aplikace pro každou platformu. Tvoje poznámky zůstávají ve složce, kterou si vybereš; odinstalace Octapse je nechá tam, kde jsou.',
+  platformsH: 'Platformy',
+  noticeSimple: 'Zatím to není hotové: tlačítka ke stažení se tu objeví s první veřejnou verzí. Do té doby tahle stránka ukazuje, co bude k dispozici.',
+  noticeExpert: 'Náhled před vydáním: přímé odkazy na balíčky a kontrolní součty SHA-256 budou zveřejněny s prvním veřejným vydáním v0.1.0.',
+  pickH: 'Nevíš, kterou verzi potřebuješ?',
+  androidHtml: '<b>Telefon nebo tablet s Androidem:</b> stáhni soubor <code>.apk</code> a otevři ho v zařízení (Android se jednou zeptá, jestli to povolit)',
+  storeLive: ', nebo si Octapse stáhni z Google Play.',
+  storeSoon: '. Octapse bude také na Google Play.',
+  linuxHtml: '<b>Počítač s Linuxem:</b> Fedora používá <code>.rpm</code>, Ubuntu a Debian <code>.deb</code>. Nevíš, jaký Linux máš? Vezmi <code>.AppImage</code>: jeden soubor, který spustíš přímo, bez instalace.',
+  elseLabel: 'Něco jiného:',
+  notYetWin: 'Windows přijde později; Mac, iPhone a iPad po vydání.',
+  notYetApple: 'Mac, iPhone a iPad přijdou po vydání.',
+  afterHtml: '<b>Po instalaci:</b> otevři Octapse a vyber složku pro své poznámky, nebo vytvoř novou. Začít můžeš i jednou z těchto složek: {folders}.',
+  checkSimpleH: 'Nepovinné: ověř, že je soubor pravý',
+  checkExpertH: 'Jak ověřit stažený soubor',
+  checkSimpleHtml: 'Ke každému souboru patří dlouhý kód, jeho kontrolní součet. Když se kód tvého souboru shoduje se zveřejněným, soubor dorazil celý a nezměněný. Většina lidí to může přeskočit; postup uvidíš po přepnutí na <strong>Odborně</strong> nahoře.',
+  checkExpertHtml: 'Porovnej SHA-256 souboru s hodnotou uvedenou v <code>SHA256SUMS</code>{sums}. Na Linuxu: <code>sha256sum soubor</code>.',
+  notes: 'Poznámky k vydání',
+  notesFor: ' pro {tag}',
+  endHeadline: 'Už máš poznámky v Markdownu?',
+  endSub: 'Otevři v Octapse jakoukoli existující složku, bez převodu nebo importu souborů.',
+  endSimpleHeadline: 'Už si ukládáš poznámky do složky?',
+  endSimpleSub: 'Otevři složku, kterou už máš. Nic se nepřevádí a nic se nepřesouvá.',
+  endPrimary: 'Vyzkoušet demo',
+  endSecondary: 'Jak přejít',
+  status: { available: 'K dispozici', later: 'Později', planned: 'Po vydání' },
+  yours: 'Tvoje zařízení',
+  laterSimple: 'Později: Windows 10 a 11, až budou vyzkoušené na skutečných počítačích.',
+  laterExpert: 'Později: Windows 10 a 11, až projdou kontrolou prvního spuštění na skutečných strojích.',
+  minAndroid: 'Android {v} nebo novější.',
+  plain: { '.rpm': 'Fedora', '.deb': 'Ubuntu, Debian', '.AppImage': 'když nevíš', '.apk': 'telefon nebo tablet' },
+  fileNotes: { '.rpm': 'Fedora', '.deb': 'Debian, Ubuntu', '.AppImage': 'většina distribucí', '.apk': 'telefony a tablety', '.exe': 'instalátor' },
+  summaries: {
+    linux: 'Fedora a další distribuce.',
+    android: 'Telefony a tablety, včetně zadávání perem. Pro složku s poznámkami mimo soukromé úložiště aplikace vyžaduje Android oprávnění „Přístup ke všem souborům“.',
+    windows: 'Windows 10 a 11.',
+    apple: 'Plánováno, zatím bez data.',
+  },
+  storeNotes: { android: 'Brzy na Google Play.' },
+  getOn: 'Stáhnout z {store}',
+  follow: 'Sledovat nová vydání',
+};
+
+export const foldersLink = 'ukázkové složky';
