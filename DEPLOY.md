@@ -13,7 +13,7 @@ It is written for the owner and for any person or AI model who maintains the sit
 | | |
 |---|---|
 | Live address | https://octapse-site.octapse.workers.dev |
-| Source | https://github.com/danielkarasani/octapse-website (public), branch `main`. The Worker and the live address keep the name `octapse-site`. |
+| Source | https://github.com/danielkarasani/octapse-website (private since 21 December 2026), branch `main`. The Worker and the live address keep the name `octapse-site`. |
 | Host | Cloudflare Workers with static assets, free plan, Worker name `octapse-site` |
 | Cloudflare subdomain | `octapse.workers.dev` (Workers & Pages › Account details) |
 | Set up | 17 December 2026, by the owner, following §2 |

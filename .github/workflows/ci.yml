@@ -1,6 +1,7 @@
-# Runs on GitHub's standard hosted runner (ubuntu-latest), which costs nothing for this public repository
-# (owner decision, 2026-12-18). Never use a self-hosted runner here: a pull request from a fork would run a
-# stranger's code on the owner's servers. Never use a larger runner either: those are billed even when public.
+# Runs on GitHub's standard hosted runner (ubuntu-latest; owner decision, 2026-12-18). While this repository is
+# private, its minutes count against the GitHub plan's monthly allowance; a public repository pays nothing for it.
+# Never use a self-hosted runner here: in a public repository a pull request from a fork would run a stranger's
+# code on the owner's servers. Never use a larger runner either: those are billed even when public.
 name: Build and Compliance Check
 
 on:

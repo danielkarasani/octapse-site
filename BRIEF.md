@@ -119,7 +119,7 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 - **URLs:** pages are written as `features.html`, and Cloudflare serves them at `/features`. Unknown paths get `404.html`.
 - **Headers:** `public/_headers` sets a content security policy that allows only the site's own files, plus `nosniff`, `no-referrer` and no framing.
 - **Domain:** none yet; `site.url` is the workers.dev address (owner, 2026-12-19). A domain later changes only that line.
-- **CI:** `.github/workflows/ci.yml` runs `npm run build` (budget and rules checks, WEBSITE.md §9) on every pull request to `main` and every push to `main`, on GitHub's standard hosted runner `ubuntu-latest`. That costs nothing for this public repository (owner decision, 2026-12-18). Never a self-hosted runner (fork pull requests would run a stranger's code on the owner's servers) and never a larger runner (billed even when public). Run `npm run build` locally before every push as well. Cloudflare Workers Builds runs the same build for every push to `main` and keeps the last good version live if it fails.
+- **CI:** `.github/workflows/ci.yml` runs `npm run build` (budget and rules checks, WEBSITE.md §9) on every pull request to `main` and every push to `main`, on GitHub's standard hosted runner `ubuntu-latest` (owner decision, 2026-12-18). The repository is private since 2026-12-21, so these minutes count against the GitHub plan's monthly allowance; a public repository pays nothing for them. Never a self-hosted runner (in a public repository, fork pull requests would run a stranger's code on the owner's servers) and never a larger runner (billed even when public). Run `npm run build` locally before every push as well. Cloudflare Workers Builds runs the same build for every push to `main` and keeps the last good version live if it fails.
 
 ## 6. Copy
 
@@ -131,4 +131,4 @@ While a slot is empty, the page shows its name in a dashed slot. Never invent a 
 
 ## 7. Next steps and owner matters
 
-Not kept in this repository. Ideas for later, the owner's open to-dos and the reasons behind owner decisions live in the app repository (`docs/marketing/WEBSITE_NOTES.md`). This repository is public: write here only what building the site needs, never legal, tax, money or personal matters.
+Not kept in this repository. Ideas for later, the owner's open to-dos and the reasons behind owner decisions live in the app repository (`docs/marketing/WEBSITE_NOTES.md`). Treat this repository as public, also while it is private (since 2026-12-21): it can be made public at any time. Write here only what building the site needs, never legal, tax, money or personal matters.
