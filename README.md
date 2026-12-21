@@ -1,4 +1,4 @@
-# octapse-website
+# octapse-site
 
 The Octapse website: static pages built with [Astro](https://astro.build), with no client framework and no tracking.
 
@@ -24,11 +24,11 @@ sudo dnf install nodejs git
 1. Get the code:
 
    ```bash
-   git clone https://github.com/danielkarasani/octapse-website.git
+   git clone https://github.com/danielkarasani/octapse-site.git
    ```
 
    ```bash
-   cd octapse-website
+   cd octapse-site
    ```
 
 2. Install the one dependency, Astro:

@@ -13,7 +13,7 @@ It is written for the owner and for any person or AI model who maintains the sit
 | | |
 |---|---|
 | Live address | https://octapse-site.octapse.workers.dev |
-| Source | https://github.com/danielkarasani/octapse-website (private since 21 December 2026), branch `main`. The Worker and the live address keep the name `octapse-site`. |
+| Source | https://github.com/danielkarasani/octapse-site (private since 21 December 2026), branch `main`. This repository started anew on that day; the one before it is `danielkarasani/octapse-site-archive` (private). |
 | Host | Cloudflare Workers with static assets, free plan, Worker name `octapse-site` |
 | Cloudflare subdomain | `octapse.workers.dev` (Workers & Pages › Account details) |
 | Set up | 17 December 2026, by the owner, following §2 |
@@ -64,7 +64,7 @@ This is how the site was connected on 17 December 2026. Repeat it only if you mo
 ### Step 3: Give Cloudflare access to this repository only
 GitHub opens **Install Cloudflare Workers and Pages**.
 1. "Where do you want to install": choose **danielkarasani**, your personal account. Do not choose the **Octapse** organization; the site does not live there.
-2. Choose **Only select repositories** › **Select repositories** › `danielkarasani/octapse-website`. **Never** add `octapse` (the app).
+2. Choose **Only select repositories** › **Select repositories** › `danielkarasani/octapse-site`. **Never** add `octapse` (the app).
 3. Press **Install & Authorize**.
    - The app asks for *read* access to metadata, and *read and write* access to administration, checks, code, deployments and pull requests. It needs these to report build results; they cover only the selected repository.
    - GitHub's note "Also includes public repositories (read-only)" appears on every app install. Public repositories are readable by anyone anyway; the private app repository stays out of reach.
@@ -74,7 +74,7 @@ You can review or revoke this later at https://github.com/settings/installations
 ### Step 4: Pick the repository
 Back in Cloudflare, under **Select a repository**:
 1. The account is `danielkarasani`.
-2. Select `octapse-website` (✓).
+2. Select `octapse-site` (✓).
 3. Press **Next**.
 
 ### Step 5: Build settings
@@ -157,7 +157,7 @@ npx wrangler rollback
 A rollback changes only the live site, not the repository. Fix the repository too, or the next push brings the problem back.
 
 ### Archived versions
-Each redesign keeps the version before it, so it can be viewed or restored later.
+Each redesign keeps the version before it, so it can be viewed or restored later. These tags and the branch are in the earlier repository, `danielkarasani/octapse-site-archive` (private), not in this one: clone that repository to use them.
 
 | Version | Git name | Commit | Replaced by |
 |---|---|---|---|
@@ -166,7 +166,7 @@ Each redesign keeps the version before it, so it can be viewed or restored later
 | v9 | branch `redesign/v9-clarity-modes` | `d0833ea` (same files as `ea0bf4d` on `main`) | v10 (PR #11, 18 Dec 2026) |
 
 - **Look at an old version** without changing anything: `git checkout redesign/v9-clarity-modes` (or a tag above), then `npm install` and `npm run dev`. Return with `git checkout main`.
-- Keep these branches and tags; deleting one deletes the easy way back to that version.
+- Keep these branches and tags, and with them the earlier repository; deleting one deletes the easy way back to that version.
 
 ### Take the site offline for a while
 Use **Workers & Pages** › **octapse-site** › **Settings** › **Domains & Routes**, and disable the `workers.dev` address. Re-enable it in the same place.
@@ -227,7 +227,7 @@ The site is reachable by anyone with the link. Search engines are kept out by on
 ## 7. Security
 
 - **Two-factor login** on both Cloudflare and GitHub.
-- **Cloudflare's GitHub app** sees only `octapse-website`. Check at https://github.com/settings/installations.
+- **Cloudflare's GitHub app** sees only `octapse-site`. Check at https://github.com/settings/installations.
 - **Nobody else** gets Cloudflare account access unless needed. **Manage account** › **Members** shows who has it.
 - **No secrets in this repository:**
   - no API tokens in `wrangler.jsonc`, in code or in commits;
