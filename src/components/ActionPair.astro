@@ -5,7 +5,7 @@
 import { gates } from '../config/site';
 import releases from '../data/releases.json';
 import { langOf, localize, inParens } from '../i18n';
-import { chrome, platformList } from '../i18n/strings/chrome';
+import { chrome, platformList, soonLine } from '../i18n/strings/chrome';
 const lang = langOf(Astro.url);
 const t = chrome[lang];
 
@@ -38,6 +38,8 @@ const dlFor = gates.windows ? 'linux android windows' : 'linux android';
   {showMeta && (
     <p class="cta-sub">
       {live ? <a href={localize('/download', lang)}>{t.allDownloads}{inParens(lang, platforms)}</a> : <span>{platforms}</span>}
+      <span aria-hidden="true">&middot;</span>
+      <span>{soonLine(lang, gates.windows)}</span>
       <span aria-hidden="true">&middot;</span>
       <span>{t.noAccount}</span>
     </p>

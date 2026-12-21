@@ -19,6 +19,7 @@ import { download as download_barit, foldersLink as foldersLink_barit } from '..
 
 export type Download = {
   title: string; // {where} = the platforms
+  titlePlanned: string; // the title before the first public release: no "Download"
   description: string;
   kicker: string;
   h1: string;
@@ -66,6 +67,7 @@ export type Download = {
 export const download: Dict<Download> = {
   en: {
     title: 'Download Octapse for {where}',
+    titlePlanned: 'Octapse for {where}',
     description: 'Get Octapse for {where}. Notes stay plain Markdown files in a folder you choose.',
     kicker: 'Download',
     h1: 'Download Octapse',
@@ -109,6 +111,7 @@ export const download: Dict<Download> = {
   },
   de: {
     title: 'Octapse für {where} herunterladen',
+    titlePlanned: 'Octapse für {where}',
     description: 'Octapse für {where}. Notizen bleiben einfache Markdown-Dateien in einem Ordner deiner Wahl.',
     kicker: 'Download',
     h1: 'Octapse herunterladen',
@@ -157,6 +160,7 @@ export const download: Dict<Download> = {
   },
   it: {
     title: 'Scarica Octapse per {where}',
+    titlePlanned: 'Octapse per {where}',
     description: 'Octapse per {where}. Le note restano semplici file Markdown in una cartella che scegli tu.',
     kicker: 'Download',
     h1: 'Scarica Octapse',
@@ -205,6 +209,7 @@ export const download: Dict<Download> = {
   },
   sq: {
     title: 'Shkarkoni Octapse për {where}',
+    titlePlanned: 'Octapse për {where}',
     description: 'Merrni Octapse për {where}. Shënimet mbeten skedarë të thjeshtë Markdown në një dosje që zgjidhni ju.',
     kicker: 'Shkarkimi',
     h1: 'Shkarkoni Octapse',
@@ -253,6 +258,7 @@ export const download: Dict<Download> = {
   },
   zh: {
     title: '下载适用于 {where} 的 Octapse',
+    titlePlanned: '适用于 {where} 的 Octapse',
     description: '获取适用于 {where} 的 Octapse。笔记始终是你所选文件夹里的纯 Markdown 文件。',
     kicker: '下载',
     h1: '下载 Octapse',

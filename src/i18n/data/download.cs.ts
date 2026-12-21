@@ -5,6 +5,7 @@ import type { Download } from '../strings/download';
 
 export const download: Download = {
   title: 'Stáhni Octapse pro {where}',
+  titlePlanned: 'Octapse pro {where}',
   description: 'Získej Octapse pro {where}. Poznámky zůstávají obyčejnými soubory Markdown ve složce, kterou si vybereš.',
   kicker: 'Stáhnout',
   h1: 'Stáhni Octapse',

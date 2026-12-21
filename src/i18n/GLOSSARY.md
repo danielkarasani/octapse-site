@@ -84,7 +84,7 @@ Deliberate exceptions (a training log called „Diario“, the GitHub 翻译仓�
 
 ## Albanian (`/sq`)
 
-Drafted by Claude, checked by the owner (owner, 2026-12-19). The app's `glossary/sq.md` comes first, as above.
+Drafted by Claude; not checked by a native speaker yet (owner, 2026-12-21). The app's `glossary/sq.md` comes first, as above.
 
 - **Address:** polite *ju* with plural verbs ("Shkarkoni", "Hapni"), as the app's Albanian and Albanian software do;
   buttons and short commands use the singular imperative ("Shkarko", "Provo"). This differs from German and Italian

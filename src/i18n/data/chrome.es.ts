@@ -32,6 +32,7 @@ export const chrome: Chrome = {
   noAccount: 'Sin cuenta, funciona sin conexión',
   available: 'Disponible para',
   comingTo: 'En camino para',
+  soonFor: '{list} próximamente',
   endHeadline: 'Tus notas, en tu carpeta, hechas para seguir siendo tuyas.',
   rail: 'Garantías básicas',
   railFiles: 'Archivos simples que son tuyos',

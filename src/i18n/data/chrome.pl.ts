@@ -33,6 +33,7 @@ export const chrome: Chrome = {
   noAccount: 'Bez konta, działa offline',
   available: 'Dostępne na',
   comingTo: 'W przygotowaniu na',
+  soonFor: '{list} wkrótce',
   endHeadline: 'Twoje notatki, w Twoim folderze, tak by zostały Twoje.',
   rail: 'Podstawowe gwarancje',
   railFiles: 'Zwykłe pliki, które należą do Ciebie',

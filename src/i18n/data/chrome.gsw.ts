@@ -33,6 +33,7 @@ export const chrome: Chrome = {
   noAccount: 'Kei Konto, lauft offline',
   available: 'Verfüegbar für',
   comingTo: 'Chunnt für',
+  soonFor: '{list} bald',
   endHeadline: 'Dini Notize, i dim Ordner. Und si bliibed dini.',
   rail: 'Grundsätz',
   railFiles: 'Eifachi Dateie, wo dir ghöred',

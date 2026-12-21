@@ -5,6 +5,7 @@ import type { Download } from '../strings/download';
 
 export const download: Download = {
   title: '{where}版Octapseをダウンロード',
+  titlePlanned: '{where}版Octapse',
   description: '{where}版のOctapseを入手できます。ノートは、自分で選んだフォルダの普通のMarkdownファイルのままです。',
   kicker: 'ダウンロード',
   h1: 'Octapseをダウンロード',

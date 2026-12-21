@@ -5,6 +5,7 @@ import type { Download } from '../strings/download';
 
 export const download: Download = {
   title: 'Преузми Octapse за {where}',
+  titlePlanned: 'Octapse за {where}',
   description: 'Набави Octapse за {where}. Белешке остају обичне Markdown датотеке у фасцикли коју сам бираш.',
   kicker: 'Преузимање',
   h1: 'Преузми Octapse',

@@ -33,6 +33,7 @@ export const chrome: Chrome = {
   noAccount: 'アカウント不要、オフラインで動作',
   available: '対応OS',
   comingTo: '対応予定',
+  soonFor: '{list}も近日対応',
   endHeadline: 'ノートは自分のフォルダに。いつまでも自分のものです。',
   rail: '基本の約束',
   railFiles: '自分のものになる普通のファイル',

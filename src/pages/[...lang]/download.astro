@@ -8,7 +8,7 @@ import Endframe from '../../components/Endframe.astro';
 import releases from '../../data/releases.json';
 import { gates } from '../../config/site';
 import { langOf, langPaths, localize } from '../../i18n';
-import { platformList } from '../../i18n/strings/chrome';
+import { platformList, soonLine } from '../../i18n/strings/chrome';
 import { download, foldersLink } from '../../i18n/strings/download';
 
 export const getStaticPaths = langPaths;
@@ -16,11 +16,14 @@ const lang = langOf(Astro.url);
 const t = download[lang];
 const where = platformList(lang, gates.windows);
 const notYet = gates.windows ? t.notYetApple : t.notYetWin;
+// "Download" stands in the title only once files can be downloaded; the platforms that follow are named as soon.
+const stop = lang === 'ja' || lang === 'zh' ? '。' : '. ';
+const pageTitle = (releases.publicDownloads ? t.title : t.titlePlanned).replace('{where}', where) + stop + soonLine(lang, gates.windows);
 const store = releases.platforms.some((p) => p.store?.url) ? t.storeLive : t.storeSoon;
 const folders = `<a href="${localize('/', lang)}#folders">${foldersLink[lang]}</a>`;
 const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA256SUMS</a>)` : '';
 ---
-<Base title={t.title.replace('{where}', where)} description={t.description.replace('{where}', where)}>
+<Base title={pageTitle} description={t.description.replace('{where}', where)}>
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>

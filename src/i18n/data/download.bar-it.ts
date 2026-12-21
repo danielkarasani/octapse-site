@@ -5,6 +5,7 @@ import type { Download } from '../strings/download';
 
 export const download: Download = {
   title: 'Octapse fir {where} herunterladn',
+  titlePlanned: 'Octapse fir {where}',
   description: 'Octapse fir {where}. Notizn bleibn einfache Markdown-Dateien in an Ordner, den du selber wählsch.',
   kicker: 'Download',
   h1: 'Octapse herunterladn',

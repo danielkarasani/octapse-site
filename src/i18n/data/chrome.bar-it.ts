@@ -33,6 +33,7 @@ export const chrome: Chrome = {
   noAccount: 'Koa Konto, geat offline',
   available: 'Zu hobn fir',
   comingTo: 'Kimmp fir',
+  soonFor: '{list} bold',
   endHeadline: 'Deine Notizn, in deinem Ordner. Und sie bleibn deine.',
   rail: 'Grundsätze',
   railFiles: 'Einfache Dateien, die dir gehörn',

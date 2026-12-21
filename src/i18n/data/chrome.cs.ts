@@ -32,6 +32,7 @@ export const chrome: Chrome = {
   noAccount: 'Bez účtu, funguje offline',
   available: 'K dispozici pro',
   comingTo: 'Připravuje se pro',
+  soonFor: '{list} brzy',
   endHeadline: 'Tvoje poznámky, ve tvé složce, napořád tvoje.',
   rail: 'Základní záruky',
   railFiles: 'Obyčejné soubory, které patří tobě',

@@ -33,6 +33,7 @@ export const chrome: Chrome = {
   noAccount: 'Hesap gerekmez, çevrimdışı çalışır',
   available: 'Kullanılabildiği sistemler:',
   comingTo: 'Geliyor:',
+  soonFor: '{list} yakında',
   endHeadline: 'Notların kendi klasöründe, hep senin kalacak biçimde.',
   rail: 'Temel güvenceler',
   railFiles: 'Sana ait sade dosyalar',

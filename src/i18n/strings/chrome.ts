@@ -44,6 +44,7 @@ export type Chrome = {
   noAccount: string;
   available: string; // closing band kicker, followed by the platforms
   comingTo: string; // the kicker before the first public release, followed by the platforms
+  soonFor: string; // names the platforms that follow the first ones; {list} is replaced (owner, 2026-12-21)
   endHeadline: string;
   rail: string; // aria-label of the closing band's list
   railFiles: string;
@@ -85,6 +86,7 @@ export const chrome: Dict<Chrome> = {
     noAccount: 'No account, works offline',
     available: 'Available for',
     comingTo: 'Coming to',
+    soonFor: '{list} soon',
     endHeadline: 'Your notes, in your folder, built to stay yours.',
     rail: 'Core guarantees',
     railFiles: 'Plain files you own',
@@ -124,6 +126,7 @@ export const chrome: Dict<Chrome> = {
     noAccount: 'Kein Konto, funktioniert offline',
     available: 'Erhältlich für',
     comingTo: 'Kommt für',
+    soonFor: 'Bald auch für {list}',
     endHeadline: 'Deine Notizen, in deinem Ordner. Und sie bleiben deine.',
     rail: 'Grundsätze',
     railFiles: 'Einfache Dateien, die dir gehören',
@@ -163,6 +166,7 @@ export const chrome: Dict<Chrome> = {
     noAccount: 'Nessun account, funziona offline',
     available: 'Disponibile per',
     comingTo: 'In arrivo per',
+    soonFor: 'Presto anche per {list}',
     endHeadline: 'Le tue note, nella tua cartella. E restano tue.',
     rail: 'Garanzie di base',
     railFiles: 'File semplici, tuoi',
@@ -202,6 +206,7 @@ export const chrome: Dict<Chrome> = {
     noAccount: 'Pa llogari, punon edhe pa internet',
     available: 'Në dispozicion për',
     comingTo: 'Po vjen për',
+    soonFor: '{list} së shpejti',
     endHeadline: 'Shënimet tuaja, në dosjen tuaj. Dhe mbeten tuajat.',
     rail: 'Garancitë bazë',
     railFiles: 'Skedarë të thjeshtë, që janë tuajt',
@@ -241,6 +246,7 @@ export const chrome: Dict<Chrome> = {
     noAccount: '无需账号，离线可用',
     available: '适用于',
     comingTo: '计划支持',
+    soonFor: '{list} 即将推出',
     endHeadline: '你的笔记，在你的文件夹里，始终属于你。',
     rail: '核心保证',
     railFiles: '普通文件，归你所有',
@@ -271,4 +277,11 @@ export const chrome: Dict<Chrome> = {
 export const platformList = (lang: keyof typeof chrome, windows: boolean) => {
   const and = lang === 'ja' ? chrome[lang].and : ` ${chrome[lang].and} `;
   return windows ? `Linux${lang === 'ja' ? '、' : ', '}Android${and}Windows` : `Linux${and}Android`;
+};
+
+/** "Windows, macOS and iOS soon": the platforms after the first ones. Windows leaves this line once its gate is on. */
+export const soonLine = (lang: keyof typeof chrome, windows: boolean) => {
+  const and = lang === 'ja' ? chrome[lang].and : ` ${chrome[lang].and} `;
+  const list = windows ? `macOS${and}iOS` : `Windows${lang === 'ja' ? '、' : ', '}macOS${and}iOS`;
+  return chrome[lang].soonFor.replace('{list}', list);
 };

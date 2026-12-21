@@ -32,6 +32,7 @@ export const chrome: Chrome = {
   noAccount: 'Без налога, ради без интернета',
   available: 'Доступно за',
   comingTo: 'У припреми за',
+  soonFor: '{list} ускоро',
   endHeadline: 'Твоје белешке, у твојој фасцикли, створене да остану твоје.',
   rail: 'Основне гаранције',
   railFiles: 'Обичне датотеке које су твоје',
