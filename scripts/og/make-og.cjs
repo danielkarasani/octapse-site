@@ -4,7 +4,7 @@
 // Simple lede. Every other page uses the home card (src/layouts/Base.astro, ogPages).
 //
 // Not part of `npm run build`: run it by hand after one of those texts or the home page's "No account, works
-// offline" line changes, then commit the images. It reads the texts from the built pages, so the images always say
+// offline" or "soon" line changes, then commit the images. It reads the texts from the built pages, so the images always say
 // what the site says:
 //   npm run build && node scripts/og/make-og.cjs
 // Needs Playwright with Chromium (preinstalled in Claude Code cloud sessions; elsewhere `npx playwright`),
@@ -32,7 +32,7 @@ const card = (t) => `<!doctype html><html lang="${t.tag}"><meta charset="utf-8">
   .dots { position: absolute; inset: 0; opacity: .5;
     background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px); background-size: 26px 26px;
     mask-image: linear-gradient(90deg, transparent 35%, #000 100%); }
-  main { position: relative; height: 100%; padding: 64px 80px 56px; display: flex; flex-direction: column; }
+  main { position: relative; height: 100%; padding: 52px 80px 44px; display: flex; flex-direction: column; }
   .top { display: flex; align-items: center; gap: 18px; }
   .top svg { width: 64px; height: 64px; }
   .name { font-size: 38px; font-weight: 700; letter-spacing: -.01em; }
@@ -41,18 +41,18 @@ const card = (t) => `<!doctype html><html lang="${t.tag}"><meta charset="utf-8">
   h1 { margin-top: auto; font-size: ${(/^(zh|ja)/.test(t.tag) ? 70 : 64) - (t.page ? 4 : 0)}px; line-height: 1.1; font-weight: 800;
     letter-spacing: ${/^(zh|ja)/.test(t.tag) ? '0' : '-.025em'}; max-width: 1000px; text-wrap: balance; }
   p { margin-top: 22px; font-size: 28px; line-height: 1.4; color: #475569; max-width: 980px; }
-  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 22px; color: #475569;
+  .foot { margin-top: auto; display: flex; justify-content: space-between; gap: 32px; font-size: 20px; color: #475569;
     border-top: 1px solid #E2E8F0; padding-top: 20px; }
-  .foot b { color: #0B69D4; font-weight: 600; }
+  .foot b { flex: none; color: #0B69D4; font-weight: 600; }
 </style><div class="glow"></div><div class="dots"></div><main>
   <div class="top">${mark}<span class="name">Octapse</span><span class="chip">${esc(t.platforms)}</span></div>
   <h1>${esc(t.h1)}</h1><p>${esc(t.sub)}</p>
-  <div class="foot"><span>${esc(t.noAccount)}</span><b>${esc(t.host)}</b></div>
+  <div class="foot"><span>${esc(t.soon)} · ${esc(t.noAccount)}</span><b>${esc(t.host)}</b></div>
 </main></html>`;
 
 /** Writes one card; throws when a text is missing or does not fit, so nothing clipped ships. */
 async function shoot(page, t, out) {
-  if (!t.h1 || !t.sub || !t.noAccount) throw new Error(`missing text for ${out}`);
+  if (!t.h1 || !t.sub || !t.soon || !t.noAccount) throw new Error(`missing text for ${out}`);
   await page.setContent(card(t), { waitUntil: 'load' });
   const over = await page.evaluate(() => document.querySelector('main').scrollHeight > 630);
   if (over) throw new Error(`text does not fit: ${out}`);
@@ -76,7 +76,8 @@ async function shoot(page, t, out) {
         h1: q('#hero-h'),
         sub: q('.hero-sub.only-simple'),
         noAccount: q('.cta-sub span:last-child'),
-        platforms: (/[(（]([^)）]+)[)）]/.exec(all) || [, 'Linux & Android'])[1],
+        platforms: (/[(（]([^)）]+)[)）]/.exec(all) || [, q('.cta-sub > span:first-child')])[1],
+        soon: q('.cta-sub > :nth-child(3)'),
         host: new URL(document.querySelector('link[rel="canonical"]').href).host,
       };
     });
