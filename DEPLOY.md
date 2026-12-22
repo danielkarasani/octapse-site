@@ -241,6 +241,8 @@ The site is reachable by anyone with the link. Search engines are kept out by on
 |---|---|---|
 | Push made, site unchanged | The build failed, or is still running | Check the build log (§4) |
 | A page says "not found" right after a deploy | The new version is still spreading | Wait a minute, reload |
+| Build error: the `assets.directory` folder (`dist`) does not exist, and the log has no line about a build command | The **Build command** field in Cloudflare is empty, so no pages were built | **Settings** › **Builds**: set it to `npm run build` (§2, step 5) |
+| The repository was renamed or replaced | Cloudflare may still be connected to the earlier one | **Settings** › **Builds**: disconnect the repository, connect `danielkarasani/octapse-site` again and re-enter the build settings (§2, step 5). Do not delete the Worker. The first build starts with the next push to `main` |
 | Build error about the Node version | `.node-version` missing or changed | It must say `22` |
 | Build error "Missing entry-point" or about `assets` | `wrangler.jsonc` was changed | Compare with this repository's history; the site needs only `name`, `compatibility_date` and `assets` |
 | Styles look broken in an old browser | The colours use `light-dark()` (Safari 17.5+, Chrome 123+, Firefox 120+) | Expected for old browsers; the text stays readable |
