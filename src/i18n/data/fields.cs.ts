@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Čtvrtletní předpoklady, modely bodu zvratu a výzkumné podklady propojené offline.',
     desc: 'Propojuj zdroje pomocí [[wikilinks]], modeluj citlivost nákladů, objemu a zisku, rozvrhuj články v zobrazení myšlenkové mapy a exportuj čisté zprávy pro klienty.',
     modules: ['Jádro: wikilinks', 'Myšlenkové mapy', 'PDF z Typstu (Beta)'],
-    jumps: ['Otevřít Market-BreakEven.ink.svg'],
+    jumps: ['Otevřít Market-BreakEven.svg'],
   },
 };
 

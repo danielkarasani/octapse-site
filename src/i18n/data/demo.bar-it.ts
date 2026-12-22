@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Zu an Abschnitt va der Demo springen',
   jump: [['Die App', 'Arbeitsbereich'], ['Beispielordner', 'Noch Fachgebiet'], ['Extras', 'Optionale Module'], ['Praktische Werkzeuge', 'Workflow-Werkzeuge']],
   wsH: 'Interaktive Vorschau vom Arbeitsbereich',
-  noticeHtml: 'Des isch die einfache Ansicht. Fir Dateiformate, Tastenkürzel und Spezifikationen wechsl obn auf der Seite zu <strong>Experte</strong>.',
   stepsAria: 'So probiersch es aus',
   stepsHtml: [
     '<b>Wähl a Notiz</b> aus der Liste, zum Beispiel den Wochnplan oder die Buchgliederung.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     '<b>Wechsl obn die Ansicht:</b> „Planer“ zeigt die Liste fir heit und an Timer, „Grafik“ zeigt Zeichnungen und Mindmaps.',
   ],
   fields: {
-    hSimple: 'A Ordner fir jeden Bereich va deinem Lebn',
+    hSimple: 'So ordnen verschiedene Projekte ihren Ordner',
     hExpert: 'So ordnen verschiedene Projekte ihren Ordner',
     subSimple: 'Wähl an Bereich, schau, wos in so an Ordner liegt, und öffne donn seine Notiz obn in der App.',
     subExpert: 'Wähl an Bereich, um zu sehn, wos in seinem Ordner bleibt, und öffne ihn direkt obn in der Vorschau vom Arbeitsbereich.',

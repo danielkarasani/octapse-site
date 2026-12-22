@@ -9,7 +9,7 @@ export const chrome: Chrome = {
   footNav: 'Pied de page',
   nav: { '/features': 'Fonctions', '/demo': 'Démo', '/download': 'Téléchargement', '/migrate': 'Migrer', '/roadmap': 'Feuille de route' },
   foot: {
-    '/features': 'Fonctions', '/demo': 'Démo interactive', '/download': 'Téléchargement', '/migrate': 'Migrer', '/roadmap': 'Feuille de route', '/whats-new': 'Nouveautés', '/guides': 'Guides', '/support': 'Support', '/contribute': 'Contribuer', '/privacy': 'Confidentialité', '/legal': 'Mentions légales',
+    '/features': 'Fonctions', '/demo': 'Démo interactive', '/download': 'Téléchargement', '/migrate': 'Migrer', '/roadmap': 'Feuille de route', '/whats-new': 'Nouveautés', '/guides': 'Guides', '/support': 'Aide', '/contribute': 'Contribuer', '/privacy': 'Confidentialité', '/legal': 'Mentions légales',
   },
   depth: 'Niveau d’explication',
   simple: 'Simple',

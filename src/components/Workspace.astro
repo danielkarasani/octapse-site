@@ -38,7 +38,7 @@ const tags: [Id, string, number][] = [
 const econLink = `[[${stem(n.econ.file)}]]`;
 const promote = `bl-head=${linked(3)}||bl-out=${t.promoted.replace('{link}', econLink).replace('{file}', n.weekly.file)}||weekly-ul-btn=${econLink}||weekly-ul-src=${econLink}`;
 const toWeekly = btn('data-note="weekly"', stem(n.weekly.file));
-const dispatch = btn('data-go="h-t3,d-t-energy"', 'Microgrid-Dispatch.ink.svg');
+const dispatch = btn('data-go="h-t3,d-t-energy"', 'Microgrid-Dispatch.svg');
 const wk = t.weekly;
 const weeklySrc = [
   dim(wk.srcH), esc(wk.srcLine), fill(wk.srcReviewHtml, { mention: `<span id="weekly-ul-src">${esc(t.mention)}</span>` }), '',
@@ -54,16 +54,16 @@ const dv = t.dev;
 const devSrc = [dim(`# ${dv.title}`), `${esc(dv.boardLbl)} [[${esc(dv.boardLink)}]]`, '```text', esc(dv.eq.split(' → ').slice(0, 3).join(' -> ')), '```', `- [x] ${esc(dv.task)}`].join('\n');
 const en = t.energy;
 const energySrc = [
-  dim(`# ${en.title}`), `${esc(en.dispatchLbl)} ![[Microgrid-Dispatch.ink.svg]]`, '$$P_{bat}(t) = P_{PV}(t) - P_{load}(t) - P_{grid}(t)$$',
+  dim(`# ${en.title}`), `${esc(en.dispatchLbl)} ![[Microgrid-Dispatch.svg]]`, '$$P_{bat}(t) = P_{PV}(t) - P_{load}(t) - P_{grid}(t)$$',
   ...[en.head, ...en.rows].map((r) => `| ${r.map(esc).join(' | ')} |`),
 ].join('\n');
 const pd = t.pid;
 const pidSrc = [
-  dim(`# ${pd.title}`), `${esc(pd.loopLbl)} ![[PID-Loop.ink.svg]]`, `${esc(pd.beamLbl)} ![[Beam-SFD-BMD.ink.svg]]`,
+  dim(`# ${pd.title}`), `${esc(pd.loopLbl)} ![[PID-Loop.svg]]`, `${esc(pd.beamLbl)} ![[Beam-SFD-BMD.svg]]`,
   '$$u(t) = K_p e(t) + K_i \\int e(\\tau)\\,d\\tau + K_d \\dot{e}(t)$$', `- ${hl(3, '&nbsp;')} ${esc(pd.taskSrc)} @due(2026-12-17)`,
 ].join('\n');
 const ec = t.econ;
-const econSrc = [dim(`# ${ec.title}`), `${esc(ec.chartLbl)} ![[Market-BreakEven.ink.svg]]`, esc(ec.katex), ...ec.lines.map(esc)].join('\n');
+const econSrc = [dim(`# ${ec.title}`), `${esc(ec.chartLbl)} ![[Market-BreakEven.svg]]`, esc(ec.katex), ...ec.lines.map(esc)].join('\n');
 const logLines = t.daily.log.map(([time, what]) => `- ${time} ${what}`).join('\n');
 const dailySrc = `${dim('# 2026-12-17')}\n${dim('## Time log')}\n${esc(logLines)}`;
 const queue: [string, string, string, string][] = [
@@ -268,7 +268,7 @@ const colors = ['ocean', 'amber', 'green'];
             <div class="note-pane" data-note-panel="pid" hidden>
               <div data-view="preview">
                 <p class="note-title">{pd.title}</p>
-                <p class="note-body" set:html={fill(pd.bodyHtml, { loop: btn('data-go="h-t3,d-t-control"', 'PID-Loop.ink.svg'), beam: btn('data-go="h-t3,d-t-mech"', 'Beam-SFD-BMD.ink.svg') })} />
+                <p class="note-body" set:html={fill(pd.bodyHtml, { loop: btn('data-go="h-t3,d-t-control"', 'PID-Loop.svg'), beam: btn('data-go="h-t3,d-t-mech"', 'Beam-SFD-BMD.svg') })} />
                 <div class="callout dyn-callout"><b>{pd.calloutH}</b><p>{pd.callout}</p></div>
                 <div class="eq-box" aria-label={pd.eqAria}>
                   <code>u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> &int; e(&tau;) d&tau; + K<sub>d</sub> &#279;(t)</code>
@@ -286,7 +286,7 @@ const colors = ['ocean', 'amber', 'green'];
             <div class="note-pane" data-note-panel="econ" hidden>
               <div data-view="preview">
                 <p class="note-title">{ec.title}</p>
-                <p class="note-body" set:html={fill(ec.bodyHtml, { be: btn('data-go="h-t3,d-t-econ"', 'Market-BreakEven.ink.svg'), vsm: btn('data-go="h-t3,d-t-ind"', 'Line-Balance-VSM.ink.svg') })} />
+                <p class="note-body" set:html={fill(ec.bodyHtml, { be: btn('data-go="h-t3,d-t-econ"', 'Market-BreakEven.svg'), vsm: btn('data-go="h-t3,d-t-ind"', 'Line-Balance-VSM.svg') })} />
                 <div class="callout dyn-callout"><b>{ec.calloutH}</b><p>{ec.callout}</p></div>
                 <div class="eq-box" aria-label={ec.eqAria}>
                   <code set:html={ec.eqHtml} />

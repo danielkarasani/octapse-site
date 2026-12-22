@@ -5,7 +5,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Poradniki Octapse',
-  description: 'Miej notatki na każdym urządzeniu, zapisuj myśli jednym krokiem albo przenieś notatki z innej aplikacji.',
+  description: 'Miej te same notatki na telefonie, tablecie i komputerze. Użyj plików, które już masz, albo zapisz kopię notatek z innej aplikacji i ją otwórz.',
   kicker: 'Poradniki',
   h1: 'Poradniki',
   ledeSimple: 'Krótkie strony, które prowadzą krok po kroku przez jedną rzecz naraz. Każda pasuje do Octapse, które możesz pobrać, więc poradnik pojawia się dopiero wtedy, gdy gotowa jest część, którą wyjaśnia.',
@@ -22,13 +22,10 @@ export const guides: Guides = {
     simple: 'Miej te same notatki na telefonie, tablecie i komputerze.',
     expert: 'Trzymaj jeden folder notatek na telefonie, tablecie i komputerze.',
   },
-  capture: {
-    h: 'Szybka notatka',
-    simple: 'Zapisz myśl jednym krokiem. Trafia do jednej notatki, Twojej skrzynki, żeby uporządkować ją później.',
-    expert: 'Zapisz myśl w notatce skrzynki jednym krokiem.',
-  },
-  laterSimple: 'Pojawi się razem z wersją, którą opisuje.',
-  laterExpert: 'Publikowany razem z wydaniem, które opisuje.',
+  devIntro: 'Twoje notatki to zwykłe pliki, więc przeniesie je każda aplikacja, która utrzymuje taki sam folder na dwóch urządzeniach. Octapse nie wymaga do tego konta.',
+  devSteps: ['Na telefonie trzymaj notatki w folderze, który wybierzesz, a nie w prywatnej pamięci aplikacji. Inne aplikacje jej nie widzą.', 'Zainstaluj na obu urządzeniach aplikację do synchronizacji folderów i udostępnij w niej folder notatek.', 'Zacznij od urządzenia, na którym notatki już są. Na drugim zostaw folder pusty, aż synchronizacja się skończy.', 'Otwórz folder w Octapse na obu urządzeniach. Na telefonie Octapse szuka zmian, gdy wracasz do aplikacji lub odświeżasz folder notatek.'],
+  devClash: 'Jeśli zmienisz tę samą notatkę na obu urządzeniach jednocześnie, większość aplikacji do synchronizacji zachowa obie wersje jako dwa pliki. Otwórz oba, skopiuj to, co chcesz zachować, i usuń zbędny.',
+  devExpertHtml: 'Niech aplikacja do synchronizacji pomija <code>*.octapse-tmp</code> i <code>*.octapse-move</code>, krótkotrwałe pliki z zapisu. Indeks wyszukiwania nigdy nie leży w folderze.',
   newH: 'Pierwszy raz z Octapse?',
   newHtml: [
     'Najpierw zobacz, jak to działa: {demo} uruchamia się w przeglądarce, bez instalowania czegokolwiek.',

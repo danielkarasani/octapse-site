@@ -9,7 +9,7 @@ export const chrome: Chrome = {
   footNav: 'Alt bilgi',
   nav: { '/features': 'Özellikler', '/demo': 'Demo', '/download': 'İndir', '/migrate': 'Geçiş', '/roadmap': 'Yol haritası' },
   foot: {
-    '/features': 'Özellikler', '/demo': 'Etkileşimli demo', '/download': 'İndir', '/migrate': 'Geçiş', '/roadmap': 'Yol haritası', '/whats-new': 'Yenilikler', '/guides': 'Kılavuzlar', '/support': 'Destek', '/contribute': 'Katkıda bulun', '/privacy': 'Gizlilik', '/legal': 'Yasal bilgiler',
+    '/features': 'Özellikler', '/demo': 'Etkileşimli demo', '/download': 'İndir', '/migrate': 'Geçiş', '/roadmap': 'Yol haritası', '/whats-new': 'Yenilikler', '/guides': 'Kılavuzlar', '/support': 'Yardım', '/contribute': 'Katkıda bulun', '/privacy': 'Gizlilik', '/legal': 'Yasal bilgiler',
   },
   depth: 'Anlatım düzeyi',
   simple: 'Basit',

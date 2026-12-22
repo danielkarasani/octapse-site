@@ -32,7 +32,6 @@ const t = demo[langOf(Astro.url)];
 
   <section id="workspace" aria-labelledby="ws-demo-h">
     <h2 id="ws-demo-h" class="sr-only">{t.wsH}</h2>
-    <p class="notice only-simple" set:html={t.noticeHtml} />
     <ol class="demo-steps only-simple" aria-label={t.stepsAria}>
       {t.stepsHtml.map((s) => <li set:html={s} />)}
     </ol>

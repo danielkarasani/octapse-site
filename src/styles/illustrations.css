@@ -224,13 +224,7 @@
 .eng-curve-muted { fill: none; stroke: var(--pen); stroke-width: 2; stroke-dasharray: 5 3; stroke-linecap: round; }
 .eng-bar { fill: var(--accent); opacity: 0.85; }
 .eng-bar-hot { fill: var(--pen); }
-.eng-bar-cmp { fill: var(--spark-fg); }
 .eng-leg { font: 600 10px var(--sans); fill: var(--fg); }
-.eng-cmp { display: none; }
-.sketch-canvas.show-cmp .eng-cmp { display: inline; }
-.eng-curve-cmp { fill: none; stroke: var(--spark-fg); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.eng-peak-cmp { fill: var(--spark-fg); }
-.eng-leg-cmp, .eng-ann-cmp { font: 600 10px var(--mono); fill: var(--spark-fg); }
 .sketch-canvas.no-ann .eng-ann { display: none; }
 
 /* Mind map & Canvas */

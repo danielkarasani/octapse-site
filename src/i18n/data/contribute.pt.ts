@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'Um link na sua página, nas suas notas ou numa lista ajuda outras pessoas a encontrar o Octapse. O site não tem botões de compartilhamento, então nada rastreia você.',
     },
   },
-  links: { issue: 'Abra uma issue', issues: 'issues abertas', slot: 'nosso e-mail do projeto (em breve)', support: 'página de suporte', translate: 'repositório de traduções', folders: 'pastas de exemplo', download: 'página de download' },
+  links: { issue: 'Abra uma issue', issues: 'issues abertas', slot: 'nosso e-mail do projeto (em breve)', support: 'página de ajuda', translate: 'repositório de traduções', folders: 'pastas de exemplo', download: 'página de download' },
   endHeadline: 'Obrigado pela ajuda.',
   endSecondary: 'Experimentar a demo',
 };

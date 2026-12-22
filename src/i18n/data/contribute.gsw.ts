@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'En Link vo dinere eigete Syte, dine Notize oder dinere Lischte hilft andere, Octapse z finde. D Websyte het kei Teile-Chnöpf, drum verfolgt dich nüt.',
     },
   },
-  links: { issue: 'Mach es Issue uf', issues: 'offene Issues', slot: 'eusi Projekt-E-Mail (chunnt bald)', support: 'Support-Syte', translate: 'Übersetzigs-Repository', folders: 'Biispielordner', download: 'Download-Syte' },
+  links: { issue: 'Mach es Issue uf', issues: 'offene Issues', slot: 'eusi Projekt-E-Mail (chunnt bald)', support: 'Hilf-Syte', translate: 'Übersetzigs-Repository', folders: 'Biispielordner', download: 'Download-Syte' },
   endHeadline: 'Danke fürs Hälfe.',
   endSecondary: 'Demo uusprobiere',
 };

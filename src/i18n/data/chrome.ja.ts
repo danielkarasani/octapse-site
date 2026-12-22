@@ -9,7 +9,7 @@ export const chrome: Chrome = {
   footNav: 'フッター',
   nav: { '/features': '機能', '/demo': 'デモ', '/download': 'ダウンロード', '/migrate': '移行', '/roadmap': 'ロードマップ' },
   foot: {
-    '/features': '機能', '/demo': 'インタラクティブデモ', '/download': 'ダウンロード', '/migrate': '移行', '/roadmap': 'ロードマップ', '/whats-new': '更新情報', '/guides': 'ガイド', '/support': 'サポート', '/contribute': '協力する', '/privacy': 'プライバシー', '/legal': '運営者情報',
+    '/features': '機能', '/demo': 'インタラクティブデモ', '/download': 'ダウンロード', '/migrate': '移行', '/roadmap': 'ロードマップ', '/whats-new': '更新情報', '/guides': 'ガイド', '/support': 'ヘルプ', '/contribute': '協力する', '/privacy': 'プライバシー', '/legal': '運営者情報',
   },
   depth: '説明の詳しさ',
   simple: 'シンプル',

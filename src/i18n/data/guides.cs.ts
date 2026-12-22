@@ -4,7 +4,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Návody k Octapse',
-  description: 'Měj poznámky na všech zařízeních, zapisuj jedním krokem nebo si přenes poznámky z jiné aplikace.',
+  description: 'Měj stejné poznámky v telefonu, tabletu i počítači. Použij soubory, které už máš, nebo si z jiné aplikace ulož kopii poznámek a otevři ji.',
   kicker: 'Návody',
   h1: 'Návody',
   ledeSimple: 'Krátké stránky, které tě provedou vždy jednou věcí. Každá odpovídá verzi Octapse, kterou si můžeš stáhnout, takže návod se objeví, jakmile je hotová část, kterou vysvětluje.',
@@ -13,9 +13,10 @@ export const guides: Guides = {
   migrate: { h: 'Přecházíš z jiné aplikace', simple: 'Použij soubory, které už máš, nebo si z jiné aplikace ulož kopii poznámek a otevři ji.', expert: 'Otevři složku svého úložiště tak, jak je, nebo přines export v Markdownu.' },
   read: 'Číst →',
   devices: { h: 'Tvoje poznámky na všech zařízeních', simple: 'Měj stejné poznámky v telefonu, tabletu i počítači.', expert: 'Udržuj jednu složku s poznámkami v telefonu, tabletu i počítači.' },
-  capture: { h: 'Rychlý zápis', simple: 'Zapiš si myšlenku jedním krokem. Uloží se do jedné poznámky, tvého Inboxu, a roztřídíš ji později.', expert: 'Zapiš myšlenku jedním krokem do své poznámky Inbox.' },
-  laterSimple: 'Přijde s verzí, kterou vysvětluje.',
-  laterExpert: 'Vyjde s vydáním, které popisuje.',
+  devIntro: 'Tvoje poznámky jsou obyčejné soubory, takže je přenese každá aplikace, která udržuje složku na dvou zařízeních stejnou. Octapse k tomu nepotřebuje účet.',
+  devSteps: ['V telefonu měj poznámky ve složce, kterou si vybereš, ne v soukromém úložišti aplikace. To ostatní aplikace nevidí.', 'Na obě zařízení nainstaluj aplikaci, která synchronizuje složky, a sdílej v ní složku s poznámkami.', 'Začni zařízením, na kterém už poznámky jsou. Na druhém nech složku prázdnou, dokud synchronizace neskončí.', 'Otevři složku v Octapse na obou zařízeních. V telefonu Octapse hledá změny, když se do aplikace vrátíš nebo obnovíš složku s poznámkami.'],
+  devClash: 'Když změníš stejnou poznámku na obou zařízeních najednou, většina synchronizačních aplikací nechá obě verze jako dva soubory. Otevři oba, zkopíruj, co chceš zachovat, a přebytečný smaž.',
+  devExpertHtml: 'Nech synchronizační aplikaci vynechat <code>*.octapse-tmp</code> a <code>*.octapse-move</code>, krátkodobé soubory při ukládání. Vyhledávací index ve složce nikdy není.',
   newH: 'S Octapse začínáš?',
   newHtml: [
     'Nejdřív si vyzkoušej, jaké to je: {demo} běží v tvém prohlížeči a nic se neinstaluje.',

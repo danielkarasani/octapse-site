@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'Kendi sayfandan, notlarından ya da listenden verilen bir bağlantı, başkalarının Octapse uygulamasını bulmasına yardım eder. Sitede paylaşım düğmesi yok; böylece seni hiçbir şey izlemez.',
     },
   },
-  links: { issue: 'Bir kayıt aç', issues: 'açık kayıtlar', slot: 'proje e-posta adresimiz (yakında)', support: 'Destek sayfası', translate: 'çeviri deposu', folders: 'örnek klasörler', download: 'İndirme sayfası' },
+  links: { issue: 'Bir kayıt aç', issues: 'açık kayıtlar', slot: 'proje e-posta adresimiz (yakında)', support: 'Yardım sayfası', translate: 'çeviri deposu', folders: 'örnek klasörler', download: 'İndirme sayfası' },
   endHeadline: 'Yardımın için teşekkürler.',
   endSecondary: 'Demoyu dene',
 };

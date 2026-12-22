@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Ruhigi Notize, Checkliste und Idee i eifache Dateie',
-  description: 'E ruhigi App für Notize und Checkliste, in emne normale Ordner uf {where}. Im Expertemodus gits PKM, Kanban, Eisenhower, Mathe und Wärchzüg für Ingenieur.',
+  description: 'E ruhigi App für Notize und Checkliste, in emne normale Ordner uf {where}. Kei Konto, lauft offline.',
   h1Simple: 'Dini Ufgabe wohned i dine Notize, und Octapse findt si.',
   subSimple: 'Schriib Notize, hak Checkliste ab und plan dini Wuche. Alles wird als gwöhnlichi Dateie uf dim Handy oder Computer gspeicheret und lauft offline.',
   h1Expert: 'Local-first PKM, Ufgabe und visuells Dänke i eifache Dateie.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: '{n} offeni Ufgab',
   s2Other: '{n} offeni Ufgabe',
   s3Group: 'Optionali Alltagswärchzüg uusprobiere',
-  s3Tools: ['Tagesplaner', 'Skizzebuech fürs Tablet', 'Pinnwand', 'Mathe & Diagramm'],
+  s3Tools: ['Planer', 'Handschrift', 'Canvas', 'Mindmap'],
   s3Preview: 'Vorschau vo de aktive Wärchzüg',
   s3Label: 'I de App aazeigt:',
   s3Core: ['Notize', 'Checkliste'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Ufgabe, Kaländer, Kanban & Eisenhower',
       pHtml: 'Liest <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> mit <code>@due(...)</code>, <code>@pri(...)</code> und Wiederholige diräkt us eifache Notize i Hüt, d Day Queue mit eigener Reihefolg, de Fokus-Timer (Stoppuhr / Pomodoro), Kanban-Spalte us <code>#status/</code> und 2&times;2-Aasichte nach Eisenhower.',
-      tags: ['## Time log', 'Quests & Heatmap', 'Wucherückblick'],
+      tags: ['## Time log', 'Wucheziel & Heatmap', 'Wucherückblick'],
     },
     {
       h: 'Visuells Dänke & wüsseschaftlichi Spezifikatione',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Ordner-Idee',
   foldersH: 'En Ordner für jede Teil vo dim Läbe.',
   foldersSub: 'Es paar vo de Sache, wo Lüüt i Octapse ablaged. Wähl e Gruppe, lueg d Biispielordner und d Dateie drin aa und lad dänn eine abe zum Aafange.',
-  appsH: 'Gmacht für das, wo du draa schaffsch.',
-  appsSub: 'Wähl unde es Fachgebiet und lueg, wie sich ei eifache Ordner aapasst – vo Literatur, Design und Musig bis zu Business und komplette Ingenieur-Notizbüecher.',
   shotsH: 'Echti Screenshots vo de App chömed mit em definitive Design.',
   shotsSub: 'Die Plätz sind für echti Uufnahme vo Linux und Android reserviert, sobald s Design vo de Oberflächi fix isch.',
   faqH: 'Hüüfigi Frage',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'jedi Ordner-Synchronisierig',
   syncBeta: ' En iibaute WebDAV-Sync git es au, als Beta.',
   syncPlanned: ' En optionale, iibaute WebDAV-Sync isch au plant.',
-  faqPlatformsHtml: { q: 'Uf welne Plattforme lauft es?', a: 'Linux und Android, Handys und Tablets.{win} macOS, iPhone und iPad sind plant, no ohni Datum. <a href="{download}">Download</a>.' },
+  faqPlatformsHtml: { q: 'Uf welne Plattforme lauft es?', a: 'Linux und Android, Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 und 11.',
+  faqNowHtml: { q: 'Chan ich s scho ha?', a: 'Nonig. D Download-Chnöpf chömed mit de erschte öffentliche Version. D <a href="{download}">Download-Syte</a> zeigt, was plant isch und wie du devo erfahrsch.' },
+  faqLangs: { q: 'I welne Sprache gits es?', a: 'D App und die Syte gits i 19 Sprache, drunder Änglisch, Dütsch, Italiänisch, Französisch, Spanisch und Japanisch. Di meischte Übersetzige müend no vo Muetersprochler prüeft wärde.' },
+  faqWhoHtml: { q: 'Wer macht Octapse?', a: 'Daniel Karasani. D Kontaktdate stönd im <a href="{legal}">Impressum</a>.' },
   faqRust: { q: 'Werum Rust und Tauri statt emne mitglieferete Browser?', a: 'S Läse vo Markdown, d Indexierig mit SQLite FTS5 über 100’000 Notize, s Graph-Layout und s atomare Schriibe laufed in native Rust usserhalb vom System-Webview. So bruuchts kei mitglieferets Chromium und kei Node-Overhead.' },
   endSub: 'Wähl en beliebige Ordner uf {where}, schriib in Rueh und schalt Extra-Wärchzüg nur ii, wänn es Projekt si bruucht.',
 };

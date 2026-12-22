@@ -3,24 +3,22 @@
 // 1. Hero (ambient aurora) + SimpleHeroDemo (or full HeroPreview in Expert mode)
 // 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
 // 3. Folder ideas: 21 example folders in 5 groups, filtered with pure CSS (src/data/folders.ts)
-// 4. Areas of Application tabs (Engineering tab retains all 4 engineering diagrams + specs)
-// 5. Real App Screenshot Placeholder Gallery (Desktop, Tablet + Stylus, Phone)
-// 6. Common Questions (6 everyday + 2 Expert) + animated note-graph Endframe
+// 4. Real app screenshots, hidden until src/data/shots.ts holds a gallery capture
+// 5. Common Questions + animated note-graph Endframe
 // Text: src/i18n/strings/home.ts (the two hero previews: hero.ts); the script below reads its texts from data-* attributes.
 import Base from '../../layouts/Base.astro';
 import ActionPair from '../../components/ActionPair.astro';
 import SimpleHeroDemo from '../../components/SimpleHeroDemo.astro';
 import HeroPreview from '../../components/HeroPreview.astro';
-import AreasShowcase from '../../components/AreasShowcase.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import Endframe from '../../components/Endframe.astro';
 import FolderIdeas from '../../components/FolderIdeas.astro';
 import '../../styles/home.css';
 import { gates } from '../../config/site';
-import { trailer } from '../../data/shots';
+import { shots, trailer } from '../../data/shots';
 import releases from '../../data/releases.json';
-import { langOf, langPaths, localize } from '../../i18n';
-import { chrome, platformList } from '../../i18n/strings/chrome';
+import { cjk, langOf, langPaths, localize } from '../../i18n';
+import { chrome, platformList, soonLine } from '../../i18n/strings/chrome';
 import { home } from '../../i18n/strings/home';
 
 export const getStaticPaths = langPaths;
@@ -35,7 +33,11 @@ const sizeList = sizes.map((p) => t.sizeOn.replace('{size}', p.files.find((f) =>
 const [notePre, notePost] = k.note.split('{link}');
 const faqSync = t.faqSync.a.replace('{tools}', gates.appNames ? t.syncApps : t.syncAny).replace('{sync}', gates.syncBeta ? t.syncBeta : t.syncPlanned);
 const faqOpen = t.faqOpenHtml.a.replace('{migrate}', localize('/migrate', lang));
-const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win : '').replace('{download}', localize('/download', lang));
+const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win : '')
+  .replace('{soon}', soonLine(lang, gates.windows) + (cjk(lang) ? '。' : '.')).replace('{download}', localize('/download', lang));
+const faqNow = t.faqNowHtml.a.replace('{download}', localize('/download', lang));
+const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
+const hasShots = Object.entries(shots).some(([id, shot]) => id.startsWith('gallery-') && shot);
 ---
 <Base
   title={t.title}
@@ -235,19 +237,8 @@ const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win
     </div>
   </section>
 
-  <!-- 4. Areas of Application (tabs; Engineering keeps the full engineering range) -->
-  <section class="band band-alt" id="applications" aria-labelledby="app-h">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="app-h">{t.appsH}</h2>
-        <p class="section-sub">{t.appsSub}</p>
-      </div>
-      <AreasShowcase />
-    </div>
-  </section>
-
-  <!-- 5. Real App Screenshot Placeholder Gallery -->
-  <section class="band" id="screenshots" aria-labelledby="shot-h">
+  <!-- 4. Real app screenshots, once src/data/shots.ts holds a gallery capture -->
+  {hasShots && <section class="band band-alt" id="screenshots" aria-labelledby="shot-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="shot-h">{t.shotsH}</h2>
@@ -255,14 +246,20 @@ const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win
       </div>
       <ScreenshotGallery />
     </div>
-  </section>
+  </section>}
 
-  <!-- 6. Common Questions (6 plain + 2 Expert) -->
-  <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+  <!-- 5. Common Questions (8 plain, one more before the first public release, 1 Expert) -->
+  <section class:list={['band', { 'band-alt': !hasShots }]} id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">{t.faqH}</h2>
         <div class="faq-list">
+          {!releases.publicDownloads && (
+            <details>
+              <summary>{t.faqNowHtml.q}</summary>
+              <p set:html={faqNow} />
+            </details>
+          )}
           <details>
             <summary>{t.faqStore.q}</summary>
             <p>{t.faqStore.a}</p>
@@ -286,6 +283,14 @@ const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win
           <details>
             <summary>{t.faqPlatformsHtml.q}</summary>
             <p set:html={faqPlatforms} />
+          </details>
+          <details>
+            <summary>{t.faqLangs.q}</summary>
+            <p>{t.faqLangs.a}</p>
+          </details>
+          <details>
+            <summary>{t.faqWhoHtml.q}</summary>
+            <p set:html={faqWho} />
           </details>
           <details class="only-expert">
             <summary>{t.faqRust.q}</summary>

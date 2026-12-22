@@ -1,6 +1,6 @@
 // Italian text of <Workspace /> on /demo; the shape and the English are in src/i18n/strings/workspace.ts.
 // Note names: Personale / Piano-settimanale.md and Studio / Termodinamica-L04.md as in the home page previews;
-// the diagram files (.ink.svg) keep their names. Terms: the app's glossary (Riquadro comandi, Cambio rapido,
+// the diagram files (.svg) keep their names. Terms: the app's glossary (Riquadro comandi, Cambio rapido,
 // Nota del giorno, Modalità focus, Backlink, Pianificatore). Decimal comma, «…» quotes.
 import type { WorkspaceText } from '../strings/workspace';
 
@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> Passa tra anteprima e testo .md',
     sourceQ: '> testo semplice markdown sorgente ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> Apri i diagrammi (.ink.svg)',
+    diagrams: '> Apri i diagrammi (.svg)',
     diagramsQ: '> diagrammi inchiostro svg controllo energia',
     visual: 'Modulo grafica',
     rank: '> Vai alla classifica a coppie e agli strumenti',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Definire i traguardi del progetto per il Q1', 'Rivedere il budget col team', 'Preparare la lezione di venerdì', 'Abbozzare la tabella delle capacità dei fornitori'],
     srcH: '# Piano settimanale - Prodotto e studio',
     srcLine: 'Tieni traguardi, budget e diagrammi in file semplici.',
-    srcReviewHtml: 'Rivedi {mention} o [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Rivedi {mention} o [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Termodinamica – Lezione 04',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Scegli lo strumento grafico',
     drawingsSimple: 'Disegni',
-    drawingsExpert: 'Diagrammi .ink.svg',
+    drawingsExpert: 'Diagrammi .svg',
     mindmap: 'Mappa mentale',
     pinSimple: 'Bacheca',
     canvasExpert: 'Canvas',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Traguardi: 3 attività da Personale/Piano-settimanale.md',
       '## Revisione budget: collegata a Economia/Unit-Economics.md (pareggio 96 k€)',
-      '## Controllo energia: Microgrid-Dispatch.ink.svg incorporato (108 kW FV)',
+      '## Controllo energia: Microgrid-Dispatch.svg incorporato (108 kW FV)',
     ],
     mmInitial: 'Piano-settimanale.md (H1): titolo principale con 3 sezioni. Clicca un nodo o cambia nota.',
     mmFoot: ['Mappa mentale generata dal vivo dai titoli della tua nota', 'Importazione ed esportazione OPML'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['Tutte le schede', 'Note', 'Diagrammi', 'Economia'],
     cards: [
       { name: 'Piano-settimanale.md', meta: '3 attività · 2 link', info: 'Piano-settimanale.md: collega traguardi, appunti di lezione e unit economics.' },
-      { name: 'Microgrid.ink.svg', meta: 'FV 108 kW · limite 62 kW', info: 'Microgrid-Dispatch.ink.svg: taglio dei picchi con FV da 120 kWp + BESS da 240 kWh.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: momento flettente di una trave appoggiata con L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 u', info: 'Market-BreakEven.ink.svg: pareggio costi-volumi-profitti a Q = 800 unità (96 k€).' },
+      { name: 'Microgrid.svg', meta: 'FV 108 kW · limite 62 kW', info: 'Microgrid-Dispatch.svg: taglio dei picchi con FV da 120 kWp + BESS da 240 kWh.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: momento flettente di una trave appoggiata con L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 u', info: 'Market-BreakEven.svg: pareggio costi-volumi-profitti a Q = 800 unità (96 k€).' },
     ],
     cvFoot: ['Workspace.canvas (file semplice in formato JSON Canvas 1.0)', 'Filtra per tipo o clicca una scheda'],
     stroke: 'Colori del tratto:',

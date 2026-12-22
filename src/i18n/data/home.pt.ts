@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Notas, listas de tarefas e ideias tranquilas em arquivos simples',
-  description: 'Um app tranquilo de notas e listas de tarefas, guardado numa pasta normal em {where}. Mude para o modo Especialista para PKM, Kanban, Eisenhower, matemática e ferramentas de engenharia.',
+  description: 'Um app tranquilo de notas e listas de tarefas, guardado numa pasta normal em {where}. Sem conta, funciona offline.',
   h1Simple: 'Suas tarefas vivem dentro das suas notas, e o Octapse as encontra.',
   subSimple: 'Escreva notas, marque listas de tarefas e planeje sua semana. Tudo é salvo como arquivos comuns no celular ou no computador, e funciona offline.',
   h1Expert: 'PKM local-first, tarefas e pensamento visual em arquivos simples.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: '{n} tarefa em aberto',
   s2Other: '{n} tarefas em aberto',
   s3Group: 'Experimente ferramentas opcionais do dia a dia',
-  s3Tools: ['Planejador do dia', 'Caderno de desenho no tablet', 'Mural visual', 'Matemática e diagramas'],
+  s3Tools: ['Planejador', 'Escrita à mão', 'Canvas', 'Mapa mental'],
   s3Preview: 'Prévia das ferramentas ativas',
   s3Label: 'Mostrado no app:',
   s3Core: ['Notas', 'Listas de tarefas'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Tarefas, calendário, Kanban e Eisenhower',
       pHtml: 'Lê <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> com <code>@due(...)</code>, <code>@pri(...)</code> e recorrência direto das notas simples para Hoje, a Day Queue em ordem manual, o timer de foco (cronômetro / Pomodoro), colunas Kanban por <code>#status/</code> e visualizações 2&times;2 da matriz de Eisenhower.',
-      tags: ['## Time log', 'Missões e mapa de calor', 'Revisão semanal'],
+      tags: ['## Time log', 'Metas e mapa de calor', 'Revisão semanal'],
     },
     {
       h: 'Pensamento visual e especificações científicas',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Ideias de pastas',
   foldersH: 'Uma pasta para cada parte da sua vida.',
   foldersSub: 'Algumas das coisas que as pessoas guardam no Octapse. Escolha um grupo para ver pastas de exemplo e os arquivos dentro delas, e depois baixe uma para começar.',
-  appsH: 'Feito para tudo aquilo em que você trabalha.',
-  appsSub: 'Escolha uma área abaixo para ver como uma única pasta simples se adapta — de literatura, design e música a negócios e cadernos completos de engenharia.',
   shotsH: 'Capturas de tela reais do app chegam com o design final.',
   shotsSub: 'Estes espaços estão reservados para capturas autênticas do Linux e do Android, assim que o design da interface estiver fechado.',
   faqH: 'Perguntas frequentes',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'qualquer sincronização de pastas',
   syncBeta: ' A sincronização WebDAV integrada também está disponível em Beta.',
   syncPlanned: ' Uma sincronização WebDAV integrada e opcional também está planejada.',
-  faqPlatformsHtml: { q: 'Em quais plataformas ele roda?', a: 'Linux e Android, celulares e tablets.{win} macOS, iPhone e iPad estão planejados, ainda sem data. <a href="{download}">Download</a>.' },
+  faqPlatformsHtml: { q: 'Em quais plataformas ele roda?', a: 'Linux e Android, celulares e tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 e 11.',
+  faqNowHtml: { q: 'Já posso baixar?', a: 'Ainda não. Os botões de download aparecem com a primeira versão pública. A <a href="{download}">página de download</a> mostra o que está planejado e como ficar sabendo.' },
+  faqLangs: { q: 'Em quais idiomas está?', a: 'O app e este site estão em 19 idiomas, entre eles inglês, alemão, italiano, francês, espanhol e japonês. A maioria das traduções ainda aguarda a revisão de um falante nativo.' },
+  faqWhoHtml: { q: 'Quem faz o Octapse?', a: 'Daniel Karasani. Os dados de contato estão no <a href="{legal}">aviso legal</a>.' },
   faqRust: { q: 'Por que Rust e Tauri em vez de um navegador embutido?', a: 'A leitura do Markdown, a indexação SQLite FTS5 de 100.000 notas, o layout do grafo e as gravações atômicas rodam em Rust nativo, fora da webview do sistema, evitando o peso de um Chromium e de um Node embutidos.' },
   endSub: 'Escolha qualquer pasta em {where}, escreva com calma e ative ferramentas extras só quando um projeto precisar delas.',
 };

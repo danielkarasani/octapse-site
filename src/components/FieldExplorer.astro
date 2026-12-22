@@ -14,10 +14,10 @@ const base: { id: FieldId; files: string[]; jumps: { go: string; note?: string }
   { id: 'dev', files: ['API-Architecture.md', 'Runbooks.md', 'System-Board.excalidraw'], jumps: [{ go: 'h-t1', note: 'dev' }, { go: 'h-t3,v-t4' }] },
   {
     id: 'energy',
-    files: ['Microgrid-Dispatch.ink.svg', 'Beam-SFD-BMD.ink.svg', 'Line-Balance-VSM.ink.svg', 'PID-Loop.ink.svg'],
+    files: ['Microgrid-Dispatch.svg', 'Beam-SFD-BMD.svg', 'Line-Balance-VSM.svg', 'PID-Loop.svg'],
     jumps: [{ go: 'h-t3,v-t1,d-t-energy' }, { go: 'h-t3,v-t1,d-t-mech' }, { go: 'h-t3,v-t1,d-t-ind' }, { go: 'h-t3,v-t1,d-t-control' }],
   },
-  { id: 'econ', files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.ink.svg'], jumps: [{ go: 'h-t3,v-t1,d-t-econ' }] },
+  { id: 'econ', files: ['Unit-Economics.md', 'Literature-Refs.md', 'Market-BreakEven.svg'], jumps: [{ go: 'h-t3,v-t1,d-t-econ' }] },
 ];
 const fields = base.map((f) => {
   const x = t.fields[f.id];

@@ -4,7 +4,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @view-transition { navigation: auto; }
-html.theming body, html.theming .band, html.theming .app-frame, html.theming .hero-stage, html.theming .info-card, html.theming .modules-box, html.theming .field-box, html.theming .disk-card, html.theming .endframe, html.theming .explore-bar, html.theming .page-jump, html.theming .area-box, html.theming .shot-card {
+html.theming body, html.theming .band, html.theming .app-frame, html.theming .hero-stage, html.theming .info-card, html.theming .modules-box, html.theming .field-box, html.theming .disk-card, html.theming .endframe, html.theming .explore-bar, html.theming .page-jump, html.theming .shot-card {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 body {
@@ -63,7 +63,7 @@ kbd {
 /* Language hint under the header (LangHint.astro, core.ts §7): one quiet line, hidden unless offered */
 .lang-hint { background: var(--bg-subtle); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
 .lang-hint-in { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 0 var(--gutter); }
-.lang-hint a { color: var(--link); font-weight: 600; padding: var(--space-2) 0; }
+.lang-hint a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--link); font-weight: 600; }
 .lang-hint button {
   min-width: var(--target); min-height: var(--target); border: 0; border-radius: var(--radius-sm);
   background: none; color: var(--muted); font: inherit; font-size: var(--text-lg); line-height: 1; cursor: pointer;
@@ -83,7 +83,7 @@ kbd {
 }
 .site-head.scrolled { box-shadow: var(--shadow-card); border-bottom-color: var(--border-strong); }
 .head-inner {
-  max-width: var(--max-width); margin: 0 auto; padding: 0.5rem var(--gutter);
+  max-width: calc(var(--max-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0.5rem var(--gutter);
   display: flex; align-items: center; gap: 0.9rem;
 }
 .brand {
@@ -140,17 +140,20 @@ kbd {
 .theme-btn[aria-pressed="true"] .icon-moon { display: none; }
 .theme-btn[aria-pressed="true"] .icon-sun { display: block; }
 
-/* Full-bleed bands (homepage) and standard sections (subpages) */
+/* Full-bleed bands (homepage) and standard sections (subpages). The gutter lies outside --max-width everywhere,
+   header included, so all content shares one left edge. */
 .band { padding: var(--space-section) var(--gutter); }
 .band-alt { background: var(--bg-subtle); border-top: var(--hairline); border-bottom: var(--hairline); }
 .wrap { max-width: var(--max-width); margin: 0 auto; }
 
-main > section:not(.hero):not(.band) { padding: var(--space-section) var(--gutter); max-width: var(--max-width); margin: 0 auto; }
-main > section:not(.hero):not(.band) + section:not(.band) { border-top: var(--hairline); }
+main > section:not(.hero):not(.band) { padding: var(--space-section) var(--gutter); max-width: calc(var(--max-width) + 2 * var(--gutter)); margin: 0 auto; }
+/* The divider is as wide as the content, so it starts at the same left edge. */
+main > section:not(.hero):not(.band) + section:not(.band):not(.endframe) { background: linear-gradient(var(--border), var(--border)) top / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+main > section + .endframe { border-top: var(--hairline); }
 .section-head { max-width: 44rem; margin-bottom: var(--space-6); }
 .section-head p, .section-sub { margin-top: 0.65rem; font-size: 1.03125rem; color: var(--muted); line-height: 1.55; }
 main > .page-head { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--space-5); }
-main > .page-head + section:not(.band) { border-top: 0; padding-top: var(--space-4); }
+main > .page-head + section:not(.band):not(.endframe) { background: none; padding-top: var(--space-4); }
 .page-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 24ch; }
 .center { text-align: center; }
 .center .lede, .center p { margin-inline: auto; }
@@ -278,7 +281,7 @@ html:not(.no-js) [data-reveal].in { opacity: 1; translate: none; }
   .cta-sub { flex-direction: column; gap: 0.05rem; }
   .cta-sub [aria-hidden="true"] { display: none; }
   .cta-sub a { min-height: var(--target); padding: 0 0.35rem; }
-  .head-mode button { min-height: 36px; padding: 0 0.55rem; font-size: 0.78rem; }
+  .head-mode button { min-height: var(--target); padding: 0 0.55rem; font-size: 0.78rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

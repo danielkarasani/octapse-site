@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Relier hors ligne hypothèses trimestrielles, modèles de seuil de rentabilité et notes de recherche.',
     desc: 'Relier les sources avec des [[wikilinks]], modéliser la sensibilité coût-volume-profit, structurer des articles dans la vue carte mentale et exporter des rapports clients propres.',
     modules: ['Cœur : wikilinks', 'Cartes mentales', 'PDF Typst (Bêta)'],
-    jumps: ['Ouvrir Market-BreakEven.ink.svg'],
+    jumps: ['Ouvrir Market-BreakEven.svg'],
   },
 };
 

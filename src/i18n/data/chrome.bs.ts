@@ -8,7 +8,7 @@ export const chrome: Chrome = {
   footNav: 'Podnožje',
   nav: { '/features': 'Funkcije', '/demo': 'Demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja' },
   foot: {
-    '/features': 'Funkcije', '/demo': 'Interaktivni demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja', '/whats-new': 'Novosti', '/guides': 'Vodiči', '/support': 'Podrška', '/contribute': 'Doprinesi', '/privacy': 'Privatnost', '/legal': 'Pravne informacije',
+    '/features': 'Funkcije', '/demo': 'Interaktivni demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja', '/whats-new': 'Novosti', '/guides': 'Vodiči', '/support': 'Pomoć', '/contribute': 'Doprinesi', '/privacy': 'Privatnost', '/legal': 'Pravne informacije',
   },
   depth: 'Dubina objašnjenja',
   simple: 'Jednostavno',

@@ -8,3 +8,11 @@
 .compare tbody th { font-weight: 600; color: var(--fg); }
 .compare td:nth-child(2) { background: var(--accent-soft); }
 .compare tr:last-child > * { border-bottom: 0; }
+/* More columns to the right: the edge fades, so a phone shows that the table scrolls (scripts/features.ts). */
+.table-wrap.fade-r { -webkit-mask-image: linear-gradient(to right, black calc(100% - 3.5rem), transparent); mask-image: linear-gradient(to right, black calc(100% - 3.5rem), transparent); }
+.cmp-note { margin-top: var(--space-3); }
+@media (max-width: 640px) {
+  /* The question stays in view while the answers scroll past it. */
+  .compare { min-width: 620px; }
+  .compare tbody th, .compare thead th:first-child { position: sticky; left: 0; z-index: 1; width: 8.5rem; background: var(--bg-elev); border-right: var(--hairline); }
+}

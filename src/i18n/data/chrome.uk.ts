@@ -9,7 +9,7 @@ export const chrome: Chrome = {
   footNav: 'Нижній колонтитул',
   nav: { '/features': 'Можливості', '/demo': 'Демо', '/download': 'Завантажити', '/migrate': 'Перехід', '/roadmap': 'План розвитку' },
   foot: {
-    '/features': 'Можливості', '/demo': 'Інтерактивне демо', '/download': 'Завантажити', '/migrate': 'Перехід', '/roadmap': 'План розвитку', '/whats-new': 'Що нового', '/guides': 'Посібники', '/support': 'Підтримка', '/contribute': 'Долучитися', '/privacy': 'Приватність', '/legal': 'Правова інформація',
+    '/features': 'Можливості', '/demo': 'Інтерактивне демо', '/download': 'Завантажити', '/migrate': 'Перехід', '/roadmap': 'План розвитку', '/whats-new': 'Що нового', '/guides': 'Посібники', '/support': 'Допомога', '/contribute': 'Долучитися', '/privacy': 'Приватність', '/legal': 'Правова інформація',
   },
   depth: 'Рівень пояснень',
   simple: 'Просто',

@@ -8,7 +8,7 @@ export const chrome: Chrome = {
   footNav: 'Pie de página',
   nav: { '/features': 'Funciones', '/demo': 'Demo', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta' },
   foot: {
-    '/features': 'Funciones', '/demo': 'Demo interactiva', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta', '/whats-new': 'Novedades', '/guides': 'Guías', '/support': 'Soporte', '/contribute': 'Colaborar', '/privacy': 'Privacidad', '/legal': 'Aviso legal',
+    '/features': 'Funciones', '/demo': 'Demo interactiva', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta', '/whats-new': 'Novedades', '/guides': 'Guías', '/support': 'Ayuda', '/contribute': 'Colaborar', '/privacy': 'Privacidad', '/legal': 'Aviso legal',
   },
   depth: 'Nivel de detalle',
   simple: 'Sencillo',

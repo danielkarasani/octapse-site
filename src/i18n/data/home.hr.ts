@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Mirne bilješke, popisi i ideje u običnim datotekama',
-  description: 'Tiha aplikacija za bilješke i popise zadataka, spremljena u običnoj mapi ({where}). U načinu Stručno: PKM, Kanban, Eisenhower, matematika i inženjerski alati.',
+  description: 'Tiha aplikacija za bilješke i popise zadataka, spremljena u običnoj mapi ({where}). Bez računa, radi izvan mreže.',
   h1Simple: 'Tvoji zadaci žive u tvojim bilješkama, a Octapse ih pronalazi.',
   subSimple: 'Piši bilješke, označuj stavke na popisima i planiraj tjedan. Sve se sprema kao obične datoteke na mobitelu ili računalu i radi izvan mreže.',
   h1Expert: 'Lokalni PKM, zadaci i vizualno razmišljanje u običnim datotekama.',
@@ -42,7 +42,7 @@ export const home: Home = {
   s2One: 'Otvoreni zadaci: {n}',
   s2Other: 'Otvoreni zadaci: {n}',
   s3Group: 'Isprobaj izborne svakodnevne alate',
-  s3Tools: ['Dnevni planer', 'Bilježnica za tablet', 'Vizualna oglasna ploča', 'Formule i dijagrami'],
+  s3Tools: ['Planer', 'Rukopis', 'Platno', 'Mentalna mapa'],
   s3Preview: 'Pretpregled aktivnih alata',
   s3Label: 'Prikazano u aplikaciji:',
   s3Core: ['Bilješke', 'Popisi'],
@@ -57,7 +57,7 @@ export const home: Home = {
     {
       h: 'Zadaci, kalendar, Kanban i Eisenhower',
       pHtml: 'Prepoznaje <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> s <code>@due(...)</code>, <code>@pri(...)</code> i ponavljanjem izravno iz običnih bilješki u prikaze Danas, Day Queue s ručnim redoslijedom, mjerač vremena Fokus (štoperica / Pomodoro), Kanban stupce <code>#status/</code> i Eisenhowerove matrice 2&times;2.',
-      tags: ['## Time log', 'Misije i toplinska karta', 'Tjedni pregled'],
+      tags: ['## Time log', 'Ciljevi i toplinska karta', 'Tjedni pregled'],
     },
     {
       h: 'Vizualno razmišljanje i znanstvene specifikacije',
@@ -103,8 +103,6 @@ export const home: Home = {
   foldersKicker: 'Ideje za mape',
   foldersH: 'Jedna mapa za svaki dio tvog života.',
   foldersSub: 'Nekoliko stvari koje ljudi drže u Octapseu. Odaberi skupinu da vidiš primjere mapa i datoteke u njima, a zatim preuzmi jednu kao polazište.',
-  appsH: 'Napravljeno za sve na čemu radiš.',
-  appsSub: 'Odaberi područje u nastavku i pogledaj kako se jedna obična mapa prilagođava — od književnosti, dizajna i glazbe do poslovanja i cijelih inženjerskih bilježnica.',
   shotsH: 'Stvarne snimke zaslona stižu s konačnim dizajnom.',
   shotsSub: 'Ova su mjesta rezervirana za prave snimke s Linuxa i Androida, čim dizajn sučelja bude zaključen.',
   faqH: 'Česta pitanja',
@@ -134,9 +132,12 @@ export const home: Home = {
   syncPlanned: ' Planirana je i izborna ugrađena WebDAV sinkronizacija.',
   faqPlatformsHtml: {
     q: 'Na kojim platformama radi?',
-    a: 'Linux i Android, mobiteli i tableti.{win} macOS, iPhone i iPad planirani su, još bez datuma. <a href="{download}">Preuzimanje</a>.',
+    a: 'Linux i Android, mobiteli i tableti.{win} {soon} <a href="{download}">Preuzimanje</a>.',
   },
   win: ' Windows 10 i 11.',
+  faqNowHtml: { q: 'Mogu li je već preuzeti?', a: 'Još ne. Gumbi za preuzimanje pojavljuju se s prvom javnom verzijom. <a href="{download}">Stranica za preuzimanje</a> pokazuje što je u planu i kako saznati za to.' },
+  faqLangs: { q: 'Na kojim je jezicima?', a: 'Aplikacija i ova stranica dostupne su na 19 jezika, među njima na engleskom, njemačkom, talijanskom, francuskom, španjolskom i japanskom. Većina prijevoda još čeka provjeru izvornog govornika.' },
+  faqWhoHtml: { q: 'Tko radi Octapse?', a: 'Daniel Karasani. Podaci za kontakt nalaze se u <a href="{legal}">pravnim informacijama</a>.' },
   faqRust: {
     q: 'Zašto Rust i Tauri umjesto ugrađenog preglednika?',
     a: 'Raščlanjivanje Markdowna, indeksiranje 100.000 bilješki putem SQLite FTS5, raspored grafa i atomsko pisanje rade u izvornom Rustu izvan webviewa sustava, bez ugrađenog Chromiuma i opterećenja Nodea.',

@@ -9,7 +9,7 @@ export const chrome: Chrome = {
   footNav: 'Rodapé',
   nav: { '/features': 'Recursos', '/demo': 'Demo', '/download': 'Download', '/migrate': 'Migrar', '/roadmap': 'Roadmap' },
   foot: {
-    '/features': 'Recursos', '/demo': 'Demo interativa', '/download': 'Download', '/migrate': 'Migrar', '/roadmap': 'Roadmap', '/whats-new': 'Novidades', '/guides': 'Guias', '/support': 'Suporte', '/contribute': 'Contribuir', '/privacy': 'Privacidade', '/legal': 'Aviso legal',
+    '/features': 'Recursos', '/demo': 'Demo interativa', '/download': 'Download', '/migrate': 'Migrar', '/roadmap': 'Roadmap', '/whats-new': 'Novidades', '/guides': 'Guias', '/support': 'Ajuda', '/contribute': 'Contribuir', '/privacy': 'Privacidade', '/legal': 'Aviso legal',
   },
   depth: 'Nível de explicação',
   simple: 'Simples',

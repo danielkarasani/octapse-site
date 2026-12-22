@@ -50,7 +50,7 @@ export const hero: Hero = {
       everyday: { label: 'Повседневное', path: 'Личное / План-недели.md', status: 'Выполнено задач: 1 из 3 · минимальные правки с сохранением байтов', file: 'План-недели.md', badge: 'Сегодня' },
       study: { label: 'Учёба', path: 'Учёба / Термодинамика-Л04.md', status: 'KaTeX в строке + открытый Набросок-лекции.ink.svg', file: 'Термодинамика-Л04.md', badge: 'Рукописный ввод' },
       writing: { label: 'Тексты', path: 'Работа / Запуск-продукта.md', status: '2 обратные ссылки · теги #status/ работают', file: 'Запуск-продукта.md', badge: 'Доска' },
-      tech: { label: 'Инженерия', path: 'Энергетика / Microgrid-PV.md', status: 'Таблица с формулами + векторный Microgrid-Dispatch.ink.svg', file: 'Microgrid-PV.md', badge: 'Формулы' },
+      tech: { label: 'Инженерия', path: 'Энергетика / Microgrid-PV.md', status: 'Таблица с формулами + векторный Microgrid-Dispatch.svg', file: 'Microgrid-PV.md', badge: 'Формулы' },
     },
     raw: 'Обычный .md',
     preview: 'Предпросмотр',

@@ -5,7 +5,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Octapse-Anleitungen',
-  description: 'Hob deine Notizn auf jedem Gerät, schreib Gedanken in an Schritt auf oder bring Notizn aus ana anderen App mit.',
+  description: 'Hob die gleichen Notizn auf Handy, Tablet und Computer. Nutz die Dateien, die du schun hosch, oder speicher a Kopie va deine Notizn aus ana anderen App und öffne sie.',
   kicker: 'Anleitungen',
   h1: 'Anleitungen',
   ledeSimple: 'Kurze Seiten, die dich durch a Soch noch der anderen führn. Jede passt zu dem Octapse, des du herunterladn konnsch. A Anleitung kimmp also erst, wenn der Teil fertig isch, den sie erklärt.',
@@ -14,9 +14,10 @@ export const guides: Guides = {
   migrate: { h: 'Umstieg va ana anderen App', simple: 'Nutz die Dateien, die du schun hosch, oder speicher a Kopie va deine Notizn aus ana anderen App und öffne sie.', expert: 'Öffne deinen Notizordner, wia er isch, oder bring an Markdown-Export mit.' },
   read: 'Lesn →',
   devices: { h: 'Deine Notizn auf jedem Gerät', simple: 'Hob die gleichen Notizn auf Handy, Tablet und Computer.', expert: 'Führ an einzigen Notizordner auf Handy, Tablet und Computer.' },
-  capture: { h: 'Schnellerfassung', simple: 'Schreib an Gedanken in an Schritt auf. Er landet in ana einzigen Notiz, deinem Eingang, und du sortiersch ihn später.', expert: 'Schreib an Gedanken in an Schritt in deine Eingangsnotiz.' },
-  laterSimple: 'Kimmp mit der Version, die sie erklärt.',
-  laterExpert: 'Kimmp mit dem Release, des sie beschreibt.',
+  devIntro: 'Deine Notizn sein normale Dateien. Drum konn sie a jede App übertrogn, de an Ordner af zwoa Geräte gleich holtet. Octapse braucht defir koa Konto.',
+  devSteps: ['Leg deine Notizn af’n Handy in an Ordner, den du aussuachsch, nit in privatn App-Speicher. Den sechn ondere Apps nit.', 'Installier af boade Geräte a App, de Ordner synchronisiert, und gib in Notizordner drin frei.', 'Fong mitn Gerät un, wo die Notizn schun sein. Af’n ondern bleibt der Ordner laar, bis die Synchronisierung fertig isch.', 'Mochn Ordner af boade Geräte in Octapse au. Af’n Handy suacht Octapse noch Änderungen, wenn du zur App zruggkimmsch oder in Notizordner aktualisiersch.'],
+  devClash: 'Wenn du de gleiche Notiz gleichzeitig af boade Geräte änderschs, kholtn die meischtn Sync-Apps boade Versionen als zwoa Dateien. Moch boade au, übernimm, wos du kholtn willsch, und lösch nor die überflüssige.',
+  devExpertHtml: 'Loss die Sync-App <code>*.octapse-tmp</code> und <code>*.octapse-move</code> auslossn, die kurzlebign Dateien ban Speichern. Der Suachindex isch nia in Ordner.',
   newH: 'Neu bei Octapse?',
   newHtml: [
     'Schau dir zerst an, wia es sich anfühlt: Die {demo} lauft in deinem Browser, gonz ohne Installation.',

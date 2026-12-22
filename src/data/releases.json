@@ -25,7 +25,7 @@
       "status": "available",
       "lead": true,
       "summary": "Phones and tablets, including stylus input. For a notes folder outside the app’s private storage, Android asks you to allow “All files access”.",
-      "minVersion": "",
+      "minVersion": "8.0",
       "files": [
         { "label": ".apk", "note": "phones and tablets", "url": "", "size": "", "sha256": "" }
       ],

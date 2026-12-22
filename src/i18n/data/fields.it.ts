@@ -67,6 +67,6 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Collega offline ipotesi trimestrali, modelli di pareggio e memo di ricerca.',
     desc: 'Collega le fonti con i [[wikilinks]], modella la sensibilità costi-volumi-profitti, imposta gli articoli nella vista mappa mentale ed esporta report puliti per i clienti.',
     modules: ['Base: wikilink', 'Mappe mentali', 'PDF Typst (Beta)'],
-    jumps: ['Apri Market-BreakEven.ink.svg'],
+    jumps: ['Apri Market-BreakEven.svg'],
   },
 };

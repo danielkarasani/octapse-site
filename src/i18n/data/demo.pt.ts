@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Ir para a seção da demo',
   jump: [['O app', 'Espaço de trabalho'], ['Pastas de exemplo', 'Por área'], ['Extras', 'Módulos opcionais'], ['Ferramentas úteis', 'Ferramentas de fluxo']],
   wsH: 'Prévia interativa do espaço de trabalho',
-  noticeHtml: 'Esta é a visão simples. Para formatos de arquivo, atalhos e especificações, mude para <strong>Especialista</strong> no topo da página.',
   stepsAria: 'Como experimentar',
   stepsHtml: [
     '<b>Escolha uma nota</b> na lista de notas, por exemplo o plano semanal ou o roteiro do livro.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     '<b>Troque a visualização</b> no topo: “Planejador” mostra a lista de hoje e um timer, “Visuais” mostra desenhos e mapas.',
   ],
   fields: {
-    hSimple: 'Uma pasta para cada parte da sua vida',
+    hSimple: 'Veja como projetos diferentes organizam uma pasta',
     hExpert: 'Veja como projetos diferentes organizam uma pasta',
     subSimple: 'Escolha uma área para ver o que uma pasta assim guarda e depois abra a nota dela no app acima.',
     subExpert: 'Escolha uma área para ver o que fica na pasta dela e abra-a diretamente na prévia do espaço de trabalho acima.',

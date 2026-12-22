@@ -111,7 +111,7 @@ comes first, as above.
   components add come from `colon` and `inParens` in `src/i18n/index.ts`.
 - **Banned:** "AI", "Pro", 人工智能, 免费, 开源, 最好 / 最佳 / 最强, 革命性, 无缝; no exclamation marks, also no "！".
 - **Site words:** Simple, Expert → 简单, 专家; Features → 功能; Demo → 演示; Download → 下载; Migrate → 迁移; Roadmap →
-  路线图; Guides → 指南; Support → 支持; Privacy → 隐私; Legal notice → 法律声明; Donate → 捐助; example folders →
+  路线图; Guides → 指南; Support → 帮助; Privacy → 隐私; Legal notice → 法律声明; Donate → 捐助; example folders →
   示例文件夹; interactive → 交互式; offline → 离线; account → 账号; stylus → 手写笔; canvas (`.canvas`) → 画布 (never 画板); ink → 手写, an `.ink.svg` page → 手写页, the hero drawing pad → 手写板; pinboard → 图钉板; extras →
   附加功能; recipes → 菜谱; Planner → 日程; Inbox → 收集箱; Eisenhower matrix → 四象限; Kanban → 看板; vault → 笔记库,
   as the app.
@@ -129,7 +129,7 @@ comes first, as above.
 - **Banned:** "IA", "Pro", "gratuit", "logiciel libre", "meilleur" (also as "better": write "plus juste"),
   "révolution…"; no exclamation marks.
 - **Site words:** Simple, Expert → Simple, Expert; Features → Fonctions; Demo → Démo; Download → Téléchargement;
-  Migrate → Migrer; Roadmap → Feuille de route; Support → Support; Privacy → Confidentialité; Legal notice → Mentions
+  Migrate → Migrer; Roadmap → Feuille de route; Support → Aide; Privacy → Confidentialité; Legal notice → Mentions
   légales; Donate → Faire un don; example folders → dossiers d'exemple; vault → coffre, as the app. "focus" for keyboard
   focus is allowed (a reasoned exception in `scripts/check-terms.mjs`); the app's Focus mode is "concentration".
 
@@ -176,7 +176,7 @@ Drafted by Claude (2026-12-19); not yet read by a native speaker. The app's `glo
   "otevřený zdrojový kód", "nejlepší", "revoluční". "nástěnka" is the Kanban board (Kanban nástěnka), never the
   whiteboard (Tabule); the terms check lets a ruled-out word pass when another term uses it.
 - **Site words:** Simple, Expert → Jednoduše, Odborně; Features → Funkce; Download → Stáhnout; Migrate → Přechod;
-  Roadmap → Plán vývoje; Support → Podpora; Privacy → Soukromí; Legal notice → Právní informace; Donate → Podpořit.
+  Roadmap → Plán vývoje; Support → Nápověda; Privacy → Soukromí; Legal notice → Právní informace; Donate → Podpořit.
 
 ## Turkish (`/tr`)
 
@@ -187,7 +187,7 @@ Drafted by Claude (2026-12-19); not yet read by a native speaker. The app's `glo
 - **Typography:** quotes “…”; "%30,9", thousands with a dot (40.000).
 - **Banned:** "AI" / "yapay zeka", "Pro", "ücretsiz", "bedava", "açık kaynak", "en iyi", "devrim…".
 - **Site words:** Simple, Expert → Basit, Uzman; Features → Özellikler; Download → İndir; Migrate → Geçiş;
-  Roadmap → Yol haritası; Support → Destek; Privacy → Gizlilik; Legal notice → Yasal bilgiler; Donate → Bağış yap.
+  Roadmap → Yol haritası; Support → Yardım; Privacy → Gizlilik; Legal notice → Yasal bilgiler; Donate → Bağış yap.
 
 ## Japanese (`/ja`)
 
@@ -200,7 +200,7 @@ Drafted by Claude and checked by a second, independent pass (2026-12-19). The ap
   `platformList` follow Chinese rules or the no-space rule.
 - **Banned:** "AI" / 人工知能, "Pro", 無料, オープンソース, 最高 / 最良 / 最強, 革命的, シームレス; no "！".
 - **Site words:** Simple, Expert → シンプル, エキスパート; Features → 機能; Download → ダウンロード; Migrate → 移行;
-  Roadmap → ロードマップ; Support → サポート; Privacy → プライバシー; Legal notice → 運営者情報; Donate → 寄付;
+  Roadmap → ロードマップ; Support → ヘルプ; Privacy → プライバシー; Legal notice → 運営者情報; Donate → 寄付;
   What's new → 更新情報; Kanban → かんばん (かんばんボード); optional modules → オプションモジュール. App button names are
   given in Japanese inside 「」.
 

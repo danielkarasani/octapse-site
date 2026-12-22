@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Aller à une section de la démo',
   jump: [['L’app', 'Espace de travail'], ['Dossiers d’exemple', 'Par domaine'], ['Extras', 'Modules facultatifs'], ['Outils pratiques', 'Outils de travail']],
   wsH: 'Aperçu interactif de l’espace de travail',
-  noticeHtml: 'Ceci est la vue simple. Pour les formats de fichier, les raccourcis et les spécifications, passer à <strong>Expert</strong> en haut de la page.',
   stepsAria: 'Comment l’essayer',
   stepsHtml: [
     '<b>Choisir une note</b> dans la liste des notes, par exemple le plan de la semaine ou le plan du livre.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     '<b>Changer de vue</b> en haut : le Planificateur montre la liste du jour et un minuteur, la vue visuelle montre les dessins et les cartes.',
   ],
   fields: {
-    hSimple: 'Un dossier pour chaque partie de votre vie',
+    hSimple: 'Comment différents projets organisent un dossier',
     hExpert: 'Comment différents projets organisent un dossier',
     subSimple: 'Choisir un domaine pour voir ce que contient un tel dossier, puis ouvrir sa note dans l’app ci-dessus.',
     subExpert: 'Choisir un domaine pour voir ce qui reste dans son dossier et l’ouvrir directement dans l’aperçu de l’espace de travail ci-dessus.',

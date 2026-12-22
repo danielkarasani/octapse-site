@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Notes, listes et idées au calme, dans de simples fichiers',
-  description: 'Une app de notes et de listes discrète, rangée dans un dossier normal sur {where}. Le mode Expert ajoute PKM, Kanban, Eisenhower, maths et outils d’ingénierie.',
+  description: 'Une app de notes et de listes discrète, rangée dans un dossier normal sur {where}. Sans compte, fonctionne hors ligne.',
   h1Simple: 'Vos tâches vivent dans vos notes, et Octapse les retrouve.',
   subSimple: 'Écrire des notes, cocher des listes et planifier la semaine. Tout est enregistré sous forme de fichiers ordinaires sur votre téléphone ou votre ordinateur, et fonctionne hors ligne.',
   h1Expert: 'PKM local d’abord, tâches et pensée visuelle dans de simples fichiers.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: '{n} tâche ouverte',
   s2Other: '{n} tâches ouvertes',
   s3Group: 'Essayer les outils facultatifs du quotidien',
-  s3Tools: ['Planificateur du jour', 'Carnet de croquis', 'Tableau d’affichage', 'Maths et schémas'],
+  s3Tools: ['Planificateur', 'Écriture manuscrite', 'Canevas', 'Carte mentale'],
   s3Preview: 'Aperçu des outils actifs',
   s3Label: 'Visible dans l’app :',
   s3Core: ['Notes', 'Listes'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Tâches, calendrier, Kanban et Eisenhower',
       pHtml: 'Lit <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> avec <code>@due(...)</code>, <code>@pri(...)</code> et la récurrence directement dans les notes, vers Aujourd’hui, la Day Queue à ordre manuel, le minuteur de concentration (chronomètre / Pomodoro), les colonnes Kanban <code>#status/</code> et la vue Eisenhower 2&times;2.',
-      tags: ['## Time log', 'Quêtes et carte de chaleur', 'Revue de la semaine'],
+      tags: ['## Time log', 'Objectifs et carte de chaleur', 'Revue de la semaine'],
     },
     {
       h: 'Pensée visuelle et spécifications scientifiques',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Idées de dossiers',
   foldersH: 'Un dossier pour chaque partie de votre vie.',
   foldersSub: 'Quelques exemples de ce que l’on range dans Octapse. Choisir un groupe pour voir des dossiers d’exemple et les fichiers qu’ils contiennent, puis en télécharger un pour démarrer.',
-  appsH: 'Fait pour tout ce sur quoi vous travaillez.',
-  appsSub: 'Choisir un domaine ci-dessous pour voir comment un simple dossier s’adapte — de la littérature, du design et de la musique jusqu’aux affaires et aux carnets d’ingénierie complets.',
   shotsH: 'De vraies captures d’écran de l’app, avec le design final.',
   shotsSub: 'Ces emplacements sont réservés à de vraies captures sous Linux et Android, une fois le design de l’interface arrêté.',
   faqH: 'Questions fréquentes',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'n’importe quelle synchronisation de dossiers',
   syncBeta: ' Une synchronisation WebDAV intégrée est aussi disponible en bêta.',
   syncPlanned: ' Une synchronisation WebDAV intégrée et facultative est aussi prévue.',
-  faqPlatformsHtml: { q: 'Sur quelles plateformes fonctionne-t-elle ?', a: 'Linux et Android, téléphones et tablettes.{win} macOS, iPhone et iPad sont prévus, sans date pour l’instant. <a href="{download}">Télécharger</a>.' },
+  faqPlatformsHtml: { q: 'Sur quelles plateformes fonctionne-t-elle ?', a: 'Linux et Android, téléphones et tablettes.{win} {soon} <a href="{download}">Télécharger</a>.' },
   win: ' Windows 10 et 11.',
+  faqNowHtml: { q: 'Puis-je l’avoir maintenant ?', a: 'Pas encore. Les boutons de téléchargement apparaîtront avec la première version publique. La <a href="{download}">page de téléchargement</a> montre ce qui est prévu et comment en être informé.' },
+  faqLangs: { q: 'Quelles langues sont proposées ?', a: 'L’app et ce site existent en 19 langues, dont l’anglais, l’allemand, l’italien, le français, l’espagnol et le japonais. La plupart des traductions attendent encore la relecture d’une personne de langue maternelle.' },
+  faqWhoHtml: { q: 'Qui fait Octapse ?', a: 'Daniel Karasani. Les coordonnées figurent dans les <a href="{legal}">mentions légales</a>.' },
   faqRust: { q: 'Pourquoi Rust et Tauri plutôt qu’un navigateur embarqué ?', a: 'L’analyse du Markdown, l’indexation SQLite FTS5 sur 100 000 notes, la disposition du graphe et les écritures atomiques tournent en Rust natif, hors de la webview du système, sans le poids d’un Chromium et d’un Node embarqués.' },
   endSub: 'Choisir n’importe quel dossier sur {where}, écrire au calme et n’activer les outils en plus que lorsqu’un projet en a besoin.',
 };

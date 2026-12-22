@@ -68,7 +68,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Enlaza sin conexión hipótesis trimestrales, modelos de punto de equilibrio y memos de investigación.',
     desc: 'Enlaza fuentes con [[wikilinks]], modela la sensibilidad coste-volumen-beneficio, esboza artículos en la vista de mapa mental y exporta informes limpios para clientes.',
     modules: ['Núcleo: wikilinks', 'Mapas mentales', 'PDF con Typst (Beta)'],
-    jumps: ['Abrir Market-BreakEven.ink.svg'],
+    jumps: ['Abrir Market-BreakEven.svg'],
   },
 };
 

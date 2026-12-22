@@ -5,7 +5,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Octapse kılavuzları',
-  description: 'Notlarını her cihazda tut, tek adımda not al ya da başka bir uygulamadan notlarını getir.',
+  description: 'Aynı notlar telefonunda, tabletinde ve bilgisayarında olsun. Elindeki dosyaları kullan ya da notlarının bir kopyasını başka bir uygulamadan kaydedip aç.',
   kicker: 'Kılavuzlar',
   h1: 'Kılavuzlar',
   ledeSimple: 'Seni her seferinde tek bir konuda adım adım götüren kısa sayfalar. Her biri indirebileceğin Octapse sürümüne uyar; bu yüzden bir kılavuz, anlattığı bölüm hazır olunca çıkar.',
@@ -14,9 +14,10 @@ export const guides: Guides = {
   migrate: { h: 'Başka bir uygulamadan geliyorsan', simple: 'Elindeki dosyaları kullan ya da notlarının bir kopyasını başka bir uygulamadan kaydedip aç.', expert: 'Not klasörünü olduğu gibi aç ya da bir Markdown dışa aktarımı getir.' },
   read: 'Oku →',
   devices: { h: 'Notların her cihazda', simple: 'Aynı notlar telefonunda, tabletinde ve bilgisayarında olsun.', expert: 'Tek bir not klasörünü telefonunda, tabletinde ve bilgisayarında tut.' },
-  capture: { h: 'Hızlı not', simple: 'Bir düşünceyi tek adımda yaz. Daha sonra düzenlemek için tek bir nota, gelen kutuna gider.', expert: 'Bir düşünceyi tek adımda gelen kutusu notuna yaz.' },
-  laterSimple: 'Anlattığı sürümle birlikte gelir.',
-  laterExpert: 'Anlattığı sürümle birlikte yayımlanır.',
+  devIntro: 'Notların sıradan dosyalardır; bir klasörü iki cihazda aynı tutan her uygulama onları taşıyabilir. Octapse bunun için hesap istemez.',
+  devSteps: ['Telefonda notlarını uygulamanın özel depolama alanında değil, kendi seçtiğin bir klasörde tut. Diğer uygulamalar özel alanı göremez.', 'İki cihaza da klasör eşitleyen bir uygulama kur ve not klasörünü onunla paylaş.', 'Notların zaten bulunduğu cihazla başla. Diğerinde eşitleme bitene kadar klasörü boş bırak.', 'Klasörü iki cihazda da Octapse ile aç. Telefonda Octapse, uygulamaya döndüğünde ya da not klasörünü yenilediğinde değişiklikleri arar.'],
+  devClash: 'Aynı notu iki cihazda aynı anda değiştirirsen çoğu eşitleme uygulaması iki sürümü de ayrı dosyalar olarak saklar. İkisini de aç, kalmasını istediklerini kopyala, sonra fazla olanı sil.',
+  devExpertHtml: 'Eşitleme uygulaması <code>*.octapse-tmp</code> ve <code>*.octapse-move</code> dosyalarını, yani kaydederken yazılan geçici dosyaları atlasın. Arama dizini hiçbir zaman klasörde durmaz.',
   newH: 'Octapse ile yeni mi tanışıyorsun?',
   newHtml: [
     'Önce nasıl bir his verdiğine bak: {demo} tarayıcında çalışır, kurulacak bir şey yok.',

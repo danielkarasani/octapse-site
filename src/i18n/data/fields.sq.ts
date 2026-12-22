@@ -68,6 +68,6 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Lidhni offline supozimet tremujore, modelet e barazimit dhe memot e kërkimit.',
     desc: 'Lidhni burimet me [[wikilinks]], modeloni ndjeshmërinë kosto-vëllim-fitim, skiconi artikujt në pamjen e hartës mendore dhe eksportoni raporte të pastra për klientët.',
     modules: ['Bërthama: wikilinks', 'Harta mendore', 'PDF me Typst (Beta)'],
-    jumps: ['Hap Market-BreakEven.ink.svg'],
+    jumps: ['Hap Market-BreakEven.svg'],
   },
 };

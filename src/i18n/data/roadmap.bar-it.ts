@@ -21,6 +21,8 @@ export const roadmap: Roadmap = {
     '<b>Außerdem dabei:</b> Backups, die du wiederherstelln konnsch, zusätzliche Fenster und Schnellnotizn.',
   ],
   firstExpertHtml: 'Einfache <code>.md</code>-Ordner, der Editor, Backlinks, Suche, Aufgobn und wiederkehrende Aufgobn, der optionale Planer, Kanban, Eisenhower und Heit, Graph, Canvas, Mindmaps, Whiteboard, Handschrift mit Stift, KaTeX, Sicherungspunkte und Backups, Pop-out-Fenster und Schnellerfassung.',
+  moreSimpleHtml: '<b>Fir dein Tog:</b> a Kalender noch Tog, Woch, Monat oder Johr, Erinnerungen, de du selber setzsch (zerscht unter Linux), a Sperre fir die App und 19 Sprochn.',
+  moreExpertHtml: 'A Kalendermodul (Tog, 3–4 Tog, Woch, Monat, Johr), Erinnerungen mit <code>@remind(…)</code> (zerscht unter Linux), a App-Sperre und 19 Oberflächensprochn.',
   pdfSimple: 'Saubere PDFs',
   syncSimple: 'Synchronisierung zwischen deine Geräte iber an Speicherdienst, den du selber wählsch',
   pdfExpert: 'Typst- und PDF-Export',

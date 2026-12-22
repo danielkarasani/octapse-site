@@ -42,7 +42,7 @@ export const contribute: Contribute = {
     issue: 'Створіть запит (issue)',
     issues: 'відкриті запити',
     slot: 'електронна пошта проєкту (незабаром)',
-    support: 'Сторінка підтримки',
+    support: 'Сторінка допомоги',
     translate: 'репозиторії перекладів',
     folders: 'приклади папок',
     download: 'сторінці завантаження',

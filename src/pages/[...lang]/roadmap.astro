@@ -6,11 +6,15 @@ import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { gates } from '../../config/site';
 import { langOf, langPaths } from '../../i18n';
+import { download } from '../../i18n/strings/download';
 import { roadmap } from '../../i18n/strings/roadmap';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = roadmap[lang];
+const dl = download[lang];
+// The Windows line of /download, with the platform in bold like the other entries.
+const windows = (s: string) => s.replace(/^Windows 10\D{1,8}11/, '<b>$&</b>');
 const apps = (s: string, v?: 'simple' | 'expert') =>
   s.replace('{apps}', gates.appNames ? (v === 'expert' ? t.appsExpertHtml : t.appsSimpleHtml) : '');
 ---
@@ -28,6 +32,7 @@ const apps = (s: string, v?: 'simple' | 'expert') =>
         <h2 class="h3-size"><span class="only-simple">{t.firstSimpleH}</span><span class="only-expert">{t.firstExpertH}</span></h2>
         {t.firstSimpleHtml.map((s) => <p class="only-simple" set:html={s} />)}
         <p class="only-expert" set:html={t.firstExpertHtml} />
+        {gates.releaseFeatures && <><p class="only-simple" set:html={t.moreSimpleHtml} /><p class="only-expert" set:html={t.moreExpertHtml} /></>}
         <p class="only-simple">{t.pdfSimple} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncSimple} <span class="module-tag beta">Beta</span></>}</p>
         <p class="only-expert">{t.pdfExpert} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncExpert} <span class="module-tag beta">Beta</span></>}</p>
         <p class="small">{t.platforms.replace('{win}', gates.windows ? t.thenWin : '')}</p>
@@ -36,6 +41,7 @@ const apps = (s: string, v?: 'simple' | 'expert') =>
         <div><span class="status-pill is-next">{t.after}</span></div>
         <h2 class="h3-size"><span class="only-simple">{t.nextSimpleH}</span><span class="only-expert">{t.nextExpertH}</span></h2>
         <ol class="next">
+          {!gates.windows && <li><span class="only-simple" set:html={windows(dl.laterSimple)} /><span class="only-expert" set:html={windows(dl.laterExpert)} /></li>}
           {t.next.map((i) => <li class={i.v ? `only-${i.v}` : undefined} set:html={apps(i.html, i.v)} />)}
         </ol>
       </div>

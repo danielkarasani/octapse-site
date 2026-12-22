@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Klidné poznámky, seznamy úkolů a nápady v obyčejných souborech',
-  description: 'Klidná aplikace na poznámky a seznamy úkolů, která vše ukládá do obyčejné složky ve tvém zařízení ({where}). Přepni na „Odborně“ pro PKM, Kanban, Eisenhowera, matematiku a inženýrské nástroje.',
+  description: 'Klidná aplikace na poznámky a seznamy úkolů, která vše ukládá do obyčejné složky ve tvém zařízení ({where}). Bez účtu, funguje offline.',
   h1Simple: 'Tvoje úkoly žijí v poznámkách a Octapse je najde.',
   subSimple: 'Piš poznámky, odškrtávej seznamy úkolů a plánuj týden. Vše se ukládá jako obyčejné soubory v telefonu nebo počítači a funguje offline.',
   h1Expert: 'Lokální PKM, úkoly a vizuální myšlení v obyčejných souborech.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: '{n} otevřený úkol',
   s2Other: '{n} otevřené úkoly',
   s3Group: 'Vyzkoušej volitelné každodenní nástroje',
-  s3Tools: ['Denní plánovač', 'Skicák pro tablet', 'Plátno na lístky', 'Vzorce a diagramy'],
+  s3Tools: ['Plánovač', 'Rukopis', 'Plátno', 'Myšlenková mapa'],
   s3Preview: 'Náhled aktivních nástrojů',
   s3Label: 'Zobrazeno v aplikaci:',
   s3Core: ['Poznámky', 'Seznamy úkolů'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Úkoly, kalendář, Kanban a Eisenhower',
       pHtml: 'Rozpoznává <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> s <code>@due(...)</code>, <code>@pri(...)</code> a opakováním přímo z obyčejných poznámek a vede je do zobrazení Dnes, do Day Queue s ručním pořadím, do časovače soustředění (stopky / Pomodoro), do sloupců Kanban podle <code>#status/</code> a do zobrazení Eisenhower 2&times;2.',
-      tags: ['## Time log', 'Výzvy a teplotní mapa', 'Týdenní přehled'],
+      tags: ['## Time log', 'Cíle a teplotní mapa', 'Týdenní přehled'],
     },
     {
       h: 'Vizuální myšlení a vědecké specifikace',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Nápady na složky',
   foldersH: 'Jedna složka pro každou oblast tvého života.',
   foldersSub: 'Pár věcí, které si lidé v Octapse vedou. Vyber skupinu, podívej se na ukázkové složky a soubory v nich a jednu si stáhni jako začátek.',
-  appsH: 'Ať pracuješ na čemkoli.',
-  appsSub: 'Níže vyber obor a podívej se, jak se jedna obyčejná složka přizpůsobí — od literatury, designu a hudby po byznys a celé inženýrské sešity.',
   shotsH: 'Skutečné snímky obrazovky aplikace přijdou s konečným designem.',
   shotsSub: 'Tato místa jsou vyhrazená pro skutečné záběry z Linuxu a Androidu, jakmile bude návrh rozhraní uzavřený.',
   faqH: 'Časté otázky',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'jakákoli synchronizace složek',
   syncBeta: ' Jako Beta je k dispozici i vestavěná synchronizace přes WebDAV.',
   syncPlanned: ' Plánuje se i volitelná vestavěná synchronizace přes WebDAV.',
-  faqPlatformsHtml: { q: 'Na jakých platformách běží?', a: 'Linux a Android, telefony i tablety.{win} macOS, iPhone a iPad jsou v plánu, zatím bez data. <a href="{download}">Stáhnout</a>.' },
+  faqPlatformsHtml: { q: 'Na jakých platformách běží?', a: 'Linux a Android, telefony i tablety.{win} {soon} <a href="{download}">Stáhnout</a>.' },
   win: ' Windows 10 a 11.',
+  faqNowHtml: { q: 'Můžu ji mít už teď?', a: 'Ještě ne. Tlačítka ke stažení se objeví s první veřejnou verzí. <a href="{download}">Stránka ke stažení</a> ukazuje, co je v plánu a jak se o tom dozvědět.' },
+  faqLangs: { q: 'V jakých je jazycích?', a: 'Aplikace i tento web jsou v 19 jazycích, mimo jiné v angličtině, němčině, italštině, francouzštině, španělštině a japonštině. Většina překladů ještě čeká na kontrolu rodilým mluvčím.' },
+  faqWhoHtml: { q: 'Kdo Octapse vytváří?', a: 'Daniel Karasani. Kontaktní údaje najdeš v <a href="{legal}">právních informacích</a>.' },
   faqRust: { q: 'Z jakého důvodu Rust a Tauri místo přibaleného prohlížeče?', a: 'Zpracování Markdownu, indexování SQLite FTS5 napříč 100 000 poznámkami, rozvržení grafu a atomické zápisy běží v nativním Rustu mimo systémový webview, bez zátěže přibaleného Chromia a Node.' },
   endSub: 'Vyber libovolnou složku ve svém zařízení ({where}), piš v klidu a další nástroje zapínej, jen když je projekt potřebuje.',
 };

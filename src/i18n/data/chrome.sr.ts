@@ -8,7 +8,7 @@ export const chrome: Chrome = {
   footNav: 'Подножје',
   nav: { '/features': 'Функције', '/demo': 'Демо', '/download': 'Преузимање', '/migrate': 'Прелазак', '/roadmap': 'План развоја' },
   foot: {
-    '/features': 'Функције', '/demo': 'Интерактивни демо', '/download': 'Преузимање', '/migrate': 'Прелазак', '/roadmap': 'План развоја', '/whats-new': 'Новости', '/guides': 'Водичи', '/support': 'Подршка', '/contribute': 'Укључи се', '/privacy': 'Приватност', '/legal': 'Правне информације',
+    '/features': 'Функције', '/demo': 'Интерактивни демо', '/download': 'Преузимање', '/migrate': 'Прелазак', '/roadmap': 'План развоја', '/whats-new': 'Новости', '/guides': 'Водичи', '/support': 'Помоћ', '/contribute': 'Укључи се', '/privacy': 'Приватност', '/legal': 'Правне информације',
   },
   depth: 'Дубина објашњења',
   simple: 'Једноставно',

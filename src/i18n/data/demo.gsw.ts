@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Zu eme Abschnitt vo de Demo springe',
   jump: [['D App', 'Arbetsbereich'], ['Biispielordner', 'Nach Fachgebiet'], ['Extras', 'Optionali Module'], ['Nützlichi Wärchzüg', 'Workflow-Wärchzüg']],
   wsH: 'Interaktivi Vorschau vom Arbetsbereich',
-  noticeHtml: 'Das isch di eifach Aasicht. Für Dateiformat, Tastekürzel und Spezifikatione obe uf de Syte uf <strong>Expert</strong> wächsle.',
   stepsAria: 'So probiersch es uus',
   stepsHtml: [
     '<b>Wähl e Notiz</b> us de Lischte, zum Biispiel de Wucheplan oder d Gliderig vom Buech.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     '<b>Wächsle obe d Aasicht:</b> «Planer» zeigt d Lischte für hüt und en Timer, «Grafik» zeigt Zeichnige und Mindmaps.',
   ],
   fields: {
-    hSimple: 'En Ordner für jede Teil vo dim Läbe',
+    hSimple: 'Lueg, wie verschideni Projekt en Ordner organisiered',
     hExpert: 'Lueg, wie verschideni Projekt en Ordner organisiered',
     subSimple: 'Wähl es Gebiet und lueg, was i so emne Ordner isch. Dänn öffne sini Notiz i de App obe.',
     subExpert: 'Wähl es Gebiet, lueg, was i sim Ordner bliibt, und öffne en diräkt i de Vorschau vom Arbetsbereich obe.',

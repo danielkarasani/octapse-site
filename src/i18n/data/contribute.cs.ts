@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'Odkaz z tvé vlastní stránky, poznámek nebo seznamu pomůže ostatním Octapse najít. Web nemá tlačítka pro sdílení, takže tě nic nesleduje.',
     },
   },
-  links: { issue: 'Založ issue', issues: 'otevřená issues', slot: 'náš projektový e-mail (již brzy)', support: 'stránka podpory', translate: 'repozitář překladů', folders: 'ukázkové složky', download: 'stránka ke stažení' },
+  links: { issue: 'Založ issue', issues: 'otevřená issues', slot: 'náš projektový e-mail (již brzy)', support: 'stránka nápovědy', translate: 'repozitář překladů', folders: 'ukázkové složky', download: 'stránka ke stažení' },
   endHeadline: 'Díky, že pomáháš.',
   endSecondary: 'Vyzkoušet demo',
 };

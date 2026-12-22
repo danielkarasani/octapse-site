@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Poveži offline tromjesečne pretpostavke, modele točke pokrića i istraživačke bilješke.',
     desc: 'Međusobno poveži izvore s [[wikilinks]], modeliraj osjetljivost trošak–obujam–dobit, složi nacrte članaka u prikazu mentalne mape i izvezi uredna izvješća za klijente.',
     modules: ['Jezgra: wikilinks', 'Mentalne mape', 'Typst PDF (Beta)'],
-    jumps: ['Otvori Market-BreakEven.ink.svg'],
+    jumps: ['Otvori Market-BreakEven.svg'],
   },
 };
 

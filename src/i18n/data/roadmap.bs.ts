@@ -20,6 +20,8 @@ export const roadmap: Roadmap = {
     '<b>Uključeno je i:</b> sigurnosne kopije koje možeš vratiti, dodatni prozori i brze bilješke.',
   ],
   firstExpertHtml: 'Obični <code>.md</code> folderi, uređivač, povratne veze, pretraga, zadaci i ponavljajući zadaci, opcionalni planer, Kanban, Eisenhower i Danas, graf, platno, mape uma, bijela tabla, rukopis olovkom, KaTeX, snimci i sigurnosne kopije, izdvojeni prozori i brzi unos.',
+  moreSimpleHtml: '<b>Za tvoj dan:</b> kalendar po danu, sedmici, mjesecu ili godini, podsjetnici koje postavljaš po želji (prvo na Linuxu), zaključavanje aplikacije i 19 jezika.',
+  moreExpertHtml: 'Modul kalendara (dan, 3–4 dana, sedmica, mjesec, godina), podsjetnici sa <code>@remind(…)</code> (prvo na Linuxu), zaključavanje aplikacije i 19 jezika interfejsa.',
   pdfSimple: 'Uredni PDF-ovi',
   syncSimple: 'Sinhronizacija između tvojih uređaja preko usluge za pohranu koju odabereš',
   pdfExpert: 'Typst i izvoz u PDF',

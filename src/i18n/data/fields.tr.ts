@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Çeyreklik varsayımları, başabaş modellerini ve araştırma notlarını çevrimdışı bağla.',
     desc: 'Kaynakları [[wikilinks]] ile çapraz bağla, maliyet-hacim-kâr duyarlılığını modelle, makalelerin ana hatlarını zihin haritası görünümünde çıkar ve temiz müşteri raporlarını dışa aktar.',
     modules: ['Çekirdek: wikilinks', 'Zihin haritaları', 'Typst PDF (Beta)'],
-    jumps: ['Market-BreakEven.ink.svg dosyasını aç'],
+    jumps: ['Market-BreakEven.svg dosyasını aç'],
   },
 };
 

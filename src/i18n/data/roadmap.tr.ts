@@ -21,6 +21,8 @@ export const roadmap: Roadmap = {
     '<b>Ayrıca:</b> geri yükleyebileceğin yedekler, ek pencereler ve hızlı notlar.',
   ],
   firstExpertHtml: 'Sade <code>.md</code> klasörleri, düzenleyici, geri bağlantılar, arama, görevler ve yinelenen görevler, isteğe bağlı planlayıcı, Kanban, Eisenhower ve Bugün, grafik, tuval, zihin haritaları, beyaz tahta, kalemle el yazısı, KaTeX, geri dönüş noktaları ve yedekler, ayrılabilen pencereler ve hızlı not.',
+  moreSimpleHtml: '<b>Günün için:</b> gün, hafta, ay veya yıla göre takvim, kendin kurduğun hatırlatıcılar (önce Linux’ta), uygulama kilidi ve 19 dil.',
+  moreExpertHtml: 'Takvim modülü (gün, 3–4 gün, hafta, ay, yıl), <code>@remind(…)</code> ile hatırlatıcılar (önce Linux’ta), uygulama kilidi ve 19 arayüz dili.',
   pdfSimple: 'Düzgün PDF’ler',
   syncSimple: 'Seçtiğin bir depolama hizmeti üzerinden cihazların arasında eşitleme',
   pdfExpert: 'Typst ve PDF dışa aktarımı',

@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Verlinke Quartalsannahme, Break-even-Modell und Recherchememos offline.',
     desc: 'Verlinke Quelle mit [[wikilinks]], modellier d Choschte-Volume-Gwünn-Sensitivität, gliedere Artikel i de Mindmap-Aasicht und exportier suuberi Chundebricht.',
     modules: ['Kern: Wikilinks', 'Mindmaps', 'Typst-PDF (Beta)'],
-    jumps: ['Market-BreakEven.ink.svg öffne'],
+    jumps: ['Market-BreakEven.svg öffne'],
   },
 };
 

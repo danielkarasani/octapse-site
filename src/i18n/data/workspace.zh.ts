@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> 切换预览 / .md 纯文本',
     sourceQ: '> 纯文本 markdown 源码 ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> 打开图表（.ink.svg）',
+    diagrams: '> 打开图表（.svg）',
     diagramsQ: '> 图表 手写 ink svg 控制 能源',
     visual: '可视化模块',
     rank: '> 跳到两两排名和工具区',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['列出 Q1 项目里程碑', '与团队复核每周预算', '准备周五的讲座笔记', '起草供应商产能表'],
     srcH: '# 每周计划 - 产品与学习',
     srcLine: '把里程碑、预算和图表都放在普通文件里。',
-    srcReviewHtml: '复核 {mention} 或 [[Microgrid-Dispatch.ink.svg]]。',
+    srcReviewHtml: '复核 {mention} 或 [[Microgrid-Dispatch.svg]]。',
   },
   study: {
     title: '热力学——第 04 讲',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: '选择可视化工具',
     drawingsSimple: '绘图',
-    drawingsExpert: '图表 .ink.svg',
+    drawingsExpert: '图表 .svg',
     mindmap: '思维导图',
     pinSimple: '图钉板',
     canvasExpert: '画布',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## 里程碑：跟踪个人/每周计划.md 中的 3 个任务',
       '## 预算复核：链接到经济/Unit-Economics.md（盈亏平衡 €96k）',
-      '## 能源检查：嵌入 Microgrid-Dispatch.ink.svg（光伏 108 kW）',
+      '## 能源检查：嵌入 Microgrid-Dispatch.svg（光伏 108 kW）',
     ],
     mmInitial: '每周计划.md（H1）：主标题下有 3 个小节。点击任意节点，或切换笔记。',
     mmFoot: ['思维导图由笔记中的标题实时生成', 'OPML 导入与导出'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['全部卡片', '笔记', '图表', '经济'],
     cards: [
       { name: '每周计划.md', meta: '3 个任务 · 2 个链接', info: '每周计划.md：把里程碑、讲座笔记和单位经济串在一起。' },
-      { name: 'Microgrid.ink.svg', meta: '光伏 108 kW · 上限 62 kW', info: 'Microgrid-Dispatch.ink.svg：120 kWp 光伏 + 240 kWh 储能削峰。' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg：跨度 L = 6 m 的简支梁弯矩。' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 件', info: 'Market-BreakEven.ink.svg：本量利盈亏平衡点 Q = 800 件（€96k）。' },
+      { name: 'Microgrid.svg', meta: '光伏 108 kW · 上限 62 kW', info: 'Microgrid-Dispatch.svg：120 kWp 光伏 + 240 kWh 储能削峰。' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg：跨度 L = 6 m 的简支梁弯矩。' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 件', info: 'Market-BreakEven.svg：本量利盈亏平衡点 Q = 800 件（€96k）。' },
     ],
     cvFoot: ['Workspace.canvas（普通的 JSON Canvas 1.0 文件）', '按类型筛选，或点击任意卡片'],
     stroke: '笔迹颜色：',

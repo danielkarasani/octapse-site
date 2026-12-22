@@ -20,6 +20,8 @@ export const roadmap: Roadmap = {
     '<b>Také součástí:</b> zálohy, které můžeš obnovit, další okna a rychlé poznámky.',
   ],
   firstExpertHtml: 'Složky obyčejných <code>.md</code>, editor, zpětné odkazy, hledání, úkoly a opakované úkoly, volitelně Plánovač, Kanban, Eisenhower a Dnes, graf, plátno, myšlenkové mapy, tabule, rukopis perem, KaTeX, snímky a zálohy, samostatná okna a rychlý zápis.',
+  moreSimpleHtml: '<b>Pro tvůj den:</b> kalendář podle dne, týdne, měsíce nebo roku, připomínky, které si nastavíš (nejdřív na Linuxu), zámek aplikace a 19 jazyků.',
+  moreExpertHtml: 'Modul kalendáře (den, 3–4 dny, týden, měsíc, rok), připomínky s <code>@remind(…)</code> (nejdřív na Linuxu), zámek aplikace a 19 jazyků rozhraní.',
   pdfSimple: 'Úhledná PDF',
   syncSimple: 'Synchronizace mezi tvými zařízeními přes úložnou službu, kterou si vybereš',
   pdfExpert: 'Typst a export do PDF',

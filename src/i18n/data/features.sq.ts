@@ -54,7 +54,7 @@ export const tabs: Record<Feature['id'], FeatureText> = {
     bullets: [
       { html: 'Detyra <code>[ ]</code> <code>[/]</code> <code>[x]</code> <code>[-]</code> me <code>@due(…)</code>, <code>📅</code>, <code>@pri(…)</code>, <code>@est(…)</code> dhe një zgjedhës date dhe ore.' },
       { html: 'Një Day Queue e renditur me dorë dhe një pamje përqendrimi me kronometër ose me një kohëmatës Pomodoro që e aktivizoni vetë.', tag: 'Moduli i planifikuesit' },
-      { html: 'Rreshta të thjeshtë <code>## Time log</code> në shënimin e ditës, objektiva javore (quest), një shënim rishikimi javor dhe një hartë nxehtësie e aktivitetit për 84 ditë.', tag: 'Moduli i planifikuesit' },
+      { html: 'Rreshta të thjeshtë <code>## Time log</code> në shënimin e ditës, objektiva javore, një shënim rishikimi javor dhe një hartë nxehtësie e aktivitetit për 84 ditë.', tag: 'Moduli i planifikuesit' },
       { html: 'Kanban, Eisenhower dhe Sot: tre module më vete, secili i ngarkuar me faqe nga indeksi.', tag: 'Module opsionale' },
     ],
     more: [

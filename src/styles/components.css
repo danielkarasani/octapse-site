@@ -124,7 +124,7 @@ main > section.endframe:not(.band) { max-width: none; } /* beats base.css main >
 .endframe-rail li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .endframe-rail svg { width: 15px; height: 15px; stroke: var(--ok); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-#workspace, #app-frame, #how-it-works, #folders, #applications, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
+#workspace, #app-frame, #how-it-works, #folders, #screenshots, #faq, #features, #fields, #areas, #modules, #tools-lab, #compare { scroll-margin-top: 84px; }
 
 /* FeatureTabs, cards, roadmap, prose & media slots */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
@@ -220,6 +220,7 @@ a.card h3 { color: var(--accent); }
   border: 1px dashed var(--control); border-radius: var(--radius-md); background: var(--bg-subtle);
   padding: var(--space-3) var(--space-4); font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-5);
 }
+.notice p + p { margin-top: var(--space-2); }
 .slot { font: 500 0.92em var(--mono); color: var(--muted); border-bottom: 1px dashed var(--control); }
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .steps li { counter-increment: step; position: relative; padding-left: 2.4rem; margin-bottom: var(--space-4); color: var(--fg-secondary); }
@@ -266,3 +267,7 @@ a.card h3 { color: var(--accent); }
 /* What's new: the feed line under the lede (whats-new.astro). */
 .change { scroll-margin-top: 84px; }
 .feed-line { color: var(--muted); font-size: var(--text-sm); margin-top: 0.6rem; }
+@media (max-width: 640px) {
+  /* Phones: every button is at least one full touch target high (WCAG 2.5.5). */
+  .seg [role="tab"], .disk-seg [role="tab"], button.btn-sm, a.btn-sm, button.simple-mod-btn { min-height: var(--target); }
+}

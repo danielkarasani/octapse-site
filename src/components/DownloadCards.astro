@@ -1,6 +1,6 @@
 ---
-// Download cards from src/data/releases.json. Linux and Android lead; Windows shows "Later" until gates.windows;
-// macOS, iPhone and iPad stay "After launch". A file without a url is listed without a link.
+// Download cards from src/data/releases.json. Linux and Android lead; Windows shows "Soon" until gates.windows;
+// macOS, iPhone and iPad stay "Soon". A file without a url is listed without a link.
 // Each file note has a Simple voice (`plain`, keyed by file label) beside the Expert one from releases.json.
 import releases from '../data/releases.json';
 import { gates } from '../config/site';
@@ -38,7 +38,7 @@ const note = (label: string, en: string) => t.fileNotes[label] || en;
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
         <p class="dl-yours">{t.yours}</p>
         {status === 'later' && <p><span class="only-simple">{t.laterSimple}</span><span class="only-expert">{t.laterExpert}</span></p>}
-        {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
+        {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'linux' && <> {t.needLinux}</>}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
         {status === 'available' && !compact && (
           <ul class="files">
             {p.files.map((f) => (

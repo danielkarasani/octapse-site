@@ -107,3 +107,11 @@ doc.addEventListener('click', (ev: Event) => {
     all<SVGElement>('[data-pair]', scope).forEach((e) => e.classList.toggle('on', (e.dataset.pair || '').split(',').includes(key)));
   }
 });
+
+// The comparison table scrolls sideways on a phone: its right edge fades while more columns are hidden. The
+// observer also covers the Simple/Expert switch, which shows a table that had no size before.
+all<HTMLElement>('.table-wrap').forEach((wrap) => {
+  const edge = () => wrap.classList.toggle('fade-r', wrap.scrollLeft < wrap.scrollWidth - wrap.clientWidth - 2);
+  wrap.addEventListener('scroll', edge, { passive: true });
+  new ResizeObserver(edge).observe(wrap);
+});

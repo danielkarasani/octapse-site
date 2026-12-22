@@ -1,6 +1,6 @@
 ---
 // /legal (and /de/legal Impressum, /it/legal Note legali): legal notice under Italian D.Lgs. 70/2003 art. 7.
-// Empty slots stay until the owner fills them in src/config/site.ts (address, VAT number).
+// Empty slots stay until the owner fills them in src/config/site.ts (VAT number).
 // The publisher details show in BOTH voices; Simple and Expert differ only in the lede and the closing pointers.
 // Text: src/i18n/strings/legal.ts.
 import Base from '../../layouts/Base.astro';
@@ -27,7 +27,7 @@ const fill = (s: string, privacyText: string, supportText: string) =>
     {gates.legalDraft && <p class="notice">{t.draft}</p>}
     <dl class="facts">
       <dt>{t.labels.publisher}</dt><dd>{slot(site.publisher, t.slots.publisher)}</dd>
-      <dt>{t.labels.address}</dt><dd>{slot(site.seat, t.slots.address)}</dd>
+      <dt>{t.labels.seat}</dt><dd>{t.seat}</dd>
       <dt>{t.labels.mail}</dt><dd>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : `[${t.slots.contact}]`}</dd>
       {site.vatNumber && <><dt>Partita IVA</dt><dd>{site.vatNumber}</dd></>}
     </dl>

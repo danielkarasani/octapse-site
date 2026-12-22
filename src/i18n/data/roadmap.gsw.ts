@@ -21,6 +21,8 @@ export const roadmap: Roadmap = {
     '<b>Au debii:</b> Backups, wo du chasch wiederherstelle, zuesätzlichi Fänschter und Schnällnotize.',
   ],
   firstExpertHtml: 'Eifachi <code>.md</code>-Ordner, de Editor, Rückverwiis, Suech, Ufgabe und wiederkehrendi Ufgabe, de optionale Planer, Kanban, Eisenhower und Hüt, Graph, Canvas, Mindmaps, Whiteboard, Handschrift mit em Stift, KaTeX, Sicherigspunkt und Backups, abtrennbari Fänschter und Schnällnotiz.',
+  moreSimpleHtml: '<b>Für din Tag:</b> en Kaländer nach Tag, Wuche, Monet oder Jahr, Erinnerige, wo du sälber setzisch (zerscht uf Linux), e Sperri für d App und 19 Sprache.',
+  moreExpertHtml: 'Es Kaländermodul (Tag, 3–4 Täg, Wuche, Monet, Jahr), Erinnerige mit <code>@remind(…)</code> (zerscht uf Linux), e App-Sperri und 19 Sprache für d Oberflächi.',
   pdfSimple: 'Suuberi PDFs',
   syncSimple: 'Sync zwüsche dine Gerät über en Speicherdienst, wo du wählsch',
   pdfExpert: 'Typst- und PDF-Export',

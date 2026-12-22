@@ -44,9 +44,9 @@ export type Support = {
 
 export const support: Dict<Support> = {
   en: {
-    title: 'Octapse support',
+    title: 'Help | Octapse',
     description: 'How to ask a question or report a bug.',
-    kicker: 'Support',
+    kicker: 'Help',
     h1: 'Questions and bug reports',
     ledeSimple: 'Stuck, found something that does not work, or have an idea? Write to us. A short message in your own words is enough.',
     ledeExpert: 'Questions, bug reports and ideas are welcome. One issue per message helps us answer faster.',
@@ -83,9 +83,9 @@ export const support: Dict<Support> = {
     links: { guides: 'guides', download: 'download page', demo: 'interactive demo', slot: 'contact address', translate: 'octapse-translations on GitHub' },
   },
   de: {
-    title: 'Octapse Support',
+    title: 'Hilfe | Octapse',
     description: 'So stellst du eine Frage oder meldest einen Fehler.',
-    kicker: 'Support',
+    kicker: 'Hilfe',
     h1: 'Fragen und Fehlermeldungen',
     ledeSimple: 'Du kommst nicht weiter, etwas funktioniert nicht, oder du hast eine Idee? Schreib uns. Eine kurze Nachricht in deinen eigenen Worten reicht.',
     ledeExpert: 'Fragen, Fehlermeldungen und Ideen sind willkommen. Ein Thema pro Nachricht hilft uns, schneller zu antworten.',
@@ -122,9 +122,9 @@ export const support: Dict<Support> = {
     links: { guides: 'Anleitungen', download: 'Download-Seite', demo: 'interaktive Demo', slot: 'Kontaktadresse', translate: 'octapse-translations auf GitHub' },
   },
   it: {
-    title: 'Assistenza Octapse',
+    title: 'Aiuto | Octapse',
     description: 'Come fare una domanda o segnalare un errore.',
-    kicker: 'Assistenza',
+    kicker: 'Aiuto',
     h1: 'Domande e segnalazioni di errori',
     ledeSimple: 'Sei bloccato, qualcosa non funziona o hai un’idea? Scrivici. Basta un breve messaggio con parole tue.',
     ledeExpert: 'Domande, segnalazioni di errori e idee sono benvenute. Un solo argomento per messaggio ci aiuta a rispondere prima.',
@@ -161,7 +161,7 @@ export const support: Dict<Support> = {
     links: { guides: 'guide', download: 'pagina di download', demo: 'demo interattiva', slot: 'indirizzo di contatto', translate: 'octapse-translations su GitHub' },
   },
   sq: {
-    title: 'Ndihma për Octapse',
+    title: 'Ndihma | Octapse',
     description: 'Si të bëni një pyetje ose të njoftoni një gabim.',
     kicker: 'Ndihma',
     h1: 'Pyetje dhe njoftime gabimesh',
@@ -200,9 +200,9 @@ export const support: Dict<Support> = {
     links: { guides: 'udhëzuesit', download: 'faqen e shkarkimit', demo: 'demon interaktive', slot: 'adresa e kontaktit', translate: 'octapse-translations në GitHub' },
   },
   zh: {
-    title: 'Octapse 支持',
+    title: '帮助 | Octapse',
     description: '如何提问或报告问题。',
-    kicker: '支持',
+    kicker: '帮助',
     h1: '问题与错误报告',
     ledeSimple: '遇到困难、发现有东西不能用，或者有个想法？写信给我们。用你自己的话写一段简短的留言就够了。',
     ledeExpert: '欢迎提问、报告错误和提出想法。每条消息只说一件事，能帮我们更快回复。',

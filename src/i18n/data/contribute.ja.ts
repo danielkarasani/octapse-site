@@ -42,7 +42,7 @@ export const contribute: Contribute = {
     issue: 'issueを作成',
     issues: '未解決のissue',
     slot: 'プロジェクトのメールアドレス（近日公開）',
-    support: 'サポートページ',
+    support: 'ヘルプページ',
     translate: '翻訳リポジトリ',
     folders: 'サンプルフォルダ',
     download: 'ダウンロードページ',

@@ -4,7 +4,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Guías de Octapse',
-  description: 'Ten tus notas en todos tus dispositivos, captura en un solo paso o trae notas de otra app.',
+  description: 'Ten las mismas notas en tu teléfono, tu tableta y tu computadora. Usa los archivos que ya tienes, o guarda una copia de tus notas desde otra app y ábrela.',
   kicker: 'Guías',
   h1: 'Guías',
   ledeSimple: 'Páginas cortas que te explican una cosa cada vez. Cada una corresponde al Octapse que puedes descargar, así que una guía aparece cuando la parte que explica está lista.',
@@ -13,9 +13,10 @@ export const guides: Guides = {
   migrate: { h: 'Si vienes de otra app', simple: 'Usa los archivos que ya tienes, o guarda una copia de tus notas desde otra app y ábrela.', expert: 'Abre tu carpeta de notas tal como está, o trae una exportación en Markdown.' },
   read: 'Leer →',
   devices: { h: 'Tus notas en todos tus dispositivos', simple: 'Ten las mismas notas en tu teléfono, tu tableta y tu computadora.', expert: 'Mantén una sola carpeta de notas en tu teléfono, tu tableta y tu computadora.' },
-  capture: { h: 'Captura rápida', simple: 'Apunta una idea en un solo paso. Va a una nota, tu Bandeja de entrada, para ordenarla más tarde.', expert: 'Escribe una idea en tu nota de Bandeja de entrada en un solo paso.' },
-  laterSimple: 'Llega con la versión que explica.',
-  laterExpert: 'Se publica con la versión que describe.',
+  devIntro: 'Tus notas son archivos normales, así que puede llevarlas cualquier app que mantenga una carpeta igual en dos dispositivos. Octapse no necesita una cuenta para esto.',
+  devSteps: ['En el teléfono, guarda tus notas en una carpeta que elijas, no en el almacenamiento privado de la app: las demás apps no pueden verlo.', 'Instala en ambos dispositivos una app que sincronice carpetas y comparte la carpeta de notas.', 'Empieza por el dispositivo que ya tiene las notas. En el otro, deja la carpeta vacía hasta que termine la sincronización.', 'Abre la carpeta en Octapse en ambos dispositivos. En el teléfono, Octapse busca cambios cuando vuelves a la app o actualizas la carpeta de notas.'],
+  devClash: 'Si cambias la misma nota en ambos dispositivos a la vez, la mayoría de las apps de sincronización conservan las dos versiones como dos archivos. Ábrelos, copia lo que quieras conservar y borra el que sobra.',
+  devExpertHtml: 'Haz que la app de sincronización omita <code>*.octapse-tmp</code> y <code>*.octapse-move</code>, los archivos temporales del guardado. El índice de búsqueda nunca está en la carpeta.',
   newH: '¿Nuevo en Octapse?',
   newHtml: [
     'Mira primero cómo se siente: la {demo} funciona en tu navegador, sin instalar nada.',

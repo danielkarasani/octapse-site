@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'Un lien depuis votre propre page, vos notes ou une liste aide d’autres personnes à trouver Octapse. Le site n’a pas de boutons de partage, donc rien ne vous suit.',
     },
   },
-  links: { issue: 'Ouvrir un ticket', issues: 'tickets ouverts', slot: 'notre adresse e-mail du projet (bientôt)', support: 'page Support', translate: 'dépôt des traductions', folders: 'dossiers d’exemple', download: 'page Téléchargement' },
+  links: { issue: 'Ouvrir un ticket', issues: 'tickets ouverts', slot: 'notre adresse e-mail du projet (bientôt)', support: 'page Aide', translate: 'dépôt des traductions', folders: 'dossiers d’exemple', download: 'page Téléchargement' },
   endHeadline: 'Merci pour votre aide.',
   endSecondary: 'Essayer la démo',
 };

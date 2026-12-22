@@ -6,8 +6,8 @@ import Base from '../../layouts/Base.astro';
 import DownloadCards from '../../components/DownloadCards.astro';
 import Endframe from '../../components/Endframe.astro';
 import releases from '../../data/releases.json';
-import { gates } from '../../config/site';
-import { langOf, langPaths, localize } from '../../i18n';
+import { gates, site } from '../../config/site';
+import { cjk, langOf, langPaths, localize } from '../../i18n';
 import { platformList, soonLine } from '../../i18n/strings/chrome';
 import { download, foldersLink } from '../../i18n/strings/download';
 
@@ -15,9 +15,11 @@ export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = download[lang];
 const where = platformList(lang, gates.windows);
-const notYet = gates.windows ? t.notYetApple : t.notYetWin;
+const news = t.newsHtml
+  .replace('{feed}', `<a href="${lang === 'en' ? '' : `/${lang}`}/feed.xml">${t.newsLinks.feed}</a>`)
+  .replace('{repo}', `<a href="${site.issuesUrl.replace(/\/issues$/, '')}">${t.newsLinks.repo}</a>`);
 // "Download" stands in the title only once files can be downloaded; the platforms that follow are named as soon.
-const stop = lang === 'ja' || lang === 'zh' ? '。' : '. ';
+const stop = cjk(lang) ? '。' : '. ';
 const pageTitle = (releases.publicDownloads ? t.title : t.titlePlanned).replace('{where}', where) + stop + soonLine(lang, gates.windows);
 const store = releases.platforms.some((p) => p.store?.url) ? t.storeLive : t.storeSoon;
 const folders = `<a href="${localize('/', lang)}#folders">${foldersLink[lang]}</a>`;
@@ -33,7 +35,10 @@ const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA25
   <section aria-labelledby="platforms-h">
     <h2 id="platforms-h" class="sr-only">{t.platformsH}</h2>
     {!releases.publicDownloads && (
-      <p class="notice"><span class="only-simple">{t.noticeSimple}</span><span class="only-expert">{t.noticeExpert}</span></p>
+      <div class="notice">
+        <p><span class="only-simple">{t.noticeSimple}</span><span class="only-expert">{t.noticeExpert}</span></p>
+        <p set:html={news} />
+      </div>
     )}
     <DownloadCards />
     <div class="prose only-simple dl-pick">
@@ -41,7 +46,7 @@ const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA25
       <ul>
         <li set:html={t.androidHtml + store} />
         <li set:html={t.linuxHtml} />
-        <li><b>{t.elseLabel}</b> {notYet}</li>
+        <li><b>{t.elseLabel}</b> {soonLine(lang, gates.windows)}{cjk(lang) ? '。' : '.'}</li>
       </ul>
       <p set:html={t.afterHtml.replace('{folders}', folders)} />
     </div>

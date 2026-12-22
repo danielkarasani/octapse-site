@@ -4,7 +4,7 @@ import type { Guides } from '../strings/guides';
 
 export const guides: Guides = {
   title: 'Vodiči za Octapse',
-  description: 'Imaj svoje bilješke na svakom uređaju, zapiši nešto u jednom koraku ili donesi bilješke iz druge aplikacije.',
+  description: 'Imaj iste bilješke na telefonu, tabletu i računaru. Koristi datoteke koje već imaš ili sačuvaj kopiju bilješki iz druge aplikacije i otvori je.',
   kicker: 'Vodiči',
   h1: 'Vodiči',
   ledeSimple: 'Kratke stranice koje te vode kroz jednu stvar odjednom. Svaka odgovara verziji aplikacije Octapse koju možeš preuzeti, pa se vodič pojavi tek kad je spreman dio koji objašnjava.',
@@ -21,13 +21,10 @@ export const guides: Guides = {
     simple: 'Imaj iste bilješke na telefonu, tabletu i računaru.',
     expert: 'Drži jedan folder s bilješkama na telefonu, tabletu i računaru.',
   },
-  capture: {
-    h: 'Brzi unos',
-    simple: 'Zapiši misao u jednom koraku. Ide u jednu bilješku, tvoj Inbox, da je kasnije razvrstaš.',
-    expert: 'Upiši misao u svoju Inbox bilješku u jednom koraku.',
-  },
-  laterSimple: 'Stiže s verzijom koju objašnjava.',
-  laterExpert: 'Objavljuje se s izdanjem koje opisuje.',
+  devIntro: 'Tvoje bilješke su obični fajlovi, pa ih može prenijeti svaka aplikacija koja održava isti folder na dva uređaja. Octapse za to ne treba račun.',
+  devSteps: ['Na telefonu drži bilješke u folderu koji odabereš, a ne u privatnoj memoriji aplikacije. Nju druge aplikacije ne vide.', 'Na oba uređaja instaliraj aplikaciju koja sinhronizuje foldere i podijeli folder s bilješkama.', 'Počni od uređaja na kojem bilješke već postoje. Na drugom ostavi folder prazan dok se sinhronizacija ne završi.', 'Otvori folder u Octapseu na oba uređaja. Na telefonu Octapse traži promjene kad se vratiš u aplikaciju ili osvježiš folder s bilješkama.'],
+  devClash: 'Ako istu bilješku promijeniš na oba uređaja istovremeno, većina aplikacija za sinhronizaciju čuva obje verzije kao dva fajla. Otvori oba, kopiraj šta želiš zadržati, pa obriši višak.',
+  devExpertHtml: 'Neka aplikacija za sinhronizaciju preskače <code>*.octapse-tmp</code> i <code>*.octapse-move</code>, kratkotrajne fajlove pri spremanju. Indeks pretrage nikad nije u folderu.',
   newH: 'Tek upoznaješ Octapse?',
   newHtml: [
     'Prvo vidi kakav je osjećaj: {demo} radi u tvom pregledniku, bez instaliranja.',

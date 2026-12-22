@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'Веза са твоје странице, из твојих белешки или листе помаже другима да пронађу Octapse. Сајт нема дугмад за дељење, па те ништа не прати.',
     },
   },
-  links: { issue: 'Отвори issue', issues: 'отворени issues', slot: 'наш пројектни е-мејл (ускоро)', support: 'страница подршке', translate: 'репозиторијум превода', folders: 'примери фасцикли', download: 'страница за преузимање' },
+  links: { issue: 'Отвори issue', issues: 'отворени issues', slot: 'наш пројектни е-мејл (ускоро)', support: 'страница за помоћ', translate: 'репозиторијум превода', folders: 'примери фасцикли', download: 'страница за преузимање' },
   endHeadline: 'Хвала што помажеш.',
   endSecondary: 'Испробај демо',
 };

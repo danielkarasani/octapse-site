@@ -8,7 +8,7 @@ export const chrome: Chrome = {
   footNav: 'Zápatí',
   nav: { '/features': 'Funkce', '/demo': 'Demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje' },
   foot: {
-    '/features': 'Funkce', '/demo': 'Interaktivní demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje', '/whats-new': 'Novinky', '/guides': 'Návody', '/support': 'Podpora', '/contribute': 'Zapoj se', '/privacy': 'Soukromí', '/legal': 'Právní informace',
+    '/features': 'Funkce', '/demo': 'Interaktivní demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje', '/whats-new': 'Novinky', '/guides': 'Návody', '/support': 'Nápověda', '/contribute': 'Zapoj se', '/privacy': 'Soukromí', '/legal': 'Právní informace',
   },
   depth: 'Hloubka vysvětlení',
   simple: 'Jednoduše',

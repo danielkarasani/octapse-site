@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Notizn, Checklisten, Ideen in einfachen Dateien',
-  description: 'A ruhige App fir Notizn und Checklisten in an normalen Ordner unter {where}. Im Expertenmodus: PKM, Kanban, Eisenhower, Mathe und Technik.',
+  description: 'A ruhige App fir Notizn und Checklisten in an normalen Ordner unter {where}. Koa Konto, geat offline.',
   h1Simple: 'Deine Aufgobn stehn in deine Notizn, und Octapse findet sie.',
   subSimple: 'Schreib Notizn, hak Checklisten ab und plan deine Wochn. Olles werd als gewöhnliche Dateien auf deinem Handy oder Computer gspeichert und geat offline.',
   h1Expert: 'Local-first-PKM, Aufgobn und visuelles Denkn in einfachen Dateien.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: '{n} offene Aufgobe',
   s2Other: '{n} offene Aufgobn',
   s3Group: 'Optionale Alltogswerkzeuge ausprobiern',
-  s3Tools: ['Togesplaner', 'Skizzenbuch firs Tablet', 'Pinnwand', 'Mathe & Diagramme'],
+  s3Tools: ['Planer', 'Handschrift', 'Canvas', 'Mindmap'],
   s3Preview: 'Vorschau va die eingschalteten Werkzeuge',
   s3Label: 'In der App zu sehn:',
   s3Core: ['Notizn', 'Checklisten'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Aufgobn, Kalender, Kanban & Eisenhower',
       pHtml: 'Liest <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> mit <code>@due(...)</code>, <code>@pri(...)</code> und Wiederholungen direkt aus einfachen Notizn in „Heit“, die händisch sortierte Day Queue, den Fokus-Timer (Stoppuhr / Pomodoro), Kanban-Spalten noch <code>#status/</code> und 2&times;2-Eisenhower-Ansichten.',
-      tags: ['## Time log', 'Quests & Heatmap', 'Wochnrückblick'],
+      tags: ['## Time log', 'Wochnziele & Heatmap', 'Wochnrückblick'],
     },
     {
       h: 'Visuelles Denkn & Wissenschaft',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Ordner-Ideen',
   foldersH: 'A Ordner fir jeden Bereich va deinem Lebn.',
   foldersSub: 'A paar Sochn, die Leit in Octapse aufbewahrn. Wähl a Gruppe, um Beispielordner und die Dateien drin zu sehn, und lad an als Startpunkt herunter.',
-  appsH: 'Gmocht fir olles, an dem du arbeitsch.',
-  appsSub: 'Wähl untn a Gebiet und schau, wia sich a einfacher Ordner anpasst – va Literatur, Design und Musik bis zu Business und kompletten Technik-Notizbüchern.',
   shotsH: 'Echte Screenshots va der App kemmen mit dem fertigen Design.',
   shotsSub: 'Die Plätze sein fir echte Aufnahmen unter Linux und Android reserviert, sobald des Design va der Oberfläche feststeht.',
   faqH: 'Häufige Fragen',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'jede Ordner-Synchronisierung',
   syncBeta: ' Die eingebaute WebDAV-Synchronisierung gibt’s außerdem als Beta.',
   syncPlanned: ' A optionale eingebaute WebDAV-Synchronisierung isch a geplant.',
-  faqPlatformsHtml: { q: 'Auf welche Plattformen lauft es?', a: 'Linux und Android, auf Handys und Tablets.{win} macOS, iPhone und iPad sein geplant, no ohne Termin. <a href="{download}">Download</a>.' },
+  faqPlatformsHtml: { q: 'Auf welche Plattformen lauft es?', a: 'Linux und Android, auf Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 und 11.',
+  faqNowHtml: { q: 'Konn i’s schun hobn?', a: 'No nit. Die Download-Knöpfe kemmen mit der erschtn öffentlichn Version. Die <a href="{download}">Download-Seite</a> zoag, wos geplant isch und wia du’s erfohrsch.' },
+  faqLangs: { q: 'In wölche Sprochn gibs es?', a: 'Die App und die Website gibs in 19 Sprochn, drunter Englisch, Deitsch, Italienisch, Französisch, Spanisch und Japanisch. Die meischtn Übersetzungen miassn no va Muttersprochler geprüft werdn.' },
+  faqWhoHtml: { q: 'Wer mocht Octapse?', a: 'Daniel Karasani. Die Kontaktdatn stian in <a href="{legal}">Impressum</a>.' },
   faqRust: { q: 'Warum Rust und Tauri statt an mitgelieferten Browser?', a: 'Markdown-Parsing, die Indexierung mit SQLite FTS5 iber 100.000 Notizn, des Graph-Layout und atomares Schreibn laufn in nativem Rust außerhalb va der System-Webview, ohne den Ballast va an mitgelieferten Chromium und Node.' },
   endSub: 'Wähl an beliebigen Ordner unter {where}, schreib in Ruhe und schalt Zusatzwerkzeuge erst ein, wenn a Projekt sie braucht.',
 };

@@ -33,6 +33,8 @@ export type Roadmap = {
   firstExpertH: string;
   firstSimpleHtml: string[]; // Simple paragraphs
   firstExpertHtml: string;
+  moreSimpleHtml: string; // calendar, reminders, app lock, languages (gates.releaseFeatures)
+  moreExpertHtml: string;
   pdfSimple: string; // followed by a Beta tag
   syncSimple: string; // gates.syncBeta; followed by a Beta tag
   pdfExpert: string;
@@ -70,6 +72,8 @@ export const roadmap: Dict<Roadmap> = {
       '<b>Also included:</b> backups you can restore, extra windows and quick notes.',
     ],
     firstExpertHtml: 'Plain <code>.md</code> folders, the editor, backlinks, search, tasks and repeating tasks, the optional planner, Kanban, Eisenhower and Today, graph, canvas, mind maps, whiteboard, stylus ink, KaTeX, snapshots and backups, pop-out windows and quick capture.',
+    moreSimpleHtml: '<b>For your day:</b> a calendar by day, week, month or year, reminders you set yourself (Linux first), a lock for the app, and 19 languages.',
+    moreExpertHtml: 'A calendar module (day, 3–4 days, week, month, year), reminders with <code>@remind(…)</code> (Linux first), an app lock and 19 interface languages.',
     pdfSimple: 'Tidy PDFs',
     syncSimple: 'Sync between your devices through a storage service you choose',
     pdfExpert: 'Typst and PDF export',
@@ -117,6 +121,8 @@ export const roadmap: Dict<Roadmap> = {
       '<b>Außerdem dabei:</b> Backups, die du wiederherstellen kannst, zusätzliche Fenster und schnelle Notizen.',
     ],
     firstExpertHtml: 'Einfache <code>.md</code>-Ordner, der Editor, Rückverweise, Suche, Aufgaben und wiederkehrende Aufgaben, der optionale Planer, Kanban, Eisenhower und Heute, Graph, Canvas, Mindmaps, Whiteboard, Handschrift mit Stift, KaTeX, Sicherungspunkte und Backups, Pop-out-Fenster und Schnellerfassung.',
+    moreSimpleHtml: '<b>Für deinen Tag:</b> ein Kalender nach Tag, Woche, Monat oder Jahr, Erinnerungen, die du selbst setzt (zuerst unter Linux), eine Sperre für die App und 19 Sprachen.',
+    moreExpertHtml: 'Ein Kalendermodul (Tag, 3–4 Tage, Woche, Monat, Jahr), Erinnerungen mit <code>@remind(…)</code> (zuerst unter Linux), eine App-Sperre und 19 Oberflächensprachen.',
     pdfSimple: 'Saubere PDFs',
     syncSimple: 'Synchronisierung zwischen deinen Geräten über einen Speicherdienst deiner Wahl',
     pdfExpert: 'Typst- und PDF-Export',
@@ -164,6 +170,8 @@ export const roadmap: Dict<Roadmap> = {
       '<b>Incluso anche:</b> backup che puoi ripristinare, finestre aggiuntive e note veloci.',
     ],
     firstExpertHtml: 'Cartelle di file <code>.md</code> semplici, l’editor, backlink, ricerca, attività e attività ricorrenti, il pianificatore facoltativo, Kanban, Eisenhower e Oggi, grafo, canvas, mappe mentali, lavagna, inchiostro con la penna, KaTeX, istantanee e backup, finestre separate e cattura rapida.',
+    moreSimpleHtml: '<b>Per la tua giornata:</b> un calendario per giorno, settimana, mese o anno, promemoria che imposti tu (prima su Linux), un blocco per l’app e 19 lingue.',
+    moreExpertHtml: 'Un modulo calendario (giorno, 3–4 giorni, settimana, mese, anno), promemoria con <code>@remind(…)</code> (prima su Linux), un blocco dell’app e 19 lingue dell’interfaccia.',
     pdfSimple: 'PDF ordinati',
     syncSimple: 'Sincronizzazione tra i tuoi dispositivi tramite un servizio di archiviazione che scegli tu',
     pdfExpert: 'Esportazione Typst e PDF',
@@ -211,6 +219,8 @@ export const roadmap: Dict<Roadmap> = {
       '<b>Përfshihen edhe:</b> kopje rezervë që mund t’i riktheni, dritare shtesë dhe shënime të shpejta.',
     ],
     firstExpertHtml: 'Dosje me skedarë të thjeshtë <code>.md</code>, redaktuesi, lidhjet kthyese, kërkimi, detyrat dhe detyrat që përsëriten, planifikuesi opsional, Kanban, Eisenhower dhe Sot, grafi, kanavaca, hartat mendore, tabela e bardhë, shkrimi me dorë me stilus, KaTeX, pamjet e çastit dhe kopjet rezervë, dritaret e shkëputura dhe shënimi i shpejtë.',
+    moreSimpleHtml: '<b>Për ditën tuaj:</b> një kalendar sipas ditës, javës, muajit ose vitit, kujtesa që i vendosni vetë (së pari në Linux), një kyçje për aplikacionin dhe 19 gjuhë.',
+    moreExpertHtml: 'Një modul kalendari (ditë, 3–4 ditë, javë, muaj, vit), kujtesa me <code>@remind(…)</code> (së pari në Linux), kyçje e aplikacionit dhe 19 gjuhë të ndërfaqes.',
     pdfSimple: 'PDF të rregullta',
     syncSimple: 'Sinkronizim mes pajisjeve tuaja përmes një shërbimi ruajtjeje që zgjidhni ju',
     pdfExpert: 'Eksportim në Typst dhe PDF',
@@ -258,6 +268,8 @@ export const roadmap: Dict<Roadmap> = {
       '<b>还包括：</b>可恢复的备份、额外的窗口和快速笔记。',
     ],
     firstExpertHtml: '纯 <code>.md</code> 文件夹、编辑器、反向链接、搜索、任务和重复任务、可选的日程、看板、四象限和“今天”、关系图谱、画布、思维导图、白板、手写笔书写、KaTeX、快照和备份、弹出窗口，以及速记。',
+    moreSimpleHtml: '<b>日常使用：</b>可按日、周、月、年查看的日历，由你自己设置的提醒（先在 Linux 上提供），应用锁，以及 19 种语言。',
+    moreExpertHtml: '日历模块（日、3–4 日、周、月、年），使用 <code>@remind(…)</code> 的提醒（先在 Linux 上提供），应用锁，以及 19 种界面语言。',
     pdfSimple: '整洁的 PDF',
     syncSimple: '通过你选择的存储服务，在你的设备之间同步',
     pdfExpert: 'Typst 和 PDF 导出',

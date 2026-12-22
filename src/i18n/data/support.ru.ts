@@ -4,7 +4,7 @@
 import type { Support } from '../strings/support';
 
 export const support: Support = {
-  title: 'Помощь по Octapse',
+  title: 'Помощь | Octapse',
   description: 'Как задать вопрос или сообщить об ошибке.',
   kicker: 'Помощь',
   h1: 'Вопросы и сообщения об ошибках',

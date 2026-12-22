@@ -46,7 +46,7 @@ export type DonateText = {
 
 export const donate: Dict<DonateText> = {
   en: {
-    title: 'Support Octapse',
+    title: 'Donate | Octapse',
     description: 'How to support the work on Octapse, with an amount you choose.',
     kicker: 'Donate',
     h1: 'Support the work on Octapse',
@@ -73,7 +73,7 @@ export const donate: Dict<DonateText> = {
     links: { support: 'support page', translate: 'octapse-translations on GitHub', privacy: 'privacy' },
   },
   de: {
-    title: 'Octapse unterstützen',
+    title: 'Spenden | Octapse',
     description: 'Wie du die Arbeit an Octapse unterstützen kannst, mit einem Betrag deiner Wahl.',
     kicker: 'Spenden',
     h1: 'Unterstütze die Arbeit an Octapse',
@@ -100,7 +100,7 @@ export const donate: Dict<DonateText> = {
     links: { support: 'Support-Seite', translate: 'octapse-translations auf GitHub', privacy: 'Datenschutz' },
   },
   it: {
-    title: 'Sostieni Octapse',
+    title: 'Donare | Octapse',
     description: 'Come sostenere il lavoro su Octapse, con l’importo che scegli tu.',
     kicker: 'Donazioni',
     h1: 'Sostieni il lavoro su Octapse',
@@ -127,7 +127,7 @@ export const donate: Dict<DonateText> = {
     links: { support: 'pagina di supporto', translate: 'octapse-translations su GitHub', privacy: 'privacy' },
   },
   sq: {
-    title: 'Mbështetni Octapse',
+    title: 'Dhuroni | Octapse',
     description: 'Si ta mbështetni punën për Octapse, me një shumë që zgjidhni ju.',
     kicker: 'Dhurime',
     h1: 'Mbështetni punën për Octapse',
@@ -154,7 +154,7 @@ export const donate: Dict<DonateText> = {
     links: { support: 'faqen e ndihmës', translate: 'octapse-translations në GitHub', privacy: 'privatësia' },
   },
   zh: {
-    title: '支持 Octapse',
+    title: '捐助 | Octapse',
     description: '如何支持 Octapse 的开发，金额由你决定。',
     kicker: '捐助',
     h1: '支持 Octapse 的开发',

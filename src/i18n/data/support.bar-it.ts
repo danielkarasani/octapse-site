@@ -4,9 +4,9 @@
 import type { Support } from '../strings/support';
 
 export const support: Support = {
-  title: 'Octapse Support',
+  title: 'Hilf | Octapse',
   description: 'So stellsch du a Frage oder meldsch an Fehler.',
-  kicker: 'Support',
+  kicker: 'Hilf',
   h1: 'Fragen und Fehlermeldungen',
   ledeSimple: 'Du kimmsch nit weiter, eppes geat nit, oder du hosch a Idee? Schreib ins. A kurze Nachricht in deine eigenen Wörter reicht.',
   ledeExpert: 'Fragen, Fehlermeldungen und Ideen sein willkommen. A Thema je Nachricht hilft ins, schneller zu antworten.',

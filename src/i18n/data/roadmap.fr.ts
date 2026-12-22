@@ -21,6 +21,8 @@ export const roadmap: Roadmap = {
     '<b>Aussi inclus :</b> des sauvegardes à restaurer, des fenêtres en plus et des notes rapides.',
   ],
   firstExpertHtml: 'Dossiers de simples fichiers <code>.md</code>, l’éditeur, les rétroliens, la recherche, les tâches et tâches récurrentes, le Planificateur facultatif, Kanban, Eisenhower et Aujourd’hui, graphe, canevas, cartes mentales, tableau blanc, écriture manuscrite au stylet, KaTeX, instantanés et sauvegardes, fenêtres détachables et capture rapide.',
+  moreSimpleHtml: '<b>Pour vos journées :</b> un calendrier par jour, semaine, mois ou année, des rappels que vous réglez vous-même (d’abord sous Linux), un verrou pour l’app et 19 langues.',
+  moreExpertHtml: 'Un module calendrier (jour, 3–4 jours, semaine, mois, année), des rappels avec <code>@remind(…)</code> (d’abord sous Linux), un verrou de l’app et 19 langues d’interface.',
   pdfSimple: 'Des PDF soignés',
   syncSimple: 'Synchronisation entre vos appareils via un service de stockage de votre choix',
   pdfExpert: 'Typst et export PDF',

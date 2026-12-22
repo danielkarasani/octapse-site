@@ -119,15 +119,13 @@ const stopClk = () => {
 };
 byId('h-t1')?.parentElement?.addEventListener('tabchange', () => planner?.hidden && run && stopClk());
 
-const dCmp = byId('diag-cmp');
 const dSeg = qs('.domain-seg');
 const syncDiag = () => {
   const t = qs<HTMLElement>('[aria-selected="true"]', dSeg || doc);
   if (!t) return;
-  const { cmpLabel, file, stCmp, stBase } = t.dataset;
-  if (cmpLabel) say(dCmp, cmpLabel);
+  const { file, stBase } = t.dataset;
   if (file) say('diag-file', file);
-  say('diag-status', (on(dCmp) ? stCmp : stBase) || '');
+  say('diag-status', stBase || '');
 };
 dSeg?.addEventListener('tabchange', syncDiag);
 
@@ -255,9 +253,6 @@ doc.addEventListener('click', (ev: Event) => {
     const list = byId('q-list');
     const sib = ds.qmove < '0' ? row?.previousElementSibling : row?.nextElementSibling;
     if (row && list && sib) ds.qmove < '0' ? list.insertBefore(row, sib) : list.insertBefore(sib, row);
-  } else if (id === 'diag-cmp') {
-    byId('diag-stage')?.classList.toggle('show-cmp', flip(el));
-    syncDiag();
   } else if (ds.mod) {
     const active = flip(el, 'aria-checked');
     const chip = qs<HTMLElement>(`[data-mp="${ds.mod}"]`);

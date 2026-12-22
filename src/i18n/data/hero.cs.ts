@@ -46,7 +46,7 @@ export const hero: Hero = {
       everyday: { label: 'Každý den', path: 'Osobní / Týdenní-plán.md', status: 'Hotovo 1 ze 3 úkolů · Minimální úpravy zachovávající bajty', file: 'Týdenní-plán.md', badge: 'Dnes' },
       study: { label: 'Studium', path: 'Studium / Termodynamika-P04.md', status: 'KaTeX v textu + otevřený Skica-přednáška.ink.svg', file: 'Termodynamika-P04.md', badge: 'Rukopis' },
       writing: { label: 'Psaní', path: 'Práce / Uvedení-produktu.md', status: '2 zpětné odkazy · štítky #status/ naživo', file: 'Uvedení-produktu.md', badge: 'Kanban' },
-      tech: { label: 'Inženýrství', path: 'Energie / Mikrosíť-FV.md', status: 'Tabulka se vzorci + vektorový Microgrid-Dispatch.ink.svg', file: 'Mikrosíť-FV.md', badge: 'Vzorce' },
+      tech: { label: 'Inženýrství', path: 'Energie / Mikrosíť-FV.md', status: 'Tabulka se vzorci + vektorový Microgrid-Dispatch.svg', file: 'Mikrosíť-FV.md', badge: 'Vzorce' },
     },
     raw: 'Text .md',
     preview: 'Náhled',

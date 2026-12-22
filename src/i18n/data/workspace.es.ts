@@ -23,7 +23,7 @@ export const workspace: WorkspaceText = {
     source: '> Cambiar entre vista previa y .md sin formato',
     sourceQ: '> texto sin formato markdown fuente ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> Abrir diagramas (.ink.svg)',
+    diagrams: '> Abrir diagramas (.svg)',
     diagramsQ: '> diagramas tinta ink svg control energía',
     visual: 'Módulo visual',
     rank: '> Ir a la clasificación por pares y las herramientas',
@@ -73,7 +73,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Definir los hitos del proyecto para el T1', 'Revisar el presupuesto semanal con el equipo', 'Preparar los apuntes de la clase del viernes', 'Esbozar la tabla de capacidad de proveedores'],
     srcH: '# Plan semanal - Producto y estudio',
     srcLine: 'Guarda hitos, presupuestos y diagramas en archivos sin formato.',
-    srcReviewHtml: 'Revisa {mention} o [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Revisa {mention} o [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Termodinámica: clase 04',
@@ -179,7 +179,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Selector de herramienta visual',
     drawingsSimple: 'Dibujos',
-    drawingsExpert: 'Diagramas .ink.svg',
+    drawingsExpert: 'Diagramas .svg',
     mindmap: 'Mapa mental',
     pinSimple: 'Tablero de tarjetas',
     canvasExpert: 'Lienzo',
@@ -196,7 +196,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Hitos: 3 tareas seguidas desde Personal/Plan-semanal.md',
       '## Revisión del presupuesto: enlazada con Economía/Unit-Economics.md (equilibrio 96 k€)',
-      '## Revisión de energía: Microgrid-Dispatch.ink.svg incrustado (108 kW FV)',
+      '## Revisión de energía: Microgrid-Dispatch.svg incrustado (108 kW FV)',
     ],
     mmInitial: 'Plan-semanal.md (H1): encabezado raíz con 3 secciones. Haz clic en un nodo o cambia de nota.',
     mmFoot: ['Mapa mental generado en vivo a partir de los encabezados de tu nota', 'Importación y exportación OPML'],
@@ -204,9 +204,9 @@ export const workspace: WorkspaceText = {
     filters: ['Todas las tarjetas', 'Notas', 'Diagramas', 'Economía'],
     cards: [
       { name: 'Plan-semanal.md', meta: '3 tareas · 2 enlaces', info: 'Plan-semanal.md: conecta hitos, apuntes de clase y unit economics.' },
-      { name: 'Microgrid.ink.svg', meta: 'FV 108 kW · límite 62 kW', info: 'Microgrid-Dispatch.ink.svg: recorte de picos con 120 kWp FV + 240 kWh BESS.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: momento flector de una viga simplemente apoyada con L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 u', info: 'Market-BreakEven.ink.svg: equilibrio coste-volumen-beneficio en Q = 800 unidades (96 k€).' },
+      { name: 'Microgrid.svg', meta: 'FV 108 kW · límite 62 kW', info: 'Microgrid-Dispatch.svg: recorte de picos con 120 kWp FV + 240 kWh BESS.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: momento flector de una viga simplemente apoyada con L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 u', info: 'Market-BreakEven.svg: equilibrio coste-volumen-beneficio en Q = 800 unidades (96 k€).' },
     ],
     cvFoot: ['Workspace.canvas (archivo JSON Canvas 1.0 sin formato)', 'Filtra por tipo o haz clic en una tarjeta'],
     stroke: 'Colores del trazo:',

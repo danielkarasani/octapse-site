@@ -76,7 +76,7 @@ sudo dnf install nodejs git
 | Change | File |
 |---|---|
 | Switches (Windows, other apps' names, Beta sync, trailer, legal draft, indexing) | `src/config/site.ts` |
-| Publisher, address, contact e-mail, VAT number | `src/config/site.ts` |
+| Publisher, contact e-mail, VAT number (the town on `/legal`: `src/i18n/strings/legal.ts`) | `src/config/site.ts` |
 | Download links, sizes and checksums | `src/data/releases.json` |
 | Screenshots and the trailer | `src/data/shots.ts` and `public/shots/` |
 | Feature texts (home tabs and /features) | `src/data/features.ts` |

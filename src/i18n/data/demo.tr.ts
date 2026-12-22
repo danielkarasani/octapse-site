@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Demo bölümüne git',
   jump: [['Uygulama', 'Çalışma alanı'], ['Örnek klasörler', 'Alana göre'], ['Ekstralar', 'İsteğe bağlı modüller'], ['Pratik araçlar', 'İş akışı araçları']],
   wsH: 'Etkileşimli çalışma alanı önizlemesi',
-  noticeHtml: 'Bu, sade anlatımlı görünüm. Dosya biçimleri, kısayollar ve belirtimler için sayfanın üstünden <strong>Uzman</strong> görünümüne geç.',
   stepsAria: 'Nasıl denenir',
   stepsHtml: [
     'Not listesinden <b>bir not seç</b>, örneğin haftalık planı ya da kitap taslağını.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     'Üstten <b>görünümü değiştir</b>: Planlayıcı bugünün listesini ve bir zamanlayıcıyı, Görseller ise çizimleri ve haritaları gösterir.',
   ],
   fields: {
-    hSimple: 'Hayatının her alanı için bir klasör',
+    hSimple: 'Farklı projelerin bir klasörü nasıl düzenlediğini gör',
     hExpert: 'Farklı projelerin bir klasörü nasıl düzenlediğini gör',
     subSimple: 'Böyle bir klasörde neler olduğunu görmek için bir alan seç, sonra notunu yukarıdaki uygulamada aç.',
     subExpert: 'Klasöründe neyin durduğunu görmek için bir alan seç ve onu doğrudan yukarıdaki çalışma alanı önizlemesinde aç.',

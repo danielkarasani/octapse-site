@@ -23,7 +23,7 @@ export const workspace: WorkspaceText = {
     source: '> Kalo nga parapamja te teksti .md',
     sourceQ: '> tekst i thjeshtë markdown burimi ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> Hap diagramet (.ink.svg)',
+    diagrams: '> Hap diagramet (.svg)',
     diagramsQ: '> diagrame shkrim me dorë ink svg kontroll energji',
     visual: 'Moduli i grafikës',
     rank: '> Shko te renditja në çifte dhe te veglat',
@@ -73,7 +73,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Përcakto objektivat e projektit për T1', 'Rishiko buxhetin javor me ekipin', 'Përgatit shënimet e leksionit të së premtes', 'Harto tabelën e kapaciteteve të furnitorëve'],
     srcH: '# Plani javor - Produkt dhe studime',
     srcLine: 'Mbani objektivat, buxhetet dhe diagramet në skedarë të thjeshtë.',
-    srcReviewHtml: 'Rishikoni {mention} ose [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Rishikoni {mention} ose [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Termodinamika – Leksioni 04',
@@ -179,7 +179,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Zgjidhni veglën grafike',
     drawingsSimple: 'Vizatime',
-    drawingsExpert: 'Diagrame .ink.svg',
+    drawingsExpert: 'Diagrame .svg',
     mindmap: 'Hartë mendore',
     pinSimple: 'Tabelë me karta',
     canvasExpert: 'Kanavacë',
@@ -196,7 +196,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Objektivat: 3 detyra nga Personale/Plani-javor.md',
       '## Rishikimi i buxhetit: i lidhur me Ekonomi/Unit-Economics.md (barazimi 96 k€)',
-      '## Kontrolli i energjisë: Microgrid-Dispatch.ink.svg i përfshirë (108 kW PV)',
+      '## Kontrolli i energjisë: Microgrid-Dispatch.svg i përfshirë (108 kW PV)',
     ],
     mmInitial: 'Plani-javor.md (H1): titulli kryesor me 3 seksione. Klikoni një nyje ose ndërroni shënimin.',
     mmFoot: ['Hartë mendore e krijuar drejtpërdrejt nga titujt e shënimit tuaj', 'Importim dhe eksportim OPML'],
@@ -204,9 +204,9 @@ export const workspace: WorkspaceText = {
     filters: ['Të gjitha kartat', 'Shënime', 'Diagrame', 'Ekonomi'],
     cards: [
       { name: 'Plani-javor.md', meta: '3 detyra · 2 lidhje', info: 'Plani-javor.md: lidh objektivat, shënimet e leksionit dhe unit economics.' },
-      { name: 'Microgrid.ink.svg', meta: 'PV 108 kW · kufiri 62 kW', info: 'Microgrid-Dispatch.ink.svg: prerja e pikut me PV 120 kWp + BESS 240 kWh.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: momenti përkulës i një trau të mbështetur thjesht me L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 nj.', info: 'Market-BreakEven.ink.svg: barazimi kosto-vëllim-fitim në Q = 800 njësi (96 k€).' },
+      { name: 'Microgrid.svg', meta: 'PV 108 kW · kufiri 62 kW', info: 'Microgrid-Dispatch.svg: prerja e pikut me PV 120 kWp + BESS 240 kWh.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: momenti përkulës i një trau të mbështetur thjesht me L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 nj.', info: 'Market-BreakEven.svg: barazimi kosto-vëllim-fitim në Q = 800 njësi (96 k€).' },
     ],
     cvFoot: ['Workspace.canvas (skedar i thjeshtë JSON Canvas 1.0)', 'Filtroni sipas llojit ose klikoni një kartë'],
     stroke: 'Ngjyrat e vijës:',

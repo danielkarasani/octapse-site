@@ -68,7 +68,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: '四半期の前提、損益分岐モデル、研究メモをオフラインでリンク。',
     desc: '[[wikilinks]]で資料を相互にリンクし、CVP（損益分岐）の感度をモデル化し、マインドマップ表示で記事の構成を作り、整った顧客向けレポートを書き出せます。',
     modules: ['コアのWikilinks', 'マインドマップ', 'Typst PDF（Beta）'],
-    jumps: ['Market-BreakEven.ink.svgを開く'],
+    jumps: ['Market-BreakEven.svgを開く'],
   },
 };
 

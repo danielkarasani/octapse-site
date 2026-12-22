@@ -69,7 +69,7 @@ export const features: Feature[] = [
     bullets: [
       { html: 'Tasks <code>[ ]</code> <code>[/]</code> <code>[x]</code> <code>[-]</code> with <code>@due(…)</code>, <code>📅</code>, <code>@pri(…)</code>, <code>@est(…)</code> and a date and time picker.' },
       { html: 'A hand-ordered day queue and a focus view with a stopwatch or an opt-in Pomodoro timer.', gate: 'releaseFeatures', tag: 'Planner module' },
-      { html: 'Plain <code>## Time log</code> lines in the daily note, weekly quest targets, a weekly review note and an 84-day activity heatmap.', gate: 'releaseFeatures', tag: 'Planner module' },
+      { html: 'Plain <code>## Time log</code> lines in the daily note, weekly goals, a weekly review note and an 84-day activity heatmap.', gate: 'releaseFeatures', tag: 'Planner module' },
       { html: 'Kanban, Eisenhower and Today: three separate modules, each paged from the index.', gate: 'releaseFeatures', tag: 'Optional modules' },
     ],
     more: [

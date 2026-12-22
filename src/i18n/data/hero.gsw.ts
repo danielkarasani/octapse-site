@@ -46,7 +46,7 @@ export const hero: Hero = {
       everyday: { label: 'Alltag', path: 'Persönlich / Wucheplan.md', status: '1 vo 3 Ufgabe erledigt · Minimali, bytegenaui Änderige', file: 'Wucheplan.md', badge: 'Hüt' },
       study: { label: 'Studium', path: 'Studium / Thermodynamik-V04.md', status: 'KaTeX im Text + offeni Vorlesigsskizze.ink.svg', file: 'Thermodynamik-V04.md', badge: 'Handschrift' },
       writing: { label: 'Schriibe', path: 'Arbet / Produktstart.md', status: '2 Rückverwiis · #status/-Tags live', file: 'Produktstart.md', badge: 'Board' },
-      tech: { label: 'Ingenieurwese', path: 'Energie / Microgrid-PV.md', status: 'Tabälle mit Formle + Vektorskizze Microgrid-Dispatch.ink.svg', file: 'Microgrid-PV.md', badge: 'Mathe' },
+      tech: { label: 'Ingenieurwese', path: 'Energie / Microgrid-PV.md', status: 'Tabälle mit Formle + Vektorskizze Microgrid-Dispatch.svg', file: 'Microgrid-PV.md', badge: 'Mathe' },
     },
     raw: 'Klartext .md',
     preview: 'Vorschau',

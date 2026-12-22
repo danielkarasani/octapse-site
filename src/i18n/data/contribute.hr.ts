@@ -42,7 +42,7 @@ export const contribute: Contribute = {
     issue: 'Otvori prijavu',
     issues: 'otvorene prijave',
     slot: 'e-adresa projekta (uskoro)',
-    support: 'Stranica podrške',
+    support: 'Stranica za pomoć',
     translate: 'repozitorij prijevoda',
     folders: 'primjeri mapa',
     download: 'stranica za preuzimanje',

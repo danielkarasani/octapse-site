@@ -50,7 +50,7 @@ export const hero: Hero = {
       everyday: { label: 'Codzienne', path: 'Osobiste / Plan-tygodnia.md', status: 'Zrobione 1 z 3 zadań · minimalne edycje z zachowaniem bajtów', file: 'Plan-tygodnia.md', badge: 'Dziś' },
       study: { label: 'Nauka', path: 'Nauka / Termodynamika-W04.md', status: 'KaTeX w tekście + otwarty Szkic-wykładu.ink.svg', file: 'Termodynamika-W04.md', badge: 'Pismo odręczne' },
       writing: { label: 'Pisanie', path: 'Praca / Premiera-produktu.md', status: '2 linki zwrotne · tagi #status/ na żywo', file: 'Premiera-produktu.md', badge: 'Tablica' },
-      tech: { label: 'Inżynieria', path: 'Energia / Microgrid-PV.md', status: 'Tabela z wzorami + wektorowy Microgrid-Dispatch.ink.svg', file: 'Microgrid-PV.md', badge: 'Matematyka' },
+      tech: { label: 'Inżynieria', path: 'Energia / Microgrid-PV.md', status: 'Tabela z wzorami + wektorowy Microgrid-Dispatch.svg', file: 'Microgrid-PV.md', badge: 'Matematyka' },
     },
     raw: 'Zwykły .md',
     preview: 'Podgląd',

@@ -53,7 +53,7 @@ export const tabs: Record<Feature['id'], FeatureText> = {
     bullets: [
       { html: 'Aufgaben <code>[ ]</code> <code>[/]</code> <code>[x]</code> <code>[-]</code> mit <code>@due(…)</code>, <code>📅</code>, <code>@pri(…)</code>, <code>@est(…)</code> und einer Auswahl für Datum und Uhrzeit.' },
       { html: 'Eine von Hand sortierte Day Queue und eine Fokusansicht mit Stoppuhr oder einem Pomodoro-Timer zum Einschalten.', tag: 'Planer-Modul' },
-      { html: 'Einfache Zeilen unter <code>## Time log</code> in der Tagesnotiz, wöchentliche Quest-Ziele, eine Notiz für den Wochenrückblick und eine Aktivitäts-Heatmap über 84 Tage.', tag: 'Planer-Modul' },
+      { html: 'Einfache Zeilen unter <code>## Time log</code> in der Tagesnotiz, Wochenziele, eine Notiz für den Wochenrückblick und eine Aktivitäts-Heatmap über 84 Tage.', tag: 'Planer-Modul' },
       { html: 'Kanban, Eisenhower und Heute: drei getrennte Module, jedes seitenweise aus dem Index geladen.', tag: 'Optionale Module' },
     ],
     more: [

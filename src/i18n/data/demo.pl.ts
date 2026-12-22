@@ -18,7 +18,6 @@ export const demo: Demo = {
     ['Przydatne narzędzia', 'Narzędzia do pracy'],
   ],
   wsH: 'Interaktywny podgląd obszaru roboczego',
-  noticeHtml: 'To jest widok prosty. Formaty plików, skróty i specyfikacje zobaczysz po przełączeniu na <strong>Ekspert</strong> u góry strony.',
   stepsAria: 'Jak to wypróbować',
   stepsHtml: [
     '<b>Wybierz notatkę</b> z listy notatek, na przykład plan tygodnia albo konspekt książki.',
@@ -26,7 +25,7 @@ export const demo: Demo = {
     '<b>Zmień widok</b> u góry: „Planer” pokazuje dzisiejszą listę i minutnik, „Wizualizacje” pokazują rysunki i mapy.',
   ],
   fields: {
-    hSimple: 'Jeden folder na każdą część życia',
+    hSimple: 'Zobacz, jak różne projekty porządkują folder',
     hExpert: 'Zobacz, jak różne projekty porządkują folder',
     subSimple: 'Wybierz dziedzinę, żeby zobaczyć, co zawiera taki folder, a potem otwórz jego notatkę w aplikacji powyżej.',
     subExpert: 'Wybierz dziedzinę, żeby zobaczyć, co zostaje w jej folderze, i otwórz go od razu w podglądzie obszaru roboczego powyżej.',

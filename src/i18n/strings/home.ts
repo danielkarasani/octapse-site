@@ -81,8 +81,6 @@ export type Home = {
   foldersKicker: string;
   foldersH: string;
   foldersSub: string;
-  appsH: string;
-  appsSub: string;
   shotsH: string;
   shotsSub: string;
   faqH: string;
@@ -95,7 +93,10 @@ export type Home = {
   syncAny: string;
   syncBeta: string;
   syncPlanned: string;
-  faqPlatformsHtml: Faq; // {win}, {download}
+  faqPlatformsHtml: Faq; // {win}, {soon}, {download}
+  faqNowHtml: Faq; // {download}; shown until the first public release
+  faqLangs: Faq;
+  faqWhoHtml: Faq; // {legal}
   win: string;
   faqRust: Faq;
   endSub: string; // {where}
@@ -104,7 +105,7 @@ export type Home = {
 export const home: Dict<Home> = {
   en: {
     title: 'Octapse | Calm notes, checklists, and ideas in plain files',
-    description: 'A quiet notes and checklists app kept in a normal folder on {where}. Switch to Expert mode for PKM, Kanban, Eisenhower, maths, and engineering tools.',
+    description: 'A quiet notes and checklists app kept in a normal folder on {where}. No account, works offline.',
     h1Simple: 'Your tasks live inside your notes, and Octapse finds them.',
     subSimple: 'Write notes, tick off checklists and plan your week. Everything is saved as ordinary files on your phone or computer, and works offline.',
     h1Expert: 'Local-first PKM, tasks, and visual thinking in plain files.',
@@ -117,14 +118,14 @@ export const home: Dict<Home> = {
       { num: 'Step 02', h: 'Tasks gather themselves onto one quiet list.', p: 'Add a simple checkbox inside any meeting note, recipe, or reading list. Octapse collects open tasks in Today so you never have to copy them twice.' },
       { num: 'Step 03', h: 'Starts clean. Extra tools stay off until you want them.', p: 'First launch gives you calm writing and checklists. Toggle on a daily planner, tablet sketchbook, pinboard, or maths view whenever a project calls for it.' },
     ],
-    s1Svg: { folder: 'My Notes', device1: 'Laptop', device2: '& Phone', files: ['Trip-Plan.md', 'Reading-Notes.md', 'Room-Sketch.svg'] },
+    s1Svg: { folder: 'My notes', device1: 'Laptop', device2: '& phone', files: ['Trip-Plan.md', 'Reading-Notes.md', 'Room-Sketch.svg'] },
     s2Tasks: ['Call dentist before Friday', 'Send draft essay to Anna'],
     s2Bar: 'Today list',
     s2None: 'All done',
     s2One: '{n} open task',
     s2Other: '{n} open tasks',
     s3Group: 'Try optional everyday tools',
-    s3Tools: ['Daily Planner', 'Tablet Sketchbook', 'Visual Pinboard', 'Maths & Diagrams'],
+    s3Tools: ['Planner', 'Ink', 'Canvas', 'Mind map'],
     s3Preview: 'Active tools preview',
     s3Label: 'Shown in app:',
     s3Core: ['Notes', 'Checklists'],
@@ -132,22 +133,22 @@ export const home: Dict<Home> = {
     expertSub: 'Every optional module stays off until enabled, loading zero code and creating zero index tables while disabled.',
     cards: [
       {
-        h: 'PKM & Fast Editor',
+        h: 'PKM and a fast editor',
         pHtml: 'Live preview or raw Markdown with CodeMirror 6, bidirectional <code>[[wikilinks]]</code>, embeds, backlinks, unlinked-mention promotion, rename with minimal link updates, GFM tables, footnotes, and <code>Ctrl+J</code> keyboard hint mode.',
-        tags: ['SQLite FTS5 (100k notes)', 'Reading View', 'Pop-out panes'],
+        tags: ['SQLite FTS5 (100k notes)', 'Reading view', 'Pop-out panes'],
       },
       {
-        h: 'Tasks, Calendar, Kanban & Eisenhower',
+        h: 'Tasks, calendar, Kanban and Eisenhower',
         pHtml: 'Parses <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> with <code>@due(...)</code>, <code>@pri(...)</code>, and recurrence directly from plain notes into Today, manual-order Day Queue, Focus timer (Stopwatch / Pomodoro), <code>#status/</code> Kanban columns, and 2&times;2 Eisenhower views.',
-        tags: ['## Time log', 'Quests & heatmap', 'Weekly review'],
+        tags: ['## Time log', 'Weekly goals & heatmap', 'Weekly review'],
       },
       {
-        h: 'Visual Thinking & Scientific Specs',
+        h: 'Visual thinking and scientific specs',
         pHtml: 'Endless pressure-sensitive <code>.ink.svg</code> stylus canvas, <code>.canvas</code> 1.0 boards, offline whiteboard island, tidy-tree mind maps (OPML / <code>.mm</code>), background Rust link graph, lazy KaTeX, and native Rust Typst preview / PDF export (Beta).',
         tags: ['Optional modules', 'Open formats'],
       },
       {
-        h: 'Crash-Safe Architecture & Local Privacy',
+        h: 'Crash-safe architecture and local privacy',
         pHtml: 'Native Rust core + system webview (Tauri v2). Atomic temp-and-rename writes, <code>.trash/</code> recovery, pre-operation undo snapshots, EXIF stripping, scheduled local <code>.zip</code> backups, and opt-in WebDAV sync with preconditions (planned Beta).',
         tags: ['Byte-preserving', 'Zero telemetry', 'Works offline'],
       },
@@ -185,8 +186,6 @@ export const home: Dict<Home> = {
     foldersKicker: 'Folder ideas',
     foldersH: 'One folder for each part of your life.',
     foldersSub: 'A few of the things people keep in Octapse. Pick a group to see example folders and the files inside them, then download one to start from.',
-    appsH: 'Made for whatever you work on.',
-    appsSub: 'Pick a field below to see how one plain folder adapts — from literature, design, and music to business and full engineering notebooks.',
     shotsH: 'Real app screenshots, arriving with the final design.',
     shotsSub: 'These slots are reserved for genuine captures from Linux and Android once the interface design is locked.',
     faqH: 'Common questions',
@@ -199,14 +198,17 @@ export const home: Dict<Home> = {
     syncAny: 'any folder sync',
     syncBeta: ' Built-in WebDAV sync is also available as Beta.',
     syncPlanned: ' An optional built-in WebDAV sync is planned too.',
-    faqPlatformsHtml: { q: 'Which platforms does it run on?', a: 'Linux and Android, phones and tablets.{win} macOS, iPhone and iPad are planned, with no date yet. <a href="{download}">Download</a>.' },
+    faqPlatformsHtml: { q: 'Which platforms does it run on?', a: 'Linux and Android, phones and tablets.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 and 11.',
+    faqNowHtml: { q: 'Can I get it now?', a: 'Not yet. The download buttons appear with the first public version. The <a href="{download}">download page</a> shows what is planned and how to hear about it.' },
+    faqLangs: { q: 'Which languages does it speak?', a: 'The app and this site come in 19 languages, among them English, German, Italian, French, Spanish and Japanese. Most translations still wait for a check by a native speaker.' },
+    faqWhoHtml: { q: 'Who makes Octapse?', a: 'Daniel Karasani. The contact details are in the <a href="{legal}">legal notice</a>.' },
     faqRust: { q: 'Why Rust and Tauri instead of a bundled browser?', a: 'Markdown parsing, SQLite FTS5 indexing across 100,000 notes, graph layout, and atomic writes run in native Rust outside the system webview, avoiding bundled Chromium and Node overhead.' },
     endSub: 'Pick any folder on {where}, write calmly, and switch on extra tools only when a project needs them.',
   },
   de: {
     title: 'Octapse | Notizen, Checklisten, Ideen in einfachen Dateien',
-    description: 'Eine ruhige App für Notizen und Checklisten in einem normalen Ordner unter {where}. Im Expertenmodus: PKM, Kanban, Eisenhower, Mathe und Technik.',
+    description: 'Eine ruhige App für Notizen und Checklisten in einem normalen Ordner unter {where}. Kein Konto, funktioniert offline.',
     h1Simple: 'Deine Aufgaben stehen in deinen Notizen, und Octapse findet sie.',
     subSimple: 'Schreib Notizen, hak Checklisten ab und plane deine Woche. Alles wird als gewöhnliche Dateien auf deinem Handy oder Computer gespeichert und funktioniert offline.',
     h1Expert: 'Local-first-PKM, Aufgaben und visuelles Denken in einfachen Dateien.',
@@ -226,7 +228,7 @@ export const home: Dict<Home> = {
     s2One: '{n} offene Aufgabe',
     s2Other: '{n} offene Aufgaben',
     s3Group: 'Optionale Alltagswerkzeuge ausprobieren',
-    s3Tools: ['Tagesplaner', 'Skizzenbuch fürs Tablet', 'Pinnwand', 'Mathe & Diagramme'],
+    s3Tools: ['Planer', 'Handschrift', 'Canvas', 'Mindmap'],
     s3Preview: 'Vorschau der eingeschalteten Werkzeuge',
     s3Label: 'In der App zu sehen:',
     s3Core: ['Notizen', 'Checklisten'],
@@ -241,7 +243,7 @@ export const home: Dict<Home> = {
       {
         h: 'Aufgaben, Kalender, Kanban & Eisenhower',
         pHtml: 'Liest <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> mit <code>@due(...)</code>, <code>@pri(...)</code> und Wiederholungen direkt aus einfachen Notizen in Heute, die manuell sortierte Day Queue, den Fokus-Timer (Stoppuhr / Pomodoro), Kanban-Spalten nach <code>#status/</code> und 2&times;2-Eisenhower-Ansichten.',
-        tags: ['## Time log', 'Quests & Heatmap', 'Wochenrückblick'],
+        tags: ['## Time log', 'Wochenziele & Heatmap', 'Wochenrückblick'],
       },
       {
         h: 'Visuelles Denken & Wissenschaft',
@@ -287,8 +289,6 @@ export const home: Dict<Home> = {
     foldersKicker: 'Ordner-Ideen',
     foldersH: 'Ein Ordner für jeden Bereich deines Lebens.',
     foldersSub: 'Ein paar Dinge, die Leute in Octapse aufbewahren. Wähl eine Gruppe, um Beispielordner und die Dateien darin zu sehen, und lade einen als Startpunkt herunter.',
-    appsH: 'Gemacht für alles, woran du arbeitest.',
-    appsSub: 'Wähl unten ein Gebiet und sieh, wie sich ein einfacher Ordner anpasst – von Literatur, Design und Musik bis zu Business und kompletten Technik-Notizbüchern.',
     shotsH: 'Echte Screenshots der App kommen mit dem fertigen Design.',
     shotsSub: 'Diese Plätze sind für echte Aufnahmen unter Linux und Android reserviert, sobald das Design der Oberfläche feststeht.',
     faqH: 'Häufige Fragen',
@@ -301,14 +301,17 @@ export const home: Dict<Home> = {
     syncAny: 'jede Ordner-Synchronisierung',
     syncBeta: ' Die eingebaute WebDAV-Synchronisierung gibt es außerdem als Beta.',
     syncPlanned: ' Eine optionale eingebaute WebDAV-Synchronisierung ist ebenfalls geplant.',
-    faqPlatformsHtml: { q: 'Auf welchen Plattformen läuft es?', a: 'Linux und Android, auf Handys und Tablets.{win} macOS, iPhone und iPad sind geplant, noch ohne Termin. <a href="{download}">Download</a>.' },
+    faqPlatformsHtml: { q: 'Auf welchen Plattformen läuft es?', a: 'Linux und Android, auf Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 und 11.',
+    faqNowHtml: { q: 'Kann ich es schon bekommen?', a: 'Noch nicht. Die Download-Buttons erscheinen mit der ersten öffentlichen Version. Die <a href="{download}">Download-Seite</a> zeigt, was geplant ist und wie du davon erfährst.' },
+    faqLangs: { q: 'Welche Sprachen gibt es?', a: 'Die App und diese Website gibt es in 19 Sprachen, darunter Englisch, Deutsch, Italienisch, Französisch, Spanisch und Japanisch. Die meisten Übersetzungen müssen noch von Muttersprachlern geprüft werden.' },
+    faqWhoHtml: { q: 'Wer macht Octapse?', a: 'Daniel Karasani. Die Kontaktdaten stehen im <a href="{legal}">Impressum</a>.' },
     faqRust: { q: 'Warum Rust und Tauri statt eines mitgelieferten Browsers?', a: 'Markdown-Parsing, die Indexierung mit SQLite FTS5 über 100.000 Notizen, das Graph-Layout und atomares Schreiben laufen in nativem Rust außerhalb der System-Webview, ohne den Ballast eines mitgelieferten Chromium und Node.' },
     endSub: 'Wähl einen beliebigen Ordner unter {where}, schreib in Ruhe und schalte Zusatzwerkzeuge erst ein, wenn ein Projekt sie braucht.',
   },
   it: {
     title: 'Octapse | Note, checklist e idee in file semplici',
-    description: 'Un’app tranquilla per note e checklist, in una normale cartella su {where}. In modalità Esperto: PKM, Kanban, Eisenhower, matematica e ingegneria.',
+    description: 'Un’app tranquilla per note e checklist, in una normale cartella su {where}. Nessun account, funziona offline.',
     h1Simple: 'Le tue attività stanno nelle tue note, e Octapse le trova.',
     subSimple: 'Scrivi note, spunta le checklist e pianifica la settimana. Tutto si salva come file normali sul telefono o sul computer, e funziona offline.',
     h1Expert: 'PKM local-first, attività e pensiero visivo in file semplici.',
@@ -328,7 +331,7 @@ export const home: Dict<Home> = {
     s2One: '{n} attività aperta',
     s2Other: '{n} attività aperte',
     s3Group: 'Prova gli strumenti facoltativi di tutti i giorni',
-    s3Tools: ['Pianificatore giornaliero', 'Album per tablet', 'Bacheca visiva', 'Matematica e diagrammi'],
+    s3Tools: ['Pianificatore', 'Inchiostro', 'Canvas', 'Mappa mentale'],
     s3Preview: 'Anteprima degli strumenti attivi',
     s3Label: 'Visibili nell’app:',
     s3Core: ['Note', 'Checklist'],
@@ -343,7 +346,7 @@ export const home: Dict<Home> = {
       {
         h: 'Attività, calendario, Kanban ed Eisenhower',
         pHtml: 'Legge <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> con <code>@due(...)</code>, <code>@pri(...)</code> e ricorrenze direttamente dalle note semplici e li porta in Oggi, nella Day Queue in ordine manuale, nel timer Focus (cronometro / Pomodoro), nelle colonne Kanban per <code>#status/</code> e nelle viste di Eisenhower 2&times;2.',
-        tags: ['## Time log', 'Quest e heatmap', 'Revisione settimanale'],
+        tags: ['## Time log', 'Obiettivi settimanali e heatmap', 'Revisione settimanale'],
       },
       {
         h: 'Pensiero visivo e strumenti scientifici',
@@ -389,8 +392,6 @@ export const home: Dict<Home> = {
     foldersKicker: 'Idee per cartelle',
     foldersH: 'Una cartella per ogni parte della tua vita.',
     foldersSub: 'Alcune delle cose che le persone tengono in Octapse. Scegli un gruppo per vedere le cartelle di esempio e i file che contengono, poi scaricane una da cui partire.',
-    appsH: 'Pensato per qualunque cosa tu faccia.',
-    appsSub: 'Scegli un ambito qui sotto e guarda come si adatta una semplice cartella: dalla letteratura, dal design e dalla musica fino al business e ai quaderni di ingegneria completi.',
     shotsH: 'Gli screenshot reali dell’app arrivano con il design definitivo.',
     shotsSub: 'Questi spazi sono riservati a catture reali da Linux e Android, appena il design dell’interfaccia sarà definitivo.',
     faqH: 'Domande frequenti',
@@ -403,14 +404,17 @@ export const home: Dict<Home> = {
     syncAny: 'qualsiasi sincronizzazione di cartelle',
     syncBeta: ' È disponibile anche la sincronizzazione WebDAV integrata, in Beta.',
     syncPlanned: ' È prevista anche una sincronizzazione WebDAV integrata e facoltativa.',
-    faqPlatformsHtml: { q: 'Su quali piattaforme funziona?', a: 'Linux e Android, su telefoni e tablet.{win} macOS, iPhone e iPad sono previsti, ancora senza data. <a href="{download}">Download</a>.' },
+    faqPlatformsHtml: { q: 'Su quali piattaforme funziona?', a: 'Linux e Android, su telefoni e tablet.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 e 11.',
+    faqNowHtml: { q: 'Posso averlo già adesso?', a: 'Non ancora. I pulsanti di download compaiono con la prima versione pubblica. La <a href="{download}">pagina di download</a> mostra cosa è previsto e come saperlo.' },
+    faqLangs: { q: 'In quali lingue è disponibile?', a: 'L’app e questo sito sono in 19 lingue, tra cui inglese, tedesco, italiano, francese, spagnolo e giapponese. La maggior parte delle traduzioni attende ancora il controllo di un madrelingua.' },
+    faqWhoHtml: { q: 'Chi realizza Octapse?', a: 'Daniel Karasani. I contatti sono nelle <a href="{legal}">note legali</a>.' },
     faqRust: { q: 'Perché Rust e Tauri invece di un browser incluso?', a: 'Parsing del Markdown, indicizzazione SQLite FTS5 su 100.000 note, layout del grafo e scritture atomiche girano in Rust nativo fuori dalla webview di sistema, senza il peso di Chromium e Node inclusi.' },
     endSub: 'Scegli una cartella qualsiasi su {where}, scrivi con calma e attiva gli strumenti extra solo quando un progetto li richiede.',
   },
   sq: {
     title: 'Octapse | Shënime të qeta, lista kontrolli dhe ide në skedarë të thjeshtë',
-    description: 'Një aplikacion i qetë për shënime dhe lista kontrolli, në një dosje të zakonshme në {where}. Në modalitetin Ekspert: PKM, Kanban, Eisenhower, matematikë dhe mjete inxhinierike.',
+    description: 'Një aplikacion i qetë për shënime dhe lista kontrolli, në një dosje të zakonshme në {where}. Pa llogari, punon edhe pa internet.',
     h1Simple: 'Detyrat tuaja janë brenda shënimeve tuaja, dhe Octapse i gjen.',
     subSimple: 'Shkruani shënime, plotësoni listat e kontrollit dhe planifikoni javën. Gjithçka ruhet si skedarë të zakonshëm në telefon ose në kompjuter dhe funksionon pa internet.',
     h1Expert: 'PKM local-first, detyra dhe të menduarit vizual në skedarë të thjeshtë.',
@@ -430,7 +434,7 @@ export const home: Dict<Home> = {
     s2One: '{n} detyrë e hapur',
     s2Other: '{n} detyra të hapura',
     s3Group: 'Provoni mjetet opsionale të përditshme',
-    s3Tools: ['Planifikues ditor', 'Bllok skicash për tablet', 'Tabelë me kapëse', 'Matematikë & diagrame'],
+    s3Tools: ['Planifikuesi', 'Shkrim me dorë', 'Kanavaca', 'Hartë mendore'],
     s3Preview: 'Parapamje e mjeteve aktive',
     s3Label: 'Në aplikacion shfaqen:',
     s3Core: ['Shënime', 'Lista kontrolli'],
@@ -445,7 +449,7 @@ export const home: Dict<Home> = {
       {
         h: 'Detyra, kalendar, Kanban & Eisenhower',
         pHtml: 'Lexon <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> me <code>@due(...)</code>, <code>@pri(...)</code> dhe përsëritjet drejtpërdrejt nga shënimet e thjeshta dhe i sjell te Sot, te Day Queue me radhitje me dorë, te kohëmatësi i përqendrimit (kronometër / Pomodoro), te kolonat Kanban sipas <code>#status/</code> dhe te pamjet Eisenhower 2&times;2.',
-        tags: ['## Time log', 'Misione & hartë nxehtësie', 'Rishikimi javor'],
+        tags: ['## Time log', 'Objektiva javore & hartë nxehtësie', 'Rishikimi javor'],
       },
       {
         h: 'Të menduarit vizual & mjete shkencore',
@@ -491,8 +495,6 @@ export const home: Dict<Home> = {
     foldersKicker: 'Ide për dosje',
     foldersH: 'Një dosje për çdo pjesë të jetës suaj.',
     foldersSub: 'Disa nga gjërat që njerëzit mbajnë në Octapse. Zgjidhni një grup për të parë dosjet shembull dhe skedarët brenda tyre, pastaj shkarkoni njërën për të nisur prej saj.',
-    appsH: 'Bërë për çdo gjë me të cilën merreni.',
-    appsSub: 'Zgjidhni një fushë më poshtë për të parë si përshtatet një dosje e thjeshtë — nga letërsia, dizajni dhe muzika deri te biznesi dhe fletoret e plota inxhinierike.',
     shotsH: 'Pamjet e vërteta të aplikacionit vijnë bashkë me dizajnin përfundimtar.',
     shotsSub: 'Këto vende janë rezervuar për pamje të vërteta nga Linux dhe Android, sapo dizajni i ndërfaqes të jetë përfundimtar.',
     faqH: 'Pyetje të shpeshta',
@@ -505,14 +507,17 @@ export const home: Dict<Home> = {
     syncAny: 'çdo sinkronizim dosjesh',
     syncBeta: ' Është i disponueshëm edhe sinkronizimi i integruar WebDAV, në Beta.',
     syncPlanned: ' Është planifikuar edhe një sinkronizim opsional i integruar WebDAV.',
-    faqPlatformsHtml: { q: 'Në cilat platforma funksionon?', a: 'Linux dhe Android, në telefona dhe tabletë.{win} macOS, iPhone dhe iPad janë të planifikuara, ende pa datë. <a href="{download}">Shkarko</a>.' },
+    faqPlatformsHtml: { q: 'Në cilat platforma funksionon?', a: 'Linux dhe Android, në telefona dhe tabletë.{win} {soon} <a href="{download}">Shkarko</a>.' },
     win: ' Windows 10 dhe 11.',
+    faqNowHtml: { q: 'A mund ta marr tani?', a: 'Ende jo. Butonat e shkarkimit shfaqen me versionin e parë publik. <a href="{download}">Faqja e shkarkimit</a> tregon çfarë është planifikuar dhe si ta merrni vesh.' },
+    faqLangs: { q: 'Në cilat gjuhë është?', a: 'Aplikacioni dhe ky sajt janë në 19 gjuhë, mes tyre anglisht, gjermanisht, italisht, frëngjisht, spanjisht dhe japonisht. Shumica e përkthimeve presin ende kontrollin e një folësi amtar.' },
+    faqWhoHtml: { q: 'Kush e bën Octapse?', a: 'Daniel Karasani. Të dhënat e kontaktit janë te <a href="{legal}">njoftimi ligjor</a>.' },
     faqRust: { q: 'Pse Rust dhe Tauri në vend të një shfletuesi të përfshirë?', a: 'Analiza e Markdown, indeksimi SQLite FTS5 në 100 000 shënime, vendosja e grafit dhe shkrimet atomike ekzekutohen në Rust nativ jashtë webview-t të sistemit, pa peshën e Chromium-it dhe Node-it të përfshirë.' },
     endSub: 'Zgjidhni një dosje çfarëdo në {where}, shkruani me qetësi dhe aktivizoni mjetet shtesë vetëm kur një projekt i kërkon.',
   },
   zh: {
     title: 'Octapse | 安静的笔记、清单和想法，都在纯文本文件里',
-    description: '一款安静的笔记和清单应用，内容保存在 {where} 上的普通文件夹里。切换到专家模式，可以使用 PKM、看板、四象限、数学和工程工具。',
+    description: '一款安静的笔记和清单应用，内容保存在 {where} 上的普通文件夹里。无需账号，离线可用。',
     h1Simple: '任务就写在笔记里，Octapse 会把它们找出来。',
     subSimple: '写笔记、勾清单、安排一周。所有内容都以普通文件保存在你的手机或电脑上，不联网也能用。',
     h1Expert: '本地优先的 PKM、任务与可视化思考，全部基于纯文本文件。',
@@ -532,7 +537,7 @@ export const home: Dict<Home> = {
     s2One: '{n} 个未完成任务',
     s2Other: '{n} 个未完成任务',
     s3Group: '试试可选的日常工具',
-    s3Tools: ['每日日程', '平板速写本', '图钉板', '数学与图表'],
+    s3Tools: ['日程', '手写', '画布', '思维导图'],
     s3Preview: '已打开的工具预览',
     s3Label: '应用中显示：',
     s3Core: ['笔记', '清单'],
@@ -547,7 +552,7 @@ export const home: Dict<Home> = {
       {
         h: '任务、日历、看板与四象限',
         pHtml: '直接从纯文本笔记中解析 <code>[ ]</code>、<code>[/]</code>、<code>[x]</code>、<code>[-]</code> 以及 <code>@due(...)</code>、<code>@pri(...)</code> 和重复规则，汇入“今天”、手动排序的 Day Queue、专注计时器（秒表 / 番茄钟）、按 <code>#status/</code> 划分的看板列，以及 2&times;2 四象限视图。',
-        tags: ['## Time log', '挑战任务与热力图', '每周回顾'],
+        tags: ['## Time log', '每周目标与热力图', '每周回顾'],
       },
       {
         h: '可视化思考与科研',
@@ -593,8 +598,6 @@ export const home: Dict<Home> = {
     foldersKicker: '文件夹灵感',
     foldersH: '生活的每个部分，各用一个文件夹。',
     foldersSub: '大家在 Octapse 里存放的一些内容。选一个分组，看看示例文件夹和里面的文件，再下载一个作为起点。',
-    appsH: '适合你手头的任何工作。',
-    appsSub: '在下方选一个领域，看看一个普通文件夹如何随之调整——从文学、设计、音乐，到商业和完整的工程笔记本。',
     shotsH: '真实的应用截图，将随最终设计一同推出。',
     shotsSub: '界面设计确定后，这些位置会放上 Linux 和 Android 上的真实截图。',
     faqH: '常见问题',
@@ -607,8 +610,11 @@ export const home: Dict<Home> = {
     syncAny: '任何文件夹同步工具',
     syncBeta: '内置的 WebDAV 同步也已推出 Beta 版。',
     syncPlanned: '可选的内置 WebDAV 同步也在计划中。',
-    faqPlatformsHtml: { q: '支持哪些平台？', a: '支持 Linux 和 Android，手机和平板都可以。{win}macOS、iPhone 和 iPad 已在计划中，暂无日期。<a href="{download}">下载</a>。' },
+    faqPlatformsHtml: { q: '支持哪些平台？', a: '支持 Linux 和 Android，手机和平板都可以。{win}{soon}<a href="{download}">下载</a>。' },
     win: '也支持 Windows 10 和 11。',
+    faqNowHtml: { q: '现在可以下载吗？', a: '还不行。下载按钮会随首个公开版本一起出现。<a href="{download}">下载页面</a>列出了计划内容以及获知消息的方式。' },
+    faqLangs: { q: '支持哪些语言？', a: '应用和本网站提供 19 种语言，包括英语、德语、意大利语、法语、西班牙语和日语。大多数译文还在等待母语者检查。' },
+    faqWhoHtml: { q: '谁在开发 Octapse？', a: 'Daniel Karasani。联系方式见<a href="{legal}">法律声明</a>。' },
     faqRust: { q: '为什么用 Rust 和 Tauri，而不是内置一个浏览器？', a: 'Markdown 解析、覆盖 100,000 条笔记的 SQLite FTS5 索引、关系图谱布局和原子写入，都在系统 webview 之外由原生 Rust 运行，省去了捆绑 Chromium 和 Node 的开销。' },
     endSub: '在 {where} 上任选一个文件夹，安静地书写，只在项目需要时才打开额外工具。',
   },

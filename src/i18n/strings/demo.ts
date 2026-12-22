@@ -29,7 +29,6 @@ export type Demo = {
   jumpAria: string;
   jump: [string, string][]; // Simple, Expert label of #workspace, #fields, #modules, #tools-lab
   wsH: string;
-  noticeHtml: string;
   stepsAria: string;
   stepsHtml: string[];
   fields: Head;
@@ -41,7 +40,7 @@ export type Demo = {
 
 export const demo: Dict<Demo> = {
   en: {
-    title: 'Interactive Demo | Octapse',
+    title: 'Interactive demo | Octapse',
     description: 'Try the Octapse workspace, 6 field folders, optional sidebar module switches, and built-in workflow tools directly in your browser.',
     kicker: 'Interactive demo',
     h1: 'Try Octapse in your browser.',
@@ -50,7 +49,6 @@ export const demo: Dict<Demo> = {
     jumpAria: 'Jump to demo section',
     jump: [['The app', 'Workspace'], ['Example folders', 'By field'], ['Extras', 'Optional modules'], ['Handy tools', 'Workflow tools']],
     wsH: 'Interactive workspace preview',
-    noticeHtml: 'This is the plain-English view. For file formats, shortcuts and specifications, switch to <strong>Expert</strong> at the top of the page.',
     stepsAria: 'How to try it',
     stepsHtml: [
       '<b>Pick a note</b> from the list of notes, for example the weekly plan or the book outline.',
@@ -58,7 +56,7 @@ export const demo: Dict<Demo> = {
       '<b>Switch the view</b> at the top: Planner shows today’s list and a timer, Visuals shows drawings and maps.',
     ],
     fields: {
-      hSimple: 'One folder for each part of your life',
+      hSimple: 'See how different projects organise a folder',
       hExpert: 'See how different projects organise a folder',
       subSimple: 'Pick an area to see what such a folder holds, then open its note in the app above.',
       subExpert: 'Pick an area to see what stays in its folder and open it directly in the workspace preview above.',
@@ -88,7 +86,6 @@ export const demo: Dict<Demo> = {
     jumpAria: 'Zu einem Abschnitt der Demo springen',
     jump: [['Die App', 'Arbeitsbereich'], ['Beispielordner', 'Nach Fachgebiet'], ['Extras', 'Optionale Module'], ['Praktische Werkzeuge', 'Workflow-Werkzeuge']],
     wsH: 'Interaktive Vorschau des Arbeitsbereichs',
-    noticeHtml: 'Das ist die einfache Ansicht. Für Dateiformate, Tastenkürzel und Spezifikationen wechsle oben auf der Seite zu <strong>Experte</strong>.',
     stepsAria: 'So probierst du es aus',
     stepsHtml: [
       '<b>Wähl eine Notiz</b> aus der Liste, zum Beispiel den Wochenplan oder die Buchgliederung.',
@@ -96,7 +93,7 @@ export const demo: Dict<Demo> = {
       '<b>Wechsle oben die Ansicht:</b> „Planer“ zeigt die Liste für heute und einen Timer, „Grafik“ zeigt Zeichnungen und Mindmaps.',
     ],
     fields: {
-      hSimple: 'Ein Ordner für jeden Bereich deines Lebens',
+      hSimple: 'So ordnen verschiedene Projekte ihren Ordner',
       hExpert: 'So ordnen verschiedene Projekte ihren Ordner',
       subSimple: 'Wähl einen Bereich, sieh dir an, was in so einem Ordner liegt, und öffne dann seine Notiz oben in der App.',
       subExpert: 'Wähl einen Bereich, um zu sehen, was in seinem Ordner bleibt, und öffne ihn direkt oben in der Vorschau des Arbeitsbereichs.',
@@ -126,7 +123,6 @@ export const demo: Dict<Demo> = {
     jumpAria: 'Vai a una sezione della demo',
     jump: [['L’app', 'Area di lavoro'], ['Cartelle di esempio', 'Per settore'], ['Extra', 'Moduli facoltativi'], ['Strumenti utili', 'Strumenti di lavoro']],
     wsH: 'Anteprima interattiva dell’area di lavoro',
-    noticeHtml: 'Questa è la vista semplice. Per formati di file, scorciatoie e specifiche, passa a <strong>Esperto</strong> in cima alla pagina.',
     stepsAria: 'Come provarla',
     stepsHtml: [
       '<b>Scegli una nota</b> dall’elenco, per esempio il piano settimanale o la scaletta del libro.',
@@ -134,7 +130,7 @@ export const demo: Dict<Demo> = {
       '<b>Cambia vista</b> in alto: «Pianificatore» mostra la lista di oggi e un timer, «Grafica» mostra disegni e mappe mentali.',
     ],
     fields: {
-      hSimple: 'Una cartella per ogni parte della tua vita',
+      hSimple: 'Come progetti diversi organizzano una cartella',
       hExpert: 'Come progetti diversi organizzano una cartella',
       subSimple: 'Scegli un ambito per vedere cosa contiene una cartella così, poi apri la sua nota nell’app qui sopra.',
       subExpert: 'Scegli un ambito per vedere cosa resta nella sua cartella e aprilo direttamente nell’anteprima dell’area di lavoro qui sopra.',
@@ -164,7 +160,6 @@ export const demo: Dict<Demo> = {
     jumpAria: 'Shkoni te një pjesë e demos',
     jump: [['Aplikacioni', 'Hapësira e punës'], ['Dosje shembull', 'Sipas fushës'], ['Shtesat', 'Module opsionale'], ['Vegla të dobishme', 'Vegla pune']],
     wsH: 'Parapamje interaktive e hapësirës së punës',
-    noticeHtml: 'Kjo është pamja e thjeshtë. Për formatet e skedarëve, shkurtoret dhe specifikimet, kaloni te <strong>Ekspert</strong> në krye të faqes.',
     stepsAria: 'Si ta provoni',
     stepsHtml: [
       '<b>Zgjidhni një shënim</b> nga lista e shënimeve, për shembull planin javor ose strukturën e librit.',
@@ -172,7 +167,7 @@ export const demo: Dict<Demo> = {
       '<b>Ndërroni pamjen</b> lart: „Planifikuesi“ tregon listën e sotme dhe një kohëmatës, „Grafika“ tregon vizatime dhe harta mendore.',
     ],
     fields: {
-      hSimple: 'Një dosje për çdo pjesë të jetës suaj',
+      hSimple: 'Si e organizojnë një dosje projekte të ndryshme',
       hExpert: 'Si e organizojnë një dosje projekte të ndryshme',
       subSimple: 'Zgjidhni një fushë për të parë çfarë mban një dosje e tillë, pastaj hapni shënimin e saj në aplikacionin më lart.',
       subExpert: 'Zgjidhni një fushë për të parë çfarë mbetet në dosjen e saj dhe hapeni drejtpërdrejt në parapamjen e hapësirës së punës më lart.',
@@ -202,7 +197,6 @@ export const demo: Dict<Demo> = {
     jumpAria: '跳到演示的某个部分',
     jump: [['应用', '工作区'], ['示例文件夹', '按领域'], ['附加功能', '可选模块'], ['实用工具', '工作流工具']],
     wsH: '交互式工作区预览',
-    noticeHtml: '这是通俗易懂的视图。想看文件格式、快捷键和规格说明，请在页面顶部切换到<strong>专家</strong>。',
     stepsAria: '怎么试用',
     stepsHtml: [
       '从笔记列表里<b>选一条笔记</b>，比如每周计划或书稿大纲。',
@@ -210,7 +204,7 @@ export const demo: Dict<Demo> = {
       '在顶部<b>切换视图</b>：“日程”显示今天的清单和计时器，“可视化”显示绘图和思维导图。',
     ],
     fields: {
-      hSimple: '生活的每个方面，各有一个文件夹',
+      hSimple: '看看不同项目怎样组织文件夹',
       hExpert: '看看不同项目怎样组织文件夹',
       subSimple: '选一个领域，看看这样的文件夹里放了什么，再到上方的应用里打开它的笔记。',
       subExpert: '选一个领域，查看它的文件夹里保存了什么，并直接在上方的工作区预览中打开。',

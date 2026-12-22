@@ -68,6 +68,6 @@ export const fields: Record<FieldId, FieldText> = {
     title: '离线连接季度假设、盈亏平衡模型和研究备忘录。',
     desc: '用 [[wikilinks]] 交叉链接资料，建立本量利敏感性模型，在思维导图视图中列出文章大纲，并导出整洁的客户报告。',
     modules: ['核心 Wikilinks', '思维导图', 'Typst PDF（Beta）'],
-    jumps: ['打开 Market-BreakEven.ink.svg'],
+    jumps: ['打开 Market-BreakEven.svg'],
   },
 };

@@ -16,7 +16,6 @@ const contact = site.contactEmail ? `<a href="mailto:${site.contactEmail}">${sit
 const fill = (s: string) =>
   s.replace('{donate}', `<a href="${localize('/donate', lang)}">${t.donateLink}</a>`)
     .replace('{services}', donateLinks.map((d) => d.name).join(', '))
-    .replace('{retention}', slot(t.slots.retention))
     .replace('{controller}', site.publisher || slot(t.slots.publisher))
     .replace('{contact}', contact);
 // site.privacyLastChanged is an ISO date (2026-12-19); each language writes it its own way.
@@ -46,11 +45,13 @@ const keys = ['notes', 'sync', 'site', 'host', 'ask'] as const;
     <p>{t.app}</p>
     <ul>
       <li>{t.appFolder}</li>
-      {gates.syncBeta && <li>{t.appSync}</li>}
+      <li>{t.appNet}</li>
     </ul>
     <h2>{t.siteH}</h2>
     {donateOn && <p set:html={fill(t.donateHtml)} />}
     <p set:html={fill(t.siteHtml)} />
+    <p>{t.mail}</p>
+    <p>{t.github}</p>
     <h2>{t.bothH}</h2>
     <p set:html={fill(t.controllerHtml)} />
     <p>{t.rights}</p>

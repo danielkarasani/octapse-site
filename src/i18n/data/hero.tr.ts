@@ -46,7 +46,7 @@ export const hero: Hero = {
       everyday: { label: 'Gündelik', path: 'Kişisel / Haftalık-Plan.md', status: '3 görevden 1’i tamam · bayt koruyan en küçük düzenlemeler', file: 'Haftalık-Plan.md', badge: 'Bugün' },
       study: { label: 'Ders', path: 'Ders / Termodinamik-D04.md', status: 'Satır içi KaTeX + açık Ders-Çizimi.ink.svg', file: 'Termodinamik-D04.md', badge: 'El yazısı' },
       writing: { label: 'Yazı', path: 'İş / Ürün-Lansmanı.md', status: '2 geri bağlantı · #status/ etiketleri canlı', file: 'Ürün-Lansmanı.md', badge: 'Pano' },
-      tech: { label: 'Mühendislik', path: 'Enerji / Microgrid-PV.md', status: 'Matematik tablosu + vektörel Microgrid-Dispatch.ink.svg', file: 'Microgrid-PV.md', badge: 'Matematik' },
+      tech: { label: 'Mühendislik', path: 'Enerji / Microgrid-PV.md', status: 'Matematik tablosu + vektörel Microgrid-Dispatch.svg', file: 'Microgrid-PV.md', badge: 'Matematik' },
     },
     raw: 'Sade .md',
     preview: 'Önizleme',

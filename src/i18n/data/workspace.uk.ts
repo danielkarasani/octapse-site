@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> Перемкнути перегляд / сирий .md',
     sourceQ: '> звичайний текст джерело markdown ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> Відкрити схеми (.ink.svg)',
+    diagrams: '> Відкрити схеми (.svg)',
     diagramsQ: '> схеми рукописне введення ink svg керування енергія',
     visual: 'Візуальний модуль',
     rank: '> Перейти до ранжування парами й інструментів',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Розписати етапи проєкту на I квартал', 'Переглянути з командою бюджет тижня', 'Підготувати конспект на п’ятничну лекцію', 'Накидати таблицю потужностей постачальників'],
     srcH: '# План тижня - продукт і навчання',
     srcLine: 'Етапи, бюджети й схеми лишаються у звичайних файлах.',
-    srcReviewHtml: 'Перегляньте {mention} або [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Перегляньте {mention} або [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Термодинаміка — лекція 04',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Вибір візуального інструмента',
     drawingsSimple: 'Малюнки',
-    drawingsExpert: 'Схеми .ink.svg',
+    drawingsExpert: 'Схеми .svg',
     mindmap: 'Ментальна карта',
     pinSimple: 'Дошка з картками',
     canvasExpert: 'Дошка полотна',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Етапи: 3 завдання відстежуються з Особисте/План-тижня.md',
       '## Огляд бюджету: пов’язано з Економіка/Unit-Economics.md (беззбитковість 96 тис. €)',
-      '## Перевірка енергії: вставлено Microgrid-Dispatch.ink.svg (108 kW PV)',
+      '## Перевірка енергії: вставлено Microgrid-Dispatch.svg (108 kW PV)',
     ],
     mmInitial: 'План-тижня.md (H1): кореневий заголовок із 3 розділами. Клацніть будь-який вузол або змініть нотатку.',
     mmFoot: ['Ментальна карта будується наживо із заголовків вашої нотатки', 'Імпорт і експорт OPML'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['Усі картки', 'Нотатки', 'Схеми', 'Економіка'],
     cards: [
       { name: 'План-тижня.md', meta: '3 завдання · 2 посилання', info: 'План-тижня.md: поєднує етапи, конспекти лекцій і юніт-економіку.' },
-      { name: 'Microgrid.ink.svg', meta: 'PV 108 kW · межа 62 kW', info: 'Microgrid-Dispatch.ink.svg: зрізання піків із PV 120 kWp + BESS 240 kWh.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: згинальний момент вільно опертої балки, L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 од.', info: 'Market-BreakEven.ink.svg: беззбитковість CVP при Q = 800 од. (96 тис. €).' },
+      { name: 'Microgrid.svg', meta: 'PV 108 kW · межа 62 kW', info: 'Microgrid-Dispatch.svg: зрізання піків із PV 120 kWp + BESS 240 kWh.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: згинальний момент вільно опертої балки, L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 од.', info: 'Market-BreakEven.svg: беззбитковість CVP при Q = 800 од. (96 тис. €).' },
     ],
     cvFoot: ['Workspace.canvas (звичайний файл JSON Canvas 1.0)', 'Фільтруйте за типом або клацніть будь-яку картку'],
     stroke: 'Кольори штриха:',

@@ -4,7 +4,7 @@
 import type { DonateText } from '../strings/donate';
 
 export const donate: DonateText = {
-  title: 'Soutenir Octapse',
+  title: 'Faire un don | Octapse',
   description: 'Comment soutenir le travail sur Octapse, avec le montant de votre choix.',
   kicker: 'Faire un don',
   h1: 'Soutenir le travail sur Octapse',

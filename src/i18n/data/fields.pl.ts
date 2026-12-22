@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Łącz offline założenia kwartalne, modele progu rentowności i notatki z badań.',
     desc: 'Łącz źródła przez [[wikilinks]], modeluj wrażliwość koszt–wolumen–zysk, rozpisuj artykuły w widoku mapy myśli i eksportuj czyste raporty dla klientów.',
     modules: ['Rdzeń: wikilinks', 'Mapy myśli', 'PDF Typst (Beta)'],
-    jumps: ['Otwórz Market-BreakEven.ink.svg'],
+    jumps: ['Otwórz Market-BreakEven.svg'],
   },
 };
 

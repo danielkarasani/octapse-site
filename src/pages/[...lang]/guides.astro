@@ -27,8 +27,14 @@ const fill = (s: string) =>
     <h2 id="all-h" class="sr-only">{t.allH}</h2>
     <div class="cards" data-spot>
       <a class="card" data-reveal href={localize('/migrate', lang)}><h3>{t.migrate.h}</h3><p class="only-simple">{t.migrate.simple}</p><p class="only-expert">{t.migrate.expert}</p><span class="more">{t.read}</span></a>
-      <div class="card" data-reveal style="--d:60ms"><h3>{t.devices.h}</h3><p class="only-simple">{t.devices.simple}</p><p class="only-expert">{t.devices.expert}</p><span class="small only-simple">{t.laterSimple}</span><span class="small only-expert">{t.laterExpert}</span></div>
-      <div class="card" data-reveal style="--d:120ms"><h3>{t.capture.h}</h3><p class="only-simple">{t.capture.simple}</p><p class="only-expert">{t.capture.expert}</p><span class="small only-simple">{t.laterSimple}</span><span class="small only-expert">{t.laterExpert}</span></div>
+      <a class="card" data-reveal style="--d:60ms" href="#devices"><h3>{t.devices.h}</h3><p class="only-simple">{t.devices.simple}</p><p class="only-expert">{t.devices.expert}</p><span class="more">{t.read}</span></a>
+    </div>
+    <div class="prose guide-start" id="devices">
+      <h3>{t.devices.h}</h3>
+      <p>{t.devIntro}</p>
+      <ol class="steps">{t.devSteps.map((s) => <li>{s}</li>)}</ol>
+      <p>{t.devClash}</p>
+      <p class="only-expert" set:html={t.devExpertHtml} />
     </div>
     <div class="prose only-simple guide-start">
       <h3>{t.newH}</h3>

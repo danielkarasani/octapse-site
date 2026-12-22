@@ -30,9 +30,10 @@ export type Guides = {
   migrate: Card;
   read: string;
   devices: Card;
-  capture: Card;
-  laterSimple: string; // under a guide that is not published yet
-  laterExpert: string;
+  devIntro: string;
+  devSteps: string[];
+  devClash: string;
+  devExpertHtml: string;
   newH: string;
   newHtml: string[]; // Simple list; hold {demo}, {folders}, {download}
   links: { demo: string; folders: string; download: string };
@@ -43,7 +44,7 @@ export type Guides = {
 export const guides: Dict<Guides> = {
   en: {
     title: 'Octapse guides',
-    description: 'Keep your notes on every device, capture in one step, or bring notes from another app.',
+    description: 'Have the same notes on your phone, tablet and computer. Use the files you already have, or save a copy of your notes from another app and open it.',
     kicker: 'Guides',
     h1: 'Guides',
     ledeSimple: 'Short pages that walk you through one thing at a time. Each one matches the Octapse you can download, so a guide appears once the part it explains is ready.',
@@ -52,9 +53,10 @@ export const guides: Dict<Guides> = {
     migrate: { h: 'Coming from another app', simple: 'Use the files you already have, or save a copy of your notes from another app and open it.', expert: 'Open your vault folder as it is, or bring a Markdown export.' },
     read: 'Read →',
     devices: { h: 'Your notes on every device', simple: 'Have the same notes on your phone, tablet and computer.', expert: 'Keep one notes folder on your phone, tablet and computer.' },
-    capture: { h: 'Quick capture', simple: 'Write down a thought in one step. It goes into one note, your inbox, to sort out later.', expert: 'Write a thought into your inbox note in one step.' },
-    laterSimple: 'Comes with the version it explains.',
-    laterExpert: 'Published with the release that it describes.',
+    devIntro: 'Your notes are ordinary files, so any app that keeps a folder the same on two devices can carry them. Octapse needs no account for this.',
+    devSteps: ['On the phone, keep your notes in a folder you choose, not in the app’s private storage. Other apps cannot see that one.', 'Install a folder-sync app on both devices and let it share the notes folder.', 'Start with the device that already has the notes. On the other one, leave the folder empty until the sync has finished.', 'Open the folder in Octapse on both devices. On the phone, Octapse looks for changes when you come back to the app or refresh the notes folder.'],
+    devClash: 'If you change the same note on both devices at the same time, most sync apps keep both versions as two files. Open both, copy over what you want to keep, then delete the extra one.',
+    devExpertHtml: 'Let the sync app skip <code>*.octapse-tmp</code> and <code>*.octapse-move</code>, the short-lived files written while saving. The search index is never in the folder.',
     newH: 'New to Octapse?',
     newHtml: [
       'See how it feels first: the {demo} runs in your browser, with nothing to install.',
@@ -67,7 +69,7 @@ export const guides: Dict<Guides> = {
   },
   de: {
     title: 'Octapse-Anleitungen',
-    description: 'Hab deine Notizen auf jedem Gerät, erfasse Gedanken in einem Schritt oder bring Notizen aus einer anderen App mit.',
+    description: 'Hab dieselben Notizen auf Handy, Tablet und Computer. Nutze die Dateien, die du schon hast, oder speichere eine Kopie deiner Notizen aus einer anderen App und öffne sie.',
     kicker: 'Anleitungen',
     h1: 'Anleitungen',
     ledeSimple: 'Kurze Seiten, die dich durch eine Sache nach der anderen führen. Jede passt zu dem Octapse, das du herunterladen kannst. Eine Anleitung erscheint also erst, wenn der Teil fertig ist, den sie erklärt.',
@@ -76,9 +78,10 @@ export const guides: Dict<Guides> = {
     migrate: { h: 'Umstieg von einer anderen App', simple: 'Nutze die Dateien, die du schon hast, oder speichere eine Kopie deiner Notizen aus einer anderen App und öffne sie.', expert: 'Öffne deinen bestehenden Notizordner, wie er ist, oder bring einen Markdown-Export mit.' },
     read: 'Lesen →',
     devices: { h: 'Deine Notizen auf jedem Gerät', simple: 'Hab dieselben Notizen auf Handy, Tablet und Computer.', expert: 'Führe einen einzigen Notizordner auf Handy, Tablet und Computer.' },
-    capture: { h: 'Schnellerfassung', simple: 'Schreib einen Gedanken in einem Schritt auf. Er landet in einer einzigen Notiz, deinem Eingang, und du sortierst ihn später.', expert: 'Erfasse einen Gedanken in einem Schritt in deiner Eingangsnotiz.' },
-    laterSimple: 'Kommt mit der Version, die sie erklärt.',
-    laterExpert: 'Erscheint mit dem Release, das sie beschreibt.',
+    devIntro: 'Deine Notizen sind normale Dateien. Deshalb kann jede App sie übertragen, die einen Ordner auf zwei Geräten gleich hält. Octapse braucht dafür kein Konto.',
+    devSteps: ['Lege deine Notizen am Handy in einen Ordner, den du auswählst, nicht in den privaten App-Speicher. Den können andere Apps nicht sehen.', 'Installiere auf beiden Geräten eine App, die Ordner synchronisiert, und gib den Notizordner darin frei.', 'Beginne mit dem Gerät, auf dem die Notizen schon liegen. Auf dem anderen bleibt der Ordner leer, bis die Synchronisierung fertig ist.', 'Öffne den Ordner auf beiden Geräten in Octapse. Am Handy sucht Octapse nach Änderungen, wenn du zur App zurückkehrst oder den Notizordner aktualisierst.'],
+    devClash: 'Wenn du dieselbe Notiz gleichzeitig auf beiden Geräten änderst, behalten die meisten Sync-Apps beide Fassungen als zwei Dateien. Öffne beide, übernimm, was du behalten willst, und lösche dann die überzählige.',
+    devExpertHtml: 'Lass die Sync-App <code>*.octapse-tmp</code> und <code>*.octapse-move</code> auslassen, die kurzlebigen Dateien beim Speichern. Der Suchindex liegt nie im Ordner.',
     newH: 'Neu bei Octapse?',
     newHtml: [
       'Sieh dir zuerst an, wie es sich anfühlt: Die {demo} läuft in deinem Browser, ganz ohne Installation.',
@@ -91,7 +94,7 @@ export const guides: Dict<Guides> = {
   },
   it: {
     title: 'Guide di Octapse',
-    description: 'Tieni le note su ogni dispositivo, cattura un pensiero in un solo passaggio o porta le note da un’altra app.',
+    description: 'Le stesse note sul telefono, sul tablet e sul computer. Usa i file che hai già, oppure salva una copia delle tue note da un’altra app e aprila.',
     kicker: 'Guide',
     h1: 'Guide',
     ledeSimple: 'Pagine brevi che ti accompagnano in una cosa alla volta. Ognuna corrisponde all’Octapse che puoi scaricare, quindi una guida compare quando la parte che spiega è pronta.',
@@ -100,9 +103,10 @@ export const guides: Dict<Guides> = {
     migrate: { h: 'Da un’altra app', simple: 'Usa i file che hai già, oppure salva una copia delle tue note da un’altra app e aprila.', expert: 'Apri la tua cartella delle note così com’è, oppure porta un’esportazione Markdown.' },
     read: 'Leggi →',
     devices: { h: 'Le tue note su ogni dispositivo', simple: 'Le stesse note sul telefono, sul tablet e sul computer.', expert: 'Tieni un’unica cartella delle note su telefono, tablet e computer.' },
-    capture: { h: 'Cattura rapida', simple: 'Scrivi un pensiero in un solo passaggio. Finisce in una sola nota, la Posta in arrivo, da sistemare dopo.', expert: 'Cattura un pensiero nella nota Posta in arrivo in un solo passaggio.' },
-    laterSimple: 'Arriva con la versione che spiega.',
-    laterExpert: 'Pubblicata con la release che descrive.',
+    devIntro: 'Le tue note sono normali file, quindi può trasferirle qualsiasi app che tiene una cartella uguale su due dispositivi. A Octapse non serve un account per questo.',
+    devSteps: ['Sul telefono tieni le note in una cartella scelta da te, non nella memoria privata dell’app: le altre app non possono vederla.', 'Installa su entrambi i dispositivi un’app che sincronizza le cartelle e condividi la cartella delle note.', 'Comincia dal dispositivo che ha già le note. Sull’altro lascia la cartella vuota finché la sincronizzazione non è finita.', 'Apri la cartella in Octapse su entrambi i dispositivi. Sul telefono Octapse cerca le modifiche quando torni all’app o aggiorni la cartella delle note.'],
+    devClash: 'Se modifichi la stessa nota su entrambi i dispositivi nello stesso momento, quasi tutte le app di sincronizzazione tengono le due versioni come due file. Aprili, copia ciò che vuoi tenere e poi elimina quello in più.',
+    devExpertHtml: 'Fai ignorare all’app di sincronizzazione <code>*.octapse-tmp</code> e <code>*.octapse-move</code>, i file temporanei del salvataggio. L’indice di ricerca non è mai nella cartella.',
     newH: 'Prima volta con Octapse?',
     newHtml: [
       'Prima scopri come funziona: la {demo} gira nel browser, senza installare nulla.',
@@ -115,7 +119,7 @@ export const guides: Dict<Guides> = {
   },
   sq: {
     title: 'Udhëzuesit e Octapse',
-    description: 'Mbani shënimet tuaja në çdo pajisje, shkruani shpejt një mendim me një hap, ose sillni shënime nga një aplikacion tjetër.',
+    description: 'Të njëjtat shënime në telefon, tablet dhe kompjuter. Përdorni skedarët që keni tashmë, ose ruani një kopje të shënimeve tuaja nga një aplikacion tjetër dhe hapeni.',
     kicker: 'Udhëzuesit',
     h1: 'Udhëzuesit',
     ledeSimple: 'Faqe të shkurtra që ju udhëheqin hap pas hapi, një gjë në një kohë. Secila përputhet me Octapse që mund të shkarkoni, ndaj një udhëzues shfaqet kur pjesa që shpjegon është gati.',
@@ -124,9 +128,10 @@ export const guides: Dict<Guides> = {
     migrate: { h: 'Nga një aplikacion tjetër', simple: 'Përdorni skedarët që keni tashmë, ose ruani një kopje të shënimeve tuaja nga një aplikacion tjetër dhe hapeni.', expert: 'Hapni dosjen e shënimeve tuaja ashtu siç është, ose sillni një eksportim Markdown.' },
     read: 'Lexoni →',
     devices: { h: 'Shënimet tuaja në çdo pajisje', simple: 'Të njëjtat shënime në telefon, tablet dhe kompjuter.', expert: 'Mbani një dosje të vetme shënimesh në telefon, tablet dhe kompjuter.' },
-    capture: { h: 'Shënim i shpejtë', simple: 'Shkruani një mendim me një hap të vetëm. Shkon në një shënim të vetëm, në kutinë hyrëse, për ta rregulluar më vonë.', expert: 'Hidhni shpejt një mendim në shënimin e kutisë hyrëse me një hap.' },
-    laterSimple: 'Vjen bashkë me versionin që shpjegon.',
-    laterExpert: 'Publikohet me versionin që përshkruan.',
+    devIntro: 'Shënimet tuaja janë skedarë të zakonshëm, prandaj mund t’i bartë çdo aplikacion që e mban një dosje njësoj në dy pajisje. Octapse nuk kërkon llogari për këtë.',
+    devSteps: ['Në telefon, mbajini shënimet në një dosje që e zgjidhni vetë, jo në hapësirën private të aplikacionit. Atë nuk e shohin aplikacionet e tjera.', 'Instaloni në të dyja pajisjet një aplikacion që sinkronizon dosje dhe ndani me të dosjen e shënimeve.', 'Filloni me pajisjen që i ka tashmë shënimet. Në tjetrën, lëreni dosjen bosh derisa të mbarojë sinkronizimi.', 'Hapeni dosjen në Octapse në të dyja pajisjet. Në telefon, Octapse kërkon ndryshime kur ktheheni te aplikacioni ose rifreskoni dosjen e shënimeve.'],
+    devClash: 'Nëse e ndryshoni të njëjtin shënim në të dyja pajisjet në të njëjtën kohë, shumica e aplikacioneve të sinkronizimit i ruajnë të dy versionet si dy skedarë. Hapini, kopjoni çfarë doni të mbani dhe pastaj fshijeni atë të tepërt.',
+    devExpertHtml: 'Bëni që aplikacioni i sinkronizimit t’i anashkalojë <code>*.octapse-tmp</code> dhe <code>*.octapse-move</code>, skedarët e përkohshëm të ruajtjes. Indeksi i kërkimit nuk është kurrë në dosje.',
     newH: 'I ri në Octapse?',
     newHtml: [
       'Shihni fillimisht si duket: {demo} punon në shfletuesin tuaj, pa instaluar asgjë.',
@@ -139,7 +144,7 @@ export const guides: Dict<Guides> = {
   },
   zh: {
     title: 'Octapse 指南',
-    description: '在每台设备上使用你的笔记，一步完成速记，或从其他应用迁移笔记。',
+    description: '手机、平板和电脑上都有同样的笔记。直接使用你已有的文件，或者从其他应用保存一份笔记副本，再打开它。',
     kicker: '指南',
     h1: '指南',
     ledeSimple: '简短的页面，一次带你完成一件事。每篇指南都对应你能下载的 Octapse，所以它讲解的部分准备好之后，指南才会出现。',
@@ -148,9 +153,10 @@ export const guides: Dict<Guides> = {
     migrate: { h: '从其他应用迁移', simple: '直接使用你已有的文件，或者从其他应用保存一份笔记副本，再打开它。', expert: '按原样打开你的笔记库文件夹，或者带上一份 Markdown 导出。' },
     read: '阅读 →',
     devices: { h: '在每台设备上使用你的笔记', simple: '手机、平板和电脑上都有同样的笔记。', expert: '在手机、平板和电脑上保留同一个笔记文件夹。' },
-    capture: { h: '速记', simple: '一步写下一个想法。它会进入同一条笔记，也就是你的收集箱，之后再整理。', expert: '一步把想法写进你的收集箱笔记。' },
-    laterSimple: '随它讲解的那个版本一起推出。',
-    laterExpert: '随它描述的版本一同发布。',
+    devIntro: '你的笔记是普通文件，因此任何能让两台设备上的文件夹保持一致的应用都可以传送它们。Octapse 不需要为此注册账号。',
+    devSteps: ['在手机上，把笔记放在你自己选择的文件夹里，不要放在应用的私有存储中，因为其他应用看不到那里。', '在两台设备上安装一款文件夹同步应用，并共享笔记文件夹。', '从已有笔记的那台设备开始。在另一台设备上，先让文件夹保持为空，直到同步完成。', '在两台设备上用 Octapse 打开该文件夹。在手机上，当你回到应用或刷新笔记文件夹时，Octapse 会查找更改。'],
+    devClash: '如果你同时在两台设备上修改同一篇笔记，大多数同步应用会把两个版本保存为两个文件。打开它们，复制要保留的内容，然后删除多余的那个。',
+    devExpertHtml: '让同步应用忽略 <code>*.octapse-tmp</code> 和 <code>*.octapse-move</code>，它们是保存时短暂存在的文件。搜索索引从不放在该文件夹中。',
     newH: '第一次用 Octapse？',
     newHtml: [
       '先看看用起来怎么样：{demo}在浏览器里运行，无需安装任何东西。',

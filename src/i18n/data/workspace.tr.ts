@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> Önizleme / düz .md arasında geç',
     sourceQ: '> düz metin markdown kaynak ctrl e',
     sourceKey: 'Ctrl+E',
-    diagrams: '> Diyagramları aç (.ink.svg)',
+    diagrams: '> Diyagramları aç (.svg)',
     diagramsQ: '> diyagramlar el yazısı svg kontrol enerji',
     visual: 'Görsel modül',
     rank: '> İkili sıralama ve araç laboratuvarına git',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['1. çeyrek proje kilometre taşlarını belirle', 'Haftalık bütçeyi ekiple gözden geçir', 'Cuma dersinin notlarını hazırla', 'Tedarikçi kapasite tablosunun taslağını çıkar'],
     srcH: '# Haftalık plan - Ürün ve ders',
     srcLine: 'Kilometre taşları, bütçeler ve diyagramlar düz dosyalarda durur.',
-    srcReviewHtml: '{mention} notunu ya da [[Microgrid-Dispatch.ink.svg]] dosyasını gözden geçir.',
+    srcReviewHtml: '{mention} notunu ya da [[Microgrid-Dispatch.svg]] dosyasını gözden geçir.',
   },
   study: {
     title: 'Termodinamik — Ders 04',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Görsel araç seçici',
     drawingsSimple: 'Çizimler',
-    drawingsExpert: 'Diyagramlar .ink.svg',
+    drawingsExpert: 'Diyagramlar .svg',
     mindmap: 'Zihin haritası',
     pinSimple: 'Mantar pano',
     canvasExpert: 'Tuval panosu',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Kilometre taşları: Kişisel/Haftalık-Plan.md notundan izlenen 3 görev',
       '## Bütçe incelemesi: Ekonomi/Unit-Economics.md notuna bağlı (başabaş 96 bin €)',
-      '## Enerji kontrolü: gömülü Microgrid-Dispatch.ink.svg (108 kW PV)',
+      '## Enerji kontrolü: gömülü Microgrid-Dispatch.svg (108 kW PV)',
     ],
     mmInitial: 'Haftalık-Plan.md (H1): 3 bölümlü kök başlık. Bir düğüme tıkla ya da notu değiştir.',
     mmFoot: ['Notundaki başlıklardan anında oluşturulan zihin haritası', 'OPML içe ve dışa aktarma'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['Tüm kartlar', 'Notlar', 'Diyagramlar', 'Ekonomi'],
     cards: [
       { name: 'Haftalık-Plan.md', meta: '3 görev · 2 bağlantı', info: 'Haftalık-Plan.md: kilometre taşlarını, ders notlarını ve birim ekonomisini birbirine bağlar.' },
-      { name: 'Microgrid.ink.svg', meta: 'PV 108 kW · sınır 62 kW', info: 'Microgrid-Dispatch.ink.svg: 120 kWp PV + 240 kWh BESS ile tepe tıraşlama.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: L = 6 m basit mesnetli açıklıkta eğilme momenti.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 b', info: 'Market-BreakEven.ink.svg: Q = 800 birimde (96 bin €) CVP başabaş noktası.' },
+      { name: 'Microgrid.svg', meta: 'PV 108 kW · sınır 62 kW', info: 'Microgrid-Dispatch.svg: 120 kWp PV + 240 kWh BESS ile tepe tıraşlama.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: L = 6 m basit mesnetli açıklıkta eğilme momenti.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 b', info: 'Market-BreakEven.svg: Q = 800 birimde (96 bin €) CVP başabaş noktası.' },
     ],
     cvFoot: ['Workspace.canvas (düz JSON Canvas 1.0 dosyası)', 'Türe göre süz ya da bir karta tıkla'],
     stroke: 'Çizgi renkleri:',

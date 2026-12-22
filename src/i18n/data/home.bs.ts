@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Mirne bilješke, liste zadataka i ideje u običnim datotekama',
-  description: 'Tiha aplikacija za bilješke i liste zadataka, sačuvane u običnom folderu na tvom uređaju ({where}). Prebaci na „Stručno“ za PKM, Kanban, Eisenhower, matematiku i inženjerske alate.',
+  description: 'Tiha aplikacija za bilješke i liste zadataka, sačuvane u običnom folderu na tvom uređaju ({where}). Bez računa, radi bez interneta.',
   h1Simple: 'Tvoji zadaci žive u tvojim bilješkama, a Octapse ih pronalazi.',
   subSimple: 'Piši bilješke, označavaj liste zadataka i planiraj sedmicu. Sve se sprema kao obične datoteke na telefonu ili računaru i radi bez interneta.',
   h1Expert: 'Local-first PKM, zadaci i vizuelno razmišljanje u običnim datotekama.',
@@ -25,7 +25,7 @@ export const home: Home = {
   s2One: 'Otvoreni zadaci: {n}',
   s2Other: 'Otvoreni zadaci: {n}',
   s3Group: 'Isprobaj opcionalne svakodnevne alate',
-  s3Tools: ['Dnevni planer', 'Blok za skice na tabletu', 'Oglasna ploča', 'Matematika i dijagrami'],
+  s3Tools: ['Planer', 'Rukopis', 'Platno', 'Mapa uma'],
   s3Preview: 'Pregled aktivnih alata',
   s3Label: 'Prikazano u aplikaciji:',
   s3Core: ['Bilješke', 'Liste zadataka'],
@@ -40,7 +40,7 @@ export const home: Home = {
     {
       h: 'Zadaci, kalendar, Kanban i Eisenhower',
       pHtml: 'Prepoznaje <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> s <code>@due(...)</code>, <code>@pri(...)</code> i ponavljanjem direktno iz običnih bilješki u Danas, Day Queue s ručnim redoslijedom, tajmer za fokus (štoperica / Pomodoro), Kanban kolone iz <code>#status/</code> i Eisenhowerove prikaze 2&times;2.',
-      tags: ['## Dnevnik vremena', 'Izazovi i toplinska mapa', 'Sedmični pregled'],
+      tags: ['## Dnevnik vremena', 'Ciljevi i toplinska mapa', 'Sedmični pregled'],
     },
     {
       h: 'Vizuelno razmišljanje i naučne specifikacije',
@@ -86,8 +86,6 @@ export const home: Home = {
   foldersKicker: 'Ideje za foldere',
   foldersH: 'Po jedan folder za svaki dio tvog života.',
   foldersSub: 'Nekoliko stvari koje ljudi čuvaju u aplikaciji Octapse. Odaberi grupu da vidiš primjere foldera i datoteke u njima, a zatim preuzmi jedan za početak.',
-  appsH: 'Napravljeno za sve na čemu radiš.',
-  appsSub: 'Ispod odaberi oblast da vidiš kako se jedan običan folder prilagođava — od književnosti, dizajna i muzike do poslovanja i cijelih inženjerskih bilježnica.',
   shotsH: 'Stvarni snimci ekrana aplikacije stižu s konačnim dizajnom.',
   shotsSub: 'Ova mjesta su rezervisana za stvarne snimke s Linuxa i Androida, kad dizajn interfejsa bude zaključan.',
   faqH: 'Česta pitanja',
@@ -100,8 +98,11 @@ export const home: Home = {
   syncAny: 'bilo koju sinhronizaciju foldera',
   syncBeta: ' Ugrađena WebDAV sinhronizacija dostupna je i kao Beta.',
   syncPlanned: ' Planirana je i opcionalna ugrađena WebDAV sinhronizacija.',
-  faqPlatformsHtml: { q: 'Na kojim platformama radi?', a: 'Linux i Android, telefoni i tableti.{win} macOS, iPhone i iPad su planirani, još bez datuma. <a href="{download}">Preuzimanje</a>.' },
+  faqPlatformsHtml: { q: 'Na kojim platformama radi?', a: 'Linux i Android, telefoni i tableti.{win} {soon} <a href="{download}">Preuzimanje</a>.' },
   win: ' Windows 10 i 11.',
+  faqNowHtml: { q: 'Mogu li je već preuzeti?', a: 'Još ne. Dugmad za preuzimanje pojavljuju se s prvom javnom verzijom. <a href="{download}">Stranica za preuzimanje</a> pokazuje šta je u planu i kako saznati za to.' },
+  faqLangs: { q: 'Na kojim je jezicima?', a: 'Aplikacija i ova stranica dostupne su na 19 jezika, među njima na engleskom, njemačkom, italijanskom, francuskom, španskom i japanskom. Većina prijevoda još čeka provjeru izvornog govornika.' },
+  faqWhoHtml: { q: 'Ko pravi Octapse?', a: 'Daniel Karasani. Podaci za kontakt nalaze se u <a href="{legal}">pravnim informacijama</a>.' },
   faqRust: { q: 'Zašto Rust i Tauri umjesto ugrađenog preglednika?', a: 'Parsiranje Markdowna, SQLite FTS5 indeksiranje preko 100.000 bilješki, raspored grafa i atomsko pisanje rade u nativnom Rustu izvan sistemskog webviewa, bez opterećenja ugrađenog Chromiuma i Nodea.' },
   endSub: 'Odaberi bilo koji folder na svom uređaju ({where}), piši mirno i uključi dodatne alate tek kad ih projekat zatraži.',
 };

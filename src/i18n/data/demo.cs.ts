@@ -13,7 +13,6 @@ export const demo: Demo = {
   jumpAria: 'Přejít na část dema',
   jump: [['Aplikace', 'Pracovní prostor'], ['Ukázkové složky', 'Podle oboru'], ['Doplňky', 'Volitelné moduly'], ['Šikovné nástroje', 'Pracovní nástroje']],
   wsH: 'Interaktivní náhled pracovního prostoru',
-  noticeHtml: 'Toto je zobrazení v jednoduché řeči. Formáty souborů, zkratky a specifikace uvidíš po přepnutí na <strong>Odborně</strong> nahoře na stránce.',
   stepsAria: 'Jak to vyzkoušet',
   stepsHtml: [
     '<b>Vyber poznámku</b> ze seznamu poznámek, třeba týdenní plán nebo osnovu knihy.',
@@ -21,7 +20,7 @@ export const demo: Demo = {
     '<b>Přepni zobrazení</b> nahoře: „Plánovač“ ukazuje dnešní seznam a časovač, „Vizuální“ ukazuje kresby a mapy.',
   ],
   fields: {
-    hSimple: 'Jedna složka pro každou oblast tvého života',
+    hSimple: 'Podívej se, jak různé projekty uspořádávají složku',
     hExpert: 'Podívej se, jak různé projekty uspořádávají složku',
     subSimple: 'Vyber oblast, podívej se, co taková složka obsahuje, a pak otevři její poznámku v aplikaci nahoře.',
     subExpert: 'Vyber oblast, podívej se, co zůstává v její složce, a otevři ji přímo v náhledu pracovního prostoru nahoře.',

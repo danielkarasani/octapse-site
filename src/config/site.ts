@@ -13,10 +13,9 @@ export const site = {
 
   // Owner decisions and slots that stay empty until decided (BRIEF.md §3).
   publisher: 'Daniel Karasani', // O-18: publisher name for the footer, /legal and /privacy (owner, 2026-12-19)
-  seat: '', // registered address, shown on /legal
   contactEmail: 'octapse@proton.me', // O-52 (owner, 2026-12-19: Proton Mail): support and legal contact
   vatNumber: '', // VAT number (Partita IVA); shown only when filled
-  privacyLastChanged: '2026-12-21', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
+  privacyLastChanged: '2026-12-22', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
   // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
   // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
   // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.

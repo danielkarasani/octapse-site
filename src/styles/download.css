@@ -9,6 +9,7 @@
    as a single 2px line with no gap, and a small "Your device" line under the name. */
 .dl.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-card); }
 .dl-yours { display: none; }
+@media (max-width: 640px) { .dl.here { order: -1; } }
 .dl.here .dl-yours { display: block; margin: -0.25rem 0 0.5rem; font: 600 var(--text-xs) var(--sans); color: var(--accent); }
 .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
 .dl-icon {

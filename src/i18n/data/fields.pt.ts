@@ -69,7 +69,7 @@ export const fields: Record<FieldId, FieldText> = {
     title: 'Ligue offline premissas trimestrais, modelos de ponto de equilíbrio e memorandos de pesquisa.',
     desc: 'Ligue fontes com [[wikilinks]], modele a sensibilidade custo-volume-lucro, esboce artigos na visualização de mapa mental e exporte relatórios limpos para clientes.',
     modules: ['Núcleo: wikilinks', 'Mapas mentais', 'PDF com Typst (Beta)'],
-    jumps: ['Abrir Market-BreakEven.ink.svg'],
+    jumps: ['Abrir Market-BreakEven.svg'],
   },
 };
 

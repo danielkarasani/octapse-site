@@ -1,6 +1,6 @@
 // Swiss German (Schwiizerdütsch) text of <Workspace /> on /demo; the shape and the English are in src/i18n/strings/workspace.ts.
 // Drafted by Claude. Address: informal "du", wording without address where natural; quotes «…». Note names:
-// Persönlich / Wucheplan.md, Studium / Thermodynamik-V04.md; the diagram files (.ink.svg) keep their names.
+// Persönlich / Wucheplan.md, Studium / Thermodynamik-V04.md; the diagram files (.svg) keep their names.
 // Terms: octapse-translations glossary/gsw.md (Planer, Befehlspalette, Schnällwächsel, Tagesnotiz, Rückverwiis), Strg for Ctrl.
 import type { WorkspaceText } from '../strings/workspace';
 
@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> Vorschau / Klartext .md wächsle',
     sourceQ: '> klartext markdown quelltext strg e',
     sourceKey: 'Strg+E',
-    diagrams: '> Diagramm öffne (.ink.svg)',
+    diagrams: '> Diagramm öffne (.svg)',
     diagramsQ: '> diagramm handschrift svg regelig energii',
     visual: 'Modul Grafik',
     rank: '> Zum paarwiise Ranking und de Wärchzüg',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Meilestei für Q1 skizziere', 'Wuchebudget mit em Team prüefe', 'Freitigsvorlesig vorbereite', 'Tabälle vo de Lieferkapazitäte entwerfe'],
     srcH: '# Wucheplan - Produkt & Studium',
     srcLine: 'Meilestei, Budgets und Diagramm bliibed i eifache Dateie.',
-    srcReviewHtml: 'Prüef {mention} oder [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Prüef {mention} oder [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Thermodynamik – Vorlesig 04',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Grafikwärchzüg wähle',
     drawingsSimple: 'Zeichnige',
-    drawingsExpert: 'Diagramm .ink.svg',
+    drawingsExpert: 'Diagramm .svg',
     mindmap: 'Mindmap',
     pinSimple: 'Pinnwand',
     canvasExpert: 'Canvas-Board',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Meilestei: 3 Ufgabe us Persönlich/Wucheplan.md',
       '## Budgetprüefig: verlinkt mit Wirtschaft/Unit-Economics.md (Break-even 96 k€)',
-      '## Energiicheck: iibettets Microgrid-Dispatch.ink.svg (108 kW PV)',
+      '## Energiicheck: iibettets Microgrid-Dispatch.svg (108 kW PV)',
     ],
     mmInitial: 'Wucheplan.md (H1): Hauptüberschrift mit 3 Abschnitt. Klick uf en Chnote oder wächsle d Notiz.',
     mmFoot: ['Mindmap, live us de Überschrifte vo dinere Notiz erzeugt', 'OPML-Import & -Export'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['Alli Charte', 'Notize', 'Diagramm', 'Wirtschaft'],
     cards: [
       { name: 'Wucheplan.md', meta: '3 Ufgabe · 2 Links', info: 'Wucheplan.md: verbindet Meilestei, Vorlesigsnotize und Unit Economics.' },
-      { name: 'Microgrid.ink.svg', meta: 'PV 108 kW · Gränze 62 kW', info: 'Microgrid-Dispatch.ink.svg: 120 kWp PV + 240 kWh BESS kapped d Lastspitze.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: Biegemoment vo me Eifeldträger mit L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 Stk.', info: 'Market-BreakEven.ink.svg: Break-even bi Q = 800 Stück (96 k€).' },
+      { name: 'Microgrid.svg', meta: 'PV 108 kW · Gränze 62 kW', info: 'Microgrid-Dispatch.svg: 120 kWp PV + 240 kWh BESS kapped d Lastspitze.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: Biegemoment vo me Eifeldträger mit L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 Stk.', info: 'Market-BreakEven.svg: Break-even bi Q = 800 Stück (96 k€).' },
     ],
     cvFoot: ['Workspace.canvas (eifachi Datei im Format JSON Canvas 1.0)', 'Nach Typ filtere oder e Charte aaklicke'],
     stroke: 'Strichfarb:',

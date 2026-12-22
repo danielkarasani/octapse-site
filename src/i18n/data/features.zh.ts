@@ -54,7 +54,7 @@ export const tabs: Record<Feature['id'], FeatureText> = {
     bullets: [
       { html: '任务 <code>[ ]</code> <code>[/]</code> <code>[x]</code> <code>[-]</code>，支持 <code>@due(…)</code>、<code>📅</code>、<code>@pri(…)</code>、<code>@est(…)</code> 以及日期和时间选择器。' },
       { html: '手动排序的 Day Queue，以及带秒表或可选番茄钟计时器的专注视图。', tag: '日程模块' },
-      { html: '日记中简单的 <code>## Time log</code> 行、每周目标（quest）、每周回顾笔记，以及 84 天的活动热力图。', tag: '日程模块' },
+      { html: '日记中简单的 <code>## Time log</code> 行、每周目标、每周回顾笔记，以及 84 天的活动热力图。', tag: '日程模块' },
       { html: '看板、四象限和今天：三个独立模块，各自从索引分页加载。', tag: '可选模块' },
     ],
     more: [

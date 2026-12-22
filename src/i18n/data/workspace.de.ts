@@ -1,6 +1,6 @@
 // German text of <Workspace /> on /demo; the shape and the English are in src/i18n/strings/workspace.ts.
 // Note names: Persönlich / Wochenplan.md and Studium / Thermodynamik-V04.md as in the home page previews;
-// the diagram files (.ink.svg) keep their names. Terms: the app's glossary (Befehlspalette, Schnellwechsel,
+// the diagram files (.svg) keep their names. Terms: the app's glossary (Befehlspalette, Schnellwechsel,
 // Tagesnotiz, Fokusmodus, Rückverweis), Strg for Ctrl. Decimal comma, „…“ quotes.
 import type { WorkspaceText } from '../strings/workspace';
 
@@ -22,7 +22,7 @@ export const workspace: WorkspaceText = {
     source: '> Vorschau / Klartext .md wechseln',
     sourceQ: '> klartext markdown quelltext strg e',
     sourceKey: 'Strg+E',
-    diagrams: '> Diagramme öffnen (.ink.svg)',
+    diagrams: '> Diagramme öffnen (.svg)',
     diagramsQ: '> diagramme handschrift svg regelung energie',
     visual: 'Modul Grafik',
     rank: '> Zum paarweisen Ranking und den Werkzeugen',
@@ -72,7 +72,7 @@ export const workspace: WorkspaceText = {
     tasks: ['Meilensteine für Q1 skizzieren', 'Wochenbudget mit dem Team prüfen', 'Freitagsvorlesung vorbereiten', 'Tabelle der Lieferkapazitäten entwerfen'],
     srcH: '# Wochenplan - Produkt & Studium',
     srcLine: 'Meilensteine, Budgets und Diagramme bleiben in einfachen Dateien.',
-    srcReviewHtml: 'Prüf {mention} oder [[Microgrid-Dispatch.ink.svg]].',
+    srcReviewHtml: 'Prüf {mention} oder [[Microgrid-Dispatch.svg]].',
   },
   study: {
     title: 'Thermodynamik – Vorlesung 04',
@@ -178,7 +178,7 @@ export const workspace: WorkspaceText = {
   vis: {
     aria: 'Grafikwerkzeug wählen',
     drawingsSimple: 'Zeichnungen',
-    drawingsExpert: 'Diagramme .ink.svg',
+    drawingsExpert: 'Diagramme .svg',
     mindmap: 'Mindmap',
     pinSimple: 'Pinnwand',
     canvasExpert: 'Canvas-Board',
@@ -195,7 +195,7 @@ export const workspace: WorkspaceText = {
     nodes: [
       '## Meilensteine: 3 Aufgaben aus Persönlich/Wochenplan.md',
       '## Budgetprüfung: verlinkt mit Wirtschaft/Unit-Economics.md (Break-even 96 k€)',
-      '## Energiecheck: eingebettetes Microgrid-Dispatch.ink.svg (108 kW PV)',
+      '## Energiecheck: eingebettetes Microgrid-Dispatch.svg (108 kW PV)',
     ],
     mmInitial: 'Wochenplan.md (H1): Hauptüberschrift mit 3 Abschnitten. Klick auf einen Knoten oder wechsle die Notiz.',
     mmFoot: ['Mindmap, live aus den Überschriften deiner Notiz erzeugt', 'OPML-Import & -Export'],
@@ -203,9 +203,9 @@ export const workspace: WorkspaceText = {
     filters: ['Alle Karten', 'Notizen', 'Diagramme', 'Wirtschaft'],
     cards: [
       { name: 'Wochenplan.md', meta: '3 Aufgaben · 2 Links', info: 'Wochenplan.md: verbindet Meilensteine, Vorlesungsnotizen und Unit Economics.' },
-      { name: 'Microgrid.ink.svg', meta: 'PV 108 kW · Grenze 62 kW', info: 'Microgrid-Dispatch.ink.svg: 120 kWp PV + 240 kWh BESS kappen die Lastspitzen.' },
-      { name: 'Beam-SFD-BMD.ink.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.ink.svg: Biegemoment eines Einfeldträgers mit L = 6 m.' },
-      { name: 'Market-BreakEven.ink', meta: 'Q_BE = 800 → 661 Stk.', info: 'Market-BreakEven.ink.svg: Break-even bei Q = 800 Stück (96 k€).' },
+      { name: 'Microgrid.svg', meta: 'PV 108 kW · Grenze 62 kW', info: 'Microgrid-Dispatch.svg: 120 kWp PV + 240 kWh BESS kappen die Lastspitzen.' },
+      { name: 'Beam-SFD-BMD.svg', meta: 'Mmax = 54 → 90 kN·m', info: 'Beam-SFD-BMD.svg: Biegemoment eines Einfeldträgers mit L = 6 m.' },
+      { name: 'Market-BreakEven.svg', meta: 'Q_BE = 800 → 661 Stk.', info: 'Market-BreakEven.svg: Break-even bei Q = 800 Stück (96 k€).' },
     ],
     cvFoot: ['Workspace.canvas (einfache Datei im Format JSON Canvas 1.0)', 'Nach Typ filtern oder eine Karte anklicken'],
     stroke: 'Strichfarbe:',

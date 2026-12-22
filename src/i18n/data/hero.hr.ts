@@ -46,7 +46,7 @@ export const hero: Hero = {
       everyday: { label: 'Svakodnevica', path: 'Osobno / Tjedni-plan.md', status: 'Gotovo 1 od 3 zadatka · minimalne izmjene koje čuvaju bajtove', file: 'Tjedni-plan.md', badge: 'Danas' },
       study: { label: 'Studij', path: 'Studij / Termodinamika-P04.md', status: 'KaTeX u tekstu + otvoren Skica-predavanje.ink.svg', file: 'Termodinamika-P04.md', badge: 'Rukopis' },
       writing: { label: 'Pisanje', path: 'Posao / Lansiranje-proizvoda.md', status: '2 povratne poveznice · oznake #status/ uživo', file: 'Lansiranje-proizvoda.md', badge: 'Kanban' },
-      tech: { label: 'Inženjerstvo', path: 'Energija / Mikromreža-FN.md', status: 'Tablica s formulama + vektorski Microgrid-Dispatch.ink.svg', file: 'Mikromreža-FN.md', badge: 'Formule' },
+      tech: { label: 'Inženjerstvo', path: 'Energija / Mikromreža-FN.md', status: 'Tablica s formulama + vektorski Microgrid-Dispatch.svg', file: 'Mikromreža-FN.md', badge: 'Formule' },
     },
     raw: 'Čisti .md',
     preview: 'Pretpregled',

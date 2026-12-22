@@ -12,7 +12,6 @@ export const demo: Demo = {
   jumpAria: 'Ir a una sección de la demo',
   jump: [['La app', 'Espacio de trabajo'], ['Carpetas de ejemplo', 'Por ámbito'], ['Extras', 'Módulos opcionales'], ['Herramientas útiles', 'Herramientas de trabajo']],
   wsH: 'Vista previa interactiva del espacio de trabajo',
-  noticeHtml: 'Esta es la vista en lenguaje sencillo. Para formatos de archivo, atajos y especificaciones, cambia a <strong>Experto</strong> arriba en la página.',
   stepsAria: 'Cómo probarlo',
   stepsHtml: [
     '<b>Elige una nota</b> de la lista de notas, por ejemplo el plan semanal o el esquema del libro.',
@@ -20,7 +19,7 @@ export const demo: Demo = {
     '<b>Cambia la vista</b> arriba: «Planificador» muestra la lista de hoy y un temporizador, «Gráficos» muestra dibujos y mapas mentales.',
   ],
   fields: {
-    hSimple: 'Una carpeta para cada parte de tu vida',
+    hSimple: 'Mira cómo organizan una carpeta distintos proyectos',
     hExpert: 'Mira cómo organizan una carpeta distintos proyectos',
     subSimple: 'Elige un ámbito para ver qué contiene una carpeta así y luego abre su nota en la app de arriba.',
     subExpert: 'Elige un ámbito para ver qué se guarda en su carpeta y ábrelo directamente en la vista previa del espacio de trabajo de arriba.',

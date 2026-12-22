@@ -12,7 +12,6 @@ export const demo: Demo = {
   jumpAria: 'Skoči na dio demoa',
   jump: [['Aplikacija', 'Radni prostor'], ['Primjeri mapa', 'Po području'], ['Dodaci', 'Izborni moduli'], ['Praktični alati', 'Radni alati']],
   wsH: 'Interaktivni pretpregled radnog prostora',
-  noticeHtml: 'Ovo je prikaz jednostavnim riječima. Za formate datoteka, prečace i specifikacije prebaci na <strong>Stručno</strong> na vrhu stranice.',
   stepsAria: 'Kako isprobati',
   stepsHtml: [
     '<b>Odaberi bilješku</b> s popisa bilješki, na primjer tjedni plan ili nacrt knjige.',
@@ -20,7 +19,7 @@ export const demo: Demo = {
     '<b>Promijeni prikaz</b> na vrhu: „Planer“ prikazuje današnji popis i mjerač vremena, „Vizualno“ prikazuje crteže i mape.',
   ],
   fields: {
-    hSimple: 'Jedna mapa za svaki dio tvog života',
+    hSimple: 'Pogledaj kako različiti projekti organiziraju mapu',
     hExpert: 'Pogledaj kako različiti projekti organiziraju mapu',
     subSimple: 'Odaberi područje i pogledaj što takva mapa sadrži, a zatim otvori njezinu bilješku u aplikaciji iznad.',
     subExpert: 'Odaberi područje, pogledaj što ostaje u njegovoj mapi i otvori je izravno u pretpregledu radnog prostora iznad.',

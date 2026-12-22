@@ -38,7 +38,7 @@ export const contribute: Contribute = {
       expertHtml: 'A Link va deiner eigenen Seite, deine Notizn oder deiner Liste hilft andere, Octapse zu findn. Die Seite hot koane Teiln-Knöpfe, also verfolgt dich nix.',
     },
   },
-  links: { issue: 'Öffne a Issue', issues: 'offenen Issues', slot: 'insere Projekt-E-Mail (kimmp glei)', support: 'Support-Seite', translate: 'Übersetzungs-Repository', folders: 'Beispielordner', download: 'Download-Seite' },
+  links: { issue: 'Öffne a Issue', issues: 'offenen Issues', slot: 'insere Projekt-E-Mail (kimmp glei)', support: 'Hilf-Seite', translate: 'Übersetzungs-Repository', folders: 'Beispielordner', download: 'Download-Seite' },
   endHeadline: 'Danke, dass du mithilfsch.',
   endSecondary: 'Demo ausprobiern',
 };

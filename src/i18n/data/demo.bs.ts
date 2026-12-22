@@ -17,7 +17,6 @@ export const demo: Demo = {
     ['Korisni alati', 'Radni alati'],
   ],
   wsH: 'Interaktivni pregled radnog prostora',
-  noticeHtml: 'Ovo je prikaz jednostavnim riječima. Za formate datoteka, prečice i specifikacije prebaci na <strong>Stručno</strong> na vrhu stranice.',
   stepsAria: 'Kako isprobati',
   stepsHtml: [
     '<b>Odaberi bilješku</b> s liste bilješki, na primjer sedmični plan ili kostur knjige.',
@@ -25,7 +24,7 @@ export const demo: Demo = {
     '<b>Promijeni prikaz</b> na vrhu: „Planer“ pokazuje današnju listu i tajmer, „Vizuali“ pokazuju crteže i mape.',
   ],
   fields: {
-    hSimple: 'Po jedan folder za svaki dio tvog života',
+    hSimple: 'Pogledaj kako različiti projekti organizuju folder',
     hExpert: 'Pogledaj kako različiti projekti organizuju folder',
     subSimple: 'Odaberi oblast da vidiš šta takav folder sadrži, a zatim otvori njegovu bilješku u aplikaciji iznad.',
     subExpert: 'Odaberi oblast da vidiš šta ostaje u njenom folderu i otvori ga direktno u pregledu radnog prostora iznad.',

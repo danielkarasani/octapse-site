@@ -32,7 +32,6 @@ const fill = (cell: string) =>
 
   <section id="areas" aria-labelledby="areas-h">
     <h2 id="areas-h" class="sr-only">{t.areasH}</h2>
-    <p class="notice only-simple" set:html={t.noticeSimpleHtml} />
     <FeatureTabs idPrefix="fp" />
   </section>
 
@@ -58,6 +57,7 @@ const fill = (cell: string) =>
         </tbody>
       </table>
     </div>
+    <p class="small cmp-note">{t.cmpNote}</p>
 
     <div class="explore-bar" data-reveal>
       <div>

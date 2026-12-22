@@ -5,7 +5,7 @@ import type { Home } from '../strings/home';
 
 export const home: Home = {
   title: 'Octapse | Spokojne notatki, listy zadań i pomysły w zwykłych plikach',
-  description: 'Spokojna aplikacja do notatek i list zadań, trzymana w zwykłym folderze na {where}. W trybie Ekspert: PKM, Kanban, Eisenhower, matematyka i narzędzia inżynierskie.',
+  description: 'Spokojna aplikacja do notatek i list zadań, trzymana w zwykłym folderze na {where}. Bez konta, działa offline.',
   h1Simple: 'Twoje zadania żyją w Twoich notatkach, a Octapse je odnajduje.',
   subSimple: 'Pisz notatki, odhaczaj listy i planuj tydzień. Wszystko zapisuje się jako zwykłe pliki na telefonie lub komputerze i działa offline.',
   h1Expert: 'Local-first PKM, zadania i myślenie wizualne w zwykłych plikach.',
@@ -42,7 +42,7 @@ export const home: Home = {
   s2One: 'Otwarte zadania: {n}',
   s2Other: 'Otwarte zadania: {n}',
   s3Group: 'Wypróbuj opcjonalne narzędzia na co dzień',
-  s3Tools: ['Planer dnia', 'Szkicownik na tablet', 'Tablica z przypinkami', 'Matematyka i diagramy'],
+  s3Tools: ['Planer', 'Pismo odręczne', 'Kanwa', 'Mapa myśli'],
   s3Preview: 'Podgląd aktywnych narzędzi',
   s3Label: 'Widoczne w aplikacji:',
   s3Core: ['Notatki', 'Listy zadań'],
@@ -57,7 +57,7 @@ export const home: Home = {
     {
       h: 'Zadania, kalendarz, Kanban i Eisenhower',
       pHtml: 'Odczytuje <code>[ ]</code>, <code>[/]</code>, <code>[x]</code>, <code>[-]</code> z <code>@due(...)</code>, <code>@pri(...)</code> i powtarzaniem prosto ze zwykłych notatek do „Dziś”, ręcznie układanej Day Queue, minutnika skupienia (stoper / Pomodoro), kolumn Kanban według <code>#status/</code> i widoków Eisenhowera 2&times;2.',
-      tags: ['## Dziennik czasu', 'Wyzwania i mapa aktywności', 'Przegląd tygodnia'],
+      tags: ['## Dziennik czasu', 'Cele i mapa aktywności', 'Przegląd tygodnia'],
     },
     {
       h: 'Myślenie wizualne i specyfikacje naukowe',
@@ -103,8 +103,6 @@ export const home: Home = {
   foldersKicker: 'Pomysły na foldery',
   foldersH: 'Jeden folder na każdą część życia.',
   foldersSub: 'Kilka rzeczy, które ludzie trzymają w Octapse. Wybierz grupę, żeby zobaczyć przykładowe foldery i pliki w nich, a potem pobierz jeden na start.',
-  appsH: 'Do wszystkiego, nad czym pracujesz.',
-  appsSub: 'Wybierz poniżej dziedzinę i zobacz, jak jeden zwykły folder się dopasowuje — od literatury, projektowania i muzyki po biznes i pełne notatniki inżynierskie.',
   shotsH: 'Prawdziwe zrzuty ekranu pojawią się wraz z ostatecznym wyglądem.',
   shotsSub: 'Te miejsca czekają na prawdziwe zrzuty z Linuxa i Androida, gdy projekt interfejsu zostanie zamknięty.',
   faqH: 'Częste pytania',
@@ -134,9 +132,12 @@ export const home: Home = {
   syncPlanned: ' Planowana jest też opcjonalna wbudowana synchronizacja WebDAV.',
   faqPlatformsHtml: {
     q: 'Na jakich platformach działa?',
-    a: 'Na Linuxie i Androidzie, na telefonach i tabletach.{win} macOS, iPhone i iPad są w planach, jeszcze bez daty. <a href="{download}">Pobierz</a>.',
+    a: 'Na Linuxie i Androidzie, na telefonach i tabletach.{win} {soon} <a href="{download}">Pobierz</a>.',
   },
   win: ' Na Windows 10 i 11.',
+  faqNowHtml: { q: 'Czy mogę ją już pobrać?', a: 'Jeszcze nie. Przyciski pobierania pojawią się wraz z pierwszą publiczną wersją. <a href="{download}">Strona pobierania</a> pokazuje, co jest w planach i jak się o tym dowiedzieć.' },
+  faqLangs: { q: 'W jakich językach jest dostępna?', a: 'Aplikacja i ta strona są w 19 językach, między innymi po angielsku, niemiecku, włosku, francusku, hiszpańsku i japońsku. Większość tłumaczeń czeka jeszcze na sprawdzenie przez rodzimego użytkownika języka.' },
+  faqWhoHtml: { q: 'Kto tworzy Octapse?', a: 'Daniel Karasani. Dane kontaktowe znajdziesz w <a href="{legal}">nocie prawnej</a>.' },
   faqRust: {
     q: 'Dlaczego Rust i Tauri zamiast dołączonej przeglądarki?',
     a: 'Parsowanie Markdown, indeksowanie SQLite FTS5 w 100 000 notatek, układ grafu i atomowe zapisy działają w natywnym Rust poza systemowym webview, bez narzutu dołączonego Chromium i Node.',
