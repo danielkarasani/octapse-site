@@ -38,7 +38,7 @@ const date = new Date(checked).toLocaleDateString('en-GB', { day: 'numeric', mon
                 <th scope="row">{a.name}</th>
                 {t.cols.map(([q, h]) => {
                   const f = a.facts[q];
-                  return <td>{f ? <>{f.value} <a class="src" href={f.url} aria-label={`Source: ${a.name}, ${h}`}>Source</a></> : <span class="none">Not stated on the pages read</span>}</td>;
+                  return <td>{f ? <>{f.value} <a class="src" href={f.url} aria-label={`Source: ${a.name}, ${h}`}>Source</a>{f.also && <> <a class="src" href={f.also} aria-label={`Source 2: ${a.name}, ${h}`}>Source 2</a></>}</> : <span class="none">Not stated on the pages read</span>}</td>;
                 })}
               </tr>
             ))}

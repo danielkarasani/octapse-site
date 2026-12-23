@@ -2,7 +2,8 @@
 // Every value comes from the maker's own page: `url` is the page, `quote` the sentence that backs it. `null` = the pages
 // read did not say it, which is not a "no". Never fill a gap from memory. After a change, set `checked`.
 
-export type Fact = { value: string; quote: string; url: string } | null;
+/** `also`: a second page, when one page does not back the whole value. */
+export type Fact = { value: string; quote: string; url: string; also?: string } | null;
 export type Question = 'storage' | 'account' | 'offline' | 'sync' | 'platforms' | 'export' | 'handwriting' | 'source';
 
 export const checked = '2026-12-23';
@@ -26,7 +27,7 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       storage: { value: "Markdown files on the device", quote: "Obsidian stores your notes locally as plain text Markdown files.", url: "https://obsidian.md/" },
       account: { value: "Not needed; only for payments and add-on services such as Sync", quote: "You only need an account for payments or add-on services, and you can permanently delete your account at any time.", url: "https://obsidian.md/license" },
       offline: { value: "Yes", quote: "Obsidian is designed to work even without an internet connection.", url: "https://obsidian.md/sync" },
-      sync: { value: "Own service, end-to-end encrypted; other ways not checked", quote: "With Obsidian Sync, your data, including file names, is end-to-end encrypted.", url: "https://obsidian.md/privacy" },
+      sync: { value: "Own service (Sync), end-to-end encrypted", quote: "With Obsidian Sync, your data, including file names, is end-to-end encrypted.", url: "https://obsidian.md/privacy" },
       platforms: { value: "Windows, macOS, Linux, Android, iOS", quote: "Seamlessly work across Mac, Windows, Linux, iOS, Android, and even headless on a server.", url: "https://obsidian.md/sync" },
       export: { value: "PDF; other formats not found on the pages read", quote: "You can now export notes to PDF on iOS and Android.", url: "https://obsidian.md/changelog/" },
       handwriting: { value: "On mobile since version 1.16, saved as an image", quote: "Draw with pen, marker, and eraser tools and embed the result as an image", url: "https://obsidian.md/changelog/" },
@@ -43,7 +44,7 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       platforms: { value: "Windows, macOS, Linux, Android, iOS; web app in beta", quote: "Desktop environments we support are osx, linux and windows.", url: "https://docs.logseq.com/" },
       export: { value: "Text, HTML, OPML, PNG, EDN, JSON, Markdown", quote: "The Logseq Export feature allows users to export their data in various formats, including text, HTML, OPML, PNG, EDN, JSON, and standard Markdown.", url: "https://docs.logseq.com/" },
       handwriting: { value: "Pencil tool on whiteboards", quote: "Freeform pencil drawings on the canvas", url: "https://docs.logseq.com/" },
-      source: { value: "Published; licence name not found on the pages read", quote: "A privacy-first, open-source knowledge base", url: "https://logseq.com/" },
+      source: { value: "Published, AGPL-3.0", quote: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007", url: "https://raw.githubusercontent.com/logseq/logseq/master/LICENSE.md" },
     },
   },
   {
@@ -94,7 +95,7 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       sync: { value: "iCloud; end-to-end encryption with the optional Advanced Data Protection", quote: "With Advanced Data Protection, the number of data categories that use end-to-end encryption rises to 25 and includes your iCloud Backup, Photos, Notes, and more.", url: "https://support.apple.com/en-us/102651" },
       platforms: { value: "iPhone, iPad, Mac; web browser through iCloud.com", quote: "You can see them on any device that’s set up for iCloud and Notes, including your iPhone, iPad, and Mac.", url: "https://support.apple.com/guide/icloud/what-you-can-do-with-icloud-and-notes-mm2d069f7097/icloud" },
       export: { value: "PDF, Markdown (on Mac)", quote: "You can export notes as PDF or Markdown files.", url: "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac" },
-      handwriting: { value: "Built in on iPhone", quote: "Use the Notes app to draw a sketch or jot a handwritten note with your finger.", url: "https://support.apple.com/guide/iphone/add-drawings-and-handwriting-iphd939f0a1c/ios" },
+      handwriting: { value: "Built in on iPhone and iPad", quote: "Use the Notes app to draw a sketch or jot a handwritten note with your finger.", url: "https://support.apple.com/guide/iphone/add-drawings-and-handwriting-iphd939f0a1c/ios", also: "https://support.apple.com/guide/ipad/add-drawings-and-handwriting-ipada87a6078/ipados" },
       source: null,
     },
   },
@@ -121,7 +122,7 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       platforms: { value: "Windows, macOS, Linux, Android, iOS, web", quote: "Standard Notes for Windows", url: "https://standardnotes.com/download" },
       export: { value: "Encrypted backup file, or zip with plain text files", quote: "as well as a folder containing each of your notes in individual plain text files.", url: "https://standardnotes.com/help/14/how-do-i-create-and-import-backups-of-my-standard-notes-data" },
       handwriting: null,
-      source: { value: "Published; licence name not found on the pages read", quote: "Yes, the source code for the Standard Notes application and server are 100% open and available for anyone to see.", url: "https://standardnotes.com/help/46/is-the-standard-notes-source-code-public" },
+      source: { value: "Published, AGPL-3.0", quote: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007", url: "https://raw.githubusercontent.com/standardnotes/app/main/LICENSE" },
     },
   },
   {
