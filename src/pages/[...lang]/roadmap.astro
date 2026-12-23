@@ -33,8 +33,10 @@ const apps = (s: string, v?: 'simple' | 'expert') =>
         {t.firstSimpleHtml.map((s) => <p class="only-simple" set:html={s} />)}
         <p class="only-expert" set:html={t.firstExpertHtml} />
         {gates.releaseFeatures && <><p class="only-simple" set:html={t.moreSimpleHtml} /><p class="only-expert" set:html={t.moreExpertHtml} /></>}
-        <p class="only-simple">{t.pdfSimple} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncSimple} <span class="module-tag beta">Beta</span></>}</p>
-        <p class="only-expert">{t.pdfExpert} <span class="module-tag beta">Beta</span>{gates.syncBeta && <> · {t.syncExpert} <span class="module-tag beta">Beta</span></>}</p>
+        {gates.releaseFeatures && <><p class="only-simple" set:html={t.newSimpleHtml} /><p class="only-expert" set:html={t.newExpertHtml} /></>}
+        {t.first.map((i) => <p class={i.v ? `only-${i.v}` : undefined} set:html={apps(i.html, i.v)} />)}
+        <p class="only-simple">{t.pdfSimple} <span class="module-tag beta">Beta</span> · {t.syncSimple} <span class="module-tag beta">Beta</span></p>
+        <p class="only-expert">{t.pdfExpert} <span class="module-tag beta">Beta</span> · {t.syncExpert} <span class="module-tag beta">Beta</span></p>
         <p class="small">{t.platforms.replace('{win}', gates.windows ? t.thenWin : '')}</p>
       </div>
       <div class="info-card" data-reveal style="--d:60ms">

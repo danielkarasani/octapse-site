@@ -6,7 +6,7 @@ export const appTools: AppTools = {
   tabsAria: 'Eingebaute Werkzeuge für den Arbeitsablauf',
   tabs: { rankS: 'Wähle, was zuerst kommt', rankE: 'Paarweiser Vergleich', typS: 'Ordentliche PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierungen', pdfE: 'PDF-Reader', opsS: 'Sicher umbenennen', opsE: 'Umbenennen & ersetzen', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnellerfassung' },
   beta: 'Beta',
-  planned: 'Nach v0.1.0',
+  planned: 'In v0.1.0',
   rank: {
     say: 'Zu viel zu tun? Vergleich immer nur zwei Aufgaben und wähl die wichtigere. Octapse sortiert sie in eine Gruppe für zuerst und eine für später.',
     pairs: [['Gliederung der Abschlussarbeit entwerfen', 'Q1-Budget prüfen'], ['Vorlesungsnotizen fertigstellen', 'Takt an Station S3 abstimmen'], ['Microgrid-BESS dimensionieren', 'API-Runbook prüfen']],
@@ -46,7 +46,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Kommt nach der ersten Version: Klick auf einen Satz in einem PDF, um ihn in deine Notizen zu kopieren, mit einem Link zurück zu seiner Seite.',
-    hint: 'Geplante Vorschau für nach v0.1.0: Klick auf eine Passage, um zu sehen, wie seitenverknüpfte Markdown-Zitate funktionieren werden.',
+    hint: 'Vorschau auf v0.1.0: Klick auf eine Passage, um zu sehen, wie seitenverknüpfte Markdown-Zitate funktionieren werden.',
     pageH: 'Inverter-Datasheet.pdf · Seite 3 (klick auf eine Passage, um sie zu markieren)',
     lines: ['Der MPPT-Spitzenwirkungsgrad erreicht 96,4 % bei 400 V AC.', 'Die thermische Leistungsreduzierung beginnt über 45 °C Umgebungstemperatur.', 'Der Klirrfaktor bleibt unter 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Markierungen in der Begleitnotiz',

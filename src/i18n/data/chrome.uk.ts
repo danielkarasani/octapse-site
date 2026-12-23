@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'Увімкнути світлу тему',
   language: 'Мова',
   langList: 'Мова',
+  supportGroup: 'Підтримка',
   donate: 'Пожертвувати',
   noTrack: 'Цей сайт не використовує файли cookie і не стежить за відвідувачами.',
   helpTranslate: 'Допомогти перекласти Octapse',

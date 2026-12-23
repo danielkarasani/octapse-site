@@ -23,10 +23,14 @@ export const shots: Record<string, Shot | null> = {
   // Homepage hero previews (Simple and Expert modes).
   'hero-simple': null,
   'hero-expert': null,
-  // Real app screenshot placeholder gallery on /.
+  // EDIT: screenshots on the home page. The frames stay until a picture is set. To add one: put the file in
+  // public/shots/, delete the null line, delete the two slashes of the line below it, and set the real size and text.
   'gallery-desktop': null,
+  // 'gallery-desktop': { src: '/shots/gallery-desktop-light.webp', srcDark: '/shots/gallery-desktop-dark.webp', width: 1600, height: 1000, alt: 'What the picture shows, in one sentence' },
   'gallery-tablet': null,
+  // 'gallery-tablet': { src: '/shots/gallery-tablet-light.webp', srcDark: '/shots/gallery-tablet-dark.webp', width: 1200, height: 1600, alt: 'What the picture shows, in one sentence' },
   'gallery-phone': null,
+  // 'gallery-phone': { src: '/shots/gallery-phone-light.webp', srcDark: '/shots/gallery-phone-dark.webp', width: 1080, height: 2340, alt: 'What the picture shows, in one sentence' },
   // Legacy hero / feature tabs slots on /features and /demo.
   'hero-notes': null,
   'hero-planner': null,

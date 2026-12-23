@@ -8,7 +8,7 @@ export const appTools: AppTools = {
   tabsAria: 'Iibauti Wärchzüg für de Arbetsablauf',
   tabs: { rankS: 'Wähl, was zerscht chunnt', rankE: 'Paarwiise Vergliich', typS: 'Ordentlichi PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierige', pdfE: 'PDF-Reader', opsS: 'Sicher umbenänne', opsE: 'Umbenänne & ersetze', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnällnotiz' },
   beta: 'Beta',
-  planned: 'Nach v0.1.0',
+  planned: 'I de v0.1.0',
   rank: {
     say: 'Z vill z tue? Vergliich immer nur zwei Ufgabe und wähl die, wo wichtiger isch. Octapse sortiert si i e Gruppe für zerscht und eini für spöter.',
     pairs: [['Gliederig vo de Abschlussarbet entwerfe', 'Q1-Budget prüefe'], ['Vorlesigsnotize fertig mache', 'Takt a de Station S3 abstimme'], ['Microgrid-BESS dimensioniere', 'API-Runbook prüefe']],
@@ -48,7 +48,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Chunnt nach de erschte Version: Klick uf en Satz i me PDF, zum en i dini Notize kopiere, mit eme Link zrugg uf sini Syte.',
-    hint: 'Planti Vorschau für nach v0.1.0: Klick uf e Passage, zum gseh, wie Markdown-Zitat mit Link uf d Syte funktioniere wärded.',
+    hint: 'Vorschau uf v0.1.0: Klick uf e Passage, zum gseh, wie Markdown-Zitat mit Link uf d Syte funktioniere wärded.',
     pageH: 'Inverter-Datasheet.pdf · Syte 3 (klick uf e Passage, zum si markiere)',
     lines: ['De MPPT-Spitzewirkigsgrad erreicht 96,4 % bi 400 V AC.', 'D thermischi Leistigsreduktion fangt über 45 °C Umgebigstemperatur aa.', 'De Klirrfaktor bliibt under 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Markierige i de Begleitnotiz',

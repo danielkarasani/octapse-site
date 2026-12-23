@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'Açık temaya geç',
   language: 'Dil',
   langList: 'Dil',
+  supportGroup: 'Destek',
   donate: 'Bağış yap',
   noTrack: 'Bu site çerez ve izleme kullanmaz.',
   helpTranslate: 'Octapse çevirisine yardım et',

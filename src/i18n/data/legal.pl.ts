@@ -70,6 +70,7 @@ export const legal: LegalText = {
   labels: {
     publisher: 'Wydawca',
     seat: 'Siedziba',
+    address: 'Adres',
     mail: 'E-mail',
   },
   slots: {

@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'ライトテーマに切り替え',
   language: '言語',
   langList: '言語',
+  supportGroup: 'サポート',
   donate: '寄付',
   noTrack: 'このサイトはCookieもトラッキングも使いません。',
   helpTranslate: 'Octapseの翻訳に協力する',

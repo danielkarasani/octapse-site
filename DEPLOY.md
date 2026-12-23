@@ -17,7 +17,7 @@ It is written for the owner and for any person or AI model who maintains the sit
 | Host | Cloudflare Workers with static assets, free plan, Worker name `octapse-site` |
 | Cloudflare subdomain | `octapse.workers.dev` (Workers & Pages › Account details) |
 | Set up | 17 December 2026, by the owner, following §2 |
-| Search engines | Kept out until launch: every page says `noindex`, and `robots.txt` disallows all |
+| Search engines | Allowed since 19 December 2026 (`indexable: true` in `src/config/site.ts`) |
 | Own domain | None yet (§6) |
 
 **First live check (17 Dec 2026):** every page answered at desktop (1440px) and phone (390px) widths, in light and dark.

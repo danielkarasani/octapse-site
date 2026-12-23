@@ -59,7 +59,7 @@ export const legal: LegalText = {
   ledeExpert: 'Informace o vydavateli vyžadované italským právem (D.Lgs. 70/2003, čl. 7).',
   aria: 'Vydavatel',
   draft: 'Koncept: tento text zatím nezkontroloval právník. Závazná bude italská verze („Note legali“).',
-  labels: { publisher: 'Vydavatel', seat: 'Sídlo', mail: 'E-mail' },
+  labels: { publisher: 'Vydavatel', seat: 'Sídlo', address: 'Adresa', mail: 'E-mail' },
   slots: { publisher: 'vydavatel', contact: 'kontaktní adresa' },
   seat: 'Merano, Jižní Tyrolsko, Itálie',
   simpleHtml: 'Máš otázku k aplikaci, nebo něco nefunguje? Jak nás kontaktovat, popisuje {support}. Co se děje s tvými daty, popisuje {privacy}.',

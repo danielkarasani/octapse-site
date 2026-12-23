@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'Zum hellen Design wechsln',
   language: 'Sprache',
   langList: 'Sprache',
+  supportGroup: 'Support',
   donate: 'Spendn',
   noTrack: 'Die Website hot koane Cookies und koa Tracking.',
   helpTranslate: 'Hilf beim Übersetzn va Octapse',

@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'Zum helle Design wächsle',
   language: 'Sprach',
   langList: 'Sprach',
+  supportGroup: 'Support',
   donate: 'Spände',
   noTrack: 'Die Websyte bruucht kei Cookies und kei Tracking.',
   helpTranslate: 'Hilf, Octapse z übersetze',

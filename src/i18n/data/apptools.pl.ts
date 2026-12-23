@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Wbudowane narzędzia pracy',
   tabs: { rankS: 'Wybierz, co najpierw', rankE: 'Ranking parami', typS: 'Schludne PDF-y', typE: 'PDF z Typst', pdfS: 'Zaznaczenia w PDF', pdfE: 'Czytnik PDF', opsS: 'Bezpieczna zmiana nazwy', opsE: 'Zmiana nazwy i zamiana', safeS: 'Prywatność zdjęć i kopie zapasowe', safeE: 'EXIF i kopie zapasowe', quick: 'Szybka notatka' },
   beta: 'Beta',
-  planned: 'Po v0.1.0',
+  planned: 'W v0.1.0',
   rank: {
     say: 'Za dużo do zrobienia? Porównuj tylko dwa zadania naraz i wybierz to ważniejsze. Octapse rozdziela je na grupę „najpierw” i grupę „później”.',
     pairs: [['Szkic konspektu pracy dyplomowej', 'Przegląd budżetu na I kwartał'], ['Dokończyć notatki z wykładu', 'Zbilansować takt S3'], ['Dobrać BESS dla mikrosieci', 'Sprawdzić runbook API']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Pojawi się po pierwszej wersji: kliknij zdanie w PDF, aby skopiować je do notatek razem z linkiem do jego strony.',
-    hint: 'Podgląd planowany po v0.1.0: kliknij fragment, aby zobaczyć, jak będą działać cytaty Markdown powiązane ze stroną.',
+    hint: 'Podgląd v0.1.0: kliknij fragment, aby zobaczyć, jak będą działać cytaty Markdown powiązane ze stroną.',
     pageH: 'Inverter-Datasheet.pdf · Strona 3 (kliknij fragment, aby go zaznaczyć)',
     lines: ['Szczytowa sprawność MPPT sięga 96,4% przy 400 V AC.', 'Ograniczanie mocy z powodu temperatury zaczyna się powyżej 45 °C otoczenia.', 'Całkowite zniekształcenia harmoniczne pozostają poniżej 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Zaznaczenia w notatce towarzyszącej',

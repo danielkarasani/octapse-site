@@ -3,7 +3,7 @@
 // 1. Hero (ambient aurora) + SimpleHeroDemo (or full HeroPreview in Expert mode)
 // 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
 // 3. Folder ideas: 21 example folders in 5 groups, filtered with pure CSS (src/data/folders.ts)
-// 4. Real app screenshots, hidden until src/data/shots.ts holds a gallery capture
+// 4. Real app screenshots: placeholder frames until src/data/shots.ts holds the captures (owner, 2026-12-23: keep them)
 // 5. Common Questions + animated note-graph Endframe
 // Text: src/i18n/strings/home.ts (the two hero previews: hero.ts); the script below reads its texts from data-* attributes.
 import Base from '../../layouts/Base.astro';
@@ -15,7 +15,6 @@ import Endframe from '../../components/Endframe.astro';
 import FolderIdeas from '../../components/FolderIdeas.astro';
 import '../../styles/home.css';
 import { gates } from '../../config/site';
-import { shots, trailer } from '../../data/shots';
 import releases from '../../data/releases.json';
 import { cjk, langOf, langPaths, localize } from '../../i18n';
 import { chrome, platformList, soonLine } from '../../i18n/strings/chrome';
@@ -37,7 +36,6 @@ const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win
   .replace('{soon}', soonLine(lang, gates.windows) + (cjk(lang) ? '。' : '.')).replace('{download}', localize('/download', lang));
 const faqNow = t.faqNowHtml.a.replace('{download}', localize('/download', lang));
 const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
-const hasShots = Object.entries(shots).some(([id, shot]) => id.startsWith('gallery-') && shot);
 ---
 <Base
   title={t.title}
@@ -237,8 +235,8 @@ const hasShots = Object.entries(shots).some(([id, shot]) => id.startsWith('galle
     </div>
   </section>
 
-  <!-- 4. Real app screenshots, once src/data/shots.ts holds a gallery capture -->
-  {hasShots && <section class="band band-alt" id="screenshots" aria-labelledby="shot-h">
+  <!-- 4. Real app screenshots, or their placeholder frames (src/data/shots.ts) -->
+  <section class="band band-alt" id="screenshots" aria-labelledby="shot-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="shot-h">{t.shotsH}</h2>
@@ -246,10 +244,10 @@ const hasShots = Object.entries(shots).some(([id, shot]) => id.startsWith('galle
       </div>
       <ScreenshotGallery />
     </div>
-  </section>}
+  </section>
 
   <!-- 5. Common Questions (8 plain, one more before the first public release, 1 Expert) -->
-  <section class:list={['band', { 'band-alt': !hasShots }]} id="faq" aria-labelledby="faq-h">
+  <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-wrap" data-reveal>
         <h2 id="faq-h">{t.faqH}</h2>

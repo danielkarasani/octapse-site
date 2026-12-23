@@ -17,6 +17,7 @@ export const chrome: Chrome = {
   toLight: 'Přepnout na světlý motiv',
   language: 'Jazyk',
   langList: 'Jazyk',
+  supportGroup: 'Podpora',
   donate: 'Podpořit',
   noTrack: 'Tento web nepoužívá cookies ani sledování.',
   helpTranslate: 'Pomoz přeložit Octapse',

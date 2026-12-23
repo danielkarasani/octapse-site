@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Ugrađeni alati za rad',
   tabs: { rankS: 'Odaberi što ide prvo', rankE: 'Rangiranje u parovima', typS: 'Uredni PDF-ovi', typE: 'PDF iz Typsta', pdfS: 'Isticanja u PDF-u', pdfE: 'Čitač PDF-a', opsS: 'Sigurno preimenovanje', opsE: 'Preimenuj i zamijeni', safeS: 'Privatnost fotografija i sigurnosne kopije', safeE: 'EXIF i sigurnosne kopije', quick: 'Brzi zapis' },
   beta: 'Beta',
-  planned: 'Nakon v0.1.0',
+  planned: 'U v0.1.0',
   rank: {
     say: 'Previše posla? Usporedi samo dva zadatka odjednom i odaberi važniji. Octapse ih razvrsta u skupinu „prvo“ i skupinu „kasnije“.',
     pairs: [['Skica nacrta diplomskog rada', 'Pregled proračuna za Q1'], ['Dovršiti bilješke s predavanja', 'Uravnotežiti takt S3'], ['Dimenzionirati BESS za mikromrežu', 'Provjeriti API runbook']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Dolazi nakon prve verzije: klikni rečenicu u PDF-u da je kopiraš u svoje bilješke, s poveznicom natrag na njezinu stranicu.',
-    hint: 'Pregled planiran nakon v0.1.0: klikni odlomak i vidi kako će raditi Markdown citati povezani sa stranicom.',
+    hint: 'Pregled verzije v0.1.0: klikni odlomak i vidi kako će raditi Markdown citati povezani sa stranicom.',
     pageH: 'Inverter-Datasheet.pdf · Stranica 3 (klikni odlomak da ga istakneš)',
     lines: ['Vršna MPPT učinkovitost doseže 96,4 % pri 400 V AC.', 'Toplinsko smanjenje snage počinje iznad 45 °C okoline.', 'Ukupno harmonijsko izobličenje ostaje ispod 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Isticanja u pratećoj bilješci',

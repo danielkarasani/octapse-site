@@ -18,6 +18,7 @@ export const chrome: Chrome = {
   toLight: 'Passer au thème clair',
   language: 'Langue',
   langList: 'Langue',
+  supportGroup: 'Soutien',
   donate: 'Faire un don',
   noTrack: 'Ce site n’utilise ni cookies ni pistage.',
   helpTranslate: 'Aider à traduire Octapse',

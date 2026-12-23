@@ -59,7 +59,7 @@ export const legal: LegalText = {
   ledeExpert: 'Informations sur l’éditeur exigées par la loi italienne (D.Lgs. 70/2003, art. 7).',
   aria: 'Éditeur',
   draft: 'Brouillon : ce texte n’a pas encore été vérifié par un juriste. La version italienne (Note legali) sera celle qui fait foi.',
-  labels: { publisher: 'Éditeur', seat: 'Basé à', mail: 'E-mail' },
+  labels: { publisher: 'Éditeur', seat: 'Basé à', address: 'Adresse', mail: 'E-mail' },
   slots: { publisher: 'éditeur', contact: 'adresse de contact' },
   seat: 'Merano, Haut-Adige, Italie',
   simpleHtml: 'Une question sur l’app, ou quelque chose qui ne fonctionne pas ? La {support} explique comment nous joindre. Ce qu’il advient de vos données se trouve sur la {privacy}.',

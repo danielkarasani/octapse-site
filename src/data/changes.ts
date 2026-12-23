@@ -8,6 +8,8 @@
 export type Change = { tag: string; date: string; test: boolean }; // test: a pre-release for testers
 
 export const changes: Change[] = [
+  // EDIT: new version. Copy the next line, delete the two slashes, set tag and date.
+  // { tag: 'v0.1.0', date: '2027-01-31', test: false },
   { tag: 'v0.1.0-m2.16', date: '2026-12-02', test: true },
   { tag: 'v0.1.0-m2.15', date: '2026-11-23', test: true },
   { tag: 'v0.1.0-m2.14', date: '2026-11-22', test: true },

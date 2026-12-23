@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Herramientas de trabajo integradas',
   tabs: { rankS: 'Elige qué va primero', rankE: 'Clasificación por pares', typS: 'PDF ordenados', typE: 'PDF con Typst', pdfS: 'Resaltados en PDF', pdfE: 'Lector de PDF', opsS: 'Renombrar sin riesgo', opsE: 'Renombrar y reemplazar', safeS: 'Privacidad de fotos y copias de seguridad', safeE: 'EXIF y copias de seguridad', quick: 'Captura rápida' },
   beta: 'Beta',
-  planned: 'Después de v0.1.0',
+  planned: 'En v0.1.0',
   rank: {
     say: '¿Demasiado por hacer? Compara solo dos tareas a la vez y elige la que importa más. Octapse las ordena en un grupo primero y un grupo para después.',
     pairs: [['Esbozar el índice de la tesis', 'Revisar el presupuesto del T1'], ['Terminar los apuntes de clase', 'Equilibrar el takt de S3'], ['Dimensionar el BESS de la microrred', 'Verificar el runbook de la API']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Llega después de la primera versión: haz clic en una frase de un PDF para copiarla en tus notas, con un enlace a su página.',
-    hint: 'Vista previa planificada para después de v0.1.0: haz clic en un pasaje para ver cómo funcionarán las citas en Markdown enlazadas a la página.',
+    hint: 'Vista previa de v0.1.0: haz clic en un pasaje para ver cómo funcionarán las citas en Markdown enlazadas a la página.',
     pageH: 'Inverter-Datasheet.pdf · Página 3 (haz clic en un pasaje para resaltarlo)',
     lines: ['La eficiencia MPPT máxima alcanza el 96,4% a 400 V CA.', 'La reducción térmica de potencia empieza por encima de 45 °C de temperatura ambiente.', 'La distorsión armónica total se mantiene por debajo del 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Resaltados en archivo adjunto',

@@ -59,7 +59,7 @@ export const legal: LegalText = {
   ledeExpert: 'İtalyan yasasının gerektirdiği yayıncı bilgileri (D.Lgs. 70/2003, md. 7).',
   aria: 'Yayıncı',
   draft: 'Taslak: bu metin henüz bir avukat tarafından incelenmedi. Bağlayıcı olan İtalyanca sürüm (Note legali) olacak.',
-  labels: { publisher: 'Yayıncı', seat: 'Bulunduğu yer', mail: 'E-posta' },
+  labels: { publisher: 'Yayıncı', seat: 'Bulunduğu yer', address: 'Adres', mail: 'E-posta' },
   slots: { publisher: 'yayıncı', contact: 'iletişim adresi' },
   seat: 'Merano, Güney Tirol, İtalya',
   simpleHtml: 'Uygulamayla ilgili bir sorun mu var, ya da çalışmayan bir şey mi? Bize nasıl ulaşacağın şurada: {support}. Verilerine ne olduğu şurada: {privacy}.',

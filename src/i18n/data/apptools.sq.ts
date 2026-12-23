@@ -6,7 +6,7 @@ export const appTools: AppTools = {
   tabsAria: 'Vegla pune të integruara',
   tabs: { rankS: 'Zgjidhni çfarë vjen e para', rankE: 'Renditje në çifte', typS: 'PDF të rregullta', typE: 'PDF me Typst', pdfS: 'Theksime në PDF', pdfE: 'Lexuesi i PDF-ve', opsS: 'Riemërtoni pa rrezik', opsE: 'Riemërto & zëvendëso', safeS: 'Privatësia e fotove & kopje rezervë', safeE: 'EXIF & kopje rezervë', quick: 'Shënim i shpejtë' },
   beta: 'Beta',
-  planned: 'Pas v0.1.0',
+  planned: 'Në v0.1.0',
   rank: {
     say: 'Keni shumë për të bërë? Krahasoni vetëm dy detyra njëherësh dhe zgjidhni atë që ka më shumë rëndësi. Octapse i ndan në një grup të parë dhe një grup për më vonë.',
     pairs: [['Harto strukturën e tezës', 'Rishiko buxhetin e T1'], ['Përfundo shënimet e leksionit', 'Balanco taktin e S3'], ['Përmaso BESS-in e mikrorrjetës', 'Verifiko runbook-un e API-së']],
@@ -46,7 +46,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Vjen pas versionit të parë: klikoni një fjali në një PDF për ta kopjuar në shënimet tuaja, me një lidhje te faqja e saj.',
-    hint: 'Parapamje e planifikuar pas v0.1.0: klikoni një pasazh për të parë si do të funksionojnë citimet Markdown të lidhura me faqen.',
+    hint: 'Parapamje e v0.1.0: klikoni një pasazh për të parë si do të funksionojnë citimet Markdown të lidhura me faqen.',
     pageH: 'Inverter-Datasheet.pdf · Faqja 3 (klikoni një pasazh për ta theksuar)',
     lines: ['Rendimenti maksimal MPPT arrin 96,4% në 400 V AC.', 'Ulja termike e fuqisë nis mbi 45 °C temperaturë ambienti.', 'Shtrembërimi harmonik total mbetet nën 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Theksimet në shënimin anësor',
