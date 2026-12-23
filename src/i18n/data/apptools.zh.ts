@@ -6,7 +6,7 @@ export const appTools: AppTools = {
   tabsAria: '内置工作流工具',
   tabs: { rankS: '决定先做什么', rankE: '两两排名', typS: '整洁的 PDF', typE: 'Typst PDF', pdfS: 'PDF 高亮', pdfE: 'PDF 阅读器', opsS: '放心重命名', opsE: '重命名与替换', safeS: '照片隐私与备份', safeE: 'EXIF 与备份', quick: '速记' },
   beta: 'Beta',
-  planned: 'v0.1.0 之后',
+  planned: 'v0.1.0 包含',
   rank: {
     say: '要做的事太多？每次只比较两个任务，选出更重要的那个。Octapse 会把它们分成“先做”和“稍后”两组。',
     pairs: [['起草论文大纲', '复核 Q1 预算'], ['完成讲座笔记', '平衡 S3 节拍'], ['确定微电网储能容量', '核对 API 运行手册']],
@@ -46,7 +46,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: '第一个版本之后推出：点一下 PDF 里的句子，就能把它复制到笔记里，并附上回到那一页的链接。',
-    hint: '计划在 v0.1.0 之后推出的预览：点击一段文字，看看带页码链接的 Markdown 引用会怎样工作。',
+    hint: 'v0.1.0 预览：点击一段文字，看看带页码链接的 Markdown 引用会怎样工作。',
     pageH: 'Inverter-Datasheet.pdf · 第 3 页（点击一段文字即可高亮）',
     lines: ['400 V AC 下 MPPT 峰值效率达到 96.4%。', '环境温度高于 45 °C 时开始热降额。', '总谐波失真保持在 2.5% THD 以下。'],
     notesH: 'Microgrid-PV.md · 附属高亮',

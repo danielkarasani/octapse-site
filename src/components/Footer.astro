@@ -11,6 +11,8 @@ const t = chrome[lang];
 const year = new Date().getFullYear();
 // /support is the address the store listings carry, so it never shows the donation link (donateOn, site.ts).
 const onSupport = basePath(Astro.url) === '/support';
+// The footer's second row, labelled "Support" (owner, 2026-12-23): every way to get or give support.
+const supportGroup = ['/support', '/contribute'];
 const donate = donateOn && !onSupport;
 // Translated pages: a prefilled issue in the translations repository's "Translation error" form, naming this page.
 const page = Astro.url.pathname.replace(/(\/index)?\.html$/, ''); // the address visitors see, without .html
@@ -22,8 +24,13 @@ const fixUrl = lang === 'en' ? '' : `${site.translateUrl}/issues/new?${new URLSe
   <div class="wrap">
     <nav aria-label={t.footNav}>
       <ul>
-        {footerNav.map((item) => <li><a href={localize(item.href, lang)}>{t.foot[item.href]}</a></li>)}
+        {footerNav.filter((item) => !supportGroup.includes(item.href)).map((item) => <li><a href={localize(item.href, lang)}>{t.foot[item.href]}</a></li>)}
+      </ul>
+      <ul class="foot-support" aria-label={t.supportGroup}>
+        <li class="foot-label" aria-hidden="true">{t.supportGroup}</li>
+        {supportGroup.map((href) => <li><a href={localize(href, lang)}>{t.foot[href]}</a></li>)}
         {donate && <li><a href={localize('/donate', lang)}>{t.donate}</a></li>}
+        <li><a href={site.translateUrl}>{t.helpTranslate}</a></li>
       </ul>
     </nav>
     <div class="foot-langs">
@@ -31,7 +38,6 @@ const fixUrl = lang === 'en' ? '' : `${site.translateUrl}/issues/new?${new URLSe
         <summary>{t.langList}{colon[lang]} <span lang={langTags[lang]}>{langNames[lang]}</span></summary>
         <LangList />
       </details>
-      <a href={site.translateUrl}>{t.helpTranslate}</a>
     </div>
     {fixUrl && <p class="foot-fix">{!nativeChecked.includes(lang) && <span>{t.draftNote} </span>}<a href={fixUrl}>{t.fixTranslation}</a></p>}
     <p class="no-track">{t.noTrack}</p>

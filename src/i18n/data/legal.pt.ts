@@ -60,7 +60,7 @@ export const legal: LegalText = {
   ledeExpert: 'Informações sobre o responsável exigidas pela lei italiana (D.Lgs. 70/2003, art. 7).',
   aria: 'Responsável pelo site',
   draft: 'Rascunho: este texto ainda não foi revisado por um advogado. A versão em italiano (Note legali) será a que vale juridicamente.',
-  labels: { publisher: 'Responsável', seat: 'Com sede em', mail: 'E-mail' },
+  labels: { publisher: 'Responsável', seat: 'Com sede em', address: 'Endereço', mail: 'E-mail' },
   slots: { publisher: 'responsável pelo site', contact: 'endereço de contato' },
   seat: 'Merano, Tirol do Sul, Itália',
   simpleHtml: 'Uma pergunta sobre o app, ou algo que não funciona? A {support} explica como falar com a gente. O que acontece com seus dados está na {privacy}.',

@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Vestavěné pracovní nástroje',
   tabs: { rankS: 'Vybrat, co je první', rankE: 'Řazení do pořadí po dvojicích', typS: 'Úhledná PDF', typE: 'PDF přes Typst', pdfS: 'Zvýraznění v PDF', pdfE: 'Čtečka PDF', opsS: 'Bezpečné přejmenování', opsE: 'Přejmenovat a nahradit', safeS: 'Soukromí fotek a zálohy', safeE: 'EXIF a zálohy', quick: 'Rychlý zápis' },
   beta: 'Beta',
-  planned: 'Po verzi v0.1.0',
+  planned: 'Ve verzi v0.1.0',
   rank: {
     say: 'Moc práce najednou? Porovnej vždy jen dva úkoly a vyber ten důležitější. Octapse je rozdělí do skupiny „teď“ a skupiny „později“.',
     pairs: [['Připravit osnovu diplomky', 'Projít rozpočet na 1. čtvrtletí'], ['Dokončit poznámky z přednášky', 'Vyvážit takt S3'], ['Dimenzovat BESS mikrosítě', 'Ověřit runbook API']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Přijde po první verzi: klikni na větu v PDF a zkopíruješ ji do poznámek i s odkazem zpět na její stránku.',
-    hint: 'Plánovaný náhled po v0.1.0: klikni na pasáž a uvidíš, jak budou fungovat citace v Markdownu propojené se stránkou.',
+    hint: 'Náhled verze v0.1.0: klikni na pasáž a uvidíš, jak budou fungovat citace v Markdownu propojené se stránkou.',
     pageH: 'Inverter-Datasheet.pdf · Strana 3 (kliknutím na pasáž ji zvýrazníš)',
     lines: ['Nejvyšší účinnost MPPT dosahuje 96,4 % při 400 V AC.', 'Tepelné snižování výkonu začíná nad 45 °C okolí.', 'Celkové harmonické zkreslení zůstává pod 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Zvýraznění v doprovodné poznámce',

@@ -59,7 +59,7 @@ export const legal: LegalText = {
   ledeExpert: 'Aagabe zum Herausgeber nach italiänischem Rächt (D.Lgs. 70/2003, Art. 7).',
   aria: 'Herausgeber',
   draft: 'Entwurf: De Text isch no nöd vo emne Aawalt prüeft worde. Verbindlich wird di italiänisch Fassig (Note legali).',
-  labels: { publisher: 'Herausgeber', seat: 'Sitz', mail: 'E-Mail' },
+  labels: { publisher: 'Herausgeber', seat: 'Sitz', address: 'Adrässe', mail: 'E-Mail' },
   slots: { publisher: 'Herausgeber', contact: 'Kontaktadrässe' },
   seat: 'Meran, Südtirol, Italie',
   simpleHtml: 'E Frag zur App, oder öppis lauft nöd? Uf de {support} staht, wie du eus erreichsch. Was mit dine Date passiert, staht uf de {privacy}.',

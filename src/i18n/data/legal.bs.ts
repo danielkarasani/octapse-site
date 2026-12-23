@@ -63,7 +63,7 @@ export const legal: LegalText = {
   ledeExpert: 'Podaci o izdavaču koje zahtijeva italijanski zakon (D.Lgs. 70/2003, čl. 7).',
   aria: 'Izdavač',
   draft: 'Nacrt: ovaj tekst još nije pregledao pravnik. Obavezujuća će biti italijanska verzija (Note legali).',
-  labels: { publisher: 'Izdavač', seat: 'Sjedište', mail: 'E-mail' },
+  labels: { publisher: 'Izdavač', seat: 'Sjedište', address: 'Adresa', mail: 'E-mail' },
   slots: { publisher: 'izdavač', contact: 'adresa za kontakt' },
   seat: 'Merano, Južni Tirol, Italija',
   simpleHtml: 'Imaš pitanje o aplikaciji ili nešto ne radi? Kako nas kontaktirati, piše na {support}. Šta se dešava s tvojim podacima, piše na {privacy}.',

@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Eingebaute Werkzeuge fir den Arbeitsablauf',
   tabs: { rankS: 'Wähl, wos zerst kimmp', rankE: 'Paarweiser Vergleich', typS: 'Ordentliche PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierungen', pdfE: 'PDF-Reader', opsS: 'Sicher umbenennen', opsE: 'Umbenennen & ersetzn', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnellerfassung' },
   beta: 'Beta',
-  planned: 'Kimmp noch v0.1.0',
+  planned: 'In v0.1.0',
   rank: {
     say: 'Zu viel zu tuan? Vergleich immer nur zwei Aufgobn und wähl die wichtigere. Octapse sortiert sie in a Gruppe fir zerst und oane fir später.',
     pairs: [['Gliederung fir die Abschlussarbeit entwerfn', 'Q1-Budget prüfn'], ['Vorlesungsnotizn fertig mochn', 'Takt an Station S3 abstimmen'], ['Microgrid-BESS auslegn', 'API-Runbook prüfn']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'Kimmp noch der ersten Version: Klick in an PDF auf an Satz, um ihn in deine Notizn zu kopiern, mit an Link zruck zu seiner Seite.',
-    hint: 'Geplante Vorschau fir noch v0.1.0: Klick auf a Passage, um zu sehn, wia seitenverknüpfte Markdown-Zitate funktioniern werdn.',
+    hint: 'Vorschau auf v0.1.0: Klick auf a Passage, um zu sehn, wia seitenverknüpfte Markdown-Zitate funktioniern werdn.',
     pageH: 'Inverter-Datasheet.pdf · Seite 3 (klick auf a Passage, um sie zu markiern)',
     lines: ['Der MPPT-Spitzenwirkungsgrad erreicht 96,4 % bei 400 V AC.', 'Die thermische Leistungsreduzierung beginnt iber 45 °C Umgebungstemperatur.', 'Der Klirrfaktor bleibt unter 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Markierungen in der Begleitnotiz',

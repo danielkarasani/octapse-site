@@ -13,13 +13,18 @@ export const site = {
 
   // Owner decisions and slots that stay empty until decided (BRIEF.md §3).
   publisher: 'Daniel Karasani', // O-18: publisher name for the footer, /legal and /privacy (owner, 2026-12-19)
+  // EDIT: contact e-mail. Also change public/.well-known/security.txt.
   contactEmail: 'octapse@proton.me', // O-52 (owner, 2026-12-19: Proton Mail): support and legal contact
+  // EDIT: registered address. While the next line is commented out, /legal shows the town (Merano). To show a full
+  // address instead, in every language: delete the two slashes and write the real address between the quotes.
+  // registeredAddress: 'Street and number, 39012 Merano (BZ), Italy',
   vatNumber: '', // VAT number (Partita IVA); shown only when filled
   privacyLastChanged: '2026-12-22', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
   // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
   // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
   // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.
   // Filled in by the owner on 2026-12-19 (set up through the e-mail and donations guide session).
+  // EDIT: donation links. An empty '' hides that button.
   donate: {
     kofi: 'https://ko-fi.com/octapse', // e.g. 'https://ko-fi.com/<name>'
     stripe: 'https://buy.stripe.com/6oUdRa5JXa1F0ByckR1wY00', // a Stripe Payment Link with "customers choose what to pay", e.g. 'https://buy.stripe.com/<id>'
@@ -29,6 +34,7 @@ export const site = {
     liberapay: 'https://liberapay.com/Octapse', // e.g. 'https://liberapay.com/<name>'
   },
   // Public repository of the app's translations and term lists (MIT): "Help translate Octapse" in the footer and on /support.
+  // EDIT: GitHub links.
   translateUrl: 'https://github.com/danielkarasani/octapse-translations',
   // Bug reports and ideas: the Issues tab of the public download repository (owner 2026-12-19), on /contribute.
   issuesUrl: 'https://github.com/danielkarasani/octapse-releases/issues',

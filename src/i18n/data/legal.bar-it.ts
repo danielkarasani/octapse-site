@@ -59,7 +59,7 @@ export const legal: LegalText = {
   ledeExpert: 'Angaben zum Herausgeber noch italienischem Recht (D.Lgs. 70/2003, Art. 7).',
   aria: 'Herausgeber',
   draft: 'Entwurf: Der Text isch no nit va an Anwalt gprüft worn. Verbindlich werd die italienische Fassung (Note legali) sein.',
-  labels: { publisher: 'Herausgeber', seat: 'Sitz', mail: 'E-Mail' },
+  labels: { publisher: 'Herausgeber', seat: 'Sitz', address: 'Adress', mail: 'E-Mail' },
   slots: { publisher: 'Herausgeber', contact: 'Kontaktadresse' },
   seat: 'Meran, Südtirol, Italien',
   simpleHtml: 'A Frage zur App, oder geat eppes nit? Auf der {support} steht, wia du ins erreichsch. Wos mit deine Daten passiert, steht auf der {privacy}.',

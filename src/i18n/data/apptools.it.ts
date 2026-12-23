@@ -6,7 +6,7 @@ export const appTools: AppTools = {
   tabsAria: 'Strumenti di lavoro integrati',
   tabs: { rankS: 'Scegli cosa viene prima', rankE: 'Classifica a coppie', typS: 'PDF ordinati', typE: 'PDF Typst', pdfS: 'Evidenziazioni PDF', pdfE: 'Lettore PDF', opsS: 'Rinomina in sicurezza', opsE: 'Rinomina & sostituisci', safeS: 'Privacy delle foto & backup', safeE: 'EXIF & backup', quick: 'Cattura rapida' },
   beta: 'Beta',
-  planned: 'Dopo la v0.1.0',
+  planned: 'Nella v0.1.0',
   rank: {
     say: 'Troppe cose da fare? Confronta solo due attività alla volta e scegli quella che conta di più. Octapse le divide in un gruppo da fare prima e uno da fare dopo.',
     pairs: [['Abbozzare la scaletta della tesi', 'Rivedere il budget del Q1'], ['Finire gli appunti della lezione', 'Bilanciare il takt di S3'], ['Dimensionare il BESS della microrete', 'Verificare il runbook dell’API']],
@@ -46,7 +46,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'In arrivo dopo la prima versione: fai clic su una frase in un PDF per copiarla nelle tue note, con un link alla sua pagina.',
-    hint: 'Anteprima prevista dopo la v0.1.0: fai clic su un passaggio per vedere come funzioneranno le citazioni Markdown collegate alla pagina.',
+    hint: 'Anteprima della v0.1.0: fai clic su un passaggio per vedere come funzioneranno le citazioni Markdown collegate alla pagina.',
     pageH: 'Inverter-Datasheet.pdf · Pagina 3 (fai clic su un passaggio per evidenziarlo)',
     lines: ['L’efficienza MPPT di picco raggiunge il 96,4% a 400 V AC.', 'Il declassamento termico inizia sopra i 45 °C ambiente.', 'La distorsione armonica totale resta sotto il 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Evidenziazioni nella nota a fianco',

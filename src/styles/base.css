@@ -213,6 +213,7 @@ main > .page-head + section:not(.band):not(.endframe) { background: none; paddin
 }
 .site-foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.35rem; list-style: none; padding: 0; margin: 0 0 1rem; }
 .site-foot a { color: var(--fg-secondary); display: inline-flex; align-items: center; min-height: var(--target); text-decoration: none; font-weight: 500; }
+.foot-label { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; color: var(--fg); }
 .site-foot a:hover { color: var(--accent); }
 .no-track { font-size: var(--text-sm); font-weight: 600; color: var(--fg); }
 .foot-langs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1rem; margin: 0 0 0.75rem; font-size: var(--text-sm); color: var(--muted); }

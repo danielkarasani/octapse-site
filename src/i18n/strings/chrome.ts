@@ -29,6 +29,7 @@ export type Chrome = {
   toLight: string;
   language: string; // aria-label of the language picker
   langList: string; // footer label before the language links
+  supportGroup: string; // footer: label before Help, Contribute, Donate and the translation link
   donate: string;
   noTrack: string;
   helpTranslate: string; // footer link to site.translateUrl
@@ -71,6 +72,7 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Switch to light theme',
     language: 'Language',
     langList: 'Language',
+    supportGroup: 'Support',
     donate: 'Donate',
     noTrack: 'This site uses no cookies and no tracking.',
     helpTranslate: 'Help translate Octapse',
@@ -111,6 +113,7 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Zum hellen Design wechseln',
     language: 'Sprache',
     langList: 'Sprache',
+    supportGroup: 'Support',
     donate: 'Spenden',
     noTrack: 'Diese Website verwendet keine Cookies und kein Tracking.',
     helpTranslate: 'Hilf beim Übersetzen von Octapse',
@@ -151,6 +154,7 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Passa al tema chiaro',
     language: 'Lingua',
     langList: 'Lingua',
+    supportGroup: 'Supporto',
     donate: 'Donare',
     noTrack: 'Questo sito non usa cookie né tracciamento.',
     helpTranslate: 'Aiuta a tradurre Octapse',
@@ -191,6 +195,7 @@ export const chrome: Dict<Chrome> = {
     toLight: 'Kalo te tema e çelët',
     language: 'Gjuha',
     langList: 'Gjuha',
+    supportGroup: 'Mbështetje',
     donate: 'Dhuroni',
     noTrack: 'Ky sajt nuk përdor as cookies, as gjurmim.',
     helpTranslate: 'Ndihmoni në përkthimin e Octapse',
@@ -231,6 +236,7 @@ export const chrome: Dict<Chrome> = {
     toLight: '切换到浅色主题',
     language: '语言',
     langList: '语言',
+    supportGroup: '支持',
     donate: '捐助',
     noTrack: '本网站不使用 Cookie，也不做任何跟踪。',
     helpTranslate: '帮助翻译 Octapse',

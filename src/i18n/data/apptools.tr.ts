@@ -7,7 +7,7 @@ export const appTools: AppTools = {
   tabsAria: 'Yerleşik çalışma araçları',
   tabs: { rankS: 'Önce neyin geleceğini seç', rankE: 'İkili sıralama', typS: 'Düzenli PDF’ler', typE: 'Typst ile PDF', pdfS: 'PDF’te vurgular', pdfE: 'PDF okuyucu', opsS: 'Güvenle yeniden adlandır', opsE: 'Yeniden adlandır ve değiştir', safeS: 'Fotoğraf gizliliği ve yedekler', safeE: 'EXIF ve yedekler', quick: 'Hızlı not' },
   beta: 'Beta',
-  planned: 'v0.1.0 sonrasında',
+  planned: 'v0.1.0 ile',
   rank: {
     say: 'Yapacak çok şey mi var? Aynı anda yalnızca iki görevi karşılaştır ve daha önemli olanı seç. Octapse onları bir “önce” grubuna ve bir “sonra” grubuna ayırır.',
     pairs: [['Tez taslağını çıkar', '1. çeyrek bütçesini gözden geçir'], ['Ders notlarını bitir', 'S3 takt dengesini kur'], ['Mikro şebeke BESS boyutunu hesapla', 'API runbook’unu doğrula']],
@@ -47,7 +47,7 @@ export const appTools: AppTools = {
   },
   pdf: {
     say: 'İlk sürümden sonra gelecek: bir PDF’teki cümleye tıkla, sayfasına geri bağlantısıyla birlikte notlarına kopyalansın.',
-    hint: 'v0.1.0 sonrası için planlanan önizleme: sayfaya bağlı Markdown alıntılarının nasıl çalışacağını görmek için bir pasaja tıkla.',
+    hint: 'v0.1.0 önizlemesi: sayfaya bağlı Markdown alıntılarının nasıl çalışacağını görmek için bir pasaja tıkla.',
     pageH: 'Inverter-Datasheet.pdf · Sayfa 3 (vurgulamak için bir pasaja tıkla)',
     lines: ['En yüksek MPPT verimi 400 V AC’de %96,4’e ulaşır.', 'Isıl güç düşürme 45 °C ortam sıcaklığının üstünde başlar.', 'Toplam harmonik bozulma %2,5 THD’nin altında kalır.'],
     notesH: 'Microgrid-PV.md · Yan dosyadaki vurgular',

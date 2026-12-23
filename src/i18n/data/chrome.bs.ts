@@ -17,6 +17,7 @@ export const chrome: Chrome = {
   toLight: 'Prebaci na svijetlu temu',
   language: 'Jezik',
   langList: 'Jezik',
+  supportGroup: 'Podrška',
   donate: 'Doniraj',
   noTrack: 'Ova stranica ne koristi kolačiće i ne prati posjetioce.',
   helpTranslate: 'Pomozi prevesti Octapse',

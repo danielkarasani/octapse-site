@@ -62,7 +62,7 @@ export type LegalText = {
   ledeExpert: string;
   aria: string;
   draft: string;
-  labels: { publisher: string; seat: string; mail: string };
+  labels: { publisher: string; seat: string; address: string; mail: string };
   slots: { publisher: string; contact: string };
   seat: string; // the town, region and country the publisher is based in
   simpleHtml: string;
@@ -319,7 +319,7 @@ export const legal: Dict<LegalText> = {
     ledeExpert: 'Publisher information required by Italian law (D.Lgs. 70/2003, art. 7).',
     aria: 'Publisher',
     draft: 'Draft: this text has not been checked by a lawyer yet. The Italian version (Note legali) will be the binding one.',
-    labels: { publisher: 'Publisher', seat: 'Based in', mail: 'E-mail' },
+    labels: { publisher: 'Publisher', seat: 'Based in', address: 'Registered address', mail: 'E-mail' },
     slots: { publisher: 'publisher', contact: 'contact address' },
     seat: 'Merano, South Tyrol, Italy',
     simpleHtml: 'A question about the app, or something that does not work? The {support} says how to reach us. What happens to your data is on the {privacy}.',
@@ -335,7 +335,7 @@ export const legal: Dict<LegalText> = {
     ledeExpert: 'Angaben zum Herausgeber nach italienischem Recht (D.Lgs. 70/2003, Art. 7).',
     aria: 'Herausgeber',
     draft: 'Entwurf: Dieser Text wurde noch nicht anwaltlich geprüft. Verbindlich wird die italienische Fassung (Note legali) sein.',
-    labels: { publisher: 'Herausgeber', seat: 'Sitz', mail: 'E-Mail' },
+    labels: { publisher: 'Herausgeber', seat: 'Sitz', address: 'Anschrift', mail: 'E-Mail' },
     slots: { publisher: 'Herausgeber', contact: 'Kontaktadresse' },
     seat: 'Meran, Südtirol, Italien',
     simpleHtml: 'Eine Frage zur App, oder funktioniert etwas nicht? Auf der {support} steht, wie du uns erreichst. Was mit deinen Daten passiert, steht auf der {privacy}.',
@@ -351,7 +351,7 @@ export const legal: Dict<LegalText> = {
     ledeExpert: 'Informazioni su chi pubblica il sito, richieste dalla legge italiana (D.Lgs. 70/2003, art. 7).',
     aria: 'Titolare del sito',
     draft: 'Bozza: questo testo non è ancora stato controllato da un avvocato. Questa versione italiana sarà quella vincolante.',
-    labels: { publisher: 'Titolare del sito', seat: 'Sede', mail: 'E-mail' },
+    labels: { publisher: 'Titolare del sito', seat: 'Sede', address: 'Indirizzo', mail: 'E-mail' },
     slots: { publisher: 'titolare', contact: 'indirizzo di contatto' },
     seat: 'Merano, Alto Adige, Italia',
     simpleHtml: 'Hai una domanda sull’app, o qualcosa non funziona? La {support} spiega come raggiungerci. Cosa succede ai tuoi dati è scritto nella {privacy}.',
@@ -367,7 +367,7 @@ export const legal: Dict<LegalText> = {
     ledeExpert: 'Informacioni për botuesin që kërkon ligji italian (D.Lgs. 70/2003, neni 7).',
     aria: 'Botuesi',
     draft: 'Version paraprak: ky tekst nuk është kontrolluar ende nga një avokat. Versioni në italisht (Note legali) do të jetë ai detyrues.',
-    labels: { publisher: 'Botuesi', seat: 'Me qendër në', mail: 'E-mail' },
+    labels: { publisher: 'Botuesi', seat: 'Me qendër në', address: 'Adresa', mail: 'E-mail' },
     slots: { publisher: 'botuesi', contact: 'adresa e kontaktit' },
     seat: 'Merano, Tiroli i Jugut, Itali',
     simpleHtml: 'Keni një pyetje për aplikacionin, apo diçka nuk punon? Në {support} shpjegohet si të na kontaktoni. Çfarë ndodh me të dhënat tuaja, e gjeni në {privacy}.',
@@ -383,7 +383,7 @@ export const legal: Dict<LegalText> = {
     ledeExpert: '依据意大利法律（D.Lgs. 70/2003，第 7 条）须提供的发布者信息。',
     aria: '发布者',
     draft: '草稿：本文本尚未经过律师审核。具有约束力的将是意大利语版本（Note legali）。',
-    labels: { publisher: '发布者', seat: '所在地', mail: '电子邮件' },
+    labels: { publisher: '发布者', seat: '所在地', address: '注册地址', mail: '电子邮件' },
     slots: { publisher: '发布者', contact: '联系地址' },
     seat: '意大利南蒂罗尔梅拉诺',
     simpleHtml: '对应用有疑问，或者有东西不能用？{support}说明了如何联系我们。你的数据会怎样，请看{privacy}。',

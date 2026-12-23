@@ -2,12 +2,13 @@
 
 The Octapse website: static pages built with [Astro](https://astro.build), with no client framework and no tracking.
 
-**Live:** https://octapse-site.octapse.workers.dev. It is hidden from search engines until launch, and every push to `main` redeploys it.
+**Live:** https://octapse-site.octapse.workers.dev. Search engines may list it since 19 December 2026, and every push to `main` redeploys it.
 
 ## Documentation
 
 | File | Read it when you… |
 |---|---|
+| [EDITING.md](EDITING.md) | want to change a link, a text, a picture or a file yourself, step by step |
 | [DEPLOY.md](DEPLOY.md) | publish, check or roll back the live site; set up Cloudflare or a domain; want to know the costs |
 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | change how anything looks, swap in screenshots, add a page, or edit copy |
 | [BRIEF.md](BRIEF.md) | need to know what the site may say, its pages, the gates (switches) and the hard limits |
@@ -82,5 +83,5 @@ sudo dnf install nodejs git
 | Feature texts (home tabs and /features) | `src/data/features.ts` |
 | Switching guides (/migrate) | `src/data/apps.ts` |
 | Colours, fonts, spacing, motion | `src/styles/tokens.css` |
-| Page text | `src/pages/*.astro` |
+| Page text | `src/i18n/strings/` and `src/i18n/data/` ([EDITING.md](EDITING.md) §4) |
 | Cloudflare settings and security headers | `wrangler.jsonc`, `public/_headers` |

@@ -115,7 +115,7 @@ const en: AppTools = {
   tabsAria: 'Built-in workflow tools',
   tabs: { rankS: 'Choose what comes first', rankE: 'Pairwise ranking', typS: 'Tidy PDFs', typE: 'Typst PDF', pdfS: 'PDF highlights', pdfE: 'PDF reader', opsS: 'Rename safely', opsE: 'Rename & replace', safeS: 'Photo privacy & backups', safeE: 'EXIF & backups', quick: 'Quick capture' },
   beta: 'Beta',
-  planned: 'After v0.1.0',
+  planned: 'In v0.1.0',
   rank: {
     say: 'Too much to do? Compare just two tasks at a time and pick the one that matters more. Octapse sorts them into a first group and a later group.',
     pairs: [['Draft thesis outline', 'Review Q1 budget'], ['Finish lecture notes', 'Balance S3 takt'], ['Size microgrid BESS', 'Verify API runbook']],
@@ -155,7 +155,7 @@ const en: AppTools = {
   },
   pdf: {
     say: 'Coming after the first version: click a sentence in a PDF to copy it into your notes, with a link back to its page.',
-    hint: 'Planned post-v0.1.0 preview: click a passage to see how page-linked Markdown citations will work.',
+    hint: 'Preview of v0.1.0: click a passage to see how page-linked Markdown citations will work.',
     pageH: 'Inverter-Datasheet.pdf · Page 3 (click a passage to highlight)',
     lines: ['Peak MPPT efficiency reaches 96.4% at 400 V AC.', 'Thermal derating starts above 45 °C ambient.', 'Total harmonic distortion stays under 2.5% THD.'],
     notesH: 'Microgrid-PV.md · Sidecar highlights',

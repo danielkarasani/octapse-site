@@ -72,6 +72,7 @@ export const legal: LegalText = {
   labels: {
     publisher: '運営者',
     seat: '所在地',
+    address: '住所',
     mail: 'メール',
   },
   slots: {
