@@ -7,4 +7,4 @@ Before changing anything, read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [BRIEF.m
 - Gates in `src/config/site.ts` decide what is shown; never turn one on without its condition (BRIEF.md §3).
 - Never write the words "AI", "free", "Pro" or "open source" on a page; no exclamation marks; no unbacked numbers.
 - `npm run build` must pass before every push.
-- Treat this repository as public, also while it is private: it can be made public at any time. Never write legal, tax, money or personal matters of the owner here, nor the reasons behind owner decisions or open to-dos: they belong in the app repository (`docs/marketing/WEBSITE_NOTES.md`).
+- This repository is public. Never write legal, tax, money or personal matters of the owner here, nor the reasons behind owner decisions or open to-dos: they belong in the app repository (`docs/marketing/WEBSITE_NOTES.md`).

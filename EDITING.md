@@ -25,6 +25,7 @@ For small changes without an AI: a link, an address, a text, a picture, a file. 
 | Contact e-mail | `src/config/site.ts`, then `public/.well-known/security.txt` | `EDIT: contact e-mail` |
 | Add the full address on the Legal page | `src/config/site.ts` | `EDIT: registered address` |
 | The town on the Legal page | `src/i18n/strings/legal.ts` and `src/i18n/data/legal.<language>.ts` | `seat: '` |
+| The link behind the publisher's name (footer, Legal page) | `src/config/site.ts` | `EDIT: the publisher's own website` |
 | VAT number (Partita IVA) | `src/config/site.ts` | `vatNumber` |
 | Donation links | `src/config/site.ts` | `EDIT: donation links` |
 | GitHub links (translations, bug reports) | `src/config/site.ts` | `EDIT: GitHub links` |
