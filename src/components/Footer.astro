@@ -41,6 +41,6 @@ const fixUrl = lang === 'en' ? '' : `${site.translateUrl}/issues/new?${new URLSe
     </div>
     {fixUrl && <p class="foot-fix">{!nativeChecked.includes(lang) && <span>{t.draftNote} </span>}<a href={fixUrl}>{t.fixTranslation}</a></p>}
     <p class="no-track">{t.noTrack}</p>
-    {site.publisher && <p class="small">© {year} {site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
+    {site.publisher && <p class="small">© {year} {site.publisherUrl ? <a href={site.publisherUrl}>{site.publisher}</a> : site.publisher}{site.vatNumber && <> · Partita IVA {site.vatNumber}</>}</p>}
   </div>
 </footer>

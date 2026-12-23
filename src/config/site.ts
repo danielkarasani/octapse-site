@@ -13,6 +13,8 @@ export const site = {
 
   // Owner decisions and slots that stay empty until decided (BRIEF.md §3).
   publisher: 'Daniel Karasani', // O-18: publisher name for the footer, /legal and /privacy (owner, 2026-12-19)
+  // EDIT: the publisher's own website. The name in the footer and on /legal links to it; '' shows the name without a link.
+  publisherUrl: 'https://danielkarasani.github.io/',
   // EDIT: contact e-mail. Also change public/.well-known/security.txt.
   contactEmail: 'octapse@proton.me', // O-52 (owner, 2026-12-19: Proton Mail): support and legal contact
   // EDIT: registered address. While the next line is commented out, /legal shows the town (Merano). To show a full

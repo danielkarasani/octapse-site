@@ -29,7 +29,7 @@ const fill = (s: string, privacyText: string, supportText: string) =>
   <section class="prose" aria-label={t.aria}>
     {gates.legalDraft && <p class="notice">{t.draft}</p>}
     <dl class="facts">
-      <dt>{t.labels.publisher}</dt><dd>{slot(site.publisher, t.slots.publisher)}</dd>
+      <dt>{t.labels.publisher}</dt><dd>{site.publisher && site.publisherUrl ? <a href={site.publisherUrl}>{site.publisher}</a> : slot(site.publisher, t.slots.publisher)}</dd>
       {address
         ? <><dt>{t.labels.address}</dt><dd>{address}</dd></>
         : <><dt>{t.labels.seat}</dt><dd>{t.seat}</dd></>}
