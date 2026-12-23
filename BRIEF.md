@@ -69,6 +69,7 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 |---|---|---|
 | `windows` | "and Windows" in the sub-line, the full Windows card, the FAQ line | Windows has passed its first-boot check on real machines |
 | `appNames` | Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, Nextcloud, Syncthing …), the `/migrate` app cards, the guide pages | The owner decides O-38, and each guide has been checked against the release |
+| `comparison` | `/guides/compare`: Octapse beside nine named apps, a source per statement (`src/data/compare.ts`) | The owner approves the published text; the sources are at most three months old |
 | `releaseFeatures` | Planner, optional modules, repeating tasks, Typst | The linked release contains them; turn it off before go-live if it does not |
 | `syncBeta` | Sync lines, marked Beta | The sync module is in the linked release |
 | `downloadSizes` | Sizes in the proof list (from `releases.json`) | Sizes are taken from the release notes after the device pass |

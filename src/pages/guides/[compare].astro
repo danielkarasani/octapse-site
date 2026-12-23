@@ -1,0 +1,54 @@
+---
+// /guides/compare: Octapse beside other note apps, each cell with its source. Built only with gates.comparison (site.ts);
+// English like the other guides. Facts: src/data/compare.ts.
+import Base from '../../layouts/Base.astro';
+import '../../styles/features.css';
+import { gates } from '../../config/site';
+import { trademarkNotice } from '../../data/apps';
+import { compare, octapse, checked, type Question } from '../../data/compare';
+
+export function getStaticPaths() {
+  return gates.comparison ? [{ params: { compare: 'compare' } }] : [];
+}
+const tables: { id: string; h: string; cols: [Question, string][] }[] = [
+  { id: 'where', h: 'Where your notes live', cols: [['storage', 'Notes are kept as'], ['account', 'Account'], ['offline', 'Works offline'], ['sync', 'Second device']] },
+  { id: 'use', h: 'Devices, export and pen', cols: [['platforms', 'Runs on'], ['export', 'Export'], ['handwriting', 'Handwriting'], ['source', 'Source code']] },
+];
+const date = new Date(checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Octapse beside other note apps | Octapse" description="Where nine note apps keep your notes, how they sync and what they export, with a source for every statement.">
+  <section class="page-head">
+    <p class="kicker"><a href="/guides">Guides</a></p>
+    <h1>Octapse beside other note apps</h1>
+    <p class="lede">What each maker says about its own app, with the page it stands on. Each of these apps suits someone; this helps you see which one suits you.</p>
+  </section>
+  <section aria-label="How to read this">
+    <p class="notice">Octapse has no public version yet. Its rows describe what the first version is planned to hold. The other rows were read on {date} and can change.</p>
+  </section>
+  {tables.map((t) => (
+    <section>
+      <h2 id={t.id} class="cmp-h">{t.h}</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby={t.id}>
+        <table class="compare by-app">
+          <thead><tr><th scope="col">App</th>{t.cols.map(([, h]) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            <tr class="own"><th scope="row">Octapse</th>{t.cols.map(([q]) => <td>{octapse[q]}</td>)}</tr>
+            {compare.map((a) => (
+              <tr>
+                <th scope="row">{a.name}</th>
+                {t.cols.map(([q, h]) => {
+                  const f = a.facts[q];
+                  return <td>{f ? <>{f.value} <a class="src" href={f.url} aria-label={`Source: ${a.name}, ${h}`}>Source</a></> : <span class="none">Not stated on the pages read</span>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <section aria-label="Notes">
+    <p class="small">“Not stated” means the maker’s pages we read do not say it. It does not mean no. Found a mistake? <a href="/support">Tell us</a> and we correct it.</p>
+    <p class="small">{trademarkNotice}</p>
+  </section>
+</Base>
