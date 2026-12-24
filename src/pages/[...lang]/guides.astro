@@ -6,6 +6,8 @@ import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { langOf, langPaths, localize } from '../../i18n';
 import { guides } from '../../i18n/strings/guides';
+import { gates } from '../../config/site';
+import { compare } from '../../data/compare';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
@@ -28,6 +30,7 @@ const fill = (s: string) =>
     <div class="cards" data-spot>
       <a class="card" data-reveal href={localize('/migrate', lang)}><h3>{t.migrate.h}</h3><p class="only-simple">{t.migrate.simple}</p><p class="only-expert">{t.migrate.expert}</p><span class="more">{t.read}</span></a>
       <a class="card" data-reveal style="--d:60ms" href="#devices"><h3>{t.devices.h}</h3><p class="only-simple">{t.devices.simple}</p><p class="only-expert">{t.devices.expert}</p><span class="more">{t.read}</span></a>
+      {gates.comparison && <a class="card" data-reveal style="--d:120ms" href="/guides/compare"><h3>{t.compare.h}</h3><p>{t.compare.text.replace('{n}', String(compare.length))}</p><span class="more">{t.read}</span></a>}
     </div>
     <div class="prose guide-start" id="devices">
       <h3>{t.devices.h}</h3>

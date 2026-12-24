@@ -1,4 +1,5 @@
-// Facts for /guides/compare, one entry per app and question. Shown only with gates.comparison (site.ts).
+// EDIT: comparison table. Facts for /guides/compare, one entry per app and question, in the order shown. Shown only with
+// gates.comparison (site.ts). How to add, change, hide or delete an app: EDITING.md §3, "Change the app comparison".
 // Every value comes from the maker's own page: `url` is the page, `quote` the sentence that backs it. `null` = the pages
 // read did not say it, which is not a "no". Never fill a gap from memory. After a change, set `checked`.
 
@@ -6,9 +7,9 @@
 export type Fact = { value: string; quote: string; url: string; also?: string } | null;
 export type Question = 'storage' | 'account' | 'offline' | 'sync' | 'platforms' | 'export' | 'handwriting' | 'source';
 
-export const checked = '2026-12-23';
+export const checked = '2026-12-24';
 
-/** Octapse's own column: what the first version will hold. It is not released yet, and the page says so. */
+/** EDIT: Octapse's own row: what the first version will hold. While it is not released, the page says so. */
 export const octapse: Record<Question, string> = {
   storage: 'Markdown files in a folder you choose',
   account: 'None',
@@ -27,7 +28,7 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       storage: { value: "Markdown files on the device", quote: "Obsidian stores your notes locally as plain text Markdown files.", url: "https://obsidian.md/" },
       account: { value: "Not needed; only for payments and add-on services such as Sync", quote: "You only need an account for payments or add-on services, and you can permanently delete your account at any time.", url: "https://obsidian.md/license" },
       offline: { value: "Yes", quote: "Obsidian is designed to work even without an internet connection.", url: "https://obsidian.md/sync" },
-      sync: { value: "Own service (Sync), end-to-end encrypted", quote: "With Obsidian Sync, your data, including file names, is end-to-end encrypted.", url: "https://obsidian.md/privacy" },
+      sync: { value: "Own service (Sync), end-to-end encrypted; or iCloud, OneDrive, Google Drive, Syncthing, Git", quote: "With Obsidian Sync, your data, including file names, is end-to-end encrypted.", url: "https://obsidian.md/privacy", also: "https://obsidian.md/help/sync-notes" },
       platforms: { value: "Windows, macOS, Linux, Android, iOS", quote: "Seamlessly work across Mac, Windows, Linux, iOS, Android, and even headless on a server.", url: "https://obsidian.md/sync" },
       export: { value: "PDF; other formats not found on the pages read", quote: "You can now export notes to PDF on iOS and Android.", url: "https://obsidian.md/changelog/" },
       handwriting: { value: "On mobile since version 1.16, saved as an image", quote: "Draw with pen, marker, and eraser tools and embed the result as an image", url: "https://obsidian.md/changelog/" },
@@ -136,6 +137,97 @@ export const compare: { name: string; facts: Record<Question, Fact> }[] = [
       export: { value: "Markdown, Any-Block (JSON or Protobuf), PDF, HTML", quote: "PDF — a contained and shareable file.", url: "https://doc.anytype.io/anytype/data/import-and-export.md" },
       handwriting: null,
       source: { value: "Apps: source-available licence; protocols: MIT", quote: "Our applications, on the other hand, are distributed under a source available license.", url: "https://anytype.io/faq/" },
+    },
+  },
+  {
+    name: "OneNote",
+    facts: {
+      storage: { value: "In notebooks; a shared notebook is kept in OneDrive or SharePoint", quote: "To share a OneNote notebook, it must be saved in OneDrive or a SharePoint site.", url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook" },
+      account: null,
+      offline: null,
+      sync: { value: "Microsoft’s cloud storage; end-to-end encryption not stated", quote: "OneNote is a versatile digital notebook that allows you to capture thoughts, ideas, and to-dos, and sync them across all your devices.", url: "https://support.microsoft.com/en-us/topic/146efaac-d372-4412-abde-e00151ac202d", also: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook" },
+      platforms: { value: "Windows, macOS, Android, iOS, web", quote: "OneNote is available on multiple platforms:", url: "https://support.microsoft.com/en-us/topic/146efaac-d372-4412-abde-e00151ac202d" },
+      export: { value: "PDF; whole notebooks as OneNote files, from the web version and a personal OneDrive", quote: "Exporting notebooks through OneNote for the web is only available for notebooks stored on personal OneDrive accounts.", url: "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309", also: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/export-notes-from-onenote-as-a-pdf" },
+      handwriting: { value: "Built in", quote: "OneNote lets you draw, sketch, or write notes with your finger, a pen, or even a mouse.", url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/draw-and-sketch-notes-in-onenote" },
+      source: null,
+    },
+  },
+  {
+    name: "Capacities",
+    facts: {
+      storage: { value: "On the maker’s servers, with a copy on the device", quote: "All changes you make to your notes are stored locally and will be synchronized with the cloud when you're online.", url: "https://docs.capacities.io/misc/offline-support" },
+      account: { value: "Log-in needed", quote: "After you login, Capacities will automatically download all your notes to your device.", url: "https://docs.capacities.io/misc/offline-support" },
+      offline: { value: "Yes, once the notes are downloaded; some features need a connection", quote: "You can work offline and your changes will get synchronized as soon as you're back online.", url: "https://docs.capacities.io/misc/offline-support" },
+      sync: { value: "Own service; not end-to-end encrypted, by the maker’s choice", quote: "Capacities is not end-to-end encrypted, and that is a deliberate choice.", url: "https://docs.capacities.io/more/end-to-end-encryption" },
+      platforms: { value: "Windows, macOS, Linux, Android, iOS, web", quote: "Your studio for your mind on every device: Mac, Windows, Linux, iPhone, iPad, Android and the web.", url: "https://capacities.io/download" },
+      export: { value: "Markdown, PDF, Word, LaTeX; CSV for lists", quote: "PDF, Word, and LaTeX exports need an internet connection.", url: "https://docs.capacities.io/reference/export" },
+      handwriting: { value: "Not at this time", quote: "There is no handwriting or freehand drawing at this time.", url: "https://docs.capacities.io/reference/whiteboards" },
+      source: null,
+    },
+  },
+  {
+    name: "Craft",
+    facts: {
+      storage: { value: "On the device and in the maker’s cloud; on Mac, iPhone and iPad also on the device only", quote: "Store your Craft documents locally on your device instead of in the cloud.", url: "https://support.craft.do/en/account-and-subscription/storage-and-recovery/external-locations", also: "https://support.craft.do/en/introduction/offline" },
+      account: { value: "Made with an e-mail address, Apple ID or Google", quote: "Get started with Craft by creating an account using email, Apple ID, or Google.", url: "https://support.craft.do/en/introduction/account-setup/create-account" },
+      offline: { value: "Yes; on Windows, Android and the web after a one-time setup", quote: "You can keep working in Craft without an internet connection, and your changes sync when you reconnect.", url: "https://support.craft.do/en/introduction/offline", also: "https://support.craft.do/en/introduction/platforms" },
+      sync: { value: "Own service, encrypted in transit and at rest; end-to-end not stated", quote: "Data encryption at rest and in transit", url: "https://www.craft.do/security" },
+      platforms: { value: "Windows, macOS, Android, iOS, web", quote: "Craft works across all your devices with native apps for macOS, iOS, Windows, and Android, plus a full-featured Web app.", url: "https://support.craft.do/en/introduction/platforms" },
+      export: { value: "PDF, Word, Markdown, CSV and other formats", quote: "Export documents and collections to PDF, Word, Markdown, CSV, and other formats.", url: "https://support.craft.do/en/import-and-export/export" },
+      handwriting: { value: "On iPhone and iPad", quote: "On iPhone and iPad, you can add quick drawings and handwriting notes to your documents.", url: "https://support.craft.do/en/write-and-edit/drawings" },
+      source: null,
+    },
+  },
+  {
+    name: "RemNote",
+    facts: {
+      storage: { value: "On the maker’s servers, or on one computer in a local knowledge base", quote: "No data in a local knowledge base is ever sent to our servers.", url: "https://help.remnote.com/en/articles/7974260-privacy-of-your-notes" },
+      account: { value: "Log-in needed", quote: "You will need a connection to download them and log in, but once you do, you can edit your notes or review your flashcards offline for as long as you want.", url: "https://help.remnote.com/en/articles/6752029-offline-mode" },
+      offline: { value: "Yes, in the desktop and mobile apps; limited in the browser", quote: "RemNote’s mobile and desktop apps work great offline.", url: "https://help.remnote.com/en/articles/6752029-offline-mode" },
+      sync: { value: "Own service, encrypted in transit and at rest; the maker says no end-to-end encryption at present", quote: "As noted above, we don’t currently offer end-to-end encryption, but we’re considering that as an extra layer of protection in the future.", url: "https://help.remnote.com/en/articles/7974260-privacy-of-your-notes" },
+      platforms: { value: "Windows, macOS, Linux, Android, iOS, web", quote: "You can work offline in either the web app or the desktop app, but the desktop app usually works better offline.", url: "https://help.remnote.com/en/articles/6752029-offline-mode", also: "https://www.remnote.com/download" },
+      export: { value: "Markdown, HTML, OPML, text, PDF, Anki, own format", quote: "You can export your notes and flashcards to a variety of file formats to share them with other applications or people who don't use RemNote.", url: "https://help.remnote.com/en/articles/7898019-exporting-and-printing-notes" },
+      handwriting: { value: "Built in; most of it with a subscription", quote: "Handwritten documents, image drawings, and inline drawings are RemNote Pro features.", url: "https://help.remnote.com/en/articles/15481434-handwriting-and-drawing-overview" },
+      source: null,
+    },
+  },
+  {
+    name: "AppFlowy",
+    facts: {
+      storage: null,
+      account: null,
+      offline: { value: "Yes", quote: "offline mode, which ensures access to your work even without an internet connection", url: "https://appflowy.com/blog/Best-Offline-Project-Management-Software-That-Gets-Work-Done" },
+      sync: { value: "Own service, or a server you host; the maker names end-to-end encryption for the self-hosted version", quote: "That’s why we offer the ultimate self-hosted collaboration software with features like end-to-end encryption, granular access controls, and full data ownership.", url: "https://appflowy.com/blog/Why-Privacy-Matters-in-Online-Workspace-Software", also: "https://appflowy.com/" },
+      platforms: { value: "Windows, macOS, Linux, Android, iOS, web", quote: "Available on macOS, Windows, Linux, iOS, Android, and the web, with seamless sync across devices.", url: "https://appflowy.com/" },
+      export: { value: "PDF; other formats not found on the pages read", quote: "PDF export", url: "https://appflowy.com/pricing" },
+      handwriting: null,
+      source: { value: "Published, AGPL-3.0", quote: "Distributed under the AGPLv3 License.", url: "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/main/README.md" },
+    },
+  },
+  {
+    name: "SiYuan",
+    facts: {
+      storage: { value: "Files in its own format (.sy, JSON) in a folder on the device", quote: "Ordinary notebooks store `.sy` documents as JSON; encrypted notebooks store them as ciphertext.", url: "https://raw.githubusercontent.com/siyuan-note/siyuan/master/README.md" },
+      account: null,
+      offline: null,
+      sync: { value: "Third-party cloud storage, for paying members; folder-sync apps are not supported", quote: "Although it does not support third-party sync disks, it supports connecting with third-party cloud storage (Members' privileges).", url: "https://raw.githubusercontent.com/siyuan-note/siyuan/master/README.md" },
+      platforms: { value: "Windows, macOS, Linux, Android, iOS, HarmonyOS; browser through Docker", quote: "Android/iOS/HarmonyOS App", url: "https://raw.githubusercontent.com/siyuan-note/siyuan/master/README.md" },
+      export: { value: "Markdown, PDF, Word, HTML", quote: "PDF, Word and HTML", url: "https://raw.githubusercontent.com/siyuan-note/siyuan/master/README.md" },
+      handwriting: null,
+      source: { value: "Published, AGPL-3.0", quote: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007", url: "https://raw.githubusercontent.com/siyuan-note/siyuan/master/LICENSE" },
+    },
+  },
+  {
+    name: "Trilium Notes",
+    facts: {
+      storage: { value: "Database on the device", quote: "Your Trilium data is stored in a SQLite database which contains all notes, tree structure, metadata, and most of the configuration.", url: "https://docs.triliumnotes.org/user-guide/advanced-usage/database.html" },
+      account: { value: "None with the maker, who runs no service for notes", quote: "The Trilium project runs no service that receives your notes or your usage.", url: "https://docs.triliumnotes.org/user-guide/misc/privacy-policy.html" },
+      offline: { value: "Yes", quote: "Trilium is an offline-first note-taking application that stores all data locally on the desktop client.", url: "https://docs.triliumnotes.org/user-guide/setup/synchronization.html" },
+      sync: { value: "A server you host; end-to-end encryption not stated", quote: "However, it also offers the option to set up synchronization with a server instance, allowing multiple desktop clients to sync with a central server.", url: "https://docs.triliumnotes.org/user-guide/setup/synchronization.html" },
+      platforms: { value: "Windows, macOS, Linux, Android; web through your server", quote: "Desktop application, Android app, and a touch optimized", url: "https://raw.githubusercontent.com/TriliumNext/Trilium/main/README.md" },
+      export: { value: "Markdown, PDF", quote: "Trilium supports Markdown for both import and export, while trying to keep compatibility as high as possible.", url: "https://docs.triliumnotes.org/user-guide/concepts/import-export/markdown.html", also: "https://docs.triliumnotes.org/user-guide/concepts/notes/printing-and-pdf-export.html" },
+      handwriting: { value: "Handwriting notes, marked as experimental", quote: "Handwriting is a new type of note and is currently considered experimental/beta.", url: "https://docs.triliumnotes.org/user-guide/note-types/handwriting.html" },
+      source: { value: "Published, AGPL-3.0", quote: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007", url: "https://raw.githubusercontent.com/TriliumNext/Trilium/main/LICENSE" },
     },
   },
 ];

@@ -30,6 +30,7 @@ export type Guides = {
   migrate: Card;
   read: string;
   devices: Card;
+  compare: { h: string; text: string }; // the card of /guides/compare (gates.comparison); {n} = how many other apps
   devIntro: string;
   devSteps: string[];
   devClash: string;
@@ -51,6 +52,7 @@ export const guides: Dict<Guides> = {
     ledeExpert: 'Short, practical pages. Each one describes Octapse as it is in the current release.',
     allH: 'All guides',
     migrate: { h: 'Coming from another app', simple: 'Use the files you already have, or save a copy of your notes from another app and open it.', expert: 'Open your vault folder as it is, or bring a Markdown export.' },
+    compare: { h: 'Octapse beside other note apps', text: 'Where {n} other note apps keep your notes, how they sync and what they export, with a source for every statement.' },
     read: 'Read →',
     devices: { h: 'Your notes on every device', simple: 'Have the same notes on your phone, tablet and computer.', expert: 'Keep one notes folder on your phone, tablet and computer.' },
     devIntro: 'Your notes are ordinary files, so any app that keeps a folder the same on two devices can carry them. Octapse needs no account for this.',
@@ -76,6 +78,7 @@ export const guides: Dict<Guides> = {
     ledeExpert: 'Kurze, praktische Seiten. Jede beschreibt Octapse so, wie es in der aktuellen Version ist.',
     allH: 'Alle Anleitungen',
     migrate: { h: 'Umstieg von einer anderen App', simple: 'Nutze die Dateien, die du schon hast, oder speichere eine Kopie deiner Notizen aus einer anderen App und öffne sie.', expert: 'Öffne deinen bestehenden Notizordner, wie er ist, oder bring einen Markdown-Export mit.' },
+    compare: { h: 'Octapse neben anderen Notiz-Apps', text: 'Wo {n} andere Notiz-Apps deine Notizen aufbewahren, wie sie synchronisieren und was sie exportieren, mit einer Quelle zu jeder Aussage. Auf Englisch.' },
     read: 'Lesen →',
     devices: { h: 'Deine Notizen auf jedem Gerät', simple: 'Hab dieselben Notizen auf Handy, Tablet und Computer.', expert: 'Führe einen einzigen Notizordner auf Handy, Tablet und Computer.' },
     devIntro: 'Deine Notizen sind normale Dateien. Deshalb kann jede App sie übertragen, die einen Ordner auf zwei Geräten gleich hält. Octapse braucht dafür kein Konto.',
@@ -101,6 +104,7 @@ export const guides: Dict<Guides> = {
     ledeExpert: 'Pagine brevi e pratiche. Ognuna descrive Octapse com’è nella versione attuale.',
     allH: 'Tutte le guide',
     migrate: { h: 'Da un’altra app', simple: 'Usa i file che hai già, oppure salva una copia delle tue note da un’altra app e aprila.', expert: 'Apri la tua cartella delle note così com’è, oppure porta un’esportazione Markdown.' },
+    compare: { h: 'Octapse accanto ad altre app di note', text: 'Dove {n} altre app conservano le tue note, come le sincronizzano e che cosa esportano, con una fonte per ogni affermazione. In inglese.' },
     read: 'Leggi →',
     devices: { h: 'Le tue note su ogni dispositivo', simple: 'Le stesse note sul telefono, sul tablet e sul computer.', expert: 'Tieni un’unica cartella delle note su telefono, tablet e computer.' },
     devIntro: 'Le tue note sono normali file, quindi può trasferirle qualsiasi app che tiene una cartella uguale su due dispositivi. A Octapse non serve un account per questo.',
@@ -126,6 +130,7 @@ export const guides: Dict<Guides> = {
     ledeExpert: 'Faqe të shkurtra dhe praktike. Secila e përshkruan Octapse ashtu siç është në versionin aktual.',
     allH: 'Të gjithë udhëzuesit',
     migrate: { h: 'Nga një aplikacion tjetër', simple: 'Përdorni skedarët që keni tashmë, ose ruani një kopje të shënimeve tuaja nga një aplikacion tjetër dhe hapeni.', expert: 'Hapni dosjen e shënimeve tuaja ashtu siç është, ose sillni një eksportim Markdown.' },
+    compare: { h: 'Octapse pranë aplikacioneve të tjera të shënimeve', text: 'Ku i ruajnë shënimet e tua {n} aplikacione të tjera, si i sinkronizojnë dhe çfarë eksportojnë, me burim për çdo pohim. Në anglisht.' },
     read: 'Lexoni →',
     devices: { h: 'Shënimet tuaja në çdo pajisje', simple: 'Të njëjtat shënime në telefon, tablet dhe kompjuter.', expert: 'Mbani një dosje të vetme shënimesh në telefon, tablet dhe kompjuter.' },
     devIntro: 'Shënimet tuaja janë skedarë të zakonshëm, prandaj mund t’i bartë çdo aplikacion që e mban një dosje njësoj në dy pajisje. Octapse nuk kërkon llogari për këtë.',
@@ -151,6 +156,7 @@ export const guides: Dict<Guides> = {
     ledeExpert: '简短、实用的页面。每篇都按当前版本描述 Octapse。',
     allH: '全部指南',
     migrate: { h: '从其他应用迁移', simple: '直接使用你已有的文件，或者从其他应用保存一份笔记副本，再打开它。', expert: '按原样打开你的笔记库文件夹，或者带上一份 Markdown 导出。' },
+    compare: { h: 'Octapse 与其他笔记应用', text: '另外 {n} 款笔记应用把笔记存在哪里、如何同步、能导出什么，每条说明都附来源。英文页面。' },
     read: '阅读 →',
     devices: { h: '在每台设备上使用你的笔记', simple: '手机、平板和电脑上都有同样的笔记。', expert: '在手机、平板和电脑上保留同一个笔记文件夹。' },
     devIntro: '你的笔记是普通文件，因此任何能让两台设备上的文件夹保持一致的应用都可以传送它们。Octapse 不需要为此注册账号。',

@@ -11,6 +11,7 @@ export const guides: Guides = {
   ledeExpert: 'Krátké praktické stránky. Každá popisuje Octapse tak, jak je v aktuálním vydání.',
   allH: 'Všechny návody',
   migrate: { h: 'Přecházíš z jiné aplikace', simple: 'Použij soubory, které už máš, nebo si z jiné aplikace ulož kopii poznámek a otevři ji.', expert: 'Otevři složku svého úložiště tak, jak je, nebo přines export v Markdownu.' },
+  compare: { h: 'Octapse vedle jiných aplikací na poznámky', text: 'Kam {n} jiných aplikací ukládá tvé poznámky, jak je synchronizují a co exportují, se zdrojem u každého tvrzení. V angličtině.' },
   read: 'Číst →',
   devices: { h: 'Tvoje poznámky na všech zařízeních', simple: 'Měj stejné poznámky v telefonu, tabletu i počítači.', expert: 'Udržuj jednu složku s poznámkami v telefonu, tabletu i počítači.' },
   devIntro: 'Tvoje poznámky jsou obyčejné soubory, takže je přenese každá aplikace, která udržuje složku na dvou zařízeních stejnou. Octapse k tomu nepotřebuje účet.',

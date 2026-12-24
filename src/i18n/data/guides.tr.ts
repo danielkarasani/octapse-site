@@ -12,6 +12,7 @@ export const guides: Guides = {
   ledeExpert: 'Kısa, uygulamaya dönük sayfalar. Her biri Octapse uygulamasını güncel sürümdeki hâliyle anlatır.',
   allH: 'Tüm kılavuzlar',
   migrate: { h: 'Başka bir uygulamadan geliyorsan', simple: 'Elindeki dosyaları kullan ya da notlarının bir kopyasını başka bir uygulamadan kaydedip aç.', expert: 'Not klasörünü olduğu gibi aç ya da bir Markdown dışa aktarımı getir.' },
+  compare: { h: 'Octapse ve diğer not uygulamaları', text: 'Diğer {n} not uygulaması notlarını nerede tutar, nasıl eşitler ve neleri dışa aktarır; her bilginin kaynağı var. İngilizce.' },
   read: 'Oku →',
   devices: { h: 'Notların her cihazda', simple: 'Aynı notlar telefonunda, tabletinde ve bilgisayarında olsun.', expert: 'Tek bir not klasörünü telefonunda, tabletinde ve bilgisayarında tut.' },
   devIntro: 'Notların sıradan dosyalardır; bir klasörü iki cihazda aynı tutan her uygulama onları taşıyabilir. Octapse bunun için hesap istemez.',

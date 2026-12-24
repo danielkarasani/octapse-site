@@ -12,6 +12,7 @@ export const guides: Guides = {
   ledeExpert: 'Páginas curtas e práticas. Cada uma descreve o Octapse como ele é na versão atual.',
   allH: 'Todos os guias',
   migrate: { h: 'Vindo de outro app', simple: 'Use os arquivos que você já tem, ou salve uma cópia das suas notas de outro app e abra essa cópia.', expert: 'Abra sua pasta de notas como ela está, ou traga uma exportação em Markdown.' },
+  compare: { h: 'Octapse ao lado de outros apps de notas', text: 'Onde outros {n} apps guardam suas notas, como sincronizam e o que exportam, com uma fonte para cada afirmação. Em inglês.' },
   read: 'Ler →',
   devices: { h: 'Suas notas em todos os dispositivos', simple: 'Tenha as mesmas notas no celular, no tablet e no computador.', expert: 'Mantenha uma única pasta de notas no celular, no tablet e no computador.' },
   devIntro: 'Suas notas são arquivos comuns, então qualquer app que mantenha uma pasta igual em dois dispositivos pode levá-las. O Octapse não precisa de conta para isso.',

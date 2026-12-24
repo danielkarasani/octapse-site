@@ -16,6 +16,7 @@ export const guides: Guides = {
     simple: 'Użyj plików, które już masz, albo zapisz kopię notatek z innej aplikacji i ją otwórz.',
     expert: 'Otwórz swój folder notatek bez zmian albo przynieś eksport w Markdown.',
   },
+  compare: { h: 'Octapse obok innych aplikacji do notatek', text: 'Gdzie {n} innych aplikacji trzyma twoje notatki, jak je synchronizują i co eksportują, ze źródłem do każdego stwierdzenia. Po angielsku.' },
   read: 'Czytaj →',
   devices: {
     h: 'Twoje notatki na każdym urządzeniu',

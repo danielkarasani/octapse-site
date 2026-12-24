@@ -8,6 +8,7 @@ const fs = require('fs');
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
 const B = process.env.B || 'http://localhost:4331';
 const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/guides', '/support', '/privacy', '/legal', '/whats-new', '/contribute'];
+const englishOnly = ['/guides/compare', '/nope-404'];
 const langs = ['', '/de', '/it', '/sq', '/zh', '/fr', '/es', '/pt', '/pl', '/cs', '/tr', '/ja', '/ru', '/uk', '/sr', '/hr', '/bs', '/gsw', '/bar-it'];
 (async () => {
   const b = await chromium.launch(); const agg = {};
@@ -15,8 +16,8 @@ const langs = ['', '/de', '/it', '/sq', '/zh', '/fr', '/es', '/pt', '/pl', '/cs'
     if (scheme === 'dark' && mode === 'expert') continue;
     const ctx = await b.newContext({ colorScheme: scheme, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
-    for (const l of langs) for (const pg of [...pages, '/nope-404']) {
-      if (l && pg === '/nope-404') continue;
+    for (const l of langs) for (const pg of [...pages, ...englishOnly]) {
+      if (l && englishOnly.includes(pg)) continue;
       const url = (l + pg) || '/';
       await p.goto(B + url, { waitUntil: 'load' });
       await p.evaluate((m) => { document.documentElement.dataset.mode = m; }, mode);

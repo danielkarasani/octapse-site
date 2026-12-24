@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/features.css';
 import { gates } from '../../config/site';
+import releases from '../../data/releases.json';
 import { trademarkNotice } from '../../data/apps';
 import { compare, octapse, checked, type Question } from '../../data/compare';
 
@@ -16,14 +17,14 @@ const tables: { id: string; h: string; cols: [Question, string][] }[] = [
 ];
 const date = new Date(checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title="Octapse beside other note apps | Octapse" description="Where nine note apps keep your notes, how they sync and what they export, with a source for every statement.">
+<Base title="Octapse beside other note apps | Octapse" description="Where other note apps keep your notes, how they sync and what they export, with a source for every statement.">
   <section class="page-head">
     <p class="kicker"><a href="/guides">Guides</a></p>
     <h1>Octapse beside other note apps</h1>
     <p class="lede">What each maker says about its own app, with the page it stands on. Each of these apps suits someone; this helps you see which one suits you.</p>
   </section>
   <section aria-label="How to read this">
-    <p class="notice">Octapse has no public version yet. Its rows describe what the first version is planned to hold. The other rows were read on {date} and can change.</p>
+    <p class="notice">{!releases.publicDownloads && 'Octapse has no public version yet. Its rows describe what the first version is planned to hold. '}The other rows were read on {date} and can change.</p>
   </section>
   {tables.map((t) => (
     <section>
@@ -52,3 +53,11 @@ const date = new Date(checked).toLocaleDateString('en-GB', { day: 'numeric', mon
     <p class="small">{trademarkNotice}</p>
   </section>
 </Base>
+<script>
+  // The right edge of a table fades while more columns are hidden (as on /features).
+  document.querySelectorAll<HTMLElement>('.table-wrap').forEach((wrap) => {
+    const edge = () => wrap.classList.toggle('fade-r', wrap.scrollLeft < wrap.scrollWidth - wrap.clientWidth - 2);
+    wrap.addEventListener('scroll', edge, { passive: true });
+    new ResizeObserver(edge).observe(wrap);
+  });
+</script>

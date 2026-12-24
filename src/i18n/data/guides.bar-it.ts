@@ -12,6 +12,7 @@ export const guides: Guides = {
   ledeExpert: 'Kurze, praktische Seiten. Jede beschreibt Octapse so, wia es in der aktuellen Version isch.',
   allH: 'Olle Anleitungen',
   migrate: { h: 'Umstieg va ana anderen App', simple: 'Nutz die Dateien, die du schun hosch, oder speicher a Kopie va deine Notizn aus ana anderen App und öffne sie.', expert: 'Öffne deinen Notizordner, wia er isch, oder bring an Markdown-Export mit.' },
+  compare: { h: 'Octapse nebn ondere Notiz-Apps', text: 'Wo {n} ondere Notiz-Apps deine Notizen aufbewohrn, wia sie synchronisiern und wos sie exportiern, mit a Quelle zu jeder Aussog. Af Englisch.' },
   read: 'Lesn →',
   devices: { h: 'Deine Notizn auf jedem Gerät', simple: 'Hob die gleichen Notizn auf Handy, Tablet und Computer.', expert: 'Führ an einzigen Notizordner auf Handy, Tablet und Computer.' },
   devIntro: 'Deine Notizn sein normale Dateien. Drum konn sie a jede App übertrogn, de an Ordner af zwoa Geräte gleich holtet. Octapse braucht defir koa Konto.',

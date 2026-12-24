@@ -35,6 +35,7 @@ For small changes without an AI: a link, an address, a text, a picture, a file. 
 | Screenshots on the home page | `src/data/shots.ts` and the folder `public/shots/` | `EDIT: screenshots` |
 | A new version on What's new | `src/data/changes.ts`, then §5 | `EDIT: new version` |
 | Menu and footer words | `src/i18n/strings/chrome.ts` | `nav: {` |
+| The app comparison (`/guides/compare`) | `src/data/compare.ts`, §3 "Change the app comparison" | `EDIT: comparison table` |
 | Text on a page | §4 | |
 | Switch a part on or off | `src/config/site.ts` | `export const gates` |
 
@@ -83,6 +84,47 @@ In `src/data/releases.json`, fill the three empty values of each file:
 { "label": ".apk", "note": "phones and tablets", "url": "https://github.com/…", "size": "12 MB", "sha256": "…" }
 ```
 Then set `"publicDownloads": true` at the top. The texts "Planned downloads" and "Coming to" change by themselves.
+
+### Change the app comparison
+The table on `/guides/compare` is `src/data/compare.ts`. Each app is one block, from `{` to `},`, in the order the page shows them. Search for `name: "Joplin"` to find an app.
+
+One answer looks like this:
+```ts
+offline: { value: "Yes", quote: "You can read and write notes without an Internet connection.", url: "https://help.example.com/faq" },
+```
+| Part | Meaning |
+|---|---|
+| `value` | The text in the table: short, neutral, no praise and no blame |
+| `quote` | The sentence on the maker's page that proves it, copied word for word. It is not shown |
+| `url` | The page with that sentence: the "Source" link |
+| `also` | Optional second page: `, also: "https://…"` before the closing `}` |
+
+- **Change an answer:** edit `value`, and also `quote` and `url` when the source is another one.
+- **No source found:** write `null` in place of `{ … }`, for example `offline: null,`. The page then says "Not stated on the pages read". Never fill in an answer from memory.
+- **Hide an app:** put `/*` on a line of its own before the block and `*/` on a line of its own after it. Delete the two marks to show it again.
+- **Delete an app:** delete its block, from `{` to `},`.
+- **Change the order:** cut the whole block and paste it elsewhere in the list.
+- **Add an app:** paste this before the last line `];` and fill it in. All eight answers must be there, each with a source or as `null`:
+```ts
+  {
+    name: "App name",
+    facts: {
+      storage: { value: "", quote: "", url: "" },
+      account: null,
+      offline: null,
+      sync: null,
+      platforms: { value: "", quote: "", url: "" },
+      export: null,
+      handwriting: null,
+      source: null,
+    },
+  },
+```
+- **Octapse's own row:** the block `octapse` near the top of the same file.
+- **After every check of the sources:** set the day in `checked = '2026-12-24'`. Read all sources again every three months.
+- **Headings, columns and the notes on the page:** `src/pages/guides/[compare].astro`.
+- **The card on the Guides page:** `compare: {` in `src/i18n/strings/guides.ts` and `src/i18n/data/guides.<language>.ts`. `{n}` is the number of other apps and counts itself.
+- **Switch the whole comparison off:** in `src/config/site.ts`, `comparison: false,`. The page, its card and its sitemap entry disappear together.
 
 ### Hide something without deleting it
 | File ends in | Hide one line | Hide several lines |

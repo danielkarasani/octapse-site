@@ -16,6 +16,7 @@ export const guides: Guides = {
     simple: 'Koristi datoteke koje već imaš ili spremi kopiju svojih bilješki iz druge aplikacije i otvori je.',
     expert: 'Otvori mapu svog spremišta takvu kakva jest ili donesi izvoz u Markdownu.',
   },
+  compare: { h: 'Octapse uz druge aplikacije za bilješke', text: 'Gdje drugih {n} aplikacija čuva tvoje bilješke, kako ih sinkroniziraju i što izvoze, s izvorom za svaku tvrdnju. Na engleskom.' },
   read: 'Čitaj →',
   devices: {
     h: 'Tvoje bilješke na svakom uređaju',

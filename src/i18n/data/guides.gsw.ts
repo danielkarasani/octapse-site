@@ -12,6 +12,7 @@ export const guides: Guides = {
   ledeExpert: 'Churzi, praktischi Syte. Jedi beschriibt Octapse so, wie s im aktuelle Release isch.',
   allH: 'Alli Aleitige',
   migrate: { h: 'Vo ere andere App umstiige', simple: 'Bruuch d Dateie, wo du scho häsch, oder speicher e Kopie vo dine Notize us ere andere App und öffne si.', expert: 'Öffne din Notizordner so, wie er isch, oder bring en Markdown-Export mit.' },
+  compare: { h: 'Octapse näbe andere Notiz-Apps', text: 'Wo {n} anderi Notiz-Apps dini Notize uufbewahred, wie si synchronisiered und was si exportiered, mit ere Quelle zu jedere Uussag. Uf Änglisch.' },
   read: 'Läse →',
   devices: { h: 'Dini Notize uf jedem Gerät', simple: 'Heb di gliche Notize uf em Handy, em Tablet und em Computer.', expert: 'Heb ei Notizordner uf em Handy, em Tablet und em Computer.' },
   devIntro: 'Dini Notize sind normali Dateie. Drum cha si jedi App überträge, wo en Ordner uf zwei Grät gliich haltet. Octapse bruucht defür kes Konto.',
