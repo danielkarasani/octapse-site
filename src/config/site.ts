@@ -48,6 +48,9 @@ export const gates = {
   // [G-O-38] Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, …),
   // the /migrate app cards and the /guides/coming-from/<app> pages. Off: neutral wording, no guide pages built.
   appNames: false,
+  // The page /guides/compare: Octapse beside nine named apps, with sources (src/data/compare.ts). Off until the owner
+  // approves the published text; read the sources again if they are older than three months.
+  comparison: false,
   // [G-rel] Features that ship in v0.1.0 but are not on main's release yet (planner, modules, recurrence).
   // Keep true for previews; before go-live, set false for anything the linked release does not contain.
   releaseFeatures: true,

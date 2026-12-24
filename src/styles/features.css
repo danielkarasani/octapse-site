@@ -10,6 +10,13 @@
 .compare tr:last-child > * { border-bottom: 0; }
 /* More columns to the right: the edge fades, so a phone shows that the table scrolls (scripts/features.ts). */
 .table-wrap.fade-r { -webkit-mask-image: linear-gradient(to right, black calc(100% - 3.5rem), transparent); mask-image: linear-gradient(to right, black calc(100% - 3.5rem), transparent); }
+.by-app { table-layout: fixed; min-width: 860px; }
+.by-app thead th:first-child { width: 8.5rem; }
+.compare.by-app tr:not(.own) td:nth-child(2) { background: none; }
+.compare.by-app .own > * { background: var(--accent-soft); }
+.by-app .src { display: inline-block; min-height: 24px; font-size: 0.8125rem; }
+.cmp-h { margin-bottom: var(--space-4); }
+.by-app .none { color: var(--muted); }
 .cmp-note { margin-top: var(--space-3); }
 @media (max-width: 640px) {
   /* The question stays in view while the answers scroll past it. */

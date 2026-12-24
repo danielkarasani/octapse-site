@@ -6,6 +6,7 @@ const translated = [...all].filter((p) => p !== '/whats-new' || gates.whatsNew);
 export function GET() {
   const paths = ['/', '/features', '/demo', '/download', '/migrate', '/roadmap', ...(gates.whatsNew ? ['/whats-new'] : []), '/guides', '/support', '/contribute', '/privacy', '/legal',
     ...(gates.appNames ? apps.map((a) => `/guides/coming-from/${a.slug}`) : []),
+    ...(gates.comparison ? ['/guides/compare'] : []),
     ...(donateOn ? ['/donate'] : [])];
   // Translated pages also exist under every language prefix (src/i18n/index.ts).
   const local = translated.flatMap((p) => prefixed.map((l) => (p === '/' ? `/${l}` : `/${l}${p}`)));
