@@ -45,11 +45,11 @@
 .lab-shell .lab-tabs { margin: 0 0 1.25rem; }
 .lab-shell .lab-tabs [role="tab"] { padding: 0 0.7rem; font-size: 0.85rem; }
 .lab-beta {
-  font: normal 600 0.64rem var(--sans); color: var(--spark-fg); background: var(--spark-bg);
+  font: normal 600 var(--text-xs) var(--sans); color: var(--spark-fg); background: var(--spark-bg);
   padding: 0.08rem 0.4rem; border-radius: var(--radius-pill); margin-left: 0.25rem; vertical-align: 0.1em;
 }
 .lab-planned {
-  font: normal 600 0.64rem var(--sans); color: var(--muted); background: var(--bg-hover);
+  font: normal 600 var(--text-xs) var(--sans); color: var(--muted); background: var(--bg-hover);
   padding: 0.08rem 0.4rem; border-radius: var(--radius-pill); margin-left: 0.25rem; vertical-align: 0.1em;
 }
 .lab-panel[hidden] { display: none; }

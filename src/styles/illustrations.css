@@ -328,7 +328,7 @@ mark { background: var(--mark); color: var(--fg); padding: 0 0.2em; border-radiu
   padding: 0.3rem 0; border: 0; border-bottom: var(--hairline); background: none;
   color: var(--fg); font: 500 0.87rem var(--sans); cursor: pointer;
 }
-.mini-sw-row em { font: normal 600 0.65rem var(--sans); color: var(--spark-fg); background: var(--spark-bg); border-radius: var(--radius-pill); padding: 0.05rem 0.45rem; margin-left: 0.35rem; }
+.mini-sw-row em { font: normal 600 var(--text-xs) var(--sans); color: var(--spark-fg); background: var(--spark-bg); border-radius: var(--radius-pill); padding: 0.05rem 0.45rem; margin-left: 0.35rem; }
 .atomic-bar {
   margin: 0.6rem 0 0; padding: 0.45rem 0.65rem; border-radius: 6px;
   background: var(--bg-subtle); border: var(--hairline); font: 500 0.74rem var(--mono); color: var(--accent);
@@ -349,7 +349,7 @@ mark { background: var(--mark); color: var(--fg); padding: 0 0.2em; border-radiu
 }
 .hdr-btn:hover { color: var(--fg); border-color: var(--control); }
 .hdr-btn[aria-pressed="true"], .hdr-btn[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.hdr-btn kbd { font-size: 0.68rem; padding: 0 0.25rem; border-bottom-width: 1px; }
+.hdr-btn kbd { font-size: var(--text-xs); padding: 0 0.25rem; border-bottom-width: 1px; }
 
 .cmd-drawer { padding: 0.85rem 1rem; border-bottom: var(--hairline); background: var(--bg-subtle); }
 .cmd-drawer[hidden] { display: none; }
