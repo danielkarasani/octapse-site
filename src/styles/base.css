@@ -154,6 +154,8 @@ main > section + .endframe { border-top: var(--hairline); }
 .section-head p, .section-sub { margin-top: 0.65rem; font-size: 1.03125rem; color: var(--muted); line-height: 1.55; }
 main > .page-head { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--space-5); }
 main > .page-head + section:not(.band):not(.endframe) { background: none; padding-top: var(--space-4); }
+/* The aurora (ambient.css) tints the page behind this small text: --accent falls under 4.5:1 on it. */
+.page-head .kicker, .page-head .kicker a { color: var(--accent-hover); }
 .page-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 24ch; }
 .center { text-align: center; }
 .center .lede, .center p { margin-inline: auto; }

@@ -152,7 +152,7 @@ main > section.endframe:not(.band) { max-width: none; } /* beats base.css main >
 }
 .module-tag.beta { color: var(--spark-fg); border-color: var(--spark-fg); background: var(--spark-bg); }
 .ticks { list-style: none; padding: 0; margin: var(--space-5) 0 0; }
-.ticks li { position: relative; padding: 0 0 0.85rem 1.75rem; color: var(--fg-secondary); }
+.ticks li { text-wrap: pretty; position: relative; padding: 0 0 0.85rem 1.75rem; color: var(--fg-secondary); }
 .ticks li::before {
   content: ""; position: absolute; left: 0.1rem; top: 0.42em; width: 0.9rem; height: 0.5rem;
   border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
@@ -203,6 +203,7 @@ a.card h3 { color: var(--accent); }
 .card .more { font: 600 var(--text-sm) var(--sans); color: var(--accent); }
 
 .prose { max-width: 44rem; }
+.prose > p, .prose > ul:not(.donate-list) { max-width: var(--measure); }
 .prose h2 { font-size: 1.5rem; margin-top: var(--space-6); margin-bottom: 0.65rem; }
 .prose p { margin-bottom: 1rem; color: var(--fg-secondary); }
 .prose ul { padding-left: 1.2rem; margin: 0 0 1rem; color: var(--fg-secondary); }

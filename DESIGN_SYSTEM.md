@@ -90,7 +90,7 @@ All colours are in `tokens.css`. Each is written once as `light-dark(light, dark
 | h3 | `--sans`, 600 | `--text-h3` (1.125rem) | Card and column titles |
 | Body | `--sans`, 400 | `--text-base` (16px) | Line height 1.6, measure ≤ 58ch |
 | Lede | `--sans`, 400 | `--text-lg` (18px), `--muted` | Under page h1 |
-| Kicker / card labels | `--sans`, 600 | 0.8125–0.84375rem, `--accent` | Sentence case, no all-caps |
+| Kicker / card labels | `--sans`, 600 | 0.8125–0.84375rem, `--accent`; in `.page-head` `--accent-hover`, for 4.5:1 on the aurora | Sentence case, no all-caps |
 | File names, code, keys | `--mono` | 0.8125–0.875em | `.md` names, file lines, shortcuts |
 
 - **Fonts are system fonts.** Never add a webfont or font CDN.
