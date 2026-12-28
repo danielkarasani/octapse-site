@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Novosti',
   h1: 'Što se promijenilo, verziju po verziju.',
   ledeSimple: 'Svaka verzija Octapsea u nekoliko jednostavnih rečenica, od najnovije. Za pojedinosti prebaci na vrhu na „Stručno“.',
-  ledeExpert: 'Bilješke o izdanjima po verzijama, od najnovije. Testne verzije su predizdanja za testere; prva javna verzija je v0.1.0.',
+  ledeExpert: 'Bilješke o izdanjima po verzijama, od najnovije. Testne verzije su predizdanja za testere; prva javna verzija je v0.1.1.',
   listLabel: 'Verzije',
   feed: 'Prati nove verzije u bilo kojem čitaču feedova preko ove poveznice: {link}.',
   feedLink: 'adresa feeda',
   test: 'Testna verzija',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Prva javna verzija: za Linux, Android, Windows i Mac.',
+        'Novo od zadnje testne verzije: zaključane bilješke, povijest verzija, kalendar i podsjetnici, crteži i mentalne mape.',
+        'Još nije isproban svaki uređaj. Ako nešto nije u redu, piši nam.',
+      ],
+      e: [
+        'Prvo javno izdanje: Android aplikacija potpisana ključem izdanja, .deb, .rpm i .AppImage za Linux, instalacijski program za Windows, aplikacija za Mac s Apple čipom i Intel.',
+        'Zaključane bilješke, povijest verzija, sigurnosne kopije koje se mogu vratiti, crteži, mentalne mape, kalendar, planer, podsjetnici, grafikoni i više formata izvoza.',
+        'Provjereno automatskim testovima i na testnim računalima, još ne na pravom telefonu, pravom Windows računalu ni pri prvom pokretanju na privatnom Macu.',
+        'Na Macu još nema: podsjetnika, snimanja zvuka, zaključavanja aplikacije i otvaranja bilješke iz Findera.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Pretraživanje pronalazi riječ bez obzira na naglaske i velika slova: „cafe“ pronalazi „Café“, u mnogim jezicima i pismima.',

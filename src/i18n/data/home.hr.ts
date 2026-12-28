@@ -135,6 +135,7 @@ export const home: Home = {
     a: 'Linux i Android, mobiteli i tableti.{win} {soon} <a href="{download}">Preuzimanje</a>.',
   },
   win: ' Windows 10 i 11.',
+  mac: ' macOS 13.3 ili noviji.',
   faqNowHtml: { q: 'Mogu li je već preuzeti?', a: 'Još ne. Gumbi za preuzimanje pojavljuju se s prvom javnom verzijom. <a href="{download}">Stranica za preuzimanje</a> pokazuje što je u planu i kako saznati za to.' },
   faqLangs: { q: 'Na kojim je jezicima?', a: 'Aplikacija i ova stranica dostupne su na 19 jezika, među njima na engleskom, njemačkom, talijanskom, francuskom, španjolskom i japanskom. Većina prijevoda još čeka provjeru izvornog govornika.' },
   faqWhoHtml: { q: 'Tko radi Octapse?', a: 'Daniel Karasani. Podaci za kontakt nalaze se u <a href="{legal}">pravnim informacijama</a>.' },

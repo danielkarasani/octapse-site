@@ -4,16 +4,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Plán vývoje | Octapse',
-  description: 'Co přináší Octapse v0.1.0 a co přijde potom.',
+  description: 'Co přináší Octapse v0.1.1 a co přijde potom.',
   kicker: 'Plán vývoje',
   h1: 'Co vychází, co přijde potom a co nikdy.',
   ledeSimple: 'Žádná slíbená data: každá část vyjde, až bude dobře fungovat na skutečných telefonech a počítačích.',
   ledeExpert: 'Bez termínů: každá položka vyjde, až funguje na skutečných zařízeních.',
   sectionLabel: 'Plán vývoje',
-  after: 'Po v0.1.0',
+  after: 'Po v0.1.1',
   never: 'Nikdy',
   firstSimpleH: 'V první verzi',
-  firstExpertH: 'Součást v0.1.0',
+  firstExpertH: 'Součást v0.1.1',
   firstSimpleHtml: [
     '<b>Základ:</b> poznámky uložené jako obyčejné soubory, odkazy mezi poznámkami, hledání a seznamy úkolů s termíny a opakováním.',
     '<b>Doplňky, které si zapneš:</b> denní plánovač, nástěnky s kartami, zobrazení „co dřív“ a seznam Dnes, mapa tvých odkazů, plátna na lístky, myšlenkové mapy, tabule, psaní rukou perem a matematické vzorce.',
@@ -41,7 +41,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Přijde později, jako aktualizace',
   nextExpertH: 'Na řadě, jako aktualizace',
   next: [
-    { html: '<b>macOS, iPhone a iPad</b>, s podporou Apple Pencil.' },
+    { html: '<b>iPhone a iPad</b>, s podporou Apple Pencil.' },
     { v: 'simple', html: '<b>Kartičky na učení</b> psané v tvých poznámkách, k učení offline v telefonu.' },
     { v: 'expert', html: '<b>Kartičky na učení</b> psané v poznámkách, opakované offline v telefonu.' },
     { v: 'simple', html: '<b>Ukládej webové stránky do poznámek</b> a nech jiné programy v zařízení přidávat poznámky. Vypnuté, dokud to nezapneš, a bez účtu.' },

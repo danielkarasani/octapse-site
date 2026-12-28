@@ -4,16 +4,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Plan razvoja | Octapse',
-  description: 'Šta donosi Octapse v0.1.0 i šta dolazi sljedeće.',
+  description: 'Šta donosi Octapse v0.1.1 i šta dolazi sljedeće.',
   kicker: 'Plan razvoja',
   h1: 'Šta stiže, šta dolazi poslije, a šta nikad neće.',
   ledeSimple: 'Bez obećanih datuma: svaki dio izlazi kad dobro radi na pravim telefonima i računarima.',
   ledeExpert: 'Bez datuma: svaka stavka izlazi kad radi na stvarnim uređajima.',
   sectionLabel: 'Plan razvoja',
-  after: 'Nakon v0.1.0',
+  after: 'Nakon v0.1.1',
   never: 'Nikad',
   firstSimpleH: 'U prvoj verziji',
-  firstExpertH: 'Stiže u v0.1.0',
+  firstExpertH: 'Stiže u v0.1.1',
   firstSimpleHtml: [
     '<b>Osnove:</b> bilješke sačuvane kao obične datoteke, veze između bilješki, pretraga i liste zadataka s rokovima i ponavljanjem.',
     '<b>Dodaci koje uključiš:</b> dnevni planer, ploče, prikaz „šta prvo“ i lista za Danas, mapa tvojih veza, oglasne ploče, mape uma, bijela tabla, pisanje rukom olovkom i matematičke formule.',
@@ -41,7 +41,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Dolazi kasnije, kao ažuriranja',
   nextExpertH: 'Dolazi sljedeće, kao ažuriranja',
   next: [
-    { html: '<b>macOS, iPhone i iPad</b>, s podrškom za Apple Pencil.' },
+    { html: '<b>iPhone i iPad</b>, s podrškom za Apple Pencil.' },
     { v: 'simple', html: '<b>Kartice za učenje</b> napisane u tvojim bilješkama, za učenje bez interneta na telefonu.' },
     { v: 'expert', html: '<b>Kartice za učenje</b> napisane u tvojim bilješkama, ponavljane bez interneta na telefonu.' },
     { v: 'simple', html: '<b>Sačuvaj web-stranice u svoje bilješke</b> i dozvoli drugim programima na uređaju da dodaju bilješke. Isključeno dok to ne uključiš, bez računa.' },

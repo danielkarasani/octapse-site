@@ -5,16 +5,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Plan rozwoju | Octapse',
-  description: 'Co trafia do Octapse v0.1.0 i co pojawi się później.',
+  description: 'Co trafia do Octapse v0.1.1 i co pojawi się później.',
   kicker: 'Plan rozwoju',
   h1: 'Co jest, co będzie i czego nie będzie nigdy.',
   ledeSimple: 'Bez obiecanych dat: każda część pojawia się wtedy, gdy dobrze działa na prawdziwych telefonach i komputerach.',
   ledeExpert: 'Bez dat: każdy element trafia do wydania, gdy działa na prawdziwych urządzeniach.',
   sectionLabel: 'Plan rozwoju',
-  after: 'Po v0.1.0',
+  after: 'Po v0.1.1',
   never: 'Nigdy',
   firstSimpleH: 'W pierwszej wersji',
-  firstExpertH: 'W wydaniu v0.1.0',
+  firstExpertH: 'W wydaniu v0.1.1',
   firstSimpleHtml: [
     '<b>Podstawy:</b> notatki zapisane jako zwykłe pliki, linki między notatkami, wyszukiwanie i listy zadań z terminami i powtórzeniami.',
     '<b>Dodatki do włączenia:</b> planer dnia, tablice, widok „co najpierw” i lista „Dziś”, mapa Twoich linków, tablice z przypinkami, mapy myśli, biała tablica, pismo odręczne piórem i wzory matematyczne.',
@@ -42,7 +42,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Pojawi się później, w aktualizacjach',
   nextExpertH: 'W kolejnych aktualizacjach',
   next: [
-    { html: '<b>macOS, iPhone i iPad</b>, z obsługą Apple Pencil.' },
+    { html: '<b>iPhone i iPad</b>, z obsługą Apple Pencil.' },
     { v: 'simple', html: '<b>Fiszki</b> pisane w notatkach, do nauki offline na telefonie.' },
     { v: 'expert', html: '<b>Fiszki</b> pisane w notatkach, powtarzane offline na telefonie.' },
     { v: 'simple', html: '<b>Zapisywanie stron internetowych w notatkach</b> i dodawanie notatek przez inne programy na Twoim urządzeniu. Wyłączone, dopóki tego nie włączysz, bez konta.' },

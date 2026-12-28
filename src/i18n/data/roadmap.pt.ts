@@ -5,16 +5,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Roadmap | Octapse',
-  description: 'O que vem no Octapse v0.1.0 e o que vem a seguir.',
+  description: 'O que vem no Octapse v0.1.1 e o que vem a seguir.',
   kicker: 'Roadmap',
   h1: 'O que vem agora, o que vem depois, o que nunca virá.',
   ledeSimple: 'Sem datas prometidas: cada parte sai quando funciona bem em celulares e computadores reais.',
   ledeExpert: 'Sem datas: cada item sai quando funciona em dispositivos reais.',
   sectionLabel: 'Roadmap',
-  after: 'Depois da v0.1.0',
+  after: 'Depois da v0.1.1',
   never: 'Nunca',
   firstSimpleH: 'Na primeira versão',
-  firstExpertH: 'Incluído na v0.1.0',
+  firstExpertH: 'Incluído na v0.1.1',
   firstSimpleHtml: [
     '<b>O básico:</b> notas salvas como arquivos comuns, links entre notas, busca e listas de tarefas com datas de vencimento e repetições.',
     '<b>Extras que você ativa:</b> um planejador do dia, quadros, uma visualização “o que primeiro” e uma lista Hoje, um mapa dos seus links, murais, mapas mentais, um quadro branco, escrita à mão com caneta e fórmulas matemáticas.',
@@ -42,7 +42,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Mais adiante, como atualizações',
   nextExpertH: 'A seguir, como atualizações',
   next: [
-    { html: '<b>macOS, iPhone e iPad</b>, com suporte ao Apple Pencil.' },
+    { html: '<b>iPhone e iPad</b>, com suporte ao Apple Pencil.' },
     { v: 'simple', html: '<b>Flashcards</b> escritos nas suas notas, para estudar offline no celular.' },
     { v: 'expert', html: '<b>Flashcards</b> escritos nas suas notas, revisados offline no celular.' },
     { v: 'simple', html: '<b>Salve páginas da web nas suas notas</b> e deixe outros programas do seu dispositivo adicionarem notas. Desativado até você ativar, sem conta.' },

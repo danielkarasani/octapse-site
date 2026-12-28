@@ -4,16 +4,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Hoja de ruta | Octapse',
-  description: 'Qué trae Octapse v0.1.0 y qué viene después.',
+  description: 'Qué trae Octapse v0.1.1 y qué viene después.',
   kicker: 'Hoja de ruta',
   h1: 'Lo que llega, lo que viene después y lo que nunca llegará.',
   ledeSimple: 'Sin fechas prometidas: cada parte sale cuando funciona bien en teléfonos y computadoras reales.',
   ledeExpert: 'Sin fechas: cada elemento sale cuando funciona en dispositivos reales.',
   sectionLabel: 'Hoja de ruta',
-  after: 'Después de v0.1.0',
+  after: 'Después de v0.1.1',
   never: 'Nunca',
   firstSimpleH: 'En la primera versión',
-  firstExpertH: 'Incluido en v0.1.0',
+  firstExpertH: 'Incluido en v0.1.1',
   firstSimpleHtml: [
     '<b>Lo básico:</b> notas guardadas como archivos normales, enlaces entre notas, búsqueda y listas de tareas con fechas límite y repeticiones.',
     '<b>Extras que activas tú:</b> un planificador diario, tableros, una vista de «qué va primero» y una lista de Hoy, un mapa de tus enlaces, tablones, mapas mentales, una pizarra, escritura a mano con lápiz y fórmulas matemáticas.',
@@ -41,7 +41,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Más adelante, como actualizaciones',
   nextExpertH: 'Lo siguiente, como actualizaciones',
   next: [
-    { html: '<b>macOS, iPhone y iPad</b>, con soporte para Apple Pencil.' },
+    { html: '<b>iPhone y iPad</b>, con soporte para Apple Pencil.' },
     { v: 'simple', html: '<b>Tarjetas de estudio</b> escritas en tus notas, para estudiar sin conexión en tu teléfono.' },
     { v: 'expert', html: '<b>Tarjetas de estudio</b> escritas en tus notas, repasadas sin conexión en tu teléfono.' },
     { v: 'simple', html: '<b>Guarda páginas web en tus notas</b> y deja que otros programas de tu dispositivo añadan notas. Desactivado hasta que lo activas, sin cuenta.' },

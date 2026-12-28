@@ -100,6 +100,7 @@ export const home: Home = {
   syncPlanned: ' İsteğe bağlı, yerleşik bir WebDAV eşitleme de planlanıyor.',
   faqPlatformsHtml: { q: 'Hangi platformlarda çalışıyor?', a: 'Linux ve Android, telefon ve tabletler.{win} {soon} <a href="{download}">İndir</a>.' },
   win: ' Windows 10 ve 11.',
+  mac: ' macOS 13.3 veya üstü.',
   faqNowHtml: { q: 'Şimdi edinebilir miyim?', a: 'Henüz değil. İndirme düğmeleri ilk herkese açık sürümle birlikte görünecek. <a href="{download}">İndirme sayfası</a> neyin planlandığını ve nasıl haber alacağını gösterir.' },
   faqLangs: { q: 'Hangi dillerde var?', a: 'Uygulama ve bu site 19 dilde; aralarında İngilizce, Almanca, İtalyanca, Fransızca, İspanyolca ve Japonca var. Çevirilerin çoğu hâlâ anadili konuşan birinin denetimini bekliyor.' },
   faqWhoHtml: { q: 'Octapse’i kim yapıyor?', a: 'Daniel Karasani. İletişim bilgileri <a href="{legal}">yasal bildirimde</a>.' },

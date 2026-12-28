@@ -26,14 +26,14 @@ const t = home[lang];
 const c = chrome[lang];
 const k = t.disk;
 
-const platforms = platformList(lang, gates.windows);
+const platforms = platformList(lang, gates);
 const sizes = releases.platforms.filter((p) => p.files.some((f) => f.size));
 const sizeList = sizes.map((p) => t.sizeOn.replace('{size}', p.files.find((f) => f.size)?.size ?? '').replace('{name}', p.name)).join(', ');
 const [notePre, notePost] = k.note.split('{link}');
 const faqSync = t.faqSync.a.replace('{tools}', gates.appNames ? t.syncApps : t.syncAny).replace('{sync}', gates.syncBeta ? t.syncBeta : t.syncPlanned);
 const faqOpen = t.faqOpenHtml.a.replace('{migrate}', localize('/migrate', lang));
-const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', gates.windows ? t.win : '')
-  .replace('{soon}', soonLine(lang, gates.windows) + (cjk(lang) ? '。' : '.')).replace('{download}', localize('/download', lang));
+const faqPlatforms = t.faqPlatformsHtml.a.replace('{win}', (gates.windows ? t.win : '') + (gates.mac ? t.mac : ''))
+  .replace('{soon}', soonLine(lang, gates) + (cjk(lang) ? '。' : '.')).replace('{download}', localize('/download', lang));
 const faqNow = t.faqNowHtml.a.replace('{download}', localize('/download', lang));
 const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
 ---

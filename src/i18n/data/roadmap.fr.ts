@@ -5,16 +5,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Feuille de route | Octapse',
-  description: 'Ce que contient Octapse v0.1.0 et ce qui arrive ensuite.',
+  description: 'Ce que contient Octapse v0.1.1 et ce qui arrive ensuite.',
   kicker: 'Feuille de route',
   h1: 'Ce qui sort, ce qui vient ensuite, ce qui ne viendra jamais.',
   ledeSimple: 'Aucune date promise : chaque partie sort quand elle fonctionne bien sur de vrais téléphones et ordinateurs.',
   ledeExpert: 'Pas de dates : chaque élément sort quand il fonctionne sur de vrais appareils.',
   sectionLabel: 'Feuille de route',
-  after: 'Après v0.1.0',
+  after: 'Après v0.1.1',
   never: 'Jamais',
   firstSimpleH: 'Dans la première version',
-  firstExpertH: 'Livré dans v0.1.0',
+  firstExpertH: 'Livré dans v0.1.1',
   firstSimpleHtml: [
     '<b>L’essentiel :</b> des notes enregistrées comme fichiers ordinaires, des liens entre les notes, la recherche et des listes de tâches avec échéances et répétitions.',
     '<b>Des extras à activer :</b> un planificateur du jour, des tableaux, une vue « quoi d’abord » et une liste Aujourd’hui, une carte de vos liens, des tableaux d’affichage, des cartes mentales, un tableau blanc, l’écriture à la main au stylet et les formules mathématiques.',
@@ -42,7 +42,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Plus tard, sous forme de mises à jour',
   nextExpertH: 'Ensuite, sous forme de mises à jour',
   next: [
-    { html: '<b>macOS, iPhone et iPad</b>, avec la prise en charge de l’Apple Pencil.' },
+    { html: '<b>iPhone et iPad</b>, avec la prise en charge de l’Apple Pencil.' },
     { v: 'simple', html: '<b>Des cartes de révision</b> écrites dans vos notes, pour réviser hors ligne sur le téléphone.' },
     { v: 'expert', html: '<b>Cartes de révision</b> écrites dans les notes, révisées hors ligne sur le téléphone.' },
     { v: 'simple', html: '<b>Enregistrer des pages web dans vos notes</b>, et laisser d’autres programmes de l’appareil ajouter des notes. Désactivé tant que vous ne l’activez pas, sans compte.' },

@@ -100,6 +100,7 @@ export const home: Home = {
   syncPlanned: ' A optionale eingebaute WebDAV-Synchronisierung isch a geplant.',
   faqPlatformsHtml: { q: 'Auf welche Plattformen lauft es?', a: 'Linux und Android, auf Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 und 11.',
+  mac: ' macOS 13.3 oder neuer.',
   faqNowHtml: { q: 'Konn i’s schun hobn?', a: 'No nit. Die Download-Knöpfe kemmen mit der erschtn öffentlichn Version. Die <a href="{download}">Download-Seite</a> zoag, wos geplant isch und wia du’s erfohrsch.' },
   faqLangs: { q: 'In wölche Sprochn gibs es?', a: 'Die App und die Website gibs in 19 Sprochn, drunter Englisch, Deitsch, Italienisch, Französisch, Spanisch und Japanisch. Die meischtn Übersetzungen miassn no va Muttersprochler geprüft werdn.' },
   faqWhoHtml: { q: 'Wer mocht Octapse?', a: 'Daniel Karasani. Die Kontaktdatn stian in <a href="{legal}">Impressum</a>.' },

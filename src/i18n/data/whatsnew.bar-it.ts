@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Neuigkeiten',
   h1: 'Wos sich gändert hot, Version fir Version.',
   ledeSimple: 'Jede Version va Octapse in a paar einfachen Sätzen, die neueste zerst. Schalt obn auf Experte um, wenn du die Details willsch.',
-  ledeExpert: 'Versionshinweise je Version, die neueste zerst. Testversionen sein Vorabversionen zum Testn; die erste öffentliche Version isch v0.1.0.',
+  ledeExpert: 'Versionshinweise je Version, die neueste zerst. Testversionen sein Vorabversionen zum Testn; die erste öffentliche Version isch v0.1.1.',
   listLabel: 'Versionen',
   feed: 'Neue Versionen konnsch du in jedem Feedreader verfolgn, mit der {link}.',
   feedLink: 'Feed-Adresse',
   test: 'Testversion',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Die erste öffentliche Version: fir Linux, Android, Windows und Mac.',
+        'Nei seit der letzten Testversion: gsperrte Notizen, Versionsverlauf, Kalender und Erinnerungen, Zeichnungen und Mindmaps.',
+        'No net jeds Gerät isch ausprobiert. Wenn eppes net stimmt, schreib ins bitte.',
+      ],
+      e: [
+        'Erstes öffentliches Release: Android-App mit dem Release-Schlüssel signiert, .deb, .rpm und .AppImage fir Linux, a Installationsprogramm fir Windows, a Mac-App fir Apple-Chip und Intel.',
+        'Gsperrte Notizen, Versionsverlauf, Backups zum Wiederherstelln, Zeichnungen, Mindmaps, Kalender, Planer, Erinnerungen, Diagramme und mehr Exportformate.',
+        'Geprüft mit automatischen Tests und auf Testrechnern, no net auf an echtn Handy, an echtn Windows-PC oder beim ersten Start auf an privaten Mac.',
+        'Aufn Mac fehln no: Erinnerungen, Tonaufnahme, die App-Sperre und es Aufmachn von a Notiz ausn Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Die Suche findet a Wort unabhängig va Akzenten oder Großschreibung: „cafe“ findet „Café“, in vielen Sprachen und Schriften.',

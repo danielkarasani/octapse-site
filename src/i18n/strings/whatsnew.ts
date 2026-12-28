@@ -46,12 +46,25 @@ const en: WhatsNew = {
   kicker: "What's new",
   h1: 'What changed, version by version.',
   ledeSimple: 'Every version of Octapse in a few plain sentences, newest first. Switch to Expert at the top for the details.',
-  ledeExpert: 'Release notes per version, newest first. Test versions are pre-releases for testers; the first public version is v0.1.0.',
+  ledeExpert: 'Release notes per version, newest first. Test versions are pre-releases for testers; the first public version is v0.1.1.',
   listLabel: 'Versions',
   feed: 'Follow new versions in any feed reader with the {link}.',
   feedLink: 'feed address',
   test: 'Test version',
   entries: {
+    'v0.1.1': {
+      s: [
+        'The first public version: for Linux, Android, Windows and Mac.',
+        'New since the last test version: locked notes, version history, calendar and reminders, drawings and mind maps.',
+        'Not every device has been tried yet. If something looks wrong, please write to us.',
+      ],
+      e: [
+        'First public release: Android app signed with the release key, .deb, .rpm and .AppImage for Linux, an installer for Windows, a Mac app for Apple silicon and Intel.',
+        'Locked notes, version history, backups you can restore, canvas, drawings, mind maps, calendar, planner, reminders, plots and more export formats.',
+        'Checked by automatic tests and on test machines, not yet on a real phone, a real Windows PC or at a first start on a private Mac.',
+        'Not on the Mac yet: reminders, sound recording, the app lock, and opening a note from the Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Search finds a word whatever its accents or capitals: "cafe" finds "Café", in many languages and alphabets.',

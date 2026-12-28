@@ -27,7 +27,7 @@ export type Roadmap = {
   ledeSimple: string;
   ledeExpert: string;
   sectionLabel: string; // aria-label of the section
-  after: string; // status pill "After v0.1.0"
+  after: string; // status pill "After v0.1.1"
   never: string; // status pill
   firstSimpleH: string;
   firstExpertH: string;
@@ -59,16 +59,16 @@ export type Roadmap = {
 export const roadmap: Dict<Roadmap> = {
   en: {
     title: 'Roadmap | Octapse',
-    description: 'What ships in Octapse v0.1.0 and what is coming next.',
+    description: 'What ships in Octapse v0.1.1 and what is coming next.',
     kicker: 'Roadmap',
     h1: 'What ships, what comes next, what never will.',
     ledeSimple: 'No dates promised: each part comes out when it works well on real phones and computers.',
     ledeExpert: 'No dates: each item ships when it works on real devices.',
     sectionLabel: 'Roadmap',
-    after: 'After v0.1.0',
+    after: 'After v0.1.1',
     never: 'Never',
     firstSimpleH: 'In the first version',
-    firstExpertH: 'Shipping in v0.1.0',
+    firstExpertH: 'Shipping in v0.1.1',
     firstSimpleHtml: [
       '<b>The basics:</b> notes saved as ordinary files, links between notes, search, and to-do lists with due dates and repeats.',
       '<b>Extras you switch on:</b> a day planner, boards, a “what first” view and a Today list, a map of your links, pinboards, mind maps, a whiteboard, handwriting with a pen and maths formulas.',
@@ -96,7 +96,7 @@ export const roadmap: Dict<Roadmap> = {
     nextSimpleH: 'Coming later, as updates',
     nextExpertH: 'Coming next, as updates',
     next: [
-      { html: '<b>macOS, iPhone and iPad</b>, with Apple Pencil support.' },
+      { html: '<b>iPhone and iPad</b>, with Apple Pencil support.' },
       { v: 'simple', html: '<b>Flashcards</b> written in your notes, to study offline on your phone.' },
       { v: 'expert', html: '<b>Flashcards</b> written in your notes, reviewed offline on your phone.' },
       { v: 'simple', html: '<b>Save web pages into your notes</b>, and let other programs on your device add notes. Off until you switch it on, with no account.' },
@@ -112,16 +112,16 @@ export const roadmap: Dict<Roadmap> = {
   },
   de: {
     title: 'Roadmap | Octapse',
-    description: 'Was in Octapse v0.1.0 enthalten ist und was als Nächstes kommt.',
+    description: 'Was in Octapse v0.1.1 enthalten ist und was als Nächstes kommt.',
     kicker: 'Roadmap',
     h1: 'Was erscheint, was als Nächstes kommt, was nie kommt.',
     ledeSimple: 'Keine versprochenen Termine: Jeder Teil erscheint, wenn er auf echten Handys und Computern gut funktioniert.',
     ledeExpert: 'Keine Termine: Jeder Punkt erscheint, wenn er auf echten Geräten funktioniert.',
     sectionLabel: 'Roadmap',
-    after: 'Nach v0.1.0',
+    after: 'Nach v0.1.1',
     never: 'Nie',
     firstSimpleH: 'In der ersten Version',
-    firstExpertH: 'Enthalten in v0.1.0',
+    firstExpertH: 'Enthalten in v0.1.1',
     firstSimpleHtml: [
       '<b>Die Grundlagen:</b> Notizen, gespeichert als gewöhnliche Dateien, Links zwischen Notizen, Suche und To-do-Listen mit Fälligkeitsdatum und Wiederholungen.',
       '<b>Extras zum Einschalten:</b> ein Tagesplaner, Boards, eine „Was zuerst“-Ansicht und eine Heute-Liste, eine Karte deiner Links, Pinnwände, Mindmaps, ein Whiteboard, Handschrift mit dem Stift und Matheformeln.',
@@ -149,7 +149,7 @@ export const roadmap: Dict<Roadmap> = {
     nextSimpleH: 'Kommt später, als Updates',
     nextExpertH: 'Kommt als Nächstes, als Updates',
     next: [
-      { html: '<b>macOS, iPhone und iPad</b>, mit Unterstützung für den Apple Pencil.' },
+      { html: '<b>iPhone und iPad</b>, mit Unterstützung für den Apple Pencil.' },
       { v: 'simple', html: '<b>Karteikarten</b>, in deinen Notizen geschrieben, zum Lernen offline auf dem Handy.' },
       { v: 'expert', html: '<b>Karteikarten</b>, in deinen Notizen geschrieben, offline auf dem Handy wiederholt.' },
       { v: 'simple', html: '<b>Webseiten in deinen Notizen speichern</b> und andere Programme auf deinem Gerät Notizen hinzufügen lassen. Aus, bis du es einschaltest, und ohne Konto.' },
@@ -165,16 +165,16 @@ export const roadmap: Dict<Roadmap> = {
   },
   it: {
     title: 'Roadmap | Octapse',
-    description: 'Cosa c’è in Octapse v0.1.0 e cosa arriverà dopo.',
+    description: 'Cosa c’è in Octapse v0.1.1 e cosa arriverà dopo.',
     kicker: 'Roadmap',
     h1: 'Cosa esce, cosa arriva dopo, cosa non arriverà mai.',
     ledeSimple: 'Nessuna data promessa: ogni parte esce quando funziona bene su telefoni e computer veri.',
     ledeExpert: 'Nessuna data: ogni elemento esce quando funziona su dispositivi reali.',
     sectionLabel: 'Roadmap',
-    after: 'Dopo v0.1.0',
+    after: 'Dopo v0.1.1',
     never: 'Mai',
     firstSimpleH: 'Nella prima versione',
-    firstExpertH: 'Incluso in v0.1.0',
+    firstExpertH: 'Incluso in v0.1.1',
     firstSimpleHtml: [
       '<b>Le basi:</b> note salvate come file normali, link tra le note, ricerca e liste di cose da fare con scadenze e ripetizioni.',
       '<b>Extra da attivare:</b> un pianificatore della giornata, bacheche, una vista «cosa prima» e una lista Oggi, una mappa dei tuoi link, pannelli liberi per appunti, mappe mentali, una lavagna, la scrittura a mano con la penna e le formule matematiche.',
@@ -202,7 +202,7 @@ export const roadmap: Dict<Roadmap> = {
     nextSimpleH: 'In arrivo più avanti, come aggiornamenti',
     nextExpertH: 'In arrivo, come aggiornamenti',
     next: [
-      { html: '<b>macOS, iPhone e iPad</b>, con supporto per Apple Pencil.' },
+      { html: '<b>iPhone e iPad</b>, con supporto per Apple Pencil.' },
       { v: 'simple', html: '<b>Flashcard</b> scritte nelle tue note, per studiare offline sul telefono.' },
       { v: 'expert', html: '<b>Flashcard</b> scritte nelle tue note, ripassate offline sul telefono.' },
       { v: 'simple', html: '<b>Salvare pagine web nelle tue note</b>, e lasciare che altri programmi sul tuo dispositivo aggiungano note. Spento finché non lo attivi, e senza account.' },
@@ -218,16 +218,16 @@ export const roadmap: Dict<Roadmap> = {
   },
   sq: {
     title: 'Plani i zhvillimit | Octapse',
-    description: 'Çfarë përmban Octapse v0.1.0 dhe çfarë vjen më pas.',
+    description: 'Çfarë përmban Octapse v0.1.1 dhe çfarë vjen më pas.',
     kicker: 'Plani i zhvillimit',
     h1: 'Çfarë del, çfarë vjen më pas, çfarë nuk do të vijë kurrë.',
     ledeSimple: 'Asnjë datë e premtuar: çdo pjesë del kur punon mirë në telefona dhe kompjuterë të vërtetë.',
     ledeExpert: 'Pa data: çdo element del kur punon në pajisje reale.',
     sectionLabel: 'Plani i zhvillimit',
-    after: 'Pas v0.1.0',
+    after: 'Pas v0.1.1',
     never: 'Kurrë',
     firstSimpleH: 'Në versionin e parë',
-    firstExpertH: 'Pjesë e v0.1.0',
+    firstExpertH: 'Pjesë e v0.1.1',
     firstSimpleHtml: [
       '<b>Bazat:</b> shënime të ruajtura si skedarë të zakonshëm, lidhje mes shënimeve, kërkim dhe lista detyrash me afate dhe përsëritje.',
       '<b>Shtesa që i aktivizoni vetë:</b> një planifikues i ditës, tabela, një pamje „çfarë më parë“ dhe një listë Sot, një hartë e lidhjeve tuaja, tabela për kartela, harta mendore, një tabelë e bardhë, shkrim me dorë me laps dhe formula matematikore.',
@@ -255,7 +255,7 @@ export const roadmap: Dict<Roadmap> = {
     nextSimpleH: 'Vijnë më vonë, si përditësime',
     nextExpertH: 'Vijnë më pas, si përditësime',
     next: [
-      { html: '<b>macOS, iPhone dhe iPad</b>, me mbështetje për Apple Pencil.' },
+      { html: '<b>iPhone dhe iPad</b>, me mbështetje për Apple Pencil.' },
       { v: 'simple', html: '<b>Kartela mësimi</b> të shkruara në shënimet tuaja, për të mësuar pa internet në telefon.' },
       { v: 'expert', html: '<b>Kartela mësimi</b> të shkruara në shënimet tuaja, të përsëritura pa internet në telefon.' },
       { v: 'simple', html: '<b>Ruani faqe interneti në shënimet tuaja</b>, dhe lejoni programe të tjera në pajisjen tuaj të shtojnë shënime. Joaktiv derisa ta aktivizoni, pa llogari.' },
@@ -271,16 +271,16 @@ export const roadmap: Dict<Roadmap> = {
   },
   zh: {
     title: '路线图 | Octapse',
-    description: 'Octapse v0.1.0 包含哪些内容，接下来会有什么。',
+    description: 'Octapse v0.1.1 包含哪些内容，接下来会有什么。',
     kicker: '路线图',
     h1: '会推出什么，接下来做什么，永远不做什么。',
     ledeSimple: '不承诺日期：每个部分在真实的手机和电脑上运行良好后才会推出。',
     ledeExpert: '没有日期：每一项在真实设备上可用后才会发布。',
     sectionLabel: '路线图',
-    after: 'v0.1.0 之后',
+    after: 'v0.1.1 之后',
     never: '永不',
     firstSimpleH: '第一个版本包含',
-    firstExpertH: 'v0.1.0 包含',
+    firstExpertH: 'v0.1.1 包含',
     firstSimpleHtml: [
       '<b>基础功能：</b>笔记以普通文件保存，笔记之间的链接，搜索，以及带截止日期和重复设置的待办清单。',
       '<b>可以开启的附加功能：</b>日程安排、看板、“先做什么”视图和“今天”清单、链接关系图、图钉板、思维导图、白板、用笔手写，以及数学公式。',
@@ -308,7 +308,7 @@ export const roadmap: Dict<Roadmap> = {
     nextSimpleH: '之后以更新的形式推出',
     nextExpertH: '接下来以更新的形式推出',
     next: [
-      { html: '<b>macOS、iPhone 和 iPad</b>，支持 Apple Pencil。' },
+      { html: '<b>iPhone 和 iPad</b>，支持 Apple Pencil。' },
       { v: 'simple', html: '<b>记忆卡片</b>直接写在你的笔记里，可以在手机上离线复习。' },
       { v: 'expert', html: '<b>记忆卡片</b>写在你的笔记里，在手机上离线复习。' },
       { v: 'simple', html: '<b>把网页保存到笔记里</b>，并允许设备上的其他程序添加笔记。在你开启之前一直关闭，无需账号。' },

@@ -98,6 +98,7 @@ export type Home = {
   faqLangs: Faq;
   faqWhoHtml: Faq; // {legal}
   win: string;
+  mac: string;
   faqRust: Faq;
   endSub: string; // {where}
 };
@@ -200,6 +201,7 @@ export const home: Dict<Home> = {
     syncPlanned: ' An optional built-in WebDAV sync is planned too.',
     faqPlatformsHtml: { q: 'Which platforms does it run on?', a: 'Linux and Android, phones and tablets.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 and 11.',
+    mac: ' macOS 13.3 or newer.',
     faqNowHtml: { q: 'Can I get it now?', a: 'Not yet. The download buttons appear with the first public version. The <a href="{download}">download page</a> shows what is planned and how to hear about it.' },
     faqLangs: { q: 'Which languages does it speak?', a: 'The app and this site come in 19 languages, among them English, German, Italian, French, Spanish and Japanese. Most translations still wait for a check by a native speaker.' },
     faqWhoHtml: { q: 'Who makes Octapse?', a: 'Daniel Karasani. The contact details are in the <a href="{legal}">legal notice</a>.' },
@@ -303,6 +305,7 @@ export const home: Dict<Home> = {
     syncPlanned: ' Eine optionale eingebaute WebDAV-Synchronisierung ist ebenfalls geplant.',
     faqPlatformsHtml: { q: 'Auf welchen Plattformen läuft es?', a: 'Linux und Android, auf Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 und 11.',
+    mac: ' macOS 13.3 oder neuer.',
     faqNowHtml: { q: 'Kann ich es schon bekommen?', a: 'Noch nicht. Die Download-Buttons erscheinen mit der ersten öffentlichen Version. Die <a href="{download}">Download-Seite</a> zeigt, was geplant ist und wie du davon erfährst.' },
     faqLangs: { q: 'Welche Sprachen gibt es?', a: 'Die App und diese Website gibt es in 19 Sprachen, darunter Englisch, Deutsch, Italienisch, Französisch, Spanisch und Japanisch. Die meisten Übersetzungen müssen noch von Muttersprachlern geprüft werden.' },
     faqWhoHtml: { q: 'Wer macht Octapse?', a: 'Daniel Karasani. Die Kontaktdaten stehen im <a href="{legal}">Impressum</a>.' },
@@ -406,6 +409,7 @@ export const home: Dict<Home> = {
     syncPlanned: ' È prevista anche una sincronizzazione WebDAV integrata e facoltativa.',
     faqPlatformsHtml: { q: 'Su quali piattaforme funziona?', a: 'Linux e Android, su telefoni e tablet.{win} {soon} <a href="{download}">Download</a>.' },
     win: ' Windows 10 e 11.',
+    mac: ' macOS 13.3 o successivo.',
     faqNowHtml: { q: 'Posso averlo già adesso?', a: 'Non ancora. I pulsanti di download compaiono con la prima versione pubblica. La <a href="{download}">pagina di download</a> mostra cosa è previsto e come saperlo.' },
     faqLangs: { q: 'In quali lingue è disponibile?', a: 'L’app e questo sito sono in 19 lingue, tra cui inglese, tedesco, italiano, francese, spagnolo e giapponese. La maggior parte delle traduzioni attende ancora il controllo di un madrelingua.' },
     faqWhoHtml: { q: 'Chi realizza Octapse?', a: 'Daniel Karasani. I contatti sono nelle <a href="{legal}">note legali</a>.' },
@@ -509,6 +513,7 @@ export const home: Dict<Home> = {
     syncPlanned: ' Është planifikuar edhe një sinkronizim opsional i integruar WebDAV.',
     faqPlatformsHtml: { q: 'Në cilat platforma funksionon?', a: 'Linux dhe Android, në telefona dhe tabletë.{win} {soon} <a href="{download}">Shkarko</a>.' },
     win: ' Windows 10 dhe 11.',
+    mac: ' macOS 13.3 ose më i ri.',
     faqNowHtml: { q: 'A mund ta marr tani?', a: 'Ende jo. Butonat e shkarkimit shfaqen me versionin e parë publik. <a href="{download}">Faqja e shkarkimit</a> tregon çfarë është planifikuar dhe si ta merrni vesh.' },
     faqLangs: { q: 'Në cilat gjuhë është?', a: 'Aplikacioni dhe ky sajt janë në 19 gjuhë, mes tyre anglisht, gjermanisht, italisht, frëngjisht, spanjisht dhe japonisht. Shumica e përkthimeve presin ende kontrollin e një folësi amtar.' },
     faqWhoHtml: { q: 'Kush e bën Octapse?', a: 'Daniel Karasani. Të dhënat e kontaktit janë te <a href="{legal}">njoftimi ligjor</a>.' },
@@ -612,6 +617,7 @@ export const home: Dict<Home> = {
     syncPlanned: '可选的内置 WebDAV 同步也在计划中。',
     faqPlatformsHtml: { q: '支持哪些平台？', a: '支持 Linux 和 Android，手机和平板都可以。{win}{soon}<a href="{download}">下载</a>。' },
     win: '也支持 Windows 10 和 11。',
+    mac: '也支持 macOS 13.3 或更高版本。',
     faqNowHtml: { q: '现在可以下载吗？', a: '还不行。下载按钮会随首个公开版本一起出现。<a href="{download}">下载页面</a>列出了计划内容以及获知消息的方式。' },
     faqLangs: { q: '支持哪些语言？', a: '应用和本网站提供 19 种语言，包括英语、德语、意大利语、法语、西班牙语和日语。大多数译文还在等待母语者检查。' },
     faqWhoHtml: { q: '谁在开发 Octapse？', a: 'Daniel Karasani。联系方式见<a href="{legal}">法律声明</a>。' },

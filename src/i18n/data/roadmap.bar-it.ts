@@ -5,16 +5,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Roadmap | Octapse',
-  description: 'Wos in Octapse v0.1.0 drin isch und wos als Nächstes kimmp.',
+  description: 'Wos in Octapse v0.1.1 drin isch und wos als Nächstes kimmp.',
   kicker: 'Roadmap',
   h1: 'Wos kimmp, wos als Nächstes kimmp, wos nie kimmp.',
   ledeSimple: 'Koane versprochenen Termine: Jeder Teil kimmp, wenn er auf echten Handys und Computern guat geat.',
   ledeExpert: 'Koane Termine: Jeder Punkt kimmp, wenn er auf echten Geräten geat.',
   sectionLabel: 'Roadmap',
-  after: 'Noch v0.1.0',
+  after: 'Noch v0.1.1',
   never: 'Nie',
   firstSimpleH: 'In der ersten Version',
-  firstExpertH: 'Drin in v0.1.0',
+  firstExpertH: 'Drin in v0.1.1',
   firstSimpleHtml: [
     '<b>Die Grundlagen:</b> Notizn, gspeichert als gewöhnliche Dateien, Links zwischen Notizn, Suche und To-do-Listen mit Fälligkeitsdatum und Wiederholungen.',
     '<b>Extras zum Einschaltn:</b> a Togesplaner, Boards, a „Wos zerst“-Ansicht und a Heit-Liste, a Karte va deine Links, Pinnwände, Mindmaps, a Whiteboard, Handschrift mit dem Stift und Matheformeln.',
@@ -42,7 +42,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Kimmp später, als Updates',
   nextExpertH: 'Kimmp als Nächstes, als Updates',
   next: [
-    { html: '<b>macOS, iPhone und iPad</b>, mit Unterstützung fir den Apple Pencil.' },
+    { html: '<b>iPhone und iPad</b>, mit Unterstützung fir den Apple Pencil.' },
     { v: 'simple', html: '<b>Karteikarten</b>, in deine Notizn gschriebn, zum Lernen offline auf dem Handy.' },
     { v: 'expert', html: '<b>Karteikarten</b>, in deine Notizn gschriebn, offline auf dem Handy wiederholt.' },
     { v: 'simple', html: '<b>Webseiten in deine Notizn speichern</b> und andere Programme auf deinem Gerät Notizn dazuatuan lossn. Aus, bis du es einschaltsch, und ohne Konto.' },

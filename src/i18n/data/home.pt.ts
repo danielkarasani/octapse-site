@@ -100,6 +100,7 @@ export const home: Home = {
   syncPlanned: ' Uma sincronização WebDAV integrada e opcional também está planejada.',
   faqPlatformsHtml: { q: 'Em quais plataformas ele roda?', a: 'Linux e Android, celulares e tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 e 11.',
+  mac: ' macOS 13.3 ou mais recente.',
   faqNowHtml: { q: 'Já posso baixar?', a: 'Ainda não. Os botões de download aparecem com a primeira versão pública. A <a href="{download}">página de download</a> mostra o que está planejado e como ficar sabendo.' },
   faqLangs: { q: 'Em quais idiomas está?', a: 'O app e este site estão em 19 idiomas, entre eles inglês, alemão, italiano, francês, espanhol e japonês. A maioria das traduções ainda aguarda a revisão de um falante nativo.' },
   faqWhoHtml: { q: 'Quem faz o Octapse?', a: 'Daniel Karasani. Os dados de contato estão no <a href="{legal}">aviso legal</a>.' },

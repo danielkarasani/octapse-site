@@ -45,6 +45,8 @@ export const site = {
 export const gates = {
   // [G-rel] Windows appears everywhere (sub-line, download card, FAQ) only after the Windows first-boot check.
   windows: false,
+  // [G-rel] macOS in the same places, only while the linked release has a Mac app that passed its start check.
+  mac: false,
   // [G-O-38] Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, …),
   // the /migrate app cards and the /guides/coming-from/<app> pages. Off: neutral wording, no guide pages built.
   appNames: false,

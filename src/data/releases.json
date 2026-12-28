@@ -43,8 +43,19 @@
       "store": { "name": "Microsoft Store", "url": "", "note": "" }
     },
     {
-      "id": "apple",
-      "name": "macOS, iPhone, iPad",
+      "id": "macos",
+      "name": "macOS",
+      "status": "later",
+      "lead": false,
+      "summary": "macOS 13.3 or newer, Apple silicon and Intel.",
+      "files": [
+        { "label": ".dmg", "note": "Apple silicon and Intel", "url": "", "size": "", "sha256": "" }
+      ],
+      "store": null
+    },
+    {
+      "id": "ios",
+      "name": "iPhone, iPad",
       "status": "planned",
       "lead": false,
       "summary": "Planned, no date yet.",

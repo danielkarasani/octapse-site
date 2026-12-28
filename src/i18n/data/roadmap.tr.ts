@@ -5,16 +5,16 @@ import type { Roadmap } from '../strings/roadmap';
 
 export const roadmap: Roadmap = {
   title: 'Yol haritası | Octapse',
-  description: 'Octapse v0.1.0 ile neler geliyor, sırada neler var.',
+  description: 'Octapse v0.1.1 ile neler geliyor, sırada neler var.',
   kicker: 'Yol haritası',
   h1: 'Neler geliyor, sırada ne var, ne asla olmayacak.',
   ledeSimple: 'Tarih sözü yok: her bölüm, gerçek telefonlarda ve bilgisayarlarda iyi çalıştığında çıkar.',
   ledeExpert: 'Tarih yok: her öğe gerçek cihazlarda çalıştığında çıkar.',
   sectionLabel: 'Yol haritası',
-  after: 'v0.1.0 sonrası',
+  after: 'v0.1.1 sonrası',
   never: 'Asla',
   firstSimpleH: 'İlk sürümde',
-  firstExpertH: 'v0.1.0 ile geliyor',
+  firstExpertH: 'v0.1.1 ile geliyor',
   firstSimpleHtml: [
     '<b>Temeller:</b> sıradan dosyalar olarak kaydedilen notlar, notlar arası bağlantılar, arama ve bitiş tarihli, yinelenen yapılacaklar listeleri.',
     '<b>Senin açtığın ekstralar:</b> günlük planlayıcı, panolar, “önce ne” görünümü ve Bugün listesi, bağlantılarının haritası, mantar panolar, zihin haritaları, beyaz tahta, kalemle el yazısı ve matematik formülleri.',
@@ -42,7 +42,7 @@ export const roadmap: Roadmap = {
   nextSimpleH: 'Daha sonra, güncellemelerle',
   nextExpertH: 'Sırada, güncellemelerle',
   next: [
-    { html: '<b>macOS, iPhone ve iPad</b>, Apple Pencil desteğiyle.' },
+    { html: '<b>iPhone ve iPad</b>, Apple Pencil desteğiyle.' },
     { v: 'simple', html: 'Notlarına yazılan, telefonunda çevrimdışı çalışabileceğin <b>bilgi kartları</b>.' },
     { v: 'expert', html: 'Notlarına yazılan, telefonunda çevrimdışı tekrar edilen <b>bilgi kartları</b>.' },
     { v: 'simple', html: '<b>Web sayfalarını notlarına kaydet</b> ve cihazındaki başka programların not eklemesine izin ver. Sen açana kadar kapalı, hesap gerekmez.' },

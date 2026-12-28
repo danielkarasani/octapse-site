@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Nouveautés',
   h1: 'Ce qui a changé, version après version.',
   ledeSimple: 'Chaque version d’Octapse en quelques phrases simples, la plus récente en premier. Passer à « Expert » en haut pour les détails.',
-  ledeExpert: 'Notes de version, la plus récente en premier. Les versions de test sont des préversions pour les testeurs ; la première version publique est la v0.1.0.',
+  ledeExpert: 'Notes de version, la plus récente en premier. Les versions de test sont des préversions pour les testeurs ; la première version publique est la v0.1.1.',
   listLabel: 'Versions',
   feed: 'Suivre les nouvelles versions dans n’importe quel lecteur de flux avec l’{link}.',
   feedLink: 'adresse du flux',
   test: 'Version de test',
   entries: {
+    'v0.1.1': {
+      s: [
+        'La première version publique : pour Linux, Android, Windows et Mac.',
+        'Nouveau depuis la dernière version de test : notes verrouillées, historique des versions, calendrier et rappels, dessins et cartes mentales.',
+        'Tous les appareils n’ont pas encore été essayés. En cas de problème, merci de nous écrire.',
+      ],
+      e: [
+        'Première version publique : app Android signée avec la clé de publication, .deb, .rpm et .AppImage pour Linux, un programme d’installation pour Windows, une app Mac pour puce Apple et Intel.',
+        'Notes verrouillées, historique des versions, sauvegardes à restaurer, canevas, dessins, cartes mentales, calendrier, planificateur, rappels, graphiques et davantage de formats d’export.',
+        'Vérifiée par des tests automatiques et sur des machines de test, pas encore sur un vrai téléphone, un vrai PC Windows ou au premier lancement sur un Mac privé.',
+        'Pas encore sur Mac : les rappels, l’enregistrement audio, le verrouillage de l’app et l’ouverture d’une note depuis le Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'La recherche trouve un mot quels que soient ses accents ou ses majuscules : « cafe » trouve « Café », dans de nombreuses langues et écritures.',
