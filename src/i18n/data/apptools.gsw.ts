@@ -47,8 +47,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Chunnt nach de erschte Version: Klick uf en Satz i me PDF, zum en i dini Notize kopiere, mit eme Link zrugg uf sini Syte.',
-    hint: 'Vorschau uf v0.1.1: Klick uf e Passage, zum gseh, wie Markdown-Zitat mit Link uf d Syte funktioniere wärded.',
+    say: 'Markier en Satz i me PDF, zum en i dini Notize kopiere, mit eme Link zrugg uf sini Syte.',
+    hint: 'Klick uf e Passage, zum gseh, wie Markdown-Zitat mit Link uf d Syte funktioniered.',
     pageH: 'Inverter-Datasheet.pdf · Syte 3 (klick uf e Passage, zum si markiere)',
     lines: ['De MPPT-Spitzewirkigsgrad erreicht 96,4 % bi 400 V AC.', 'D thermischi Leistigsreduktion fangt über 45 °C Umgebigstemperatur aa.', 'De Klirrfaktor bliibt under 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Markierige i de Begleitnotiz',

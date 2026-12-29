@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'İlk sürümden sonra gelecek: bir PDF’teki cümleye tıkla, sayfasına geri bağlantısıyla birlikte notlarına kopyalansın.',
-    hint: 'v0.1.1 önizlemesi: sayfaya bağlı Markdown alıntılarının nasıl çalışacağını görmek için bir pasaja tıkla.',
+    say: 'Bir PDF’teki cümleyi seç, sayfasına geri bağlantısıyla birlikte notlarına kopyala.',
+    hint: 'Sayfaya bağlı Markdown alıntılarının nasıl çalıştığını görmek için bir pasaja tıkla.',
     pageH: 'Inverter-Datasheet.pdf · Sayfa 3 (vurgulamak için bir pasaja tıkla)',
     lines: ['En yüksek MPPT verimi 400 V AC’de %96,4’e ulaşır.', 'Isıl güç düşürme 45 °C ortam sıcaklığının üstünde başlar.', 'Toplam harmonik bozulma %2,5 THD’nin altında kalır.'],
     notesH: 'Microgrid-PV.md · Yan dosyadaki vurgular',

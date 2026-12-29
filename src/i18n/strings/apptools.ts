@@ -154,8 +154,8 @@ const en: AppTools = {
     ],
   },
   pdf: {
-    say: 'Coming after the first version: click a sentence in a PDF to copy it into your notes, with a link back to its page.',
-    hint: 'Preview of v0.1.1: click a passage to see how page-linked Markdown citations will work.',
+    say: 'Select a sentence in a PDF to copy it into your notes, with a link back to its page.',
+    hint: 'Click a passage to see how page-linked Markdown citations work.',
     pageH: 'Inverter-Datasheet.pdf · Page 3 (click a passage to highlight)',
     lines: ['Peak MPPT efficiency reaches 96.4% at 400 V AC.', 'Thermal derating starts above 45 °C ambient.', 'Total harmonic distortion stays under 2.5% THD.'],
     notesH: 'Microgrid-PV.md · Sidecar highlights',

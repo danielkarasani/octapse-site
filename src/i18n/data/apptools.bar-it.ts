@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Kimmp noch der ersten Version: Klick in an PDF auf an Satz, um ihn in deine Notizn zu kopiern, mit an Link zruck zu seiner Seite.',
-    hint: 'Vorschau auf v0.1.1: Klick auf a Passage, um zu sehn, wia seitenverknüpfte Markdown-Zitate funktioniern werdn.',
+    say: 'Markier in an PDF an Satz, um ihn in deine Notizn zu kopiern, mit an Link zruck zu seiner Seite.',
+    hint: 'Klick auf a Passage, um zu sehn, wia seitenverknüpfte Markdown-Zitate funktioniern.',
     pageH: 'Inverter-Datasheet.pdf · Seite 3 (klick auf a Passage, um sie zu markiern)',
     lines: ['Der MPPT-Spitzenwirkungsgrad erreicht 96,4 % bei 400 V AC.', 'Die thermische Leistungsreduzierung beginnt iber 45 °C Umgebungstemperatur.', 'Der Klirrfaktor bleibt unter 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Markierungen in der Begleitnotiz',

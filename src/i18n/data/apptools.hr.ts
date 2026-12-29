@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Dolazi nakon prve verzije: klikni rečenicu u PDF-u da je kopiraš u svoje bilješke, s poveznicom natrag na njezinu stranicu.',
-    hint: 'Pregled verzije v0.1.1: klikni odlomak i vidi kako će raditi Markdown citati povezani sa stranicom.',
+    say: 'Označi rečenicu u PDF-u da je kopiraš u svoje bilješke, s poveznicom natrag na njezinu stranicu.',
+    hint: 'Klikni odlomak i vidi kako rade Markdown citati povezani sa stranicom.',
     pageH: 'Inverter-Datasheet.pdf · Stranica 3 (klikni odlomak da ga istakneš)',
     lines: ['Vršna MPPT učinkovitost doseže 96,4 % pri 400 V AC.', 'Toplinsko smanjenje snage počinje iznad 45 °C okoline.', 'Ukupno harmonijsko izobličenje ostaje ispod 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Isticanja u pratećoj bilješci',

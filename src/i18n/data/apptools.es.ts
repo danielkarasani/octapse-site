@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Llega después de la primera versión: haz clic en una frase de un PDF para copiarla en tus notas, con un enlace a su página.',
-    hint: 'Vista previa de v0.1.1: haz clic en un pasaje para ver cómo funcionarán las citas en Markdown enlazadas a la página.',
+    say: 'Selecciona una frase de un PDF para copiarla en tus notas, con un enlace a su página.',
+    hint: 'Haz clic en un pasaje para ver cómo funcionan las citas en Markdown enlazadas a la página.',
     pageH: 'Inverter-Datasheet.pdf · Página 3 (haz clic en un pasaje para resaltarlo)',
     lines: ['La eficiencia MPPT máxima alcanza el 96,4% a 400 V CA.', 'La reducción térmica de potencia empieza por encima de 45 °C de temperatura ambiente.', 'La distorsión armónica total se mantiene por debajo del 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Resaltados en archivo adjunto',

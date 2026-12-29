@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Přijde po první verzi: klikni na větu v PDF a zkopíruješ ji do poznámek i s odkazem zpět na její stránku.',
-    hint: 'Náhled verze v0.1.1: klikni na pasáž a uvidíš, jak budou fungovat citace v Markdownu propojené se stránkou.',
+    say: 'Označ větu v PDF a zkopíruješ ji do poznámek i s odkazem zpět na její stránku.',
+    hint: 'Klikni na pasáž a uvidíš, jak fungují citace v Markdownu propojené se stránkou.',
     pageH: 'Inverter-Datasheet.pdf · Strana 3 (kliknutím na pasáž ji zvýrazníš)',
     lines: ['Nejvyšší účinnost MPPT dosahuje 96,4 % při 400 V AC.', 'Tepelné snižování výkonu začíná nad 45 °C okolí.', 'Celkové harmonické zkreslení zůstává pod 2,5 % THD.'],
     notesH: 'Microgrid-PV.md · Zvýraznění v doprovodné poznámce',

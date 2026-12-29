@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Pojawi się po pierwszej wersji: kliknij zdanie w PDF, aby skopiować je do notatek razem z linkiem do jego strony.',
-    hint: 'Podgląd v0.1.1: kliknij fragment, aby zobaczyć, jak będą działać cytaty Markdown powiązane ze stroną.',
+    say: 'Zaznacz zdanie w PDF, aby skopiować je do notatek razem z linkiem do jego strony.',
+    hint: 'Kliknij fragment, aby zobaczyć, jak działają cytaty Markdown powiązane ze stroną.',
     pageH: 'Inverter-Datasheet.pdf · Strona 3 (kliknij fragment, aby go zaznaczyć)',
     lines: ['Szczytowa sprawność MPPT sięga 96,4% przy 400 V AC.', 'Ograniczanie mocy z powodu temperatury zaczyna się powyżej 45 °C otoczenia.', 'Całkowite zniekształcenia harmoniczne pozostają poniżej 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Zaznaczenia w notatce towarzyszącej',

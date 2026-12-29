@@ -45,8 +45,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Vjen pas versionit të parë: klikoni një fjali në një PDF për ta kopjuar në shënimet tuaja, me një lidhje te faqja e saj.',
-    hint: 'Parapamje e v0.1.1: klikoni një pasazh për të parë si do të funksionojnë citimet Markdown të lidhura me faqen.',
+    say: 'Zgjidhni një fjali në një PDF për ta kopjuar në shënimet tuaja, me një lidhje te faqja e saj.',
+    hint: 'Klikoni një pasazh për të parë si funksionojnë citimet Markdown të lidhura me faqen.',
     pageH: 'Inverter-Datasheet.pdf · Faqja 3 (klikoni një pasazh për ta theksuar)',
     lines: ['Rendimenti maksimal MPPT arrin 96,4% në 400 V AC.', 'Ulja termike e fuqisë nis mbi 45 °C temperaturë ambienti.', 'Shtrembërimi harmonik total mbetet nën 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Theksimet në shënimin anësor',

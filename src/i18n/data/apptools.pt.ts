@@ -46,8 +46,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'Chega depois da primeira versão: clique em uma frase de um PDF para copiá-la para suas notas, com um link de volta para a página dela.',
-    hint: 'Pré-visualização da v0.1.1: clique em um trecho para ver como vão funcionar as citações em Markdown ligadas à página.',
+    say: 'Selecione uma frase de um PDF para copiá-la para suas notas, com um link de volta para a página dela.',
+    hint: 'Clique em um trecho para ver como funcionam as citações em Markdown ligadas à página.',
     pageH: 'Inverter-Datasheet.pdf · Página 3 (clique em um trecho para destacá-lo)',
     lines: ['A eficiência máxima do MPPT chega a 96,4% em 400 V CA.', 'A redução térmica de potência começa acima de 45 °C de temperatura ambiente.', 'A distorção harmônica total fica abaixo de 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Destaques na nota auxiliar',

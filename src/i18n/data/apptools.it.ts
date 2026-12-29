@@ -45,8 +45,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: 'In arrivo dopo la prima versione: fai clic su una frase in un PDF per copiarla nelle tue note, con un link alla sua pagina.',
-    hint: 'Anteprima della v0.1.1: fai clic su un passaggio per vedere come funzioneranno le citazioni Markdown collegate alla pagina.',
+    say: 'Seleziona una frase in un PDF per copiarla nelle tue note, con un link alla sua pagina.',
+    hint: 'Fai clic su un passaggio per vedere come funzionano le citazioni Markdown collegate alla pagina.',
     pageH: 'Inverter-Datasheet.pdf · Pagina 3 (fai clic su un passaggio per evidenziarlo)',
     lines: ['L’efficienza MPPT di picco raggiunge il 96,4% a 400 V AC.', 'Il declassamento termico inizia sopra i 45 °C ambiente.', 'La distorsione armonica totale resta sotto il 2,5% THD.'],
     notesH: 'Microgrid-PV.md · Evidenziazioni nella nota a fianco',

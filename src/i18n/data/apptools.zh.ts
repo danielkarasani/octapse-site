@@ -45,8 +45,8 @@ export const appTools: AppTools = {
     ],
   },
   pdf: {
-    say: '第一个版本之后推出：点一下 PDF 里的句子，就能把它复制到笔记里，并附上回到那一页的链接。',
-    hint: 'v0.1.1 预览：点击一段文字，看看带页码链接的 Markdown 引用会怎样工作。',
+    say: '选中 PDF 里的句子，就能把它复制到笔记里，并附上回到那一页的链接。',
+    hint: '点击一段文字，看看带页码链接的 Markdown 引用怎样工作。',
     pageH: 'Inverter-Datasheet.pdf · 第 3 页（点击一段文字即可高亮）',
     lines: ['400 V AC 下 MPPT 峰值效率达到 96.4%。', '环境温度高于 45 °C 时开始热降额。', '总谐波失真保持在 2.5% THD 以下。'],
     notesH: 'Microgrid-PV.md · 附属高亮',
