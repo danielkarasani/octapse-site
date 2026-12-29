@@ -10,12 +10,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Was isch neu',
   h1: 'Was sich gänderet hät, Version für Version.',
   ledeSimple: 'Jedi Version vo Octapse i es paar eifache Sätz, di neuscht zerscht. Schalt obe uf Expert um, wänn du d Details wotsch.',
-  ledeExpert: 'Versionshiwiis je Version, di neuscht zerscht. Testversione sind Vorabversione zum Teschte; di erscht öffentlich Version isch v0.1.0.',
+  ledeExpert: 'Versionshiwiis je Version, di neuscht zerscht. Testversione sind Vorabversione zum Teschte; di erscht öffentlich Version isch v0.1.1.',
   listLabel: 'Versione',
   feed: 'Neui Versione chasch i jedem Feedreader verfolge, mit de {link}.',
   feedLink: 'Feed-Adrässe',
   test: 'Testversion',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Di erscht öffentlich Version: für Linux, Android, Windows und Mac.',
+        'Nöi sit de letschte Testversion: gsperrti Notize, Versionsverlauf, Kaländer und Erinnerige, Zeichnige und Mindmaps.',
+        'Nonig jedes Grät isch usprobiert. Wänn öppis nöd stimmt, schriib eus bitte.',
+      ],
+      e: [
+        'Erschts öffentlichs Release: Android-App mit em Release-Schlüssel signiert, .deb, .rpm und .AppImage für Linux, es Installationsprogramm für Windows, e Mac-App für Apple-Chip und Intel.',
+        'Gsperrti Notize, Versionsverlauf, Backups zum Zruggspile, Zeichnige, Mindmaps, Kaländer, Planer, Erinnerige, Diagramm und meh Exportformat.',
+        'Prüeft mit automatische Tests und uf Testrächner, nonig uf emene ächte Handy, emene ächte Windows-PC oder bim erschte Start uf emene private Mac.',
+        'Uf em Mac fehled no: Erinnerige, Tonufnahm, d App-Sperri und s Uftue vonere Notiz us em Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'D Suech findet es Wort, egal mit welne Akzänt oder Grossbuechstabe: «cafe» findet «Café», i vile Sprache und Schrifte.',

@@ -135,6 +135,7 @@ export const home: Home = {
     a: 'LinuxとAndroid（スマートフォンとタブレット）です。{win}{soon}<a href="{download}">ダウンロード</a>。',
   },
   win: 'Windows 10と11にも対応しています。',
+  mac: 'macOS 13.3以降にも対応しています。',
   faqNowHtml: { q: '今すぐ使えますか', a: 'まだです。ダウンロードボタンは最初の公開版とともに表示されます。予定とお知らせの受け取り方は<a href="{download}">ダウンロードページ</a>にあります。' },
   faqLangs: { q: 'どの言語に対応していますか', a: 'アプリとこのサイトは、英語、ドイツ語、イタリア語、フランス語、スペイン語、日本語など19の言語に対応しています。翻訳の多くは、まだ母語話者による確認を待っています。' },
   faqWhoHtml: { q: 'Octapseは誰が作っていますか', a: 'Daniel Karasaniです。連絡先は<a href="{legal}">法的表示</a>にあります。' },

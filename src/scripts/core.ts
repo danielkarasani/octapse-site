@@ -114,7 +114,9 @@ if (themeBtn) {
 }
 
 const ua = navigator.userAgent;
-const os = /Android/i.test(ua) ? 'Android' : /Win/i.test(ua) ? 'Windows' : /Linux|X11/i.test(ua) ? 'Linux' : '';
+// An iPad calls itself a Mac; only it has a touch screen.
+const ios = /iPhone|iPad/i.test(ua) || (/Mac/i.test(ua) && navigator.maxTouchPoints > 1);
+const os = ios ? '' : /Android/i.test(ua) ? 'Android' : /Win/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : /Linux|X11/i.test(ua) ? 'Linux' : '';
 const osLow = os.toLowerCase();
 all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
   if (os && (link.dataset.dl || '').includes(osLow)) {
@@ -123,7 +125,7 @@ all<HTMLAnchorElement>('[data-dl]').forEach((link) => {
     link.href = `${new URL(link.href).pathname}#${osLow}`;
   }
 });
-if (osLow) byId(osLow)?.classList.add('here');
+byId(ios ? 'ios' : osLow || '-')?.classList.add('here');
 
 // 5. Accessible WAI-ARIA tabs + deep-link #hash activation
 const selectTab = (list: Element, tab: HTMLElement, focus: boolean | null) => {

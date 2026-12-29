@@ -100,6 +100,7 @@ export const home: Home = {
   syncPlanned: ' Plánuje se i volitelná vestavěná synchronizace přes WebDAV.',
   faqPlatformsHtml: { q: 'Na jakých platformách běží?', a: 'Linux a Android, telefony i tablety.{win} {soon} <a href="{download}">Stáhnout</a>.' },
   win: ' Windows 10 a 11.',
+  mac: ' macOS 13.3 nebo novější.',
   faqNowHtml: { q: 'Můžu ji mít už teď?', a: 'Ještě ne. Tlačítka ke stažení se objeví s první veřejnou verzí. <a href="{download}">Stránka ke stažení</a> ukazuje, co je v plánu a jak se o tom dozvědět.' },
   faqLangs: { q: 'V jakých je jazycích?', a: 'Aplikace i tento web jsou v 19 jazycích, mimo jiné v angličtině, němčině, italštině, francouzštině, španělštině a japonštině. Většina překladů ještě čeká na kontrolu rodilým mluvčím.' },
   faqWhoHtml: { q: 'Kdo Octapse vytváří?', a: 'Daniel Karasani. Kontaktní údaje najdeš v <a href="{legal}">právních informacích</a>.' },

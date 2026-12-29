@@ -278,16 +278,15 @@ export const chrome: Dict<Chrome> = {
   'bar-it': chrome_barit,
 };
 
-/** "Linux and Android" or "Linux, Android and Windows" in the page's language. */
+/** "Linux and Android", or with their gates on "Linux, Android, Windows and macOS", in the page's language. */
 // Japanese writes no space between Latin names and kana (ja.md), and lists with 、.
-export const platformList = (lang: keyof typeof chrome, windows: boolean) => {
+const joined = (lang: keyof typeof chrome, names: string[]) => {
   const and = lang === 'ja' ? chrome[lang].and : ` ${chrome[lang].and} `;
-  return windows ? `Linux${lang === 'ja' ? '、' : ', '}Android${and}Windows` : `Linux${and}Android`;
+  return names.slice(0, -1).join(lang === 'ja' ? '、' : ', ') + and + names.at(-1);
 };
+export const platformList = (lang: keyof typeof chrome, { windows, mac }: { windows: boolean; mac: boolean }) =>
+  joined(lang, ['Linux', 'Android', ...(windows ? ['Windows'] : []), ...(mac ? ['macOS'] : [])]);
 
-/** "Windows, macOS and iOS soon": the platforms after the first ones. Windows leaves this line once its gate is on. */
-export const soonLine = (lang: keyof typeof chrome, windows: boolean) => {
-  const and = lang === 'ja' ? chrome[lang].and : ` ${chrome[lang].and} `;
-  const list = windows ? `macOS${and}iOS` : `Windows${lang === 'ja' ? '、' : ', '}macOS${and}iOS`;
-  return chrome[lang].soonFor.replace('{list}', list);
-};
+/** "iPhone and iPad soon": the platforms after the first ones. Windows and macOS leave this line with their gates on. */
+export const soonLine = (lang: keyof typeof chrome, { windows, mac }: { windows: boolean; mac: boolean }) =>
+  chrome[lang].soonFor.replace('{list}', joined(lang, [...(windows ? [] : ['Windows']), ...(mac ? [] : ['macOS']), 'iPhone', 'iPad']));

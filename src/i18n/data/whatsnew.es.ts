@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Novedades',
   h1: 'Qué cambió, versión a versión.',
   ledeSimple: 'Cada versión de Octapse en unas pocas frases sencillas, la más reciente primero. Cambia a «Experto» arriba para ver los detalles.',
-  ledeExpert: 'Notas de versión, la más reciente primero. Las versiones de prueba son versiones preliminares para quienes prueban la app; la primera versión pública es v0.1.0.',
+  ledeExpert: 'Notas de versión, la más reciente primero. Las versiones de prueba son versiones preliminares para quienes prueban la app; la primera versión pública es v0.1.1.',
   listLabel: 'Versiones',
   feed: 'Sigue las nuevas versiones en cualquier lector de feeds con la {link}.',
   feedLink: 'dirección del feed',
   test: 'Versión de prueba',
   entries: {
+    'v0.1.1': {
+      s: [
+        'La primera versión pública: para Linux, Android, Windows y Mac.',
+        'Nuevo desde la última versión de prueba: notas bloqueadas, historial de versiones, calendario y recordatorios, dibujos y mapas mentales.',
+        'Aún no se ha probado en todos los dispositivos. Si algo va mal, escríbenos.',
+      ],
+      e: [
+        'Primera versión pública: app de Android firmada con la clave de publicación, .deb, .rpm y .AppImage para Linux, un instalador para Windows y una app para Mac con chip de Apple e Intel.',
+        'Notas bloqueadas, historial de versiones, copias de seguridad que se pueden restaurar, lienzo, dibujos, mapas mentales, calendario, planificador, recordatorios, gráficos y más formatos de exportación.',
+        'Comprobada con pruebas automáticas y en máquinas de prueba, aún no en un teléfono real, en un PC real con Windows ni en el primer inicio en un Mac particular.',
+        'Aún no en Mac: recordatorios, grabación de sonido, el bloqueo de la app y abrir una nota desde el Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'La búsqueda encuentra una palabra sin importar acentos ni mayúsculas: «cafe» encuentra «Café», en muchos idiomas y alfabetos.',

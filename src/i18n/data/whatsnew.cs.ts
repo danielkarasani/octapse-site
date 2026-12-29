@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Novinky',
   h1: 'Co se změnilo, verzi po verzi.',
   ledeSimple: 'Každá verze Octapse v několika jednoduchých větách, nejnovější nahoře. Podrobnosti uvidíš po přepnutí na „Expert“ nahoře.',
-  ledeExpert: 'Poznámky k vydání po verzích, nejnovější nahoře. Testovací verze jsou předběžná vydání pro testery; první veřejná verze je v0.1.0.',
+  ledeExpert: 'Poznámky k vydání po verzích, nejnovější nahoře. Testovací verze jsou předběžná vydání pro testery; první veřejná verze je v0.1.1.',
   listLabel: 'Verze',
   feed: 'Nové verze můžeš sledovat v libovolné čtečce kanálů přes {link}.',
   feedLink: 'adresu kanálu',
   test: 'Testovací verze',
   entries: {
+    'v0.1.1': {
+      s: [
+        'První veřejná verze: pro Linux, Android, Windows a Mac.',
+        'Nové od poslední testovací verze: zamčené poznámky, historie verzí, kalendář a připomenutí, kresby a myšlenkové mapy.',
+        'Ještě není vyzkoušené každé zařízení. Když něco nefunguje, napiš nám.',
+      ],
+      e: [
+        'První veřejné vydání: aplikace pro Android podepsaná klíčem vydání, .deb, .rpm a .AppImage pro Linux, instalátor pro Windows, aplikace pro Mac s čipem Apple i Intel.',
+        'Zamčené poznámky, historie verzí, zálohy k obnovení, kresby, myšlenkové mapy, kalendář, plánovač, připomenutí, grafy a více formátů exportu.',
+        'Ověřeno automatickými testy a na testovacích strojích, zatím ne na skutečném telefonu, skutečném počítači s Windows ani při prvním spuštění na soukromém Macu.',
+        'Na Macu zatím chybí: připomenutí, nahrávání zvuku, zámek aplikace a otevření poznámky z Finderu.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Hledání najde slovo bez ohledu na diakritiku a velká písmena: „cafe“ najde „Café“, v mnoha jazycích a písmech.',

@@ -7,12 +7,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Neuigkeiten',
   h1: 'Was sich geändert hat, Version für Version.',
   ledeSimple: 'Jede Version von Octapse in ein paar einfachen Sätzen, die neueste zuerst. Schalte oben auf Experte um, wenn du die Details willst.',
-  ledeExpert: 'Versionshinweise je Version, die neueste zuerst. Testversionen sind Vorabversionen zum Testen; die erste öffentliche Version ist v0.1.0.',
+  ledeExpert: 'Versionshinweise je Version, die neueste zuerst. Testversionen sind Vorabversionen zum Testen; die erste öffentliche Version ist v0.1.1.',
   listLabel: 'Versionen',
   feed: 'Neue Versionen kannst du in jedem Feedreader verfolgen, mit der {link}.',
   feedLink: 'Feed-Adresse',
   test: 'Testversion',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Die erste öffentliche Version: für Linux, Android, Windows und Mac.',
+        'Neu seit der letzten Testversion: gesperrte Notizen, Versionsverlauf, Kalender und Erinnerungen, Zeichnungen und Mindmaps.',
+        'Noch ist nicht jedes Gerät ausprobiert. Wenn etwas nicht stimmt, schreib uns bitte.',
+      ],
+      e: [
+        'Erstes öffentliches Release: Android-App mit dem Release-Schlüssel signiert, .deb, .rpm und .AppImage für Linux, ein Installationsprogramm für Windows, eine Mac-App für Apple-Chip und Intel.',
+        'Gesperrte Notizen, Versionsverlauf, Backups zum Wiederherstellen, Canvas, Zeichnungen, Mindmaps, Kalender, Planer, Erinnerungen, Diagramme und mehr Exportformate.',
+        'Geprüft mit automatischen Tests und auf Testrechnern, noch nicht auf einem echten Handy, einem echten Windows-PC oder beim ersten Start auf einem privaten Mac.',
+        'Auf dem Mac fehlen noch: Erinnerungen, Tonaufnahme, die App-Sperre und das Öffnen einer Notiz aus dem Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Die Suche findet ein Wort unabhängig von Akzenten oder Großschreibung: „cafe“ findet „Café“, in vielen Sprachen und Schriften.',

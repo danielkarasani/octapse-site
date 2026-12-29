@@ -135,6 +135,7 @@ export const home: Home = {
     a: 'Na Linuxie i Androidzie, na telefonach i tabletach.{win} {soon} <a href="{download}">Pobierz</a>.',
   },
   win: ' Na Windows 10 i 11.',
+  mac: ' Na macOS 13.3 lub nowszym.',
   faqNowHtml: { q: 'Czy mogę ją już pobrać?', a: 'Jeszcze nie. Przyciski pobierania pojawią się wraz z pierwszą publiczną wersją. <a href="{download}">Strona pobierania</a> pokazuje, co jest w planach i jak się o tym dowiedzieć.' },
   faqLangs: { q: 'W jakich językach jest dostępna?', a: 'Aplikacja i ta strona są w 19 językach, między innymi po angielsku, niemiecku, włosku, francusku, hiszpańsku i japońsku. Większość tłumaczeń czeka jeszcze na sprawdzenie przez rodzimego użytkownika języka.' },
   faqWhoHtml: { q: 'Kto tworzy Octapse?', a: 'Daniel Karasani. Dane kontaktowe znajdziesz w <a href="{legal}">nocie prawnej</a>.' },

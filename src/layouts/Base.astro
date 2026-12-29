@@ -43,7 +43,7 @@ const ld = {
   '@type': 'SoftwareApplication',
   name: 'Octapse',
   ...(site.publisher && { author: { '@type': 'Person', name: site.publisher, ...(site.publisherUrl && { url: site.publisherUrl }) } }),
-  operatingSystem: gates.windows ? 'Linux, Android, Windows' : 'Linux, Android',
+  operatingSystem: ['Linux', 'Android', ...(gates.windows ? ['Windows'] : []), ...(gates.mac ? ['macOS'] : [])].join(', '),
   applicationCategory: 'ProductivityApplication',
 };
 ---

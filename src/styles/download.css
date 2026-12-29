@@ -1,7 +1,7 @@
 /* Platform download grid styles (imported only by DownloadCards.astro).
    Values come strictly from tokens.css. */
 
-.dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
 .dl { display: flex; flex-direction: column; padding: var(--space-5); border: var(--hairline); border-radius: var(--radius-lg); background: var(--bg-elev); }
 .dl.lead { box-shadow: var(--shadow-card); background: var(--bg); }
 .dl.muted h3 { color: var(--muted); }

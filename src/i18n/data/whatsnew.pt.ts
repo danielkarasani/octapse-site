@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Novidades',
   h1: 'O que mudou, versão por versão.',
   ledeSimple: 'Cada versão do Octapse em poucas frases simples, a mais nova primeiro. Passe para Especialista no topo para ver os detalhes.',
-  ledeExpert: 'Notas de versão, a mais nova primeiro. As versões de teste são pré-lançamentos para testadores; a primeira versão pública é a v0.1.0.',
+  ledeExpert: 'Notas de versão, a mais nova primeiro. As versões de teste são pré-lançamentos para testadores; a primeira versão pública é a v0.1.1.',
   listLabel: 'Versões',
   feed: 'Acompanhe as novas versões em qualquer leitor de feeds com o {link}.',
   feedLink: 'endereço do feed',
   test: 'Versão de teste',
   entries: {
+    'v0.1.1': {
+      s: [
+        'A primeira versão pública: para Linux, Android, Windows e Mac.',
+        'Novo desde a última versão de teste: notas bloqueadas, histórico de versões, calendário e lembretes, desenhos e mapas mentais.',
+        'Nem todos os dispositivos foram testados. Se algo der errado, escreva para nós.',
+      ],
+      e: [
+        'Primeira versão pública: app Android assinado com a chave de lançamento, .deb, .rpm e .AppImage para Linux, um instalador para Windows e um app para Mac com chip da Apple e Intel.',
+        'Notas bloqueadas, histórico de versões, backups que podem ser restaurados, quadro, desenhos, mapas mentais, calendário, planejador, lembretes, gráficos e mais formatos de exportação.',
+        'Verificada com testes automáticos e em máquinas de teste, ainda não em um telefone real, em um PC real com Windows ou na primeira abertura em um Mac particular.',
+        'Ainda não no Mac: lembretes, gravação de som, o bloqueio do app e abrir uma nota pelo Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'A busca encontra uma palavra com ou sem acentos e maiúsculas: “cafe” encontra “Café”, em muitas línguas e alfabetos.',

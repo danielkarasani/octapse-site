@@ -14,13 +14,13 @@ import { download, foldersLink } from '../../i18n/strings/download';
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = download[lang];
-const where = platformList(lang, gates.windows);
+const where = platformList(lang, gates);
 const news = t.newsHtml
   .replace('{feed}', `<a href="${lang === 'en' ? '' : `/${lang}`}/feed.xml">${t.newsLinks.feed}</a>`)
   .replace('{repo}', `<a href="${site.issuesUrl.replace(/\/issues$/, '')}">${t.newsLinks.repo}</a>`);
 // "Download" stands in the title only once files can be downloaded; the platforms that follow are named as soon.
 const stop = cjk(lang) ? '。' : '. ';
-const pageTitle = (releases.publicDownloads ? t.title : t.titlePlanned).replace('{where}', where) + stop + soonLine(lang, gates.windows);
+const pageTitle = (releases.publicDownloads ? t.title : t.titlePlanned).replace('{where}', where) + stop + soonLine(lang, gates);
 const store = releases.platforms.some((p) => p.store?.url) ? t.storeLive : t.storeSoon;
 const folders = `<a href="${localize('/', lang)}#folders">${foldersLink[lang]}</a>`;
 const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA256SUMS</a>)` : '';
@@ -46,7 +46,7 @@ const sums = releases.checksumsUrl ? ` (<a href="${releases.checksumsUrl}">SHA25
       <ul>
         <li set:html={t.androidHtml + store} />
         <li set:html={t.linuxHtml} />
-        <li><b>{t.elseLabel}</b> {soonLine(lang, gates.windows)}{cjk(lang) ? '。' : '.'}</li>
+        <li><b>{t.elseLabel}</b> {soonLine(lang, gates)}{cjk(lang) ? '。' : '.'}</li>
       </ul>
       <p set:html={t.afterHtml.replace('{folders}', folders)} />
     </div>

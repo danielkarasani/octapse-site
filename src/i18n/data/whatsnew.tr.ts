@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Yenilikler',
   h1: 'Sürüm sürüm neler değişti.',
   ledeSimple: 'Her Octapse sürümü birkaç sade cümleyle, en yenisi en üstte. Ayrıntılar için en üstten Uzman görünümüne geç.',
-  ledeExpert: 'Sürüm başına sürüm notları, en yenisi en üstte. Test sürümleri test edenler için ön sürümlerdir; ilk herkese açık sürüm: v0.1.0.',
+  ledeExpert: 'Sürüm başına sürüm notları, en yenisi en üstte. Test sürümleri test edenler için ön sürümlerdir; ilk herkese açık sürüm: v0.1.1.',
   listLabel: 'Sürümler',
   feed: 'Yeni sürümleri herhangi bir akış okuyucusunda izle: {link}.',
   feedLink: 'akış adresi',
   test: 'Test sürümü',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Herkese açık ilk sürüm: Linux, Android, Windows ve Mac için.',
+        'Son test sürümünden bu yana yeni: kilitli notlar, sürüm geçmişi, takvim ve hatırlatıcılar, çizimler ve zihin haritaları.',
+        'Henüz her cihazda denenmedi. Bir sorun görürsen lütfen bize yaz.',
+      ],
+      e: [
+        'Herkese açık ilk sürüm: yayın anahtarıyla imzalı Android uygulaması, Linux için .deb, .rpm ve .AppImage, Windows için kurulum programı, Apple çip ve Intel için Mac uygulaması.',
+        'Kilitli notlar, sürüm geçmişi, geri yüklenebilen yedekler, çizimler, zihin haritaları, takvim, planlayıcı, hatırlatıcılar, grafikler ve daha çok dışa aktarma biçimi.',
+        'Otomatik testlerle ve test makinelerinde denetlendi; gerçek bir telefonda, gerçek bir Windows bilgisayarda veya özel bir Mac’teki ilk açılışta henüz denenmedi.',
+        'Mac’te henüz yok: hatırlatıcılar, ses kaydı, uygulama kilidi ve Finder’dan not açma.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Arama bir sözcüğü aksanından ya da büyük harflerinden bağımsız bulur: “cafe” araması “Café” sözcüğünü de bulur; birçok dilde ve alfabede.',

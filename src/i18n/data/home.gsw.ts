@@ -100,6 +100,7 @@ export const home: Home = {
   syncPlanned: ' En optionale, iibaute WebDAV-Sync isch au plant.',
   faqPlatformsHtml: { q: 'Uf welne Plattforme lauft es?', a: 'Linux und Android, Handys und Tablets.{win} {soon} <a href="{download}">Download</a>.' },
   win: ' Windows 10 und 11.',
+  mac: ' macOS 13.3 oder neuer.',
   faqNowHtml: { q: 'Chan ich s scho ha?', a: 'Nonig. D Download-Chnöpf chömed mit de erschte öffentliche Version. D <a href="{download}">Download-Syte</a> zeigt, was plant isch und wie du devo erfahrsch.' },
   faqLangs: { q: 'I welne Sprache gits es?', a: 'D App und die Syte gits i 19 Sprache, drunder Änglisch, Dütsch, Italiänisch, Französisch, Spanisch und Japanisch. Di meischte Übersetzige müend no vo Muetersprochler prüeft wärde.' },
   faqWhoHtml: { q: 'Wer macht Octapse?', a: 'Daniel Karasani. D Kontaktdate stönd im <a href="{legal}">Impressum</a>.' },

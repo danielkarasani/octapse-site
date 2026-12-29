@@ -9,12 +9,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Co nowego',
   h1: 'Co się zmieniło, wersja po wersji.',
   ledeSimple: 'Każda wersja Octapse w kilku prostych zdaniach, od najnowszej. Przełącz u góry na „Ekspert”, aby zobaczyć szczegóły.',
-  ledeExpert: 'Informacje o wydaniach według wersji, od najnowszej. Wersje testowe to wydania wstępne dla testerów; pierwsza publiczna wersja to v0.1.0.',
+  ledeExpert: 'Informacje o wydaniach według wersji, od najnowszej. Wersje testowe to wydania wstępne dla testerów; pierwsza publiczna wersja to v0.1.1.',
   listLabel: 'Wersje',
   feed: 'Śledź nowe wersje w dowolnym czytniku kanałów pod {link}.',
   feedLink: 'adresem kanału',
   test: 'Wersja testowa',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Pierwsza publiczna wersja: na Linuksa, Androida, Windows i Maca.',
+        'Nowe od ostatniej wersji testowej: zablokowane notatki, historia wersji, kalendarz i przypomnienia, rysunki i mapy myśli.',
+        'Nie każde urządzenie zostało już sprawdzone. Jeśli coś nie działa, napisz do nas.',
+      ],
+      e: [
+        'Pierwsze publiczne wydanie: aplikacja na Androida podpisana kluczem wydania, .deb, .rpm i .AppImage na Linuksa, instalator dla Windows, aplikacja na Maca z układem Apple i Intel.',
+        'Zablokowane notatki, historia wersji, kopie zapasowe do przywrócenia, rysunki, mapy myśli, kalendarz, planer, przypomnienia, wykresy i więcej formatów eksportu.',
+        'Sprawdzona testami automatycznymi i na maszynach testowych, jeszcze nie na prawdziwym telefonie, prawdziwym komputerze z Windows ani przy pierwszym uruchomieniu na prywatnym Macu.',
+        'Na Macu jeszcze brakuje: przypomnień, nagrywania dźwięku, blokady aplikacji i otwierania notatki z Findera.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Wyszukiwanie znajduje słowo bez względu na akcenty i wielkie litery: „cafe” znajduje „Café”, w wielu językach i alfabetach.',

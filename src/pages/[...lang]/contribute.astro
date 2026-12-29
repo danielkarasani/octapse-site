@@ -1,7 +1,7 @@
 ---
 // /contribute (and each language): the ways to help while the app's code is private: report a bug or an idea
 // (GitHub issues in the public download repository, or e-mail), translate, share a folder idea, try test versions
-// (shown only once releases.json publicDownloads is true) and tell others. Every card has a Simple voice (the
+// (shown only once releases.json publicTestVersions is true) and tell others. Every card has a Simple voice (the
 // default) and an Expert voice, switched in the header (core.ts §3). Plain links only: no form, no widget, no
 // share buttons (BRIEF.md §4). Text: src/i18n/strings/contribute.ts.
 import Base from '../../layouts/Base.astro';
@@ -25,7 +25,7 @@ const fill = (s: string) =>
     .replace('{folders}', `<a href="${localize('/', lang)}#folders">${t.links.folders}</a>`)
     .replace('{download}', `<a href="${localize('/download', lang)}">${t.links.download}</a>`)
     .replace('{count}', String(langs.length)); // the site's languages, so the sentence stays true as languages join
-const keys = ['report', 'translate', 'folders', ...(releases.publicDownloads ? ['test'] : []), 'word'] as const;
+const keys = ['report', 'translate', 'folders', ...(releases.publicTestVersions ? ['test'] : []), 'word'] as const;
 const cards = keys.map((k) => t.cards[k as keyof typeof t.cards]);
 ---
 <Base title={t.title} description={t.description}>

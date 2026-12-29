@@ -7,12 +7,25 @@ export const whatsNew: WhatsNew = {
   kicker: 'Çfarë ka të re',
   h1: 'Çfarë ndryshoi, version pas versioni.',
   ledeSimple: 'Çdo version i Octapse në disa fjali të thjeshta, më i riu në krye. Kaloni te „Ekspert“ lart për hollësitë.',
-  ledeExpert: 'Shënimet e versioneve, më i riu në krye. Versionet e testimit janë botime paraprake për testuesit; versioni i parë publik është v0.1.0.',
+  ledeExpert: 'Shënimet e versioneve, më i riu në krye. Versionet e testimit janë botime paraprake për testuesit; versioni i parë publik është v0.1.1.',
   listLabel: 'Versionet',
   feed: "Mund t'i ndiqni versionet e reja në çdo lexues feed-esh me {link}.",
   feedLink: 'adresën e feed-it',
   test: 'Version testimi',
   entries: {
+    'v0.1.1': {
+      s: [
+        'Versioni i parë publik: për Linux, Android, Windows dhe Mac.',
+        'Të reja që nga versioni i fundit i testimit: shënime të kyçura, historiku i versioneve, kalendar dhe kujtesa, vizatime dhe harta mendore.',
+        'Ende nuk është provuar çdo pajisje. Nëse diçka nuk shkon, na shkruani.',
+      ],
+      e: [
+        'Versioni i parë publik: aplikacioni Android i nënshkruar me çelësin e botimit, .deb, .rpm dhe .AppImage për Linux, program instalimi për Windows, aplikacion për Mac me çip Apple dhe Intel.',
+        'Shënime të kyçura, historiku i versioneve, kopje rezervë që mund të rikthehen, vizatime, harta mendore, kalendar, planifikues, kujtesa, grafikë dhe më shumë formate eksporti.',
+        'E kontrolluar me teste automatike dhe në makina prove, ende jo në një telefon të vërtetë, në një PC të vërtetë me Windows ose në nisjen e parë në një Mac privat.',
+        'Në Mac mungojnë ende: kujtesat, regjistrimi i zërit, kyçja e aplikacionit dhe hapja e një shënimi nga Finder.',
+      ],
+    },
     'v0.1.0-m2.16': {
       s: [
         'Kërkimi e gjen një fjalë pavarësisht theksave ose shkronjave të mëdha: „cafe“ gjen „Café“, në shumë gjuhë dhe alfabete.',
