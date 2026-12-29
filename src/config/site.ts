@@ -43,7 +43,7 @@ export const site = {
 };
 
 export const gates = {
-  // [G-rel] Windows appears everywhere (sub-line, download card, FAQ) only after the Windows first-boot check.
+  // [G-rel] Windows appears everywhere (sub-line, download card, FAQ) only while the linked release's installer passed its start check.
   windows: true,
   // [G-rel] macOS in the same places, only while the linked release has a Mac app that passed its start check.
   mac: true,

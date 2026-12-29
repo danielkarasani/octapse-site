@@ -70,7 +70,7 @@ All switches are in `src/config/site.ts`. Download links are in `src/data/releas
 
 | Gate | Shows | Turn on only when |
 |---|---|---|
-| `windows` | "and Windows" in the sub-line, the full Windows card, the FAQ line | Windows has passed its first-boot check on real machines |
+| `windows` | "and Windows" in the sub-line, the full Windows card, the FAQ line | The linked release's installer has passed its start check (`v0.1.1`: on a build machine; What's new says that no private Windows PC has tried it) |
 | `appNames` | Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, Nextcloud, Syncthing …), the `/migrate` app cards, the guide pages | The owner decides O-38, and each guide has been checked against the release |
 | `comparison` | `/guides/compare`: Octapse beside other named apps, a source per statement (`src/data/compare.ts`), and its card on `/guides` | **On** since 2026-12-24 (owner). The sources are at most three months old |
 | `releaseFeatures` | Planner, optional modules, repeating tasks, Typst | The linked release contains them; turn it off before go-live if it does not |
