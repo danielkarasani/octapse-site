@@ -44,9 +44,9 @@ export const site = {
 
 export const gates = {
   // [G-rel] Windows appears everywhere (sub-line, download card, FAQ) only after the Windows first-boot check.
-  windows: false,
+  windows: true,
   // [G-rel] macOS in the same places, only while the linked release has a Mac app that passed its start check.
-  mac: false,
+  mac: true,
   // [G-O-38] Names of other apps (Obsidian, Logseq, Joplin, UpNote, Bear, Apple Notes, Excalidraw, …),
   // the /migrate app cards and the /guides/coming-from/<app> pages. Off: neutral wording, no guide pages built.
   appNames: false,
@@ -62,7 +62,7 @@ export const gates = {
   downloadSizes: false,
   // [G-rel] Link /whats-new in the footer, list it in the sitemap and let search engines index it. Turn on with the
   // first public download (releases.json publicDownloads). Off: the page is still built, for review, and noindex.
-  whatsNew: false,
+  whatsNew: true,
   // [G-rel] The trailer block on the home page (src/data/shots.ts → trailer).
   trailer: false,
   // [G-law] Show the "Draft, not checked by a lawyer" notice on /privacy and /legal. Set false only after the check.

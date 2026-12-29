@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Hol dir Octapse für {where}. D Notize bliibed eifachi Markdown-Dateie in emne Ordner, wo du wählsch.',
   kicker: 'Download',
   h1: 'Octapse abelade',
-  ledeSimple: 'Wähl unde dis Gerät. Dini Notize bliibed in emne Ordner, wo du wählsch, und wänn du Octapse irgendwänn wieder entfernsch, bliibed dini Notize, wo si sind.',
-  ledeExpert: 'Ei App für jedi Plattform. Dini Notize bliibed in emne Ordner, wo du wählsch; wänn du Octapse deinstallierisch, bliibed si, wo si sind.',
+  ledeSimple: 'Wähl unde dis Gerät. Dini Notize bliibed in emne Ordner, wo du wählsch.',
+  ledeExpert: 'Ei App für jedi Plattform. Dini Notize bliibed in emne Ordner, wo du wählsch.',
   platformsH: 'Plattforme',
   noticeSimple: 'No nöd parat: D Download-Chnöpf erschiined da mit de erschte öffentliche Version. Bis dänn zeigt die Syte, was es dänn git.',
   noticeExpert: 'Vorschau vor em Release: Diräkti Paket-Links und SHA-256-Prüefsumme chömed mit em erschte öffentliche Release v0.1.1.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 und 11, sobald es uf echte Computer tested isch.',
   laterExpert: 'Windows 10 und 11, sobald es de Test bim erschte Start uf echte Rächner bestande het.',
   firstStart: {
+    android: 'Notize im private App-Speicher wärded glöscht, wänn du Octapse deinstallierisch. Wähl für Notize, wo sölled bliibe, en andere Ordner.',
     windows: 'S Installationsprogramm isch nöd signiert, drum zeigt Windows vor em Start villicht e Warnig.',
     macos: 'macOS blockiert de erscht Start, wil Octapse nöd bi Apple registriert isch. Mach d App eimal uf und schlüss d Mäldig. Gang dänn i Systemeinstellungen › Datenschutz und Sicherheit, scroll abe und wähl «Dennoch öffnen».',
   },

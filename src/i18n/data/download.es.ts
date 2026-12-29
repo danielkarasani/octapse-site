@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Consigue Octapse para {where}. Las notas siguen siendo archivos Markdown simples en una carpeta que eliges tú.',
   kicker: 'Descargar',
   h1: 'Descarga Octapse',
-  ledeSimple: 'Elige tu dispositivo abajo. Tus notas se quedan en una carpeta que eliges tú, y si algún día quitas Octapse, tus notas siguen donde estaban.',
-  ledeExpert: 'Una app para cada plataforma. Tus notas se quedan en una carpeta que eliges tú; desinstalar Octapse las deja donde están.',
+  ledeSimple: 'Elige tu dispositivo abajo. Tus notas se quedan en una carpeta que eliges tú.',
+  ledeExpert: 'Una app para cada plataforma. Tus notas se quedan en una carpeta que eliges tú.',
   platformsH: 'Plataformas',
   noticeSimple: 'Aún no está lista: los botones de descarga aparecerán aquí con la primera versión pública. Hasta entonces, esta página muestra lo que se ofrecerá.',
   noticeExpert: 'Vista previa antes del lanzamiento: los enlaces directos a los paquetes y las sumas de comprobación SHA-256 se publicarán con la primera versión pública v0.1.1.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 y 11, cuando se haya probado en equipos reales.',
   laterExpert: 'Windows 10 y 11, cuando supere su prueba de primer arranque en máquinas reales.',
   firstStart: {
+    android: 'Las notas del almacenamiento privado de la app se borran al desinstalar Octapse. Elige otra carpeta para las notas que quieras conservar.',
     windows: 'El instalador no está firmado, así que Windows puede mostrar un aviso antes de ejecutarlo.',
     macos: 'macOS bloquea el primer inicio porque Octapse no está registrado en Apple. Abre la app una vez y cierra el mensaje. Después abre Ajustes del Sistema › Privacidad y seguridad, baja y elige «Abrir igualmente».',
   },

@@ -9,8 +9,8 @@ export const download: Download = {
   description: '{where} için Octapse. Notlar, seçtiğin bir klasörde sade Markdown dosyaları olarak kalır.',
   kicker: 'İndir',
   h1: 'Octapse uygulamasını indir',
-  ledeSimple: 'Aşağıdan cihazını seç. Notların seçtiğin bir klasörde durur; bir gün Octapse uygulamasını kaldırırsan notların olduğu yerde kalır.',
-  ledeExpert: 'Her platform için bir uygulama. Notların seçtiğin bir klasörde durur; Octapse uygulamasını kaldırmak onlara dokunmaz.',
+  ledeSimple: 'Aşağıdan cihazını seç. Notların seçtiğin bir klasörde durur.',
+  ledeExpert: 'Her platform için bir uygulama. Notların seçtiğin bir klasörde durur.',
   platformsH: 'Platformlar',
   noticeSimple: 'Henüz hazır değil: indirme düğmeleri ilk herkese açık sürümle burada görünecek. O zamana kadar bu sayfa neyin sunulacağını gösteriyor.',
   noticeExpert: 'Yayın öncesi önizleme: doğrudan paket bağlantıları ve SHA-256 sağlama toplamları ilk herkese açık v0.1.1 sürümüyle yayına girecek.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 ve 11, gerçek bilgisayarlarda denendikten sonra.',
   laterExpert: 'Windows 10 ve 11, gerçek makinelerde ilk açılış denetiminden geçtikten sonra.',
   firstStart: {
+    android: 'Uygulamanın özel depolamasındaki notlar, Octapse uygulamasını kaldırdığında silinir. Saklamak istediğin notlar için başka bir klasör seç.',
     windows: 'Kurulum programı imzalı değil, bu yüzden Windows çalıştırmadan önce uyarı gösterebilir.',
     macos: 'Octapse Apple’a kayıtlı olmadığı için macOS ilk açılışı engeller. Uygulamayı bir kez aç ve iletiyi kapat. Sonra Sistem Ayarları › Gizlilik ve Güvenlik bölümünü aç, aşağı kaydır ve “Yine de Aç” seçeneğini seç.',
   },

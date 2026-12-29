@@ -1,7 +1,7 @@
 // Strings of /contribute in every language (src/i18n/index.ts). Fields ending in Html are rendered with set:html;
 // the page fills {issue} (new GitHub issue), {issues} (open issues), {mail} (contact address or its slot),
 // {support}, {translate}, {folders} and {download} with links. Card order: report, translate, folders, test, word.
-// The "test" card shows only once releases.json publicDownloads is true (owner 2026-12-19).
+// The "test" card shows only once releases.json publicTestVersions is true (owner 2026-12-19).
 import type { Dict } from '../index';
 import { contribute as contribute_fr } from '../data/contribute.fr';
 import { contribute as contribute_es } from '../data/contribute.es';

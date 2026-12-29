@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Nabavi Octapse za {where}. Bilješke ostaju obične Markdown datoteke u mapi koju odabereš.',
   kicker: 'Preuzimanje',
   h1: 'Preuzmi Octapse',
-  ledeSimple: 'Odaberi svoj uređaj u nastavku. Bilješke ostaju u mapi koju odabereš, a ako jednom ukloniš Octapse, bilješke ostaju gdje jesu.',
-  ledeExpert: 'Jedna aplikacija za svaku platformu. Bilješke ostaju u mapi koju odabereš; deinstalacija Octapsea ostavlja ih gdje jesu.',
+  ledeSimple: 'Odaberi svoj uređaj u nastavku. Bilješke ostaju u mapi koju odabereš.',
+  ledeExpert: 'Jedna aplikacija za svaku platformu. Bilješke ostaju u mapi koju odabereš.',
   platformsH: 'Platforme',
   noticeSimple: 'Još nije spremno: gumbi za preuzimanje pojavit će se ovdje s prvom javnom verzijom. Do tada ova stranica pokazuje što će biti ponuđeno.',
   noticeExpert: 'Pretpregled prije izdanja: izravne poveznice na pakete i SHA-256 kontrolni zbrojevi bit će dostupni s prvim javnim izdanjem v0.1.1.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 i 11, kad budu isprobani na stvarnim računalima.',
   laterExpert: 'Windows 10 i 11, kad prođu provjeru prvog pokretanja na stvarnim računalima.',
   firstStart: {
+    android: 'Bilješke u privatnoj pohrani aplikacije brišu se kad deinstaliraš Octapse. Za bilješke koje želiš zadržati odaberi drugu mapu.',
     windows: 'Instalacijski program nije potpisan, pa Windows može prikazati upozorenje prije pokretanja.',
     macos: 'macOS blokira prvo pokretanje jer Octapse nije registriran kod Applea. Otvori aplikaciju jednom i zatvori poruku. Zatim otvori Postavke sustava › Privatnost i sigurnost, pomakni se prema dolje i odaberi „Svejedno otvori”.',
   },

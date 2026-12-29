@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Získej Octapse pro {where}. Poznámky zůstávají obyčejnými soubory Markdown ve složce, kterou si vybereš.',
   kicker: 'Stáhnout',
   h1: 'Stáhni Octapse',
-  ledeSimple: 'Níže vyber své zařízení. Tvoje poznámky zůstávají ve složce, kterou si vybereš, a když Octapse někdy odstraníš, poznámky zůstanou tam, kde jsou.',
-  ledeExpert: 'Jedna aplikace pro každou platformu. Tvoje poznámky zůstávají ve složce, kterou si vybereš; odinstalace Octapse je nechá tam, kde jsou.',
+  ledeSimple: 'Níže vyber své zařízení. Tvoje poznámky zůstávají ve složce, kterou si vybereš.',
+  ledeExpert: 'Jedna aplikace pro každou platformu. Tvoje poznámky zůstávají ve složce, kterou si vybereš.',
   platformsH: 'Platformy',
   noticeSimple: 'Zatím to není hotové: tlačítka ke stažení se tu objeví s první veřejnou verzí. Do té doby tahle stránka ukazuje, co bude k dispozici.',
   noticeExpert: 'Náhled před vydáním: přímé odkazy na balíčky a kontrolní součty SHA-256 budou zveřejněny s prvním veřejným vydáním v0.1.1.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 a 11, až budou vyzkoušené na skutečných počítačích.',
   laterExpert: 'Windows 10 a 11, až projdou kontrolou prvního spuštění na skutečných strojích.',
   firstStart: {
+    android: 'Poznámky v soukromém úložišti aplikace se při odinstalaci Octapse smažou. Pro poznámky, které si chceš nechat, vyber jinou složku.',
     windows: 'Instalátor není podepsaný, takže Windows může před spuštěním zobrazit varování.',
     macos: 'macOS první spuštění zablokuje, protože Octapse není registrovaný u Applu. Otevři aplikaci jednou a zavři zprávu. Pak otevři Nastavení systému › Soukromí a zabezpečení, sjeď dolů a zvol „Přesto otevřít“.',
   },

@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Octapse na {where}. Notatki pozostają zwykłymi plikami Markdown w wybranym przez Ciebie folderze.',
   kicker: 'Pobierz',
   h1: 'Pobierz Octapse',
-  ledeSimple: 'Wybierz poniżej swoje urządzenie. Notatki zostają w folderze, który wybierzesz, a jeśli kiedyś usuniesz Octapse, zostaną tam, gdzie są.',
-  ledeExpert: 'Jedna aplikacja na każdą platformę. Notatki zostają w wybranym folderze; odinstalowanie Octapse zostawia je na miejscu.',
+  ledeSimple: 'Wybierz poniżej swoje urządzenie. Notatki zostają w folderze, który wybierzesz.',
+  ledeExpert: 'Jedna aplikacja na każdą platformę. Notatki zostają w wybranym folderze.',
   platformsH: 'Platformy',
   noticeSimple: 'Jeszcze nie gotowe: przyciski pobierania pojawią się tu wraz z pierwszą publiczną wersją. Do tego czasu ta strona pokazuje, co będzie dostępne.',
   noticeExpert: 'Podgląd przed wydaniem: bezpośrednie linki do pakietów i sumy kontrolne SHA-256 pojawią się wraz z pierwszym publicznym wydaniem v0.1.1.',
@@ -45,6 +45,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 i 11, gdy zostanie przetestowany na prawdziwych komputerach.',
   laterExpert: 'Windows 10 i 11, gdy przejdzie test pierwszego uruchomienia na prawdziwych maszynach.',
   firstStart: {
+    android: 'Notatki w prywatnej pamięci aplikacji są usuwane przy odinstalowaniu Octapse. Dla notatek, które chcesz zachować, wybierz inny folder.',
     windows: 'Instalator nie jest podpisany, więc Windows może pokazać ostrzeżenie przed uruchomieniem.',
     macos: 'macOS blokuje pierwsze uruchomienie, bo Octapse nie jest zarejestrowany w Apple. Otwórz aplikację raz i zamknij komunikat. Potem otwórz Ustawienia systemowe › Prywatność i ochrona, przewiń w dół i wybierz „Otwórz mimo to”.',
   },

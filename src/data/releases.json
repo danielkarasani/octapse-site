@@ -1,10 +1,11 @@
 {
-  "_readme": "Download links for /download and the home page. Fill url, size and sha256 per file when a release is public (owner decision O-19). A file with an empty url is listed without a link. status: available | later | planned.",
-  "publicDownloads": false,
-  "releaseTag": "",
-  "releasesPage": "",
-  "releaseNotes": "",
-  "checksumsUrl": "",
+  "_readme": "Download links for /download and the home page. Fill url, size and sha256 per file when a release is public (owner decision O-19). A file with an empty url is listed without a link. status: available | later | planned. publicTestVersions: true once a test version can be downloaded; shows its card on /contribute.",
+  "publicDownloads": true,
+  "publicTestVersions": false,
+  "releaseTag": "v0.1.1",
+  "releasesPage": "https://github.com/danielkarasani/octapse-releases/releases",
+  "releaseNotes": "https://github.com/danielkarasani/octapse-releases/releases/tag/v0.1.1",
+  "checksumsUrl": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/SHA256SUMS",
   "platforms": [
     {
       "id": "linux",
@@ -13,9 +14,9 @@
       "lead": true,
       "summary": "For Fedora and other distributions.",
       "files": [
-        { "label": ".rpm", "note": "Fedora", "url": "", "size": "", "sha256": "" },
-        { "label": ".deb", "note": "Debian, Ubuntu", "url": "", "size": "", "sha256": "" },
-        { "label": ".AppImage", "note": "most distributions", "url": "", "size": "", "sha256": "" }
+        { "label": ".rpm", "note": "Fedora", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse-0.1.1-1.x86_64.rpm", "size": "40 MB", "sha256": "4770a0ebd3ae6e18d24676236066c143cc0a34689e029f41caf8b2b0ef103b78" },
+        { "label": ".deb", "note": "Debian, Ubuntu", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse_0.1.1_amd64.deb", "size": "40 MB", "sha256": "78e7019bd62e1cf5d4b401b800b91b4e0572708d26b8db1cd73cb3ccea923e1c" },
+        { "label": ".AppImage", "note": "most distributions", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse_0.1.1_amd64.AppImage", "size": "116 MB", "sha256": "903d49d09c00e36015ac7f545935bb35e626fdcda7d844eecdb17cb83bbc0e62" }
       ],
       "store": { "name": "Flathub", "url": "", "note": "" }
     },
@@ -27,29 +28,29 @@
       "summary": "Phones and tablets, including stylus input. For a notes folder outside the app’s private storage, Android asks you to allow “All files access”.",
       "minVersion": "8.0",
       "files": [
-        { "label": ".apk", "note": "phones and tablets", "url": "", "size": "", "sha256": "" }
+        { "label": ".apk", "note": "phones and tablets", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse-v0.1.1-android.apk", "size": "139 MB", "sha256": "800a9936857b70f20ce3e92838be637bc96b3e27ed96713348730b47a370f5fc" }
       ],
       "store": { "name": "Google Play", "url": "", "note": "Coming to Google Play." }
     },
     {
       "id": "windows",
       "name": "Windows",
-      "status": "later",
+      "status": "available",
       "lead": false,
       "summary": "Windows 10 and 11.",
       "files": [
-        { "label": ".exe", "note": "installer", "url": "", "size": "", "sha256": "" }
+        { "label": ".exe", "note": "installer", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse_0.1.1_x64-setup.exe", "size": "30 MB", "sha256": "11983b85b9f65c595e6985115e55196fac9a82ed591229ced03439307ede6c20" }
       ],
       "store": { "name": "Microsoft Store", "url": "", "note": "" }
     },
     {
       "id": "macos",
       "name": "macOS",
-      "status": "later",
+      "status": "available",
       "lead": false,
       "summary": "macOS 13.3 or newer, Apple silicon and Intel.",
       "files": [
-        { "label": ".dmg", "note": "Apple silicon and Intel", "url": "", "size": "", "sha256": "" }
+        { "label": ".dmg", "note": "Apple silicon and Intel", "url": "https://github.com/danielkarasani/octapse-releases/releases/download/v0.1.1/Octapse_0.1.1_universal.dmg", "size": "75 MB", "sha256": "c2d7bbd40ecedfbc7c1b2f9236871dfe89a242c18a237023ed89a8a86dbdc074" }
       ],
       "store": null
     },

@@ -9,8 +9,8 @@ export const download: Download = {
   description: 'Octapse fir {where}. Notizn bleibn einfache Markdown-Dateien in an Ordner, den du selber wählsch.',
   kicker: 'Download',
   h1: 'Octapse herunterladn',
-  ledeSimple: 'Wähl untn dein Gerät. Deine Notizn bleibn in an Ordner, den du aussuachsch. Und wenn du Octapse amol wegtuasch, bleibn deine Notizn, wo sie sein.',
-  ledeExpert: 'A App je Plattform. Deine Notizn bleibn in an Ordner, den du wählsch; deinstalliersch du Octapse, bleibn sie do.',
+  ledeSimple: 'Wähl untn dein Gerät. Deine Notizn bleibn in an Ordner, den du aussuachsch.',
+  ledeExpert: 'A App je Plattform. Deine Notizn bleibn in an Ordner, den du wählsch.',
   platformsH: 'Plattformen',
   noticeSimple: 'No nit so weit: Die Download-Knöpfe kemmen do mit der ersten öffentlichen Version. Bis dahin zeigt die Seite, wos es gebn werd.',
   noticeExpert: 'Vorschau vor dem Release: Direkte Paket-Links und SHA-256-Prüfsummen gehn mit dem ersten öffentlichen Release v0.1.1 online.',
@@ -41,6 +41,7 @@ export const download: Download = {
   laterSimple: 'Windows 10 und 11, sobald es auf echten Computern gtestet isch.',
   laterExpert: 'Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
   firstStart: {
+    android: 'Notizn im privaten App-Speicher werdn gelöscht, wenn du Octapse deinstalliersch. Wähl fir Notizn, de bleibn solln, an ondern Ordner.',
     windows: 'Es Installationsprogramm isch net signiert, drum zoag Windows vorn Start vielleicht a Warnung.',
     macos: 'macOS blockiert den ersten Start, weil Octapse net bei Apple registriert isch. Mach die App oamol au und schliaß die Meldung. Gea nor in Systemeinstellungen › Datenschutz und Sicherheit, scroll oi und wähl „Dennoch öffnen“.',
   },
