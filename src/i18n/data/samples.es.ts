@@ -38,7 +38,7 @@ export const start: StartText = {
   dates: 'Las fechas son ejemplos de principios de 2027. Cámbialas por las tuyas.',
   own: 'Añade aquí también tus propios archivos, como {own}. Octapse los guarda junto a las notas.',
   or: ' o ',
-  extras: 'Los tableros, el calendario, los bocetos, las matemáticas y la matriz de Eisenhower son módulos opcionales. Activa los que quieras en los ajustes (Settings; por ahora la aplicación está en inglés).',
+  extras: 'Los tableros, el calendario, los bocetos, las matemáticas y la matriz de Eisenhower son módulos opcionales. Activa los que quieras en los ajustes.',
   all: 'Ejemplos de Octapse',
 };
 

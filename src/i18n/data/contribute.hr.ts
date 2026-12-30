@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'Isprobaj probne verzije',
       simpleHtml: 'Instaliraj probnu verziju (nalazi se ovdje: {download}) i javi nam što ne radi. Probne verzije još mogu imati nedostataka, zato čuvaj kopiju svoje mape s bilješkama.',
-      expertHtml: 'Probne verzije nalaze se ovdje: {download}. Regresije prijavi s verzijom iz Settings › About › Copy version info. Čuvaj sigurnosnu kopiju svoje mape.',
+      expertHtml: 'Probne verzije nalaze se ovdje: {download}. Regresije prijavi s verzijom iz Postavke › O Octapseu › Copy version info. Čuvaj sigurnosnu kopiju svoje mape.',
     },
     word: {
       h: 'Reci nekome',

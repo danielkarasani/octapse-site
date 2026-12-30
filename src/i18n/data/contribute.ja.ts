@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'テスト版を試す',
       simpleHtml: '{download}からテスト版をインストールし、うまく動かないところを教えてください。テスト版にはまだ粗い部分があるかもしれないので、ノートフォルダのコピーを取っておいてください。',
-      expertHtml: 'テスト版は{download}にあります。不具合の再発（リグレッション）は、「Settings › About › Copy version info」で得たバージョンを添えて報告してください。フォルダのバックアップを取っておいてください。',
+      expertHtml: 'テスト版は{download}にあります。不具合の再発（リグレッション）は、「設定 › Octapse について › Copy version info」で得たバージョンを添えて報告してください。フォルダのバックアップを取っておいてください。',
     },
     word: {
       h: '誰かに伝える',

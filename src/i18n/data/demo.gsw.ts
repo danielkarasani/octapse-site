@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'Chliini Wärchzüg für de Alltag',
     hExpert: '6 Workflow-Wärchzüg live uusprobiere',
     subSimple: 'Entscheide, was zerscht chunnt, mach es suubers PDF, nänn Dateie sicher um, schütz dini Fotos und schriib Sache schnäll uf.',
-    subExpert: 'Paarwiises Ranking, PDF-Export mit Typst, planti PDF-Zitat, Massenumbenänne mit Rückgängig, EXIF-Dateschutz-Backups und Schnällnotiz.',
+    subExpert: 'Paarwiises Ranking, PDF-Export mit Typst, PDF-Zitat mit Link zur Siite, Massenumbenänne mit Rückgängig, EXIF-Dateschutz-Backups und Schnällnotiz.',
   },
   endHeadline: 'Parat, zum es mit dim eigete Ordner uuszprobiere?',
   endSecondary: 'Alli Funktione aaluege',

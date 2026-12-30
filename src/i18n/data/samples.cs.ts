@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Data jsou příklady ze začátku roku 2027. Nahraď je vlastními.',
   own: 'Přidej sem i vlastní soubory, třeba {own}. Octapse je uchová vedle poznámek.',
   or: ' nebo ',
-  extras: 'Nástěnky, kalendář, kreslení, matematika a Eisenhowerova matice jsou volitelné moduly. Zapni si ty, které chceš, v nastavení (Settings; aplikace je zatím v angličtině).',
+  extras: 'Nástěnky, kalendář, kreslení, matematika a Eisenhowerova matice jsou volitelné moduly. Zapni si ty, které chceš, v nastavení.',
   all: 'Ukázky Octapse',
 };
 

@@ -56,6 +56,7 @@ export type Download = {
   yours: string;
   laterSimple: string;
   laterExpert: string;
+  macNotYet: string; // what the linked release does not have on macOS; remove a part once the Mac app has it
   firstStart: Record<string, string>; // what the system asks at the first start, keyed by platform id
   minAndroid: string; // {v}
   plain: Record<string, string>; // Simple file notes, keyed by file label
@@ -104,6 +105,7 @@ export const download: Dict<Download> = {
     yours: 'Your device',
     laterSimple: 'Windows 10 and 11, once it has been tested on real computers.',
     laterExpert: 'Windows 10 and 11, once it passes its first-start check on real machines.',
+    macNotYet: 'Not on the Mac yet: reminders, sound recording, the app lock, and opening a note from the Finder.',
     firstStart: {
       android: 'Notes in the app’s private storage are deleted when you uninstall Octapse. Choose another folder for notes you want to keep.',
       windows: 'The installer is not signed, so Windows may show a warning before it runs.',
@@ -154,6 +156,7 @@ export const download: Dict<Download> = {
     yours: 'Dein Gerät',
     laterSimple: 'Windows 10 und 11, sobald es auf echten Computern getestet ist.',
     laterExpert: 'Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
+    macNotYet: 'Auf dem Mac noch nicht dabei: Erinnerungen, Tonaufnahme, die App-Sperre und das Öffnen einer Notiz aus dem Finder.',
     firstStart: {
       android: 'Notizen im privaten App-Speicher werden gelöscht, wenn du Octapse deinstallierst. Wähle für Notizen, die bleiben sollen, einen anderen Ordner.',
       windows: 'Das Installationsprogramm ist nicht signiert, deshalb zeigt Windows vor dem Start vielleicht eine Warnung.',
@@ -210,6 +213,7 @@ export const download: Dict<Download> = {
     yours: 'Il tuo dispositivo',
     laterSimple: 'Windows 10 e 11, dopo le prove su computer veri.',
     laterExpert: 'Windows 10 e 11, quando supera il test del primo avvio su macchine reali.',
+    macNotYet: 'Sul Mac mancano ancora: promemoria, registrazione audio, blocco dell’app e apertura di una nota dal Finder.',
     firstStart: {
       android: 'Le note nell’archiviazione privata dell’app vengono eliminate quando disinstalli Octapse. Per le note da conservare scegli un’altra cartella.',
       windows: 'Il programma di installazione non è firmato, quindi Windows può mostrare un avviso prima di avviarlo.',
@@ -266,6 +270,7 @@ export const download: Dict<Download> = {
     yours: 'Pajisja juaj',
     laterSimple: 'Windows 10 dhe 11, pasi të jetë provuar në kompjuterë të vërtetë.',
     laterExpert: 'Windows 10 dhe 11, pasi të kalojë kontrollin e nisjes së parë në makina reale.',
+    macNotYet: 'Në Mac mungojnë ende: kujtesat, regjistrimi i zërit, kyçja e aplikacionit dhe hapja e një shënimi nga Finder.',
     firstStart: {
       android: 'Shënimet në hapësirën private të aplikacionit fshihen kur çinstaloni Octapse. Për shënimet që doni t’i ruani, zgjidhni një dosje tjetër.',
       windows: 'Programi i instalimit nuk është i nënshkruar, prandaj Windows mund të shfaqë një paralajmërim para nisjes.',
@@ -322,6 +327,7 @@ export const download: Dict<Download> = {
     yours: '你的设备',
     laterSimple: 'Windows 10 和 11，在真实电脑上测试过之后推出。',
     laterExpert: 'Windows 10 和 11，在真实机器上通过首次启动检查之后推出。',
+    macNotYet: 'Mac 上暂时还没有：提醒、录音、应用锁，以及从“访达”打开笔记。',
     firstStart: {
       android: '放在应用私有存储中的笔记，会在卸载 Octapse 时一并删除。想保留的笔记请放在其他文件夹。',
       windows: '安装程序没有签名，所以 Windows 可能会在运行前显示警告。',

@@ -150,7 +150,7 @@ export const home: Dict<Home> = {
       },
       {
         h: 'Crash-safe architecture and local privacy',
-        pHtml: 'Native Rust core + system webview (Tauri v2). Atomic temp-and-rename writes, <code>.trash/</code> recovery, pre-operation undo snapshots, EXIF stripping, scheduled local <code>.zip</code> backups, and opt-in WebDAV sync with preconditions (planned Beta).',
+        pHtml: 'Native Rust core + system webview (Tauri v2). Atomic temp-and-rename writes, <code>.trash/</code> recovery, pre-operation undo snapshots, EXIF stripping, scheduled local <code>.zip</code> backups, and opt-in WebDAV sync with preconditions (Beta).',
         tags: ['Byte-preserving', 'Zero telemetry', 'Works offline'],
       },
     ],
@@ -254,7 +254,7 @@ export const home: Dict<Home> = {
       },
       {
         h: 'Absturzsichere Architektur & lokaler Datenschutz',
-        pHtml: 'Nativer Rust-Kern + System-Webview (Tauri v2). Atomares Schreiben über Temp-Datei und Umbenennen, Wiederherstellung aus <code>.trash/</code>, Sicherungspunkte zum Rückgängigmachen vor jeder Operation, Entfernen von EXIF-Daten, geplante lokale <code>.zip</code>-Backups und WebDAV-Synchronisierung zum Einschalten, mit Vorbedingungen (Beta geplant).',
+        pHtml: 'Nativer Rust-Kern + System-Webview (Tauri v2). Atomares Schreiben über Temp-Datei und Umbenennen, Wiederherstellung aus <code>.trash/</code>, Sicherungspunkte zum Rückgängigmachen vor jeder Operation, Entfernen von EXIF-Daten, geplante lokale <code>.zip</code>-Backups und WebDAV-Synchronisierung zum Einschalten, mit Vorbedingungen (Beta).',
         tags: ['Bytegenau', 'Keine Telemetrie', 'Funktioniert offline'],
       },
     ],
@@ -358,7 +358,7 @@ export const home: Dict<Home> = {
       },
       {
         h: 'Architettura a prova di crash e privacy locale',
-        pHtml: 'Nucleo nativo in Rust + webview di sistema (Tauri v2). Scritture atomiche con file temporaneo e rinomina, recupero da <code>.trash/</code>, istantanee di annullamento prima di ogni operazione, rimozione dei dati EXIF, backup locali <code>.zip</code> programmati e sincronizzazione WebDAV da attivare, con precondizioni (Beta prevista).',
+        pHtml: 'Nucleo nativo in Rust + webview di sistema (Tauri v2). Scritture atomiche con file temporaneo e rinomina, recupero da <code>.trash/</code>, istantanee di annullamento prima di ogni operazione, rimozione dei dati EXIF, backup locali <code>.zip</code> programmati e sincronizzazione WebDAV da attivare, con precondizioni (Beta).',
         tags: ['Fedele al byte', 'Zero telemetria', 'Funziona offline'],
       },
     ],
@@ -462,7 +462,7 @@ export const home: Dict<Home> = {
       },
       {
         h: 'Arkitekturë e sigurt ndaj rrëzimeve & privatësi lokale',
-        pHtml: 'Bërthamë native në Rust + webview i sistemit (Tauri v2). Shkrime atomike me skedar të përkohshëm dhe riemërtim, rikthim nga <code>.trash/</code>, pamje të çastit për zhbërje para çdo veprimi, heqje e të dhënave EXIF, kopje rezervë lokale <code>.zip</code> të planifikuara dhe sinkronizim WebDAV sipas zgjedhjes, me parakushte (Beta e planifikuar).',
+        pHtml: 'Bërthamë native në Rust + webview i sistemit (Tauri v2). Shkrime atomike me skedar të përkohshëm dhe riemërtim, rikthim nga <code>.trash/</code>, pamje të çastit për zhbërje para çdo veprimi, heqje e të dhënave EXIF, kopje rezervë lokale <code>.zip</code> të planifikuara dhe sinkronizim WebDAV sipas zgjedhjes, me parakushte (Beta).',
         tags: ['Ruan çdo bajt', 'Zero telemetri', 'Funksionon pa internet'],
       },
     ],
@@ -566,7 +566,7 @@ export const home: Dict<Home> = {
       },
       {
         h: '防崩溃架构与本地隐私',
-        pHtml: '原生 Rust 内核 + 系统 webview（Tauri v2）。先写临时文件再重命名的原子写入、从 <code>.trash/</code> 恢复、操作前的撤销快照、去除 EXIF 信息、定时本地 <code>.zip</code> 备份，以及需手动开启、带前置条件校验的 WebDAV 同步（Beta 计划中）。',
+        pHtml: '原生 Rust 内核 + 系统 webview（Tauri v2）。先写临时文件再重命名的原子写入、从 <code>.trash/</code> 恢复、操作前的撤销快照、去除 EXIF 信息、定时本地 <code>.zip</code> 备份，以及需手动开启、带前置条件校验的 WebDAV 同步（Beta）。',
         tags: ['逐字节保留', '零遥测', '离线可用'],
       },
     ],

@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Daty to przykłady z początku 2027 roku. Zamień je na własne.',
   own: 'Dodaj tu także własne pliki, na przykład {own}. Octapse przechowuje je obok notatek.',
   or: ' albo ',
-  extras: 'Tablice Kanban, kalendarz, szkice, matematyka i macierz Eisenhowera to moduły opcjonalne. Włącz te, których chcesz, w ustawieniach (Settings; aplikacja jest na razie po angielsku).',
+  extras: 'Tablice Kanban, kalendarz, szkice, matematyka i macierz Eisenhowera to moduły opcjonalne. Włącz te, których chcesz, w ustawieniach.',
   all: 'Przykłady Octapse',
 };
 

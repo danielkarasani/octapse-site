@@ -61,7 +61,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         'Rirenditja e skedave me tërheqje, me shtypje të gjatë ose me Ctrl+Shift+PageUp/PageDown.',
-        'Telefonat: „Open a note by name“, „All commands“ (në anglisht, si në aplikacion) dhe kërkim i kufizuar në një dosje.',
+        'Telefonat: „Open a note by name“, „All commands“ dhe kërkim i kufizuar në një dosje.',
         'Kalimi i shpejtë dhe sugjerimet [[ përputhen edhe me emrat alternativë të një shënimi.',
         'Rishikim i aksesueshmërisë: kontrast, përdorim i plotë me tastierë me fokus të dukshëm, rreshta që shkallëzohen, emra dhe rajone të gjalla për lexuesit e ekranit.',
         'Një librari për adresat e internetit u përditësua pas një njoftimi sigurie.',

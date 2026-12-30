@@ -39,7 +39,7 @@ export const demo: Demo = {
     hSimple: 'Mali alati za svakodnevne obaveze',
     hExpert: 'Isprobaj 6 radnih alata uživo',
     subSimple: 'Odluči šta je prvo, napravi uredan PDF, sigurno preimenuj datoteke, zaštiti svoje fotografije i brzo nešto zapiši.',
-    subExpert: 'Rangiranje u parovima, izvoz u PDF preko Typsta, planirani citati iz PDF-a, masovno preimenovanje s poništavanjem, sigurnosne kopije s uklanjanjem EXIF podataka i brzi unos.',
+    subExpert: 'Rangiranje u parovima, izvoz u PDF preko Typsta, citati iz PDF-a s linkom na stranicu, masovno preimenovanje s poništavanjem, sigurnosne kopije s uklanjanjem EXIF podataka i brzi unos.',
   },
   endHeadline: 'Želiš li isprobati na svom folderu?',
   endSecondary: 'Pogledaj sve funkcije',

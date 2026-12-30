@@ -40,6 +40,7 @@ export const download: Download = {
   yours: 'Senin cihazın',
   laterSimple: 'Windows 10 ve 11, gerçek bilgisayarlarda denendikten sonra.',
   laterExpert: 'Windows 10 ve 11, gerçek makinelerde ilk açılış denetiminden geçtikten sonra.',
+  macNotYet: 'Mac’te henüz yok: hatırlatıcılar, ses kaydı, uygulama kilidi ve Finder’dan not açma.',
   firstStart: {
     android: 'Uygulamanın özel depolamasındaki notlar, Octapse uygulamasını kaldırdığında silinir. Saklamak istediğin notlar için başka bir klasör seç.',
     windows: 'Kurulum programı imzalı değil, bu yüzden Windows çalıştırmadan önce uyarı gösterebilir.',

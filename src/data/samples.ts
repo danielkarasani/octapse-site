@@ -191,7 +191,7 @@ const start: Dict<StartText> = {
     dates: 'Die Daten sind Beispiele aus dem Frühjahr 2027. Ersetze sie durch deine eigenen.',
     own: 'Leg auch deine eigenen Dateien hierher, etwa {own}. Octapse bewahrt sie neben den Notizen auf.',
     or: ' oder ',
-    extras: 'Boards, Kalender, Skizzen, Mathe und die Eisenhower-Matrix sind Module, die du nach Wunsch einschaltest. Das geht in den Einstellungen (Settings; die App ist vorerst auf Englisch).',
+    extras: 'Boards, Kalender, Skizzen, Mathe und die Eisenhower-Matrix sind Module, die du nach Wunsch einschaltest. Das geht in den Einstellungen.',
     all: 'Octapse-Beispiele',
   },
   it: {
@@ -205,7 +205,7 @@ const start: Dict<StartText> = {
     dates: 'Le date sono esempi dell’inizio del 2027. Sostituiscile con le tue.',
     own: 'Aggiungi qui anche i tuoi file, per esempio {own}. Octapse li tiene accanto alle note.',
     or: ' o ',
-    extras: 'Bacheche, calendario, schizzi, matematica e matrice di Eisenhower sono moduli facoltativi. Attiva quelli che vuoi nelle impostazioni (Settings; per ora l’app è in inglese).',
+    extras: 'Bacheche, calendario, schizzi, matematica e matrice di Eisenhower sono moduli facoltativi. Attiva quelli che vuoi nelle impostazioni.',
     all: 'Esempi Octapse',
   },
   sq: {
@@ -219,7 +219,7 @@ const start: Dict<StartText> = {
     dates: 'Datat janë shembuj nga fillimi i vitit 2027. Zëvendësojini me datat tuaja.',
     own: 'Shtoni këtu edhe skedarët tuaj, si {own}. Octapse i mban pranë shënimeve.',
     or: ' ose ',
-    extras: 'Tabelat, kalendari, skicat, matematika dhe matrica Eisenhower janë module opsionale. Aktivizoni ato që doni te cilësimet (Settings; aplikacioni për momentin është në anglisht).',
+    extras: 'Tabelat, kalendari, skicat, matematika dhe matrica Eisenhower janë module opsionale. Aktivizoni ato që doni te cilësimet.',
     all: 'Shembuj Octapse',
   },
   zh: {
@@ -233,7 +233,7 @@ const start: Dict<StartText> = {
     dates: '这些日期是设在 2027 年初的示例，换成你自己的就好。',
     own: '你也可以把自己的文件放进来，比如 {own}。Octapse 会把它们和笔记放在一起。',
     or: ' 或 ',
-    extras: '看板、日历、草图、数学公式和四象限都是可选模块。在设置中打开你需要的那些（Settings；应用目前为英文）。',
+    extras: '看板、日历、草图、数学公式和四象限都是可选模块。在设置中打开你需要的那些。',
     all: 'Octapse 示例',
   },
   fr: start_fr,

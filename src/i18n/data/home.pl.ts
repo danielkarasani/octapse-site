@@ -66,7 +66,7 @@ export const home: Home = {
     },
     {
       h: 'Architektura odporna na awarie i prywatność lokalna',
-      pHtml: 'Natywny rdzeń w Rust + systemowy webview (Tauri v2). Atomowy zapis przez plik tymczasowy i zmianę nazwy, odzyskiwanie z <code>.trash/</code>, migawki do cofnięcia przed operacjami, usuwanie danych EXIF, planowane lokalne kopie zapasowe <code>.zip</code> i włączana na życzenie synchronizacja WebDAV z warunkami wstępnymi (planowana beta).',
+      pHtml: 'Natywny rdzeń w Rust + systemowy webview (Tauri v2). Atomowy zapis przez plik tymczasowy i zmianę nazwy, odzyskiwanie z <code>.trash/</code>, migawki do cofnięcia przed operacjami, usuwanie danych EXIF, planowane lokalne kopie zapasowe <code>.zip</code> i włączana na życzenie synchronizacja WebDAV z warunkami wstępnymi (beta).',
       tags: ['Zachowuje bajty', 'Zero telemetrii', 'Działa offline'],
     },
   ],

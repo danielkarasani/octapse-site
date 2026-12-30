@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'Gündelik işler için küçük araçlar',
     hExpert: '6 iş akışı aracını canlı dene',
     subSimple: 'Neyin önce geleceğine karar ver, düzgün bir PDF hazırla, güvenle yeniden adlandır, fotoğraflarını koru ve aklına geleni hızla not al.',
-    subExpert: 'İkili sıralama, Typst ile PDF dışa aktarımı, planlanan PDF alıntıları, geri alınabilir toplu yeniden adlandırma, EXIF gizlilik yedekleri ve hızlı not.',
+    subExpert: 'İkili sıralama, Typst ile PDF dışa aktarımı, sayfasına bağlantılı PDF alıntıları, geri alınabilir toplu yeniden adlandırma, EXIF gizlilik yedekleri ve hızlı not.',
   },
   endHeadline: 'Kendi klasöründe denemeye hazır mısın?',
   endSecondary: 'Tüm özellikleri keşfet',

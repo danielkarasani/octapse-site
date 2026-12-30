@@ -63,7 +63,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         'Sekmeler sürükleyerek, uzun basarak ya da Ctrl+Shift+PageUp/PageDown ile yeniden sıralanır.',
-        'Telefonlar: “Open a note by name”, “All commands” (uygulama şimdilik İngilizce) ve tek bir klasörle sınırlı arama.',
+        'Telefonlar: “Open a note by name”, “All commands” ve tek bir klasörle sınırlı arama.',
         'Hızlı açma ve [[ önerileri bir notun takma adlarıyla da eşleşir.',
         'Erişilebilirlik geçişi: kontrast, görünür odakla tam klavye kullanımı, ölçeklenen satırlar, ekran okuyucular için adlar ve canlı bölgeler.',
         'Web adresleri için kullanılan bir kitaplık, bir güvenlik bildiriminin ardından güncellendi.',

@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Tarihler 2027 başından örnekler. Kendi tarihlerinle değiştir.',
   own: 'Kendi dosyalarını da buraya ekle, örneğin {own}. Octapse onları notların yanında tutar.',
   or: ' ya da ',
-  extras: 'Panolar, takvim, çizim, matematik ve Eisenhower matrisi isteğe bağlı modüllerdir. İstediklerini ayarlardan aç (Settings; uygulama şimdilik İngilizce).',
+  extras: 'Panolar, takvim, çizim, matematik ve Eisenhower matrisi isteğe bağlı modüllerdir. İstediklerini ayarlardan aç.',
   all: 'Octapse örnekleri',
 };
 

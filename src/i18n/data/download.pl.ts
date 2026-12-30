@@ -44,6 +44,7 @@ export const download: Download = {
   yours: 'Twoje urządzenie',
   laterSimple: 'Windows 10 i 11, gdy zostanie przetestowany na prawdziwych komputerach.',
   laterExpert: 'Windows 10 i 11, gdy przejdzie test pierwszego uruchomienia na prawdziwych maszynach.',
+  macNotYet: 'Na Macu jeszcze brakuje: przypomnień, nagrywania dźwięku, blokady aplikacji i otwierania notatki z Findera.',
   firstStart: {
     android: 'Notatki w prywatnej pamięci aplikacji są usuwane przy odinstalowaniu Octapse. Dla notatek, które chcesz zachować, wybierz inny folder.',
     windows: 'Instalator nie jest podpisany, więc Windows może pokazać ostrzeżenie przed uruchomieniem.',

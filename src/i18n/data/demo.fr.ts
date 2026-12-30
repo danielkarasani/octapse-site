@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'De petits outils pour les tâches de tous les jours',
     hExpert: 'Essayer 6 outils de travail en direct',
     subSimple: 'Décider ce qui passe en premier, faire un PDF soigné, renommer sans risque, protéger ses photos et noter quelque chose en vitesse.',
-    subExpert: 'Classement par paires, export PDF avec Typst, citations PDF prévues, renommage en masse avec annulation, sauvegardes de confidentialité EXIF et capture rapide.',
+    subExpert: 'Classement par paires, export PDF avec Typst, citations PDF avec lien vers la page, renommage en masse avec annulation, sauvegardes de confidentialité EXIF et capture rapide.',
   },
   endHeadline: 'Envie de l’essayer sur votre propre dossier ?',
   endSecondary: 'Découvrir toutes les fonctions',

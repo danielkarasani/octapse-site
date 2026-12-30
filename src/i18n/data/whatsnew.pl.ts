@@ -63,7 +63,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         'Zmiana kolejności kart przeciąganiem, długim naciśnięciem lub Ctrl+Shift+PageUp/PageDown.',
-        'Telefony: „Open a note by name”, „All commands” (aplikacja jest na razie po angielsku) i wyszukiwanie ograniczone do jednego folderu.',
+        'Telefony: „Open a note by name”, „All commands” i wyszukiwanie ograniczone do jednego folderu.',
         'Szybkie przełączanie i podpowiedzi [[ dopasowują też aliasy notatki.',
         'Przegląd dostępności: kontrast, pełna obsługa klawiaturą z widocznym aktywnym elementem, skalowane wiersze, nazwy i regiony na żywo dla czytników ekranu.',
         'Biblioteka do adresów internetowych zaktualizowana po ostrzeżeniu o bezpieczeństwie.',

@@ -49,7 +49,7 @@ export const home: Home = {
     },
     {
       h: 'Architektura odolná proti pádům a místní soukromí',
-      pHtml: 'Nativní jádro v Rustu + systémový webview (Tauri v2). Atomické zápisy přes dočasný soubor a přejmenování, obnova z <code>.trash/</code>, snímky pro vrácení zpět před každou operací, odstranění EXIF, plánované místní zálohy <code>.zip</code> a volitelná synchronizace přes WebDAV s podmínkami (plánovaná Beta).',
+      pHtml: 'Nativní jádro v Rustu + systémový webview (Tauri v2). Atomické zápisy přes dočasný soubor a přejmenování, obnova z <code>.trash/</code>, snímky pro vrácení zpět před každou operací, odstranění EXIF, plánované místní zálohy <code>.zip</code> a volitelná synchronizace přes WebDAV s podmínkami (Beta).',
       tags: ['Zachovává bajty', 'Nulová telemetrie', 'Funguje offline'],
     },
   ],

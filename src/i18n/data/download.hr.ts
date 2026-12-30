@@ -40,6 +40,7 @@ export const download: Download = {
   yours: 'Tvoj uređaj',
   laterSimple: 'Windows 10 i 11, kad budu isprobani na stvarnim računalima.',
   laterExpert: 'Windows 10 i 11, kad prođu provjeru prvog pokretanja na stvarnim računalima.',
+  macNotYet: 'Na Macu još nema: podsjetnika, snimanja zvuka, zaključavanja aplikacije i otvaranja bilješke iz Findera.',
   firstStart: {
     android: 'Bilješke u privatnoj pohrani aplikacije brišu se kad deinstaliraš Octapse. Za bilješke koje želiš zadržati odaberi drugu mapu.',
     windows: 'Instalacijski program nije potpisan, pa Windows može prikazati upozorenje prije pokretanja.',

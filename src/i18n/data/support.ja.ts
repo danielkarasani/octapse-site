@@ -16,9 +16,9 @@ export const support: Support = {
     '{mail}あてに書いてください。',
     'やりたかったことと、実際に起きたことを書いてください。',
     '使っているデバイスを書き添えてください。たとえば「Android 15のスマートフォン」や「Fedoraのノートパソコン」です。',
-    'Octapseのバージョンを書き添えてください。「Settings」を開き、「About」を開いて「Copy version info」を選び、メッセージに貼り付けます（アプリは今のところ英語です）。',
+    'Octapseのバージョンを書き添えてください。「設定」を開き、「Octapse について」を開いて「Copy version info」を選び、メッセージに貼り付けます。',
   ],
-  contactExpertHtml: '{mail}あてに、デバイス、そのシステムのバージョン、Octapseのバージョン（Settings › About › Copy version info）を添えてご連絡ください。',
+  contactExpertHtml: '{mail}あてに、デバイス、そのシステムのバージョン、Octapseのバージョン（設定 › Octapse について › Copy version info）を添えてご連絡ください。',
   replyTime: '通常、数日以内に回答します。',
   reportH: '役に立つバグ報告',
   report: [

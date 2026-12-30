@@ -28,9 +28,8 @@ Deliberate exceptions (a training log called „Diario“, the GitHub 翻译仓�
 - **Banned, as in English (AGENTS.md):** no "KI", "IA" or "AI"; no "kostenlos", "kostenfrei", "gratis", "umsonst",
   "gratuito"; no "Open Source"; no "beste" or "migliore"; no "revolutionär", "rivoluzionario", "nahtlos"; no "Pro"
   as a word (in German write "je" for "per", not "pro"); no exclamation marks; no numbers the English does not have.
-- **The app is in English for now.** Names of buttons, menus and settings inside the app stay in English, exactly as
-  on screen (Settings › About › Copy version info), with a short note where it helps: "(die App ist vorerst auf
-  Englisch)" / "(per ora l'app è in inglese)".
+- **The app speaks the site's languages since v0.1.1.** Name its buttons, menus and settings as the app shows them in that
+  language; a label the app has not translated yet ("Copy version info", except in German) stays English, in quotes.
 - **Code stays code:** `- [ ]`, `@due(2026-12-20)`, `#status/doing`, `.md`, `.ink.svg`, `.canvas`, `sha256sum`,
   Markdown syntax and file extensions are never translated. Example note names may be translated
   ("Wochenplan.md", "Piano settimanale.md"), as long as they stay plausible file names.
@@ -97,7 +96,6 @@ Drafted by Claude; not checked by a native speaker yet (owner, 2026-12-21). The 
   demo interaktive; Features → Veçoritë; Migrate → Kalimi; Roadmap → Plani (page: Plani i zhvillimit); Support →
   Ndihma; Privacy → Privatësia; Legal notice → Njoftim ligjor; Donate → Dhuroni; offline → pa internet (Simple),
   offline (Expert); stylus → laps elektronik (never "stilolaps", a ballpoint pen); vault → depo, as the app.
-- **The app is in English for now:** "(aplikacioni për momentin është në anglisht)".
 
 ## Chinese, Simplified (`/zh`, `lang="zh-Hans"`)
 
@@ -115,7 +113,6 @@ comes first, as above.
   示例文件夹; interactive → 交互式; offline → 离线; account → 账号; stylus → 手写笔; canvas (`.canvas`) → 画布 (never 画板); ink → 手写, an `.ink.svg` page → 手写页, the hero drawing pad → 手写板; pinboard → 图钉板; extras →
   附加功能; recipes → 菜谱; Planner → 日程; Inbox → 收集箱; Eisenhower matrix → 四象限; Kanban → 看板; vault → 笔记库,
   as the app.
-- **The app is in English for now:** its button names stay English in the text, marked "（英文）" where needed.
 
 ## French (`/fr`)
 

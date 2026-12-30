@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Die Daten sein Beispiele aus dem Frühjohr 2027. Ersetz sie durch deine eigenen.',
   own: 'Leg auch deine eigenen Dateien do her, zum Beispiel {own}. Octapse hebt sie neben die Notizn auf.',
   or: ' oder ',
-  extras: 'Boards, Kalender, Skizzen, Mathe und die Eisenhower-Matrix sein Module, de du noch Wunsch einschaltesch. Des geht in die Einstellungen (Settings; die App isch vorerst auf Englisch).',
+  extras: 'Boards, Kalender, Skizzen, Mathe und die Eisenhower-Matrix sein Module, de du noch Wunsch einschaltesch. Des geht in die Einstellungen.',
   all: 'Octapse-Beispiele',
 };
 

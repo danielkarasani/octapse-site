@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'Wypróbuj wersje testowe',
       simpleHtml: 'Zainstaluj wersję testową dostępną na {download} i daj znać, co się psuje. Wersje testowe mogą mieć jeszcze niedoróbki, więc zrób kopię swojego folderu notatek.',
-      expertHtml: 'Wersje testowe są na {download}. Regresje zgłaszaj z wersją z Settings › About › Copy version info. Miej kopię zapasową swojego folderu.',
+      expertHtml: 'Wersje testowe są na {download}. Regresje zgłaszaj z wersją z Ustawienia › O Octapse › Copy version info. Miej kopię zapasową swojego folderu.',
     },
     word: {
       h: 'Powiedz komuś',

@@ -34,7 +34,7 @@ export const demo: Demo = {
     hSimple: 'Pequeñas herramientas para las tareas de cada día',
     hExpert: 'Prueba 6 herramientas de trabajo en directo',
     subSimple: 'Decide qué va primero, crea un PDF ordenado, cambia nombres con seguridad, protege tus fotos y apunta cosas rápido.',
-    subExpert: 'Clasificación por pares, exportación a PDF con Typst, citas en PDF (planificadas), cambio de nombre masivo con deshacer, copias de seguridad EXIF para la privacidad y captura rápida.',
+    subExpert: 'Clasificación por pares, exportación a PDF con Typst, citas de PDF con enlace a la página, cambio de nombre masivo con deshacer, copias de seguridad EXIF para la privacidad y captura rápida.',
   },
   endHeadline: '¿Quieres probarlo con tu propia carpeta?',
   endSecondary: 'Explorar todas las funciones',

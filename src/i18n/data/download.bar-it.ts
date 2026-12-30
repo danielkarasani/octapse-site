@@ -40,6 +40,7 @@ export const download: Download = {
   yours: 'Dein Gerät',
   laterSimple: 'Windows 10 und 11, sobald es auf echten Computern gtestet isch.',
   laterExpert: 'Windows 10 und 11, sobald es den Erststart-Test auf echten Rechnern besteht.',
+  macNotYet: 'Afn Mac no net dabei: Erinnerungen, Tonaufnahme, die App-Sperre und s Aufmochn va aner Notiz ausn Finder.',
   firstStart: {
     android: 'Notizn im privaten App-Speicher werdn gelöscht, wenn du Octapse deinstalliersch. Wähl fir Notizn, de bleibn solln, an ondern Ordner.',
     windows: 'Es Installationsprogramm isch net signiert, drum zoag Windows vorn Start vielleicht a Warnung.',

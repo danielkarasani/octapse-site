@@ -49,7 +49,7 @@ export const home: Home = {
     },
     {
       h: 'Çökmeye dayanıklı mimari ve yerel gizlilik',
-      pHtml: 'Yerel Rust çekirdeği + sistemin webview bileşeni (Tauri v2). Geçici dosya ve yeniden adlandırmayla atomik yazma, <code>.trash/</code> ile kurtarma, işlem öncesi geri alma noktaları, EXIF temizleme, zamanlanmış yerel <code>.zip</code> yedekleri ve ön koşullu, isteğe bağlı WebDAV eşitleme (planlanan Beta).',
+      pHtml: 'Yerel Rust çekirdeği + sistemin webview bileşeni (Tauri v2). Geçici dosya ve yeniden adlandırmayla atomik yazma, <code>.trash/</code> ile kurtarma, işlem öncesi geri alma noktaları, EXIF temizleme, zamanlanmış yerel <code>.zip</code> yedekleri ve ön koşullu, isteğe bağlı WebDAV eşitleme (Beta).',
       tags: ['Baytları korur', 'Sıfır telemetri', 'Çevrimdışı çalışır'],
     },
   ],
