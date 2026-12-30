@@ -16,9 +16,9 @@ export const support: Support = {
     'Écrire à {mail}.',
     'Dire ce que vous vouliez faire et ce qui s’est passé à la place.',
     'Indiquer l’appareil utilisé, par exemple « téléphone sous Android 15 » ou « portable sous Fedora ».',
-    'Ajouter la version d’Octapse : ouvrir « Settings », puis « About », choisir « Copy version info » (l’app est pour l’instant en anglais) et la coller dans le message.',
+    'Ajouter la version d’Octapse : ouvrir « Réglages », puis « À propos d’Octapse », choisir « Copy version info » et la coller dans le message.',
   ],
-  contactExpertHtml: 'Écrire à {mail} en indiquant l’appareil, la version de son système et la version d’Octapse (Settings › About › Copy version info).',
+  contactExpertHtml: 'Écrire à {mail} en indiquant l’appareil, la version de son système et la version d’Octapse (Réglages › À propos d’Octapse › Copy version info).',
   replyTime: 'Nous répondons en général sous quelques jours.',
   reportH: 'Un rapport de bug utile',
   report: [

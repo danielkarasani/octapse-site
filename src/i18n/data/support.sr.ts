@@ -16,9 +16,9 @@ export const support: Support = {
     'Пиши на адресу {mail}.',
     'Реци шта је требало да се деси и шта се десило уместо тога.',
     'Додај који уређај користиш, на пример „телефон са Android-ом 15“ или „лаптоп са Fedora-ом“.',
-    'Додај верзију Octapse-а: отвори „Settings“, затим „About“, изабери „Copy version info“ и налепи то у поруку.',
+    'Додај верзију Octapse-а: отвори „Подешавања“, затим „О апликацији Octapse“, изабери „Copy version info“ и налепи то у поруку.',
   ],
-  contactExpertHtml: 'Пиши на адресу {mail} и наведи уређај, верзију његовог система и верзију Octapse-а („Settings › About › Copy version info“).',
+  contactExpertHtml: 'Пиши на адресу {mail} и наведи уређај, верзију његовог система и верзију Octapse-а („Подешавања › О апликацији Octapse › Copy version info“).',
   replyTime: 'Обично одговарамо у року од неколико дана.',
   reportH: 'Пријава грешке која помаже',
   report: [

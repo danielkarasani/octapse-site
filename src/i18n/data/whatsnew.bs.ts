@@ -63,7 +63,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         'Promjena redoslijeda kartica prevlačenjem, dugim pritiskom ili s Ctrl+Shift+PageUp/PageDown.',
-        'Telefoni: „Open a note by name“, „All commands“ (aplikacija je zasad na engleskom) i pretraga ograničena na jedan folder.',
+        'Telefoni: „Open a note by name“, „All commands“ i pretraga ograničena na jedan folder.',
         'Brzo otvaranje i prijedlozi [[ prepoznaju i pseudonime (aliase) bilješke.',
         'Prolaz za pristupačnost: kontrast, potpuno korištenje tastaturom s vidljivim fokusom, skalabilni redovi, imena i živa područja za čitače ekrana.',
         'Biblioteka za web adrese ažurirana nakon sigurnosnog upozorenja.',

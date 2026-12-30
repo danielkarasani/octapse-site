@@ -63,7 +63,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         'Réorganisation des onglets par glisser, appui long ou Ctrl+Maj+Pg préc./Pg suiv.',
-        'Téléphones : « Open a note by name », « All commands » (l’app est pour l’instant en anglais) et recherche limitée à un dossier.',
+        'Téléphones : « Open a note by name », « All commands » et recherche limitée à un dossier.',
         'Le sélecteur rapide et les suggestions [[ trouvent aussi les alias d’une note.',
         'Passe d’accessibilité : contraste, usage complet au clavier avec focus visible, lignes qui s’agrandissent, noms et zones dynamiques pour les lecteurs d’écran.',
         'Une bibliothèque pour les adresses web mise à jour après un avis de sécurité.',

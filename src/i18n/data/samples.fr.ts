@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Les dates sont des exemples situés début 2027. Les remplacer par les vôtres.',
   own: 'Ajouter aussi ses propres fichiers ici, par exemple {own}. Octapse les garde à côté des notes.',
   or: ' ou ',
-  extras: 'Tableaux, calendrier, croquis, maths et matrice d’Eisenhower sont des modules facultatifs. Activer ceux que l’on veut dans les réglages (Settings ; l’app est pour l’instant en anglais).',
+  extras: 'Tableaux, calendrier, croquis, maths et matrice d’Eisenhower sont des modules facultatifs. Activer ceux que l’on veut dans les réglages.',
   all: 'Exemples Octapse',
 };
 

@@ -16,9 +16,9 @@ export const support: Support = {
     'Napiš nám e-mail: {mail}.',
     'Popiš, co se mělo stát a co se stalo místo toho.',
     'Uveď, jaké zařízení používáš, například „telefon s Androidem 15“ nebo „notebook s Fedorou“.',
-    'Uveď verzi Octapse: otevři „Settings“, pak „About“, zvol „Copy version info“ a vlož ji do zprávy (aplikace je zatím v angličtině).',
+    'Uveď verzi Octapse: otevři „Nastavení“, pak „O aplikaci Octapse“, zvol „Copy version info“ a vlož ji do zprávy.',
   ],
-  contactExpertHtml: 'Napiš nám e-mail ({mail}) a uveď své zařízení, verzi jeho systému a verzi Octapse („Settings › About › Copy version info“).',
+  contactExpertHtml: 'Napiš nám e-mail ({mail}) a uveď své zařízení, verzi jeho systému a verzi Octapse („Nastavení › O aplikaci Octapse › Copy version info“).',
   replyTime: 'Obvykle odpovídáme do několika dnů.',
   reportH: 'Hlášení chyby, které pomůže',
   report: [

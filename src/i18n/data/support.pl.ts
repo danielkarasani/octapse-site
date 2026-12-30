@@ -16,9 +16,9 @@ export const support: Support = {
     'Napisz na {mail}.',
     'Opisz, co próbujesz zrobić i co dzieje się zamiast tego.',
     'Dodaj, jakiego urządzenia używasz, na przykład „telefon z Androidem 15” albo „laptop z Fedorą”.',
-    'Dodaj wersję Octapse: otwórz Settings, potem About, wybierz Copy version info i wklej to do wiadomości.',
+    'Dodaj wersję Octapse: otwórz „Ustawienia”, potem „O Octapse”, wybierz „Copy version info” i wklej to do wiadomości.',
   ],
-  contactExpertHtml: 'Napisz na {mail} i podaj urządzenie, wersję jego systemu oraz wersję Octapse (Settings › About › Copy version info).',
+  contactExpertHtml: 'Napisz na {mail} i podaj urządzenie, wersję jego systemu oraz wersję Octapse (Ustawienia › O Octapse › Copy version info).',
   replyTime: 'Zwykle odpowiadamy w ciągu kilku dni.',
   reportH: 'Zgłoszenie błędu, które pomaga',
   report: [

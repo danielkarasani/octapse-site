@@ -66,7 +66,7 @@ export const home: Home = {
     },
     {
       h: 'Arhitektura otporna na rušenje i lokalna privatnost',
-      pHtml: 'Izvorna jezgra u Rustu + webview sustava (Tauri v2). Atomsko pisanje putem privremene datoteke i preimenovanja, oporavak iz <code>.trash/</code>, snimke za poništavanje prije operacija, uklanjanje EXIF podataka, zakazane lokalne <code>.zip</code> sigurnosne kopije i WebDAV sinkronizacija s preduvjetima, samo na zahtjev (planirana beta).',
+      pHtml: 'Izvorna jezgra u Rustu + webview sustava (Tauri v2). Atomsko pisanje putem privremene datoteke i preimenovanja, oporavak iz <code>.trash/</code>, snimke za poništavanje prije operacija, uklanjanje EXIF podataka, zakazane lokalne <code>.zip</code> sigurnosne kopije i WebDAV sinkronizacija s preduvjetima, samo na zahtjev (beta).',
       tags: ['Čuva bajtove', 'Nula telemetrije', 'Radi izvan mreže'],
     },
   ],

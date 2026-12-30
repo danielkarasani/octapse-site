@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'Malé nástroje na každodenní práci',
     hExpert: 'Vyzkoušej naživo 6 pracovních nástrojů',
     subSimple: 'Rozhodni, co má přednost, vytvoř úhledné PDF, bezpečně přejmenuj soubory, ochraň své fotky a rychle si něco zapiš.',
-    subExpert: 'Řazení do pořadí po dvojicích, export do PDF přes Typst, plánované citace v PDF, hromadné přejmenování s možností vrátit zpět, zálohy s odstraněním EXIF kvůli soukromí a rychlý zápis.',
+    subExpert: 'Řazení do pořadí po dvojicích, export do PDF přes Typst, citace z PDF s odkazem na stránku, hromadné přejmenování s možností vrátit zpět, zálohy s odstraněním EXIF kvůli soukromí a rychlý zápis.',
   },
   endHeadline: 'Chceš to zkusit s vlastní složkou?',
   endSecondary: 'Prozkoumat všechny funkce',

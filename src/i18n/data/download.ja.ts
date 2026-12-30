@@ -44,6 +44,7 @@ export const download: Download = {
   yours: '使用中のデバイス',
   laterSimple: 'Windows 10と11。実際のパソコンでテストが済みしだい対応します。',
   laterExpert: 'Windows 10と11。実機での初回起動チェックに合格しだい対応します。',
+  macNotYet: 'Macではまだ使えない機能：リマインダー、録音、アプリのロック、Finderからノートを開くこと。',
   firstStart: {
     android: 'アプリ専用の保存領域にあるノートは、Octapseをアンインストールすると削除されます。残しておきたいノートには別のフォルダを選んでください。',
     windows: 'インストーラーには署名がないため、実行前にWindowsが警告を表示することがあります。',

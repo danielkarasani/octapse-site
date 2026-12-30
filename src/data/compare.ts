@@ -15,7 +15,7 @@ export const octapse: Record<Question, string> = {
   account: 'None',
   offline: 'Yes',
   sync: 'Any app that syncs folders, or a WebDAV server of yours (Beta); no end-to-end encryption by Octapse',
-  platforms: 'Linux and Android; no web version',
+  platforms: 'Windows, macOS, Linux, Android; no web version',
   export: 'The notes are Markdown files already; PDF; a readable HTML copy',
   handwriting: 'Built in, as an optional part',
   source: 'Not published',

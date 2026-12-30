@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'Datumi su primjeri s početka 2027. Zamijeni ih svojima.',
   own: 'Ovdje dodaj i vlastite datoteke, na primjer {own}. Octapse ih čuva uz bilješke.',
   or: ' ili ',
-  extras: 'Kanban ploče, kalendar, skice, matematika i Eisenhowerova matrica dodatni su moduli. Uključi one koje želiš u postavkama (Settings; aplikacija je zasad na engleskom).',
+  extras: 'Kanban ploče, kalendar, skice, matematika i Eisenhowerova matrica dodatni su moduli. Uključi one koje želiš u postavkama.',
   all: 'Primjeri za Octapse',
 };
 

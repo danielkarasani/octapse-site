@@ -49,7 +49,7 @@ export const home: Home = {
     },
     {
       h: 'Arhitektura otporna na padove i lokalna privatnost',
-      pHtml: 'Nativno Rust jezgro + sistemski webview (Tauri v2). Atomsko pisanje preko privremene datoteke i preimenovanja, oporavak iz <code>.trash/</code>, snimci za poništavanje prije operacija, uklanjanje EXIF podataka, zakazane lokalne <code>.zip</code> sigurnosne kopije i WebDAV sinhronizacija s preduslovima, po izboru (planirano, Beta).',
+      pHtml: 'Nativno Rust jezgro + sistemski webview (Tauri v2). Atomsko pisanje preko privremene datoteke i preimenovanja, oporavak iz <code>.trash/</code>, snimci za poništavanje prije operacija, uklanjanje EXIF podataka, zakazane lokalne <code>.zip</code> sigurnosne kopije i WebDAV sinhronizacija s preduslovima, po izboru (Beta).',
       tags: ['Čuva bajte', 'Bez telemetrije', 'Radi bez interneta'],
     },
   ],

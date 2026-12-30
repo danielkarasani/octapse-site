@@ -16,9 +16,9 @@ export const support: Support = {
     'Şu adrese yaz: {mail}.',
     'Ne yapmak istediğini ve onun yerine ne olduğunu anlat.',
     'Hangi cihazı kullandığını ekle, örneğin “Android 15’li telefon” ya da “Fedora yüklü dizüstü”.',
-    'Octapse sürümünü ekle: önce Settings, ardından About menüsünü aç, sonra Copy version info seçeneğini seç ve sonucu mesajına yapıştır.',
+    'Octapse sürümünü ekle: önce “Ayarlar”, ardından “Octapse hakkında” menüsünü aç, sonra “Copy version info” seçeneğini seç ve sonucu mesajına yapıştır.',
   ],
-  contactExpertHtml: 'Şu adrese yaz: {mail}; cihazını, sistem sürümünü ve Octapse sürümünü ekle (Settings › About › Copy version info).',
+  contactExpertHtml: 'Şu adrese yaz: {mail}; cihazını, sistem sürümünü ve Octapse sürümünü ekle (Ayarlar › Octapse hakkında › Copy version info).',
   replyTime: 'Genellikle birkaç gün içinde yanıt veririz.',
   reportH: 'İşe yarayan bir hata bildirimi',
   report: [

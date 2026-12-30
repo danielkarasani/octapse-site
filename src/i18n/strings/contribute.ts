@@ -100,7 +100,7 @@ export const contribute: Dict<Contribute> = {
       test: {
         h: 'Testversionen ausprobieren',
         simpleHtml: 'Installiere eine Testversion von der {download} und sag uns, was nicht klappt. Testversionen können noch Ecken und Kanten haben, also behalte eine Kopie deines Notizordners.',
-        expertHtml: 'Testversionen gibt es auf der {download}. Melde Rückschritte mit der Version aus Settings › About › Copy version info. Behalte eine Sicherung deines Ordners.',
+        expertHtml: 'Testversionen gibt es auf der {download}. Melde Rückschritte mit der Version aus Einstellungen › Über Octapse › Versionsangaben kopieren. Behalte eine Sicherung deines Ordners.',
       },
       word: {
         h: 'Weitersagen',
@@ -139,7 +139,7 @@ export const contribute: Dict<Contribute> = {
       test: {
         h: 'Prova le versioni di test',
         simpleHtml: 'Installa una versione di test dalla {download} e dicci cosa non va. Le versioni di test possono avere ancora qualche imperfezione, quindi tieni una copia della tua cartella di note.',
-        expertHtml: 'Le versioni di test sono nella {download}. Segnala le regressioni con la versione da Settings › About › Copy version info. Tieni un backup della tua cartella.',
+        expertHtml: 'Le versioni di test sono nella {download}. Segnala le regressioni con la versione da Impostazioni › Informazioni su Octapse › Copy version info. Tieni un backup della tua cartella.',
       },
       word: {
         h: 'Passaparola',
@@ -178,7 +178,7 @@ export const contribute: Dict<Contribute> = {
       test: {
         h: 'Provoni versionet e testimit',
         simpleHtml: 'Instaloni një version testimi nga {download} dhe na tregoni çfarë nuk shkon. Versionet e testimit mund të kenë ende mangësi, ndaj mbani një kopje të dosjes suaj të shënimeve.',
-        expertHtml: 'Versionet e testimit janë te {download}. Raportoni regresionet me versionin nga Settings › About › Copy version info. Mbani një kopje rezervë të dosjes suaj.',
+        expertHtml: 'Versionet e testimit janë te {download}. Raportoni regresionet me versionin nga Cilësimet › Rreth Octapse › Copy version info. Mbani një kopje rezervë të dosjes suaj.',
       },
       word: {
         h: 'Tregojuni të tjerëve',
@@ -217,7 +217,7 @@ export const contribute: Dict<Contribute> = {
       test: {
         h: '试用测试版本',
         simpleHtml: '从{download}安装测试版本，告诉我们哪里出了问题。测试版本可能还不够完善，请保留一份笔记文件夹的副本。',
-        expertHtml: '测试版本在{download}。报告回归问题时，请附上“Settings › About › Copy version info”里的版本。请备份你的文件夹。',
+        expertHtml: '测试版本在{download}。报告回归问题时，请附上“设置 › 关于 Octapse › Copy version info”里的版本。请备份你的文件夹。',
       },
       word: {
         h: '告诉别人',

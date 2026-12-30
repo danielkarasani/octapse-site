@@ -40,7 +40,7 @@ export const demo: Demo = {
     hSimple: 'Małe narzędzia do codziennych spraw',
     hExpert: 'Wypróbuj na żywo 6 narzędzi do pracy',
     subSimple: 'Ustal, co jest najważniejsze, zrób schludny PDF, bezpiecznie zmieniaj nazwy, chroń swoje zdjęcia i szybko coś zanotuj.',
-    subExpert: 'Ranking parami, eksport PDF przez Typst, planowane cytaty w PDF, masowa zmiana nazw z cofaniem, kopie zapasowe z ochroną prywatności EXIF i szybka notatka.',
+    subExpert: 'Ranking parami, eksport PDF przez Typst, cytaty z PDF z linkiem do strony, masowa zmiana nazw z cofaniem, kopie zapasowe z ochroną prywatności EXIF i szybka notatka.',
   },
   endHeadline: 'Chcesz wypróbować na własnym folderze?',
   endSecondary: 'Poznaj wszystkie funkcje',

@@ -49,7 +49,7 @@ export const home: Home = {
     },
     {
       h: 'Absturzsicheri Architektur & lokale Dateschutz',
-      pHtml: 'Native Rust-Kern + System-Webview (Tauri v2). Atomars Schriibe über temporäri Datei und Umbenänne, Wiederherstelle us <code>.trash/</code>, Sicherigspunkt zum Rückgängigmache vor jedem Vorgang, Entferne vo EXIF-Date, planti lokali <code>.zip</code>-Backups und WebDAV-Sync mit Vorbedingige, nur wänn du s iischaltisch (plant als Beta).',
+      pHtml: 'Native Rust-Kern + System-Webview (Tauri v2). Atomars Schriibe über temporäri Datei und Umbenänne, Wiederherstelle us <code>.trash/</code>, Sicherigspunkt zum Rückgängigmache vor jedem Vorgang, Entferne vo EXIF-Date, planti lokali <code>.zip</code>-Backups und WebDAV-Sync mit Vorbedingige, nur wänn du s iischaltisch (Beta).',
       tags: ['Bytegenau', 'Kei Telemetrie', 'Lauft offline'],
     },
   ],

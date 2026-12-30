@@ -40,6 +40,7 @@ export const download: Download = {
   yours: 'Votre appareil',
   laterSimple: 'Windows 10 et 11, une fois testé sur de vrais ordinateurs.',
   laterExpert: 'Windows 10 et 11, une fois le test de premier démarrage réussi sur de vraies machines.',
+  macNotYet: 'Pas encore sur Mac : les rappels, l’enregistrement audio, le verrouillage de l’app et l’ouverture d’une note depuis le Finder.',
   firstStart: {
     android: 'Les notes du stockage privé de l’app sont supprimées quand vous désinstallez Octapse. Choisissez un autre dossier pour les notes à garder.',
     windows: 'Le programme d’installation n’est pas signé : Windows peut afficher un avertissement avant de le lancer.',

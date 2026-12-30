@@ -61,7 +61,7 @@ export const whatsNew: WhatsNew = {
       ],
       e: [
         '通过拖动、长按或 Ctrl+Shift+PageUp/PageDown 调整标签页顺序。',
-        '手机：“Open a note by name”、“All commands”（英文），以及限定在一个文件夹内的搜索。',
+        '手机：“Open a note by name”、“All commands”，以及限定在一个文件夹内的搜索。',
         '快速切换和 [[ 建议也会匹配笔记的别名。',
         '无障碍改进：对比度、带可见焦点的完整键盘操作、可缩放的行，以及供屏幕阅读器使用的名称和实时区域。',
         '处理网址的一个库在安全公告发布后已更新。',

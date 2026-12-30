@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'Vyzkoušej testovací verze',
       simpleHtml: 'Testovací verze nabízí {download}. Jednu nainstaluj a dej nám vědět, co nefunguje. Testovací verze ještě nemusí být dotažené, proto si uchovej kopii své složky s poznámkami.',
-      expertHtml: 'Testovací verze nabízí {download}. Regrese hlas s verzí z „Settings › About › Copy version info“. Uchovej si zálohu své složky.',
+      expertHtml: 'Testovací verze nabízí {download}. Regrese hlas s verzí z „Nastavení › O aplikaci Octapse › Copy version info“. Uchovej si zálohu své složky.',
     },
     word: {
       h: 'Řekni o tom někomu',

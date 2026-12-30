@@ -40,6 +40,7 @@ const note = (label: string, en: string) => t.fileNotes[label] || en;
         <p class="dl-yours">{t.yours}</p>
         {status === 'later' && <p><span class="only-simple">{t.laterSimple}</span><span class="only-expert">{t.laterExpert}</span></p>}
         {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'linux' && <> {t.needLinux}</>}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
+        {status === 'available' && !compact && p.id === 'macos' && <p class="small">{t.macNotYet}</p>}
         {status === 'available' && !compact && t.firstStart[p.id] && <p class="small">{t.firstStart[p.id]}</p>}
         {status === 'available' && !compact && (
           <ul class="files">

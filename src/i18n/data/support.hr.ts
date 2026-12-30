@@ -16,9 +16,9 @@ export const support: Support = {
     'Piši na: {mail}.',
     'Opiši što je trebalo biti i što se umjesto toga dogodilo.',
     'Dodaj koji uređaj koristiš, na primjer „mobitel s Androidom 15“ ili „prijenosnik s Fedorom“.',
-    'Dodaj verziju Octapsea: otvori „Settings“, zatim „About“, odaberi „Copy version info“ i zalijepi to u poruku.',
+    'Dodaj verziju Octapsea: otvori „Postavke“, zatim „O Octapseu“, odaberi „Copy version info“ i zalijepi to u poruku.',
   ],
-  contactExpertHtml: 'Piši na: {mail}, i navedi uređaj, verziju njegova sustava i verziju Octapsea (Settings › About › Copy version info).',
+  contactExpertHtml: 'Piši na: {mail}, i navedi uređaj, verziju njegova sustava i verziju Octapsea (Postavke › O Octapseu › Copy version info).',
   replyTime: 'Obično odgovaramo u roku od nekoliko dana.',
   reportH: 'Prijava pogreške koja pomaže',
   report: [

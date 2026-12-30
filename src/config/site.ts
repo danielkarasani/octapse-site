@@ -21,7 +21,7 @@ export const site = {
   // address instead, in every language: delete the two slashes and write the real address between the quotes.
   // registeredAddress: 'Street and number, 39012 Merano (BZ), Italy',
   vatNumber: '', // VAT number (Partita IVA); shown only when filled
-  privacyLastChanged: '2026-12-22', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
+  privacyLastChanged: '2026-12-30', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
   // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
   // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
   // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.
@@ -57,7 +57,7 @@ export const gates = {
   // Keep true for previews; before go-live, set false for anything the linked release does not contain.
   releaseFeatures: true,
   // [G-rel: Beta] The sync module, once it is in the linked release.
-  syncBeta: false,
+  syncBeta: true,
   // [G-rel] Download sizes in the proof list, from the release notes after the device pass.
   downloadSizes: false,
   // [G-rel] Link /whats-new in the footer, list it in the sitemap and let search engines index it. Turn on with the

@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'Pequenas ferramentas para as tarefas do dia a dia',
     hExpert: 'Experimente 6 ferramentas de fluxo de trabalho ao vivo',
     subSimple: 'Decida o que vem primeiro, crie um PDF caprichado, renomeie com segurança, proteja suas fotos e anote coisas bem rápido.',
-    subExpert: 'Classificação por pares, exportação de PDF com Typst, citações de PDF planejadas, renomeação em massa com desfazer, backups de privacidade EXIF e captura rápida.',
+    subExpert: 'Classificação por pares, exportação de PDF com Typst, citações de PDF com link para a página, renomeação em massa com desfazer, backups de privacidade EXIF e captura rápida.',
   },
   endHeadline: 'Pronto para experimentar na sua própria pasta?',
   endSecondary: 'Explorar todos os recursos',

@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'Test sürümlerini dene',
       simpleHtml: 'Bir test sürümü kur ({download}) ve neyin bozulduğunu bize söyle. Test sürümlerinde hâlâ pürüzler olabilir; bu yüzden not klasörünün bir kopyasını sakla.',
-      expertHtml: 'Test sürümleri şurada: {download}. Gerilemeleri Settings › About › Copy version info ile alınan sürüm bilgisiyle bildir. Klasörünün bir yedeğini tut.',
+      expertHtml: 'Test sürümleri şurada: {download}. Gerilemeleri Ayarlar › Octapse hakkında › Copy version info ile alınan sürüm bilgisiyle bildir. Klasörünün bir yedeğini tut.',
     },
     word: {
       h: 'Birine anlat',

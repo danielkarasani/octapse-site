@@ -40,6 +40,7 @@ export const download: Download = {
   yours: 'Tvoje zařízení',
   laterSimple: 'Windows 10 a 11, až budou vyzkoušené na skutečných počítačích.',
   laterExpert: 'Windows 10 a 11, až projdou kontrolou prvního spuštění na skutečných strojích.',
+  macNotYet: 'Na Macu zatím chybí: připomínky, nahrávání zvuku, zámek aplikace a otevření poznámky z Finderu.',
   firstStart: {
     android: 'Poznámky v soukromém úložišti aplikace se při odinstalaci Octapse smažou. Pro poznámky, které si chceš nechat, vyber jinou složku.',
     windows: 'Instalátor není podepsaný, takže Windows může před spuštěním zobrazit varování.',

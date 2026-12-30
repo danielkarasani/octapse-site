@@ -39,7 +39,7 @@ export const start: StartText = {
   dates: 'D Date sind Biispiel vo Aafang 2027. Ersetz sie dur dini eigete.',
   own: 'Leg au dini eigete Dateie da ane, zum Biispiel {own}. Octapse bhaltet sie näbe de Notize.',
   or: ' oder ',
-  extras: 'Boards, Kaländer, Skizze, Mathe und d Eisenhower-Matrix sind Module, wo du nach Wunsch iischaltisch. Das gaht i de Iistellige (Settings; d App isch vorerscht uf Änglisch).',
+  extras: 'Boards, Kaländer, Skizze, Mathe und d Eisenhower-Matrix sind Module, wo du nach Wunsch iischaltisch. Das gaht i de Iistellige.',
   all: 'Octapse-Biispiel',
 };
 

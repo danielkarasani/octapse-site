@@ -30,7 +30,7 @@ export const contribute: Contribute = {
     test: {
       h: 'Isprobaj testne verzije',
       simpleHtml: 'Na {download} instaliraj testnu verziju i javi nam šta ne radi. Testne verzije još mogu imati grube ivice, zato čuvaj kopiju svog foldera s bilješkama.',
-      expertHtml: 'Testne verzije su na {download}. Regresije prijavi s verzijom iz Settings › About › Copy version info. Čuvaj sigurnosnu kopiju svog foldera.',
+      expertHtml: 'Testne verzije su na {download}. Regresije prijavi s verzijom iz Postavke › O aplikaciji Octapse › Copy version info. Čuvaj sigurnosnu kopiju svog foldera.',
     },
     word: {
       h: 'Reci nekome',

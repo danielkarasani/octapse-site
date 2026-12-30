@@ -35,7 +35,7 @@ export const demo: Demo = {
     hSimple: 'Kleine Werkzeuge fir alltägliche Sochn',
     hExpert: '6 Workflow-Werkzeuge live ausprobiern',
     subSimple: 'Entscheid, wos zerst kimmp, moch a ordentliches PDF, benenn sicher um, schütz deine Fotos und notier Sochn schnell.',
-    subExpert: 'Paarweises Ranking, PDF-Export mit Typst, geplante PDF-Zitate, Massenumbenennung mit Rückgängig, Backups mit EXIF-Datenschutz und Schnellerfassung.',
+    subExpert: 'Paarweises Ranking, PDF-Export mit Typst, PDF-Zitate mit Link zur Seite, Massenumbenennung mit Rückgängig, Backups mit EXIF-Datenschutz und Schnellerfassung.',
   },
   endHeadline: 'Bereit, es mit deinem eigenen Ordner zu probiern?',
   endSecondary: 'Olle Funktionen anschaun',

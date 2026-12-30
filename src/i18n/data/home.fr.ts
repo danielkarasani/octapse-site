@@ -49,7 +49,7 @@ export const home: Home = {
     },
     {
       h: 'Architecture résistante aux pannes et confidentialité locale',
-      pHtml: 'Noyau natif en Rust + webview du système (Tauri v2). Écritures atomiques par fichier temporaire et renommage, récupération via <code>.trash/</code>, instantanés d’annulation avant chaque opération, suppression des données EXIF, sauvegardes <code>.zip</code> locales planifiées et synchronisation WebDAV sur demande, avec préconditions (bêta prévue).',
+      pHtml: 'Noyau natif en Rust + webview du système (Tauri v2). Écritures atomiques par fichier temporaire et renommage, récupération via <code>.trash/</code>, instantanés d’annulation avant chaque opération, suppression des données EXIF, sauvegardes <code>.zip</code> locales planifiées et synchronisation WebDAV sur demande, avec préconditions (bêta).',
       tags: ['Préservation des octets', 'Aucune télémétrie', 'Fonctionne hors ligne'],
     },
   ],
