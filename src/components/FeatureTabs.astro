@@ -83,12 +83,14 @@ const mods = [
         </ul>
         {f.id === 'notes' && (
           <div class="mini">
+            <p class="tree-h">{n.treeExpert}</p>
             <div class="callout"><b>{n.callout}</b><p>{n.calloutExpert}</p></div>
             <table>
               <tr>{n.tableExpert[0].map((c) => <th>{c}</th>)}</tr>
               <tr>{n.tableExpert[1].map((c) => <td>{c}</td>)}</tr>
               <tr><td>{n.tableExpert[2][0]}</td><td><mark>{n.tableExpert[2][1]}</mark></td><td>{n.tableExpert[2][2]}</td></tr>
             </table>
+            <p class="mini-status">{n.statusExpert}</p>
           </div>
         )}
         {f.id === 'local' && (
@@ -96,6 +98,21 @@ const mods = [
             <button type="button" class="fmt-chip fmt-btn" data-atomic-btn
                 data-cyc={['[data-atomic-out]', ...m.steps].join('|')}>{m.simulate}</button>
             <p class="atomic-bar" data-atomic-out aria-live="polite">{m.atomic}</p>
+            <p class="tree-h">{m.settings} &rsaquo; {m.modules}</p>
+            <p class="mini-status">{m.statusExpert}</p>
+          </div>
+        )}
+        {f.id === 'tasks' && (
+          <div class="mini">
+            <p class="tree-h">Kanban #status/ · Eisenhower</p>
+            <p>{(['next', 'doing', 'done'] as const).map((col) => <><code>#status/{col}</code> </>)}</p>
+            <p class="mini-status">{k.statusExpert}</p>
+          </div>
+        )}
+        {f.id === 'visual' && (
+          <div class="mini">
+            <p class="tree-h">{g.treeExpert}</p>
+            <p class="mini-status">{g.statusExpert}</p>
           </div>
         )}
       </Tech>

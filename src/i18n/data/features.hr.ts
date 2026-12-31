@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Interaktivni pregled. Prije objave zamijenit će ga prave snimke zaslona.',
   notes: {
     treeSimple: 'Vikend u Lisabonu',
+    treeExpert: 'Sažetak projekta i lokacije',
     modes: 'Način uređivanja ili čitanja',
     edit: { label: 'Uredi', say: 'Prikaz uređivanja je aktivan: Markdown uživo u običnim datotekama.' },
     read: { label: 'Samo za čitanje', say: 'Prikaz čitanja je aktivan: poveznice ostaju klikabilne.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Traži', say: 'Pretražuj sve bilješke dok tipkaš' },
     ],
     statusSimple: 'Klikni slovo da odmah skočiš na radnju ili prijeđi na „Samo za čitanje“.',
+    statusExpert: 'Klikni savjet tipke za navigaciju pomoću Ctrl+J ili prijeđi na način „Samo za čitanje“.',
   },
   tasks: {
     views: 'Prebacivanje prikaza zadataka',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Kasnije', x: 'Arhivirati stare ponude' },
     ],
     statusSimple: 'Klikni karticu da je pomakneš dalje ili prijeđi na Prioritete.',
+    statusExpert: 'Klikni bilo koju karticu da je pomakneš u sljedeći stupac ili prijeđi na Eisenhowera.',
     added: 'Dodano: „{x}“.',
     moved: '„{x}“ premješteno u stupac {col}.',
     done: 'gotovo',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Povezane bilješke',
+    treeExpert: 'Lokalni graf poveznica',
     depth: 'Prebacivanje dubine grafa',
     one: { label: '1 poveznica', say: 'Dubina 1: samo izravne poveznice.' },
     two: { label: '2 poveznice', say: 'Dubina 2: sa susjednim bilješkama.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Dnevna', say: '2026-12-17.md · 1 poveznica · dnevnik na dubini 2' },
     },
     statusSimple: 'Klikni bilješku da vidiš s čime je povezana.',
+    statusExpert: 'Tjedni-plan.md · klikni čvor ili prebaci dubinu na 1 / 2 poveznice.',
   },
   modules: {
     settings: 'Postavke',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4: pisanje .tmp (izvornik netaknut)', '2/4: pražnjenje međuspremnika i fsync()', '3/4: atomsko preimenovanje .tmp -> .md', '4/4: datoteka netaknuta (0 djelomičnih zapisa).'],
     names: { planner: 'Planer', ink: 'Rukopis', whiteboard: 'Bijela ploča', graph: 'Graf', typst: 'Typst PDF', sync: 'Sinkronizacija' },
     statusSimple: 'Uključeno: Planer i Rukopis. Dodirni prekidač da uključiš ili isključiš dodatak.',
+    statusExpert: 'Aktivno: Planer, Rukopis · isključeni moduli ne stvaraju nijednu tablicu indeksa.',
     active: 'Aktivno: {x} (isključeno: {n}).',
     none: 'Aktivno: samo bilješke i zadaci (neobavezni moduli isključeni).',
     atomic: 'Atomsko pisanje spremno: privremena datoteka → fsync → preimenovanje.',
@@ -239,6 +245,7 @@ export const featuresPage: Page = {
   cmpNote: 'Ostali stupci opisuju ono što je uobičajeno za takve aplikacije, a ne svaku od njih.',
   exploreH: 'Isprobaj svaki interaktivni alat u pregledniku',
   exploreSimple: 'Proklikaj primjer mape bilješki i uključuj ili isključuj dodatke, bez instaliranja ičega.',
+  exploreExpert: 'Isprobaj radni prostor uživo, dijagrame po područjima, prekidače modula i 6 radnih alata, bez instaliranja ičega.',
   exploreBtn: 'Otvori interaktivni demo →',
   endHeadline: 'Želiš li isprobati na vlastitoj mapi?',
   endSecondary: 'Isprobaj demo uživo',

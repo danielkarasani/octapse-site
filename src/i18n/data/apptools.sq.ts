@@ -4,7 +4,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Vegla pune të integruara',
-  tabs: { rankS: 'Zgjidhni çfarë vjen e para', typS: 'PDF të rregullta', pdfS: 'Theksime në PDF', opsS: 'Riemërtoni pa rrezik', safeS: 'Privatësia e fotove & kopje rezervë', quick: 'Shënim i shpejtë' },
+  tabs: { rankS: 'Zgjidhni çfarë vjen e para', rankE: 'Renditje në çifte', typS: 'PDF të rregullta', typE: 'PDF me Typst', pdfS: 'Theksime në PDF', pdfE: 'Lexuesi i PDF-ve', opsS: 'Riemërtoni pa rrezik', opsE: 'Riemërto & zëvendëso', safeS: 'Privatësia e fotove & kopje rezervë', safeE: 'EXIF & kopje rezervë', quick: 'Shënim i shpejtë' },
   beta: 'Beta',
   planned: 'Në v0.1.1',
   rank: {
@@ -18,8 +18,11 @@ export const appTools: AppTools = {
     same: 'Njësoj',
     intro: 'Krahasoni dy zëra njëherësh për të ndërtuar nivele të renditura pa pikëzime të ndërlikuara.',
     boardS: 'Lista juaj e renditur',
+    boardE: 'Tabela e niveleve drejtpërdrejt (e ruajtur në shënimin e renditjes)',
     firstS: 'Së pari',
+    firstE: 'Niveli A',
     laterS: 'Më vonë',
+    laterE: 'Niveli B',
     emptyA: 'Zgjidhni në një çift për të renditur',
     emptyB: 'Këtu shfaqen zërat me përparësi më të ulët',
   },

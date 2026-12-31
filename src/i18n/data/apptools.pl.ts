@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Wbudowane narzędzia pracy',
-  tabs: { rankS: 'Wybierz, co najpierw', typS: 'Schludne PDF-y', pdfS: 'Zaznaczenia w PDF', opsS: 'Bezpieczna zmiana nazwy', safeS: 'Prywatność zdjęć i kopie zapasowe', quick: 'Szybka notatka' },
+  tabs: { rankS: 'Wybierz, co najpierw', rankE: 'Ranking parami', typS: 'Schludne PDF-y', typE: 'PDF z Typst', pdfS: 'Zaznaczenia w PDF', pdfE: 'Czytnik PDF', opsS: 'Bezpieczna zmiana nazwy', opsE: 'Zmiana nazwy i zamiana', safeS: 'Prywatność zdjęć i kopie zapasowe', safeE: 'EXIF i kopie zapasowe', quick: 'Szybka notatka' },
   beta: 'Beta',
   planned: 'W v0.1.1',
   rank: {
@@ -19,8 +19,11 @@ export const appTools: AppTools = {
     same: 'Tak samo',
     intro: 'Porównuj dwie pozycje naraz i buduj uporządkowane poziomy bez skomplikowanych punktacji.',
     boardS: 'Twoja posortowana lista',
+    boardE: 'Tablica poziomów na żywo (zapisana w notatce rankingu)',
     firstS: 'Najpierw',
+    firstE: 'Poziom A',
     laterS: 'Później',
+    laterE: 'Poziom B',
     emptyA: 'Wybierz parę do uszeregowania',
     emptyB: 'Tu pojawią się pozycje o niższym priorytecie',
   },

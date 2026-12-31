@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Interaktivi Vorschau. Vor em Start ersetzed echti Ufnahme die Vorschau.',
   notes: {
     treeSimple: 'Wuchenänd z Lissabon',
+    treeExpert: 'Projekt- & Standortübersicht',
     modes: 'Bearbeite oder Läse',
     edit: { label: 'Bearbeite', say: 'Bearbeitigsaasicht aktiv: Live-Markdown i eifache Dateie.' },
     read: { label: 'Nur läse', say: 'Läseaasicht aktiv: Links bliibed chlickbar.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Sueche', say: 'Alli Notize bim Tippe durchsueche' },
     ],
     statusSimple: 'Klick uf en Buechstabe, zum diräkt zu nere Aktion springe, oder wächsle zu «Nur läse».',
+    statusExpert: 'Klick uf en Tastehiwiis für d Navigation mit Strg+J, oder wächsle in Modus «Nur läse».',
   },
   tasks: {
     views: 'Aasicht vo de Ufgabe wächsle',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Spöter', x: 'Alti Offerte archiviere' },
     ],
     statusSimple: 'Klick uf e Charte, zum si wiiterschiebe, oder wächsle zu Prioritäte.',
+    statusExpert: 'Klick uf e Charte, zum si e Spalte wiiterschiebe, oder wächsle zu Eisenhower.',
     added: '«{x}» hinzuegfüegt.',
     moved: '«{x}» nach «{col}» verschobe.',
     done: 'erledigt',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Verlinkti Notize',
+    treeExpert: 'Lokale Link-Graph',
     depth: 'Tüüfi vom Graph',
     one: { label: '1 Link', say: 'Tüüfi 1: nur diräkti Links.' },
     two: { label: '2 Links', say: 'Tüüfi 2: mit benachbarte Notize.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Täglich', say: '2026-12-17.md · 1 Link · Tagesnotiz uf Tüüfi 2' },
     },
     statusSimple: 'Klick uf e Notiz, zum gseh, wohii si verlinkt.',
+    statusExpert: 'Wucheplan.md · klick uf en Chnote oder schalt zwüsche 1 und 2 Links Tüüfi um.',
   },
   modules: {
     settings: 'Iistellige',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4: .tmp schriibe (Original unberüert)', '2/4: Puffer leere & fsync()', '3/4: Atomar umbenänne .tmp -> .md', '4/4: Datei intakt (0 halbi Schriibvorgäng).'],
     names: { planner: 'Planer', ink: 'Handschrift', whiteboard: 'Whiteboard', graph: 'Graph', typst: 'Typst-PDF', sync: 'Sync' },
     statusSimple: 'Aa: Planer und Handschrift. Tipp uf en Schalter, zum es Extra ii- oder uszschalte.',
+    statusExpert: 'Aktiv: Planer, Handschrift · usgschalteti Module legged kei Indextabälle aa.',
     active: 'Aktiv: {x} ({n} us).',
     none: 'Aktiv: nur Notize & Ufgabe (optionali Module us).',
     atomic: 'Atomars Schriibe parat: temporäri Datei → fsync → umbenänne.',
@@ -239,6 +245,7 @@ export const featuresPage: Page = {
   cmpNote: 'Di andere Spalte beschriibed, was bi settige Apps üeblich isch, nöd jedi einzelni.',
   exploreH: 'Probier jedes interaktive Wärchzüg im Browser uus',
   exploreSimple: 'Klick dich dur en Biispiel-Notizordner und schalt d Extras ii und us, ohni öppis z installiere.',
+  exploreExpert: 'Teschte de Live-Arbetsbereich, Fachdiagramm, Modulschalter und 6 Workflow-Wärchzüg, ohni öppis z installiere.',
   exploreBtn: 'Interaktivi Demo öffne →',
   endHeadline: 'Parat, es mit dim eigete Ordner z probiere?',
   endSecondary: 'Live-Demo uusprobiere',

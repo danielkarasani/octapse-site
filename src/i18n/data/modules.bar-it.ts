@@ -5,7 +5,9 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Wähl deine Extras',
+  titleExpert: 'Stell deinen Arbeitsbereich zusammen: schalt um, wos in der Seitenleiste auftaucht',
   hintSimple: 'Leg an Schalter um und schau zu, wia sich des Menü drunter ändert',
+  hintExpert: 'Leg die Schalter untn um und schau, wia sich die aktiven Menüansichten live ändern',
   core: 'Notizn & Aufgobn',
   coreBadge: 'Kern',
   mods: ['Togesplaner', 'Kanban & Eisenhower', 'Handschrift', 'Whiteboard', 'Mindmaps', 'Link-Graph'],
@@ -23,6 +25,7 @@ export const modules: Modules = {
     'a Bild davon, wia deine Notizn zusammenhängen.',
   ],
   statusSimple: 'Grad sein nur Notizn und To-do-Listen an. Extras, die aus sein, bleibn aus die Menüs draußen.',
+  statusExpert: 'Jetz aktiv: nur Notizn & Aufgobn. Ausgschaltete Module bleibn in die Menüs versteckt und ladn beim Start nix.',
   active: 'Aktiv: {list}.',
   none: 'Aktiv: nur Notizn & Aufgobn.',
 };

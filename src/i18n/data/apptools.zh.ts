@@ -4,7 +4,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: '内置工作流工具',
-  tabs: { rankS: '决定先做什么', typS: '整洁的 PDF', pdfS: 'PDF 高亮', opsS: '放心重命名', safeS: '照片隐私与备份', quick: '速记' },
+  tabs: { rankS: '决定先做什么', rankE: '两两排名', typS: '整洁的 PDF', typE: 'Typst PDF', pdfS: 'PDF 高亮', pdfE: 'PDF 阅读器', opsS: '放心重命名', opsE: '重命名与替换', safeS: '照片隐私与备份', safeE: 'EXIF 与备份', quick: '速记' },
   beta: 'Beta',
   planned: 'v0.1.1 包含',
   rank: {
@@ -18,8 +18,11 @@ export const appTools: AppTools = {
     same: '一样',
     intro: '每次比较两项，不用复杂打分，就能排出有序的档位。',
     boardS: '排好的清单',
+    boardE: '实时档位看板（保存在排名笔记中）',
     firstS: '先做',
+    firstE: 'A 档',
     laterS: '稍后',
+    laterE: 'B 档',
     emptyA: '选一对来排名',
     emptyB: '优先级较低的事项会显示在这里',
   },

@@ -64,6 +64,8 @@ const files = releases.platforms.filter((p) => p.status === 'available').flatMap
         <ul>{files.map((f) => <li><b>{f.label}</b>{colon[lang]} {t.fileNotes[f.label] || f.note}</li>)}</ul>
         <h3>{t.checkExpertH}</h3>
         <p set:html={t.checkExpertHtml.replace('{sums}', sums)} />
+        <h3>{t.endHeadline}</h3>
+        <p>{t.endSub}</p>
       </Tech>
     </div>
   </section>

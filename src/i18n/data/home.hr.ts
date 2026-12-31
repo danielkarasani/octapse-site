@@ -10,6 +10,7 @@ export const home: Home = {
   subSimple: 'Piši bilješke, označuj stavke na popisima i planiraj tjedan. Sve se sprema kao obične datoteke na mobitelu ili računalu i radi izvan mreže.',
   h1Expert: 'Lokalni PKM, zadaci i vizualno razmišljanje u običnim datotekama.',
   subExpertHtml: 'Markdown bilješke, zadaci u tekstu, Kanban, Eisenhower, Day Queue, KaTeX, Typst (beta), rukopis olovkom u <code>.ink.svg</code> i ploče <code>.canvas</code> na izvornoj jezgri u Rustu s pretraživanjem cijelog teksta putem SQLite FTS5.',
+  workbench: 'Otvori cijeli radni prostor',
   howH: 'Kako radi, u tri jednostavna koraka.',
   howSub: 'Bez zbunjujućeg postavljanja, bez računa u oblaku i bez skrivenog formata. Sve ostaje mirno dok ne zatražiš više.',
   steps: [

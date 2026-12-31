@@ -5,7 +5,9 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Wybierz swoje dodatki',
+  titleExpert: 'Zbuduj swój obszar roboczy: przełączaj, co widać w panelu bocznym',
   hintSimple: 'Przestaw przełącznik i zobacz, jak zmienia się menu poniżej',
+  hintExpert: 'Przełączaj poniżej i obserwuj, jak aktywne widoki menu zmieniają się na żywo',
   core: 'Notatki i zadania',
   coreBadge: 'Rdzeń',
   mods: [
@@ -30,6 +32,7 @@ export const modules: Modules = {
     'obraz tego, jak łączą się Twoje notatki.',
   ],
   statusSimple: 'Teraz włączone są tylko notatki i listy zadań. Wyłączone dodatki nie pojawiają się w menu.',
+  statusExpert: 'Aktywne teraz: tylko notatki i zadania. Wyłączone moduły są ukryte w menu i nic nie ładują przy starcie.',
   active: 'Aktywne: {list}.',
   none: 'Aktywne: tylko notatki i zadania.',
 };

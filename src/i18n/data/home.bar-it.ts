@@ -10,6 +10,7 @@ export const home: Home = {
   subSimple: 'Schreib Notizn, hak Checklisten ab und plan deine Wochn. Olles werd als gewöhnliche Dateien auf deinem Handy oder Computer gspeichert und geat offline.',
   h1Expert: 'Local-first-PKM, Aufgobn und visuelles Denkn in einfachen Dateien.',
   subExpertHtml: 'Markdown-Notizn, Aufgobn im Text, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), Stiftskizzen als <code>.ink.svg</code> und <code>.canvas</code>-Boards auf an nativen Rust-Kern mit Volltextsuche iber SQLite FTS5.',
+  workbench: 'Gonze Werkbank öffnen',
   howH: 'So geat’s, in drei einfachen Schritten.',
   howSub: 'Koa verwirrende Einrichtung, koa Cloud-Konto und koa verstecktes Format. Olles bleibt ruhig, bis du mehr willsch.',
   steps: [

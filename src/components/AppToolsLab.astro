@@ -4,7 +4,8 @@
 // EXIF photo stripping & .zip backup restore, and Quick Capture + Lone files + Pop-out windows.
 // Plain tab names, a .lab-say line per panel saying what to try, and everyday Typst templates.
 // Text: src/i18n/strings/apptools.ts; the texts the demo script writes are built here into data-* attributes.
-import { cjk, langOf } from '../i18n';
+import Tech from './Tech.astro';
+import { cjk, colon, langOf } from '../i18n';
 import { appTools, type TypTemplate } from '../i18n/strings/apptools';
 
 const lang = langOf(Astro.url);
@@ -188,4 +189,10 @@ const pdfFile = '![[Inverter-Datasheet.pdf#page=3]]';
       </div>
     </div>
   </div>
+  <Tech>
+    <ul>
+      {[[t.tabs.rankS, t.tabs.rankE], [r.boardS, r.boardE], [r.firstS, r.firstE], [r.laterS, r.laterE], [t.tabs.typS, t.tabs.typE], [t.tabs.pdfS, t.tabs.pdfE], [t.tabs.opsS, t.tabs.opsE], [t.tabs.safeS, t.tabs.safeE]]
+        .map(([plain, exact]) => <li><b>{plain}{colon[lang]}</b> {exact}</li>)}
+    </ul>
+  </Tech>
 </div>

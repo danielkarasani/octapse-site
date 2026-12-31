@@ -11,13 +11,14 @@ import ModulesSandbox from '../../components/ModulesSandbox.astro';
 import AppToolsLab from '../../components/AppToolsLab.astro';
 import Endframe from '../../components/Endframe.astro';
 import '../../styles/demo.css';
-import { langOf, langPaths } from '../../i18n';
+import { colon, langOf, langPaths } from '../../i18n';
 import { demo } from '../../i18n/strings/demo';
 import { workspace } from '../../i18n/strings/workspace';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = demo[lang];
+const w = workspace[lang];
 ---
 <Base title={t.title} description={t.description}>
   <section class="page-head">
@@ -67,8 +68,13 @@ const t = demo[lang];
       <AppToolsLab />
       <Tech>
         <p>{t.ledeExpert}</p>
-        <p set:html={workspace[lang].capExpertHtml} />
-        {[t.fields, t.modules, t.tools].map((s) => <><h3>{s.hExpert}</h3><p>{s.subExpert}</p></>)}
+        <h3>{t.jump[0][1]}</h3>
+        <p set:html={w.capExpertHtml} />
+        <ul>
+          {[[w.tagsSimple, w.tagsExpert], [w.unlinkedSimple, w.unlinkedExpert], [w.plainSimple, w.plainExpert], [w.footSimple, w.footExpert], [w.plan.todaySimple, w.plan.todayExpert], [w.plan.hintSimple, w.plan.hintExpert], [w.vis.drawingsSimple, w.vis.drawingsExpert], [w.vis.pinSimple, w.vis.canvasExpert]]
+            .map(([plain, exact]) => <li><b>{plain}{/[.。]$/.test(plain) ? '' : colon[lang]}</b> {exact}</li>)}
+        </ul>
+        {[t.fields, t.modules, t.tools].map((s, i) => <><h3>{s.hExpert}</h3><p><b>{t.jump[i + 1][1]}</b></p><p>{s.subExpert}</p></>)}
       </Tech>
     </div>
   </section>

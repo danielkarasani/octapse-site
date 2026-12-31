@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Aperçu interactif. De vraies captures d’écran le remplaceront avant le lancement.',
   notes: {
     treeSimple: 'Week-end à Lisbonne',
+    treeExpert: 'Synthèse du projet et du site',
     modes: 'Édition ou lecture',
     edit: { label: 'Modifier', say: 'Vue d’édition active : Markdown en direct dans des fichiers simples.' },
     read: { label: 'Lecture seule', say: 'Mode lecture actif : les liens restent cliquables.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Rechercher', say: 'Rechercher dans toutes les notes pendant la frappe' },
     ],
     statusSimple: 'Cliquer sur une lettre pour aller droit à une action, ou passer en « Lecture seule ».',
+    statusExpert: 'Cliquer sur un indice de touche pour la navigation Ctrl+J, ou passer en mode « Lecture seule ».',
   },
   tasks: {
     views: 'Choix de la vue des tâches',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Plus tard', x: 'Archiver les anciens devis' },
     ],
     statusSimple: 'Cliquer sur une carte pour la faire avancer, ou passer aux Priorités.',
+    statusExpert: 'Cliquer sur une carte pour la passer à la colonne suivante, ou passer à Eisenhower.',
     added: '« {x} » ajoutée.',
     moved: '« {x} » déplacée vers {col}.',
     done: 'fait',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Notes liées',
+    treeExpert: 'Graphe local des liens',
     depth: 'Choix de la profondeur du graphe',
     one: { label: '1 lien', say: 'Profondeur 1 : liens directs seulement.' },
     two: { label: '2 liens', say: 'Profondeur 2 : inclut les notes voisines.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Jour', say: '2026-12-17.md · 1 lien · note du jour en profondeur 2' },
     },
     statusSimple: 'Cliquer sur une note pour voir ce à quoi elle est liée.',
+    statusExpert: 'Plan-semaine.md · cliquer sur un nœud ou basculer entre 1 et 2 liens de profondeur.',
   },
   modules: {
     settings: 'Réglages',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4 : écriture du .tmp (original intact)', '2/4 : vidage du tampon et fsync()', '3/4 : renommage atomique .tmp -> .md', '4/4 : fichier intact (0 écriture partielle).'],
     names: { planner: 'Planificateur', ink: 'Écriture manuscrite', whiteboard: 'Tableau blanc', graph: 'Graphe', typst: 'PDF Typst', sync: 'Synchronisation' },
     statusSimple: 'Activés : Planificateur et Écriture manuscrite. Toucher un interrupteur pour activer ou désactiver un extra.',
+    statusExpert: 'Actifs : Planificateur, Écriture manuscrite · les modules désactivés ne créent aucune table d’index.',
     active: 'Actifs : {x} ({n} désactivés).',
     none: 'Actifs : notes et tâches seulement (modules en option désactivés).',
     atomic: 'Écriture atomique prête : fichier temporaire → fsync → renommage.',
@@ -239,6 +245,7 @@ export const featuresPage: Page = {
   cmpNote: 'Les autres colonnes décrivent ce qui est courant dans ce type d’app, pas chacune d’elles.',
   exploreH: 'Essayer chaque outil interactif dans le navigateur',
   exploreSimple: 'Parcourir un dossier de notes d’exemple et activer ou désactiver les extras, sans rien installer.',
+  exploreExpert: 'Tester l’espace de travail en direct, les schémas par domaine, les interrupteurs de modules et 6 outils de travail, sans rien installer.',
   exploreBtn: 'Ouvrir la démo interactive →',
   endHeadline: 'Envie de l’essayer avec votre propre dossier ?',
   endSecondary: 'Essayer la démo en direct',

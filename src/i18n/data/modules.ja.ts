@@ -5,7 +5,9 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: '追加機能を選ぶ',
+  titleExpert: 'ワークスペースを組み立てる：サイドバーに表示するものを切り替え',
   hintSimple: 'スイッチを切り替えると、下のメニューが変わります',
+  hintExpert: '下のスイッチを切り替えると、有効なメニュー表示がその場で更新されます',
   core: 'ノートとタスク',
   coreBadge: 'コア',
   mods: [
@@ -30,6 +32,7 @@ export const modules: Modules = {
     'ノート同士のつながりを図にして見せます。',
   ],
   statusSimple: '今オンになっているのは、ノートとやることリストだけです。オフの追加機能はメニューに表示されません。',
+  statusExpert: '現在有効：ノートとタスクのみ。オフのモジュールはメニューに表示されず、起動時に何も読み込みません。',
   active: '有効：{list}。',
   none: '有効：ノートとタスクのみ。',
 };

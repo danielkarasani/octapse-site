@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Yerleşik çalışma araçları',
-  tabs: { rankS: 'Önce neyin geleceğini seç', typS: 'Düzenli PDF’ler', pdfS: 'PDF’te vurgular', opsS: 'Güvenle yeniden adlandır', safeS: 'Fotoğraf gizliliği ve yedekler', quick: 'Hızlı not' },
+  tabs: { rankS: 'Önce neyin geleceğini seç', rankE: 'İkili sıralama', typS: 'Düzenli PDF’ler', typE: 'Typst ile PDF', pdfS: 'PDF’te vurgular', pdfE: 'PDF okuyucu', opsS: 'Güvenle yeniden adlandır', opsE: 'Yeniden adlandır ve değiştir', safeS: 'Fotoğraf gizliliği ve yedekler', safeE: 'EXIF ve yedekler', quick: 'Hızlı not' },
   beta: 'Beta',
   planned: 'v0.1.1 ile',
   rank: {
@@ -19,8 +19,11 @@ export const appTools: AppTools = {
     same: 'Eşit',
     intro: 'Karmaşık puanlar olmadan sıralı kademeler oluşturmak için iki öğeyi aynı anda karşılaştır.',
     boardS: 'Sıralanmış listen',
+    boardE: 'Canlı kademe panosu (sıralama notuna kaydedilir)',
     firstS: 'Önce',
+    firstE: 'A kademesi',
     laterS: 'Sonra',
+    laterE: 'B kademesi',
     emptyA: 'Sıralamak için bir çift seç',
     emptyB: 'Daha düşük öncelikli öğeler burada görünür',
   },

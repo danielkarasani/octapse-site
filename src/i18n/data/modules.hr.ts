@@ -4,7 +4,9 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Odaberi svoje dodatke',
+  titleExpert: 'Složi svoj radni prostor: odaberi što se prikazuje u bočnoj traci',
   hintSimple: 'Pomakni prekidač i pogledaj kako se izbornik ispod mijenja',
+  hintExpert: 'Pomiči prekidače ispod i gledaj kako se aktivni prikazi izbornika ažuriraju uživo',
   core: 'Bilješke i zadaci',
   coreBadge: 'Jezgra',
   mods: ['Dnevni planer', 'Kanban i Eisenhower', 'Rukopis olovkom', 'Bijela ploča', 'Mentalne mape', 'Graf poveznica'],
@@ -22,6 +24,7 @@ export const modules: Modules = {
     'slika toga kako su tvoje bilješke povezane.',
   ],
   statusSimple: 'Trenutno su uključeni samo bilješke i popisi zadataka. Isključeni dodaci ne pojavljuju se u izbornicima.',
+  statusExpert: 'Trenutno aktivno: samo bilješke i zadaci. Isključeni moduli skriveni su u izbornicima i pri pokretanju ništa ne učitavaju.',
   active: 'Aktivno: {list}.',
   none: 'Aktivno: samo bilješke i zadaci.',
 };

@@ -130,6 +130,7 @@ export const previews: Previews = {
   cap: '交互式预览。正式发布前会换成真实截图。',
   notes: {
     treeSimple: '里斯本周末',
+    treeExpert: '项目与现场概要',
     modes: '编辑或阅读模式',
     edit: { label: '编辑', say: '编辑视图已启用：在纯文件中实时编辑 Markdown。' },
     read: { label: '只读', say: '阅读视图已启用：链接仍可点击。' },
@@ -146,6 +147,7 @@ export const previews: Previews = {
       { label: '搜索', say: '边输入边搜索所有笔记' },
     ],
     statusSimple: '点击一个字母，直接跳到对应操作，或切换到“只读”。',
+    statusExpert: '点击按键提示体验 Ctrl+J 导航，或切换到“只读”模式。',
   },
   tasks: {
     views: '任务视图切换',
@@ -162,6 +164,7 @@ export const previews: Previews = {
       { q: '以后再说', x: '归档旧报价' },
     ],
     statusSimple: '点击一张卡片让它往前推进，或切换到“优先级”。',
+    statusExpert: '点击任意卡片把它移到下一列，或切换到四象限。',
     added: '已添加“{x}”。',
     moved: '已把“{x}”移到“{col}”。',
     done: '已完成',
@@ -169,6 +172,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: '相互链接的笔记',
+    treeExpert: '局部链接图谱',
     depth: '图谱深度切换',
     one: { label: '1 层', say: '深度 1：只显示直接链接。' },
     two: { label: '2 层', say: '深度 2：包括相邻的笔记。' },
@@ -182,6 +186,7 @@ export const previews: Previews = {
       daily: { label: '日记', say: '2026-12-17.md · 1 个链接 · 深度 2 的日记' },
     },
     statusSimple: '点击一条笔记，看看它链接到哪些笔记。',
+    statusExpert: '每周计划.md · 点击节点，或在 1 层 / 2 层深度之间切换。',
   },
   modules: {
     settings: '设置',
@@ -191,6 +196,7 @@ export const previews: Previews = {
     steps: ['1/4：写入 .tmp（原文件不变）', '2/4：刷新缓冲区并 fsync()', '3/4：原子重命名 .tmp -> .md', '4/4：文件完好（0 次不完整写入）。'],
     names: { planner: '日程', ink: '手写', whiteboard: '白板', graph: '关系图谱', typst: 'Typst PDF', sync: '同步' },
     statusSimple: '已打开：日程和手写。点按开关即可打开或关闭附加功能。',
+    statusExpert: '已启用：日程、手写 · 关闭的模块不创建任何索引表。',
     active: '已启用：{x}（{n} 个已关闭）。',
     none: '已启用：仅笔记与任务（可选模块已关闭）。',
     atomic: '原子写入就绪：临时文件 → fsync → 重命名。',

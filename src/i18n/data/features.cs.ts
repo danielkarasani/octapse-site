@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Interaktivní náhled. Před vydáním ho nahradí skutečné snímky obrazovky.',
   notes: {
     treeSimple: 'Víkend v Lisabonu',
+    treeExpert: 'Shrnutí projektu a lokality',
     modes: 'Editor nebo režim čtení',
     edit: { label: 'Upravit', say: 'Zobrazení úprav aktivní: živý Markdown v obyčejných souborech.' },
     read: { label: 'Jen pro čtení', say: 'Režim čtení aktivní: odkazy zůstávají klikací.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Hledat', say: 'Hledej ve všech poznámkách už při psaní' },
     ],
     statusSimple: 'Klikni na písmeno a skoč rovnou k akci, nebo přepni na „Jen pro čtení“.',
+    statusExpert: 'Klikni na nápovědu klávesy pro navigaci Ctrl+J, nebo přepni do režimu „Jen pro čtení“.',
   },
   tasks: {
     views: 'Přepínač zobrazení úkolů',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Později', x: 'Archivovat staré nabídky' },
     ],
     statusSimple: 'Klikni na kartu a posuň ji dál, nebo přepni na Priority.',
+    statusExpert: 'Kliknutím na kartu ji posuneš do dalšího sloupce, nebo přepni na Eisenhowera.',
     added: 'Přidáno „{x}“.',
     moved: '„{x}“ přesunuto do sloupce {col}.',
     done: 'hotovo',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Propojené poznámky',
+    treeExpert: 'Místní graf odkazů',
     depth: 'Přepínač hloubky grafu',
     one: { label: '1 odkaz', say: 'Hloubka 1: jen přímé odkazy.' },
     two: { label: '2 odkazy', say: 'Hloubka 2: včetně sousedních poznámek.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Denní', say: '2026-12-17.md · 1 odkaz · denní záznam v hloubce 2' },
     },
     statusSimple: 'Klikni na poznámku a uvidíš, na co odkazuje.',
+    statusExpert: 'Týdenní-plán.md · klikni na uzel nebo přepni hloubku 1 / 2 odkazy.',
   },
   modules: {
     settings: 'Nastavení',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4: zápis .tmp (originál nedotčen)', '2/4: vyprázdnění bufferu a fsync()', '3/4: atomické přejmenování .tmp -> .md', '4/4: soubor neporušen (0 částečných zápisů).'],
     names: { planner: 'Plánovač', ink: 'Rukopis', whiteboard: 'Tabule', graph: 'Graf', typst: 'PDF z Typstu', sync: 'Synchronizace' },
     statusSimple: 'Zapnuto: Plánovač a Rukopis. Klepnutím na přepínač doplněk zapneš nebo vypneš.',
+    statusExpert: 'Aktivní: Plánovač, Rukopis · vypnuté moduly nevytvoří žádnou tabulku indexu.',
     active: 'Aktivní: {x} (vypnuto: {n}).',
     none: 'Aktivní: jen poznámky a úkoly (volitelné moduly vypnuté).',
     atomic: 'Atomický zápis připraven: dočasný soubor → fsync → přejmenování.',
@@ -239,6 +245,7 @@ export const featuresPage: Page = {
   cmpNote: 'Ostatní sloupce popisují, co je u takových aplikací běžné, ne každou z nich.',
   exploreH: 'Vyzkoušej každý interaktivní nástroj v prohlížeči',
   exploreSimple: 'Proklikej se ukázkovou složkou s poznámkami a zapínej a vypínej doplňky, bez instalace.',
+  exploreExpert: 'Otestuj živý pracovní prostor, oborová schémata, přepínače modulů a 6 pracovních nástrojů, bez instalace.',
   exploreBtn: 'Otevřít interaktivní ukázku →',
   endHeadline: 'Chceš to vyzkoušet na vlastní složce?',
   endSecondary: 'Vyzkoušet živou ukázku',

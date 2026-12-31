@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Interaktywny podgląd. Przed premierą zastąpią go prawdziwe zrzuty ekranu.',
   notes: {
     treeSimple: 'Weekend w Lizbonie',
+    treeExpert: 'Podsumowanie projektu i obiektu',
     modes: 'Tryb edycji lub czytania',
     edit: { label: 'Edycja', say: 'Widok edycji aktywny: Markdown na żywo w zwykłych plikach.' },
     read: { label: 'Tylko odczyt', say: 'Widok czytania aktywny: linki pozostają klikalne.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Szukaj', say: 'Przeszukuj wszystkie notatki podczas pisania' },
     ],
     statusSimple: 'Kliknij literę, aby przejść prosto do działania, albo przełącz na „Tylko odczyt”.',
+    statusExpert: 'Kliknij podpowiedź klawisza, aby nawigować przez Ctrl+J, albo przełącz na tryb „Tylko odczyt”.',
   },
   tasks: {
     views: 'Przełącznik widoku zadań',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Później', x: 'Zarchiwizować stare oferty' },
     ],
     statusSimple: 'Kliknij kartę, aby przesunąć ją dalej, albo przełącz na Priorytety.',
+    statusExpert: 'Kliknij dowolną kartę, aby przenieść ją do następnej kolumny, albo przełącz na Eisenhowera.',
     added: 'Dodano „{x}”.',
     moved: 'Przeniesiono „{x}” do kolumny {col}.',
     done: 'gotowe',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Połączone notatki',
+    treeExpert: 'Lokalny graf linków',
     depth: 'Przełącznik głębokości grafu',
     one: { label: '1 link', say: 'Głębokość 1: tylko bezpośrednie linki.' },
     two: { label: '2 linki', say: 'Głębokość 2: z sąsiednimi notatkami.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Dzienna', say: '2026-12-17.md · 1 link · dziennik na głębokości 2' },
     },
     statusSimple: 'Kliknij notatkę, aby zobaczyć, z czym jest połączona.',
+    statusExpert: 'Plan-tygodnia.md · kliknij węzeł albo przełącz głębokość 1 / 2 linki.',
   },
   modules: {
     settings: 'Ustawienia',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4: zapis .tmp (oryginał nietknięty)', '2/4: opróżnienie bufora i fsync()', '3/4: atomowa zmiana nazwy .tmp -> .md', '4/4: plik nienaruszony (0 częściowych zapisów).'],
     names: { planner: 'Planer', ink: 'Pismo odręczne', whiteboard: 'Biała tablica', graph: 'Graf', typst: 'PDF Typst', sync: 'Synchronizacja' },
     statusSimple: 'Włączone: Planer i Pismo odręczne. Dotknij przełącznika, aby włączyć lub wyłączyć dodatek.',
+    statusExpert: 'Aktywne: Planer, Pismo odręczne · wyłączone moduły nie tworzą żadnych tabel indeksu.',
     active: 'Aktywne: {x} (wyłączone: {n}).',
     none: 'Aktywne: tylko notatki i zadania (moduły opcjonalne wyłączone).',
     atomic: 'Zapis atomowy gotowy: plik tymczasowy → fsync → zmiana nazwy.',
@@ -239,6 +245,7 @@ export const featuresPage: Page = {
   cmpNote: 'Pozostałe kolumny opisują to, co typowe dla takich aplikacji, a nie każdą z nich.',
   exploreH: 'Wypróbuj każde interaktywne narzędzie w przeglądarce',
   exploreSimple: 'Przeklikaj przykładowy folder notatek i włączaj lub wyłączaj dodatki, niczego nie instalując.',
+  exploreExpert: 'Przetestuj obszar roboczy na żywo, schematy dziedzinowe, przełączniki modułów i 6 narzędzi pracy, niczego nie instalując.',
   exploreBtn: 'Otwórz interaktywne demo →',
   endHeadline: 'Chcesz wypróbować na własnym folderze?',
   endSecondary: 'Wypróbuj demo na żywo',

@@ -10,6 +10,7 @@ export const home: Home = {
   subSimple: 'Schriib Notize, hak Checkliste ab und plan dini Wuche. Alles wird als gwöhnlichi Dateie uf dim Handy oder Computer gspeicheret und lauft offline.',
   h1Expert: 'Local-first PKM, Ufgabe und visuells Dänke i eifache Dateie.',
   subExpertHtml: 'Markdown-Notize, Ufgabe im Text, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), Stift-<code>.ink.svg</code> und <code>.canvas</code>-Boards uf emne native Rust-Kern mit SQLite-FTS5-Volltextsuech.',
+  workbench: 'Ganze Arbetsplatz öffne',
   howH: 'So funktionierts, i drü eifache Schritt.',
   howSub: 'Kei komplizierti Iirichtig, kei Cloud-Konto und kei versteckts Format. Alles bliibt ruhig, bis du meh wotsch.',
   steps: [

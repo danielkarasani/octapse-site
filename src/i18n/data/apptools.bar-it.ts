@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Eingebaute Werkzeuge fir den Arbeitsablauf',
-  tabs: { rankS: 'Wähl, wos zerst kimmp', typS: 'Ordentliche PDFs', pdfS: 'PDF-Markierungen', opsS: 'Sicher umbenennen', safeS: 'Foto-Privatsphäre & Backups', quick: 'Schnellerfassung' },
+  tabs: { rankS: 'Wähl, wos zerst kimmp', rankE: 'Paarweiser Vergleich', typS: 'Ordentliche PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierungen', pdfE: 'PDF-Reader', opsS: 'Sicher umbenennen', opsE: 'Umbenennen & ersetzn', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnellerfassung' },
   beta: 'Beta',
   planned: 'In v0.1.1',
   rank: {
@@ -19,8 +19,11 @@ export const appTools: AppTools = {
     same: 'Gleich',
     intro: 'Vergleich immer zwei Punkte und bau so greihte Stufn, gonz ohne komplizierte Wertungen.',
     boardS: 'Deine sortierte Liste',
+    boardE: 'Live-Stufnboard (in der Ranking-Notiz gspeichert)',
     firstS: 'Zerst',
+    firstE: 'Stufe A',
     laterS: 'Später',
+    laterE: 'Stufe B',
     emptyA: 'Wähl a Paar zum Reihn',
     emptyB: 'Wos weniger wichtig isch, steht do',
   },

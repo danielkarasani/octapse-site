@@ -10,6 +10,7 @@ export const home: Home = {
   subSimple: 'Escribe notas, marca listas de tareas y planifica tu semana. Todo se guarda como archivos normales en tu teléfono o tu computadora, y funciona sin conexión.',
   h1Expert: 'PKM local, tareas y pensamiento visual en archivos simples.',
   subExpertHtml: 'Notas en Markdown, tareas en línea, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), <code>.ink.svg</code> con lápiz y tableros <code>.canvas</code> sobre un núcleo nativo en Rust con búsqueda de texto completo SQLite FTS5.',
+  workbench: 'Abrir el banco de trabajo completo',
   howH: 'Cómo funciona, en tres pasos sencillos.',
   howSub: 'Sin configuración confusa, sin cuenta en la nube y sin formato oculto. Todo sigue tranquilo hasta que pides más.',
   steps: [

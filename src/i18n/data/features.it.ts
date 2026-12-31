@@ -130,6 +130,7 @@ export const previews: Previews = {
   cap: 'Anteprima interattiva. Prima del lancio sarà sostituita da schermate reali.',
   notes: {
     treeSimple: 'Weekend a Lisbona',
+    treeExpert: 'Riepilogo progetto e sito',
     modes: 'Modifica o lettura',
     edit: { label: 'Modifica', say: 'Vista modifica attiva: Markdown dal vivo in file semplici.' },
     read: { label: 'Sola lettura', say: 'Vista lettura attiva: i link restano cliccabili.' },
@@ -146,6 +147,7 @@ export const previews: Previews = {
       { label: 'Cerca', say: 'Cerca in tutte le note mentre scrivi' },
     ],
     statusSimple: 'Clicca una lettera per andare dritto a un’azione, o passa a «Sola lettura».',
+    statusExpert: 'Clicca un suggerimento di tasto per la navigazione con Ctrl+J, o passa alla modalità «Sola lettura».',
   },
   tasks: {
     views: 'Cambia vista delle attività',
@@ -162,6 +164,7 @@ export const previews: Previews = {
       { q: 'Più tardi', x: 'Archiviare vecchi preventivi' },
     ],
     statusSimple: 'Clicca una scheda per farla avanzare, o passa a Priorità.',
+    statusExpert: 'Clicca una scheda per spostarla alla colonna successiva, o passa a Eisenhower.',
     added: 'Scheda «{x}» aggiunta.',
     moved: 'Scheda «{x}» spostata in «{col}».',
     done: 'fatto',
@@ -169,6 +172,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Note collegate',
+    treeExpert: 'Grafo locale dei link',
     depth: 'Profondità del grafo',
     one: { label: '1 livello', say: 'Profondità 1: solo link diretti.' },
     two: { label: '2 livelli', say: 'Profondità 2: include le note vicine.' },
@@ -182,6 +186,7 @@ export const previews: Previews = {
       daily: { label: 'Giorno', say: '2026-12-17.md · 1 link · nota del giorno a profondità 2' },
     },
     statusSimple: 'Clicca una nota per vedere a cosa è collegata.',
+    statusExpert: 'Piano-settimanale.md · clicca un nodo o passa tra profondità 1 e 2.',
   },
   modules: {
     settings: 'Impostazioni',
@@ -191,6 +196,7 @@ export const previews: Previews = {
     steps: ['1/4: Scrive .tmp (originale intatto)', '2/4: Svuota il buffer e fsync()', '3/4: Rinomina atomica .tmp -> .md', '4/4: File intatto (0 scritture parziali).'],
     names: { planner: 'Pianificatore', ink: 'Inchiostro', whiteboard: 'Lavagna', graph: 'Grafo', typst: 'PDF Typst', sync: 'Sincronizzazione' },
     statusSimple: 'Attivi: Pianificatore e Inchiostro. Tocca un interruttore per attivare o disattivare un extra.',
+    statusExpert: 'Attivi: Pianificatore, Inchiostro · i moduli spenti non creano tabelle nell’indice.',
     active: 'Attivi: {x} ({n} spenti).',
     none: 'Attivi: solo note e attività (moduli facoltativi spenti).',
     atomic: 'Scrittura atomica pronta: file temporaneo → fsync → rinomina.',

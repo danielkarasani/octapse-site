@@ -6,7 +6,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Iibauti Wärchzüg für de Arbetsablauf',
-  tabs: { rankS: 'Wähl, was zerscht chunnt', typS: 'Ordentlichi PDFs', pdfS: 'PDF-Markierige', opsS: 'Sicher umbenänne', safeS: 'Foto-Privatsphäre & Backups', quick: 'Schnällnotiz' },
+  tabs: { rankS: 'Wähl, was zerscht chunnt', rankE: 'Paarwiise Vergliich', typS: 'Ordentlichi PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierige', pdfE: 'PDF-Reader', opsS: 'Sicher umbenänne', opsE: 'Umbenänne & ersetze', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnällnotiz' },
   beta: 'Beta',
   planned: 'I de v0.1.1',
   rank: {
@@ -20,8 +20,11 @@ export const appTools: AppTools = {
     same: 'Gliich',
     intro: 'Vergliich immer zwei Pünkt und bild so gordneti Stufe, ganz ohni komplizierti Punktzahle.',
     boardS: 'Dini sortierti Lischte',
+    boardE: 'Live-Stufeboard (i de Ranking-Notiz gspeicheret)',
     firstS: 'Zerscht',
+    firstE: 'Stufe A',
     laterS: 'Spöter',
+    laterE: 'Stufe B',
     emptyA: 'Wähl i some Paar, zum iiordne',
     emptyB: 'Weniger Wichtigs erschiint da',
   },

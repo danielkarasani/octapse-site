@@ -129,6 +129,7 @@ export const previews: Previews = {
   cap: 'Interaktive Vorschau. Vor dem Start ersetzen echte Aufnahmen diese Vorschau.',
   notes: {
     treeSimple: 'Wochenende in Lissabon',
+    treeExpert: 'Projekt- & Standortübersicht',
     modes: 'Bearbeiten oder Lesen',
     edit: { label: 'Bearbeiten', say: 'Bearbeitungsansicht aktiv: Live-Markdown in einfachen Dateien.' },
     read: { label: 'Nur lesen', say: 'Leseansicht aktiv: Links bleiben klickbar.' },
@@ -145,6 +146,7 @@ export const previews: Previews = {
       { label: 'Suchen', say: 'Alle Notizen beim Tippen durchsuchen' },
     ],
     statusSimple: 'Klick auf einen Buchstaben, um direkt zu einer Aktion zu springen, oder wechsle zu „Nur lesen“.',
+    statusExpert: 'Klick auf einen Tastenhinweis für die Navigation mit Strg+J, oder wechsle in den Modus „Nur lesen“.',
   },
   tasks: {
     views: 'Ansicht der Aufgaben wechseln',
@@ -161,6 +163,7 @@ export const previews: Previews = {
       { q: 'Später', x: 'Alte Angebote archivieren' },
     ],
     statusSimple: 'Klick auf eine Karte, um sie weiterzuschieben, oder wechsle zu Prioritäten.',
+    statusExpert: 'Klick auf eine Karte, um sie eine Spalte weiterzuschieben, oder wechsle zu Eisenhower.',
     added: '„{x}“ hinzugefügt.',
     moved: '„{x}“ nach „{col}“ verschoben.',
     done: 'erledigt',
@@ -168,6 +171,7 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Verlinkte Notizen',
+    treeExpert: 'Lokaler Link-Graph',
     depth: 'Tiefe des Graphen',
     one: { label: '1 Link', say: 'Tiefe 1: nur direkte Links.' },
     two: { label: '2 Links', say: 'Tiefe 2: mit benachbarten Notizen.' },
@@ -181,6 +185,7 @@ export const previews: Previews = {
       daily: { label: 'Täglich', say: '2026-12-17.md · 1 Link · Tagesnotiz auf Tiefe 2' },
     },
     statusSimple: 'Klick auf eine Notiz, um zu sehen, worauf sie verlinkt.',
+    statusExpert: 'Wochenplan.md · klick auf einen Knoten oder schalte zwischen 1 und 2 Links Tiefe um.',
   },
   modules: {
     settings: 'Einstellungen',
@@ -190,6 +195,7 @@ export const previews: Previews = {
     steps: ['1/4: .tmp schreiben (Original unberührt)', '2/4: Puffer leeren & fsync()', '3/4: Atomar umbenennen .tmp -> .md', '4/4: Datei intakt (0 halbe Schreibvorgänge).'],
     names: { planner: 'Planer', ink: 'Handschrift', whiteboard: 'Whiteboard', graph: 'Graph', typst: 'Typst-PDF', sync: 'Synchronisierung' },
     statusSimple: 'An: Planer und Handschrift. Tipp auf einen Schalter, um ein Extra ein- oder auszuschalten.',
+    statusExpert: 'Aktiv: Planer, Handschrift · ausgeschaltete Module legen keine Indextabellen an.',
     active: 'Aktiv: {x} ({n} aus).',
     none: 'Aktiv: nur Notizen & Aufgaben (optionale Module aus).',
     atomic: 'Atomares Schreiben bereit: temporäre Datei → fsync → umbenennen.',

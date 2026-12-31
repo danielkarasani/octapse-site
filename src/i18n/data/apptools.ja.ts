@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: '内蔵のワークフローツール',
-  tabs: { rankS: '先にやることを決める', typS: '整ったPDF', pdfS: 'PDFハイライト', opsS: '安心して名前を変更', safeS: '写真のプライバシーとバックアップ', quick: 'クイックキャプチャ' },
+  tabs: { rankS: '先にやることを決める', rankE: 'ペア比較ランキング', typS: '整ったPDF', typE: 'Typst PDF', pdfS: 'PDFハイライト', pdfE: 'PDFリーダー', opsS: '安心して名前を変更', opsE: '名前の変更と置換', safeS: '写真のプライバシーとバックアップ', safeE: 'EXIFとバックアップ', quick: 'クイックキャプチャ' },
   beta: 'Beta',
   planned: 'v0.1.1に収録',
   rank: {
@@ -19,8 +19,11 @@ export const appTools: AppTools = {
     same: '同じ',
     intro: '2項目ずつ比べるだけで、複雑な点数なしに順序付きの階層を作れます。',
     boardS: '並べ替えたリスト',
+    boardE: 'ライブ階層ボード（ランキングノートに保存）',
     firstS: '先に',
+    firstE: '階層A',
     laterS: 'あとで',
+    laterE: '階層B',
     emptyA: 'ペアを選んでランク付け',
     emptyB: '優先度の低い項目はここに表示されます',
   },

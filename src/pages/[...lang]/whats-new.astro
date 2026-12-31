@@ -39,6 +39,7 @@ if (thin.length) throw new Error(`whats-new (${lang}): Simple or Expert points m
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
     <p class="lede">{t.ledeSimple}</p>
+    <p class="small">{t.ledeExpert}</p>
     <p class="feed-line" set:html={t.feed.replace('{link}', `<a href="${feedHref}" type="application/atom+xml">${t.feedLink}</a>`)} />
   </section>
   <section aria-label={t.listLabel}>

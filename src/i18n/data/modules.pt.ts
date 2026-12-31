@@ -5,7 +5,9 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Escolha seus extras',
+  titleExpert: 'Monte seu espaço de trabalho: escolha o que aparece na barra lateral',
   hintSimple: 'Acione um interruptor e veja o menu abaixo mudar',
+  hintExpert: 'Acione os interruptores abaixo para ver as visualizações ativas do menu mudarem ao vivo',
   core: 'Notas e tarefas',
   coreBadge: 'Núcleo',
   mods: ['Planejador do dia', 'Kanban e Eisenhower', 'Escrita à mão com caneta', 'Quadro branco', 'Mapas mentais', 'Grafo de links'],
@@ -23,6 +25,7 @@ export const modules: Modules = {
     'uma imagem de como suas notas se conectam.',
   ],
   statusSimple: 'No momento, só as notas e as listas de tarefas estão ativas. Os extras desativados ficam fora dos menus.',
+  statusExpert: 'Ativo agora: só notas e tarefas. Módulos desativados ficam ocultos nos menus e não carregam nada na inicialização.',
   active: 'Ativo: {list}.',
   none: 'Ativo: só notas e tarefas.',
 };
