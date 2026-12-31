@@ -129,7 +129,6 @@ export const previews: Previews = {
   cap: 'Interaktive Vorschau. Vorm Start ersetzn echte Aufnahmen diese Vorschau.',
   notes: {
     treeSimple: 'Wochnende in Lissabon',
-    treeExpert: 'Projekt- & Standortübersicht',
     modes: 'Bearbeitn oder Lesn',
     edit: { label: 'Bearbeitn', say: 'Bearbeitungsansicht aktiv: Live-Markdown in einfachen Dateien.' },
     read: { label: 'Nur lesn', say: 'Leseansicht aktiv: Links bleibn klickbar.' },
@@ -146,7 +145,6 @@ export const previews: Previews = {
       { label: 'Suchn', say: 'Olle Notizn beim Tippn durchsuchn' },
     ],
     statusSimple: 'Klick auf an Buchstaben, um direkt zu ana Aktion zu springn, oder wechsl zu „Nur lesn“.',
-    statusExpert: 'Klick auf an Tastenhinweis fir die Navigation mit Strg+J, oder wechsl in den Modus „Nur lesn“.',
   },
   tasks: {
     views: 'Ansicht der Aufgobn wechsln',
@@ -163,7 +161,6 @@ export const previews: Previews = {
       { q: 'Später', x: 'Alte Angebote archiviern' },
     ],
     statusSimple: 'Klick auf a Karte, um sie weiterzuschiebn, oder wechsl zu Prioritäten.',
-    statusExpert: 'Klick auf a Karte, um sie um a Spalte weiterzuschiebn, oder wechsl zu Eisenhower.',
     added: '„{x}“ hinzugfügt.',
     moved: '„{x}“ noch „{col}“ verschobn.',
     done: 'erledigt',
@@ -171,7 +168,6 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Verlinkte Notizn',
-    treeExpert: 'Lokaler Link-Graph',
     depth: 'Tiefe vom Graph',
     one: { label: '1 Link', say: 'Tiefe 1: nur direkte Links.' },
     two: { label: '2 Links', say: 'Tiefe 2: mit benachbarten Notizn.' },
@@ -185,7 +181,6 @@ export const previews: Previews = {
       daily: { label: 'Täglich', say: '2026-12-17.md · 1 Link · Togesnotiz auf Tiefe 2' },
     },
     statusSimple: 'Klick auf a Notiz, um zu sehn, wohin sie verlinkt.',
-    statusExpert: 'Wochnplan.md · klick auf an Knoten oder schalt zwischen 1 und 2 Links Tiefe um.',
   },
   modules: {
     settings: 'Einstellungen',
@@ -195,7 +190,6 @@ export const previews: Previews = {
     steps: ['1/4: .tmp schreibn (Original unberührt)', '2/4: Puffer leern & fsync()', '3/4: Atomar umbenennen .tmp -> .md', '4/4: Datei intakt (0 halbe Schreibvorgänge).'],
     names: { planner: 'Planer', ink: 'Handschrift', whiteboard: 'Whiteboard', graph: 'Graph', typst: 'Typst-PDF', sync: 'Synchronisierung' },
     statusSimple: 'Ein: Planer und Handschrift. Tipp auf an Schalter, um a Extra ein- oder auszuschaltn.',
-    statusExpert: 'Aktiv: Planer, Handschrift · ausgschaltete Module legn koane Indextabellen an.',
     active: 'Aktiv: {x} ({n} aus).',
     none: 'Aktiv: nur Notizn & Aufgobn (optionale Module aus).',
     atomic: 'Atomares Schreibn bereit: temporäre Datei → fsync → umbenennen.',
@@ -245,7 +239,6 @@ export const featuresPage: Page = {
   cmpNote: 'Die ondern Spaltn beschreibn, wos ba sölche Apps üblich isch, nit a jede oanzelne.',
   exploreH: 'Probier jedes interaktive Werkzeug im Browser aus',
   exploreSimple: 'Klick dich durch an Beispiel-Notizordner und schalt die Extras ein und aus, ohne wos zu installiern.',
-  exploreExpert: 'Test den Live-Arbeitsbereich, Fachdiagramme, Modulschalter und 6 Workflow-Werkzeuge, ohne wos zu installiern.',
   exploreBtn: 'Interaktive Demo öffnen →',
   endHeadline: 'Bereit, es mit deinem eigenen Ordner zu probiern?',
   endSecondary: 'Live-Demo ausprobiern',

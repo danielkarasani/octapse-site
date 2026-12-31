@@ -20,7 +20,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Elas são arquivos na pasta que você escolhe no celular ou no computador. O app não tem conta e não nos envia nada.',
     sync: 'Só se você ativar a sincronização o app envia suas notas, e somente para o servidor que você informou.',
-    site: 'Sem cookies, sem rastreamento, nada salvo no seu dispositivo. O modo escuro e a escolha entre Simples e Especialista são lembrados só enquanto esta aba estiver aberta.',
+    site: 'Sem cookies, sem rastreamento, nada salvo no seu dispositivo. O modo escuro é lembrado só enquanto esta aba estiver aberta.',
     host: 'A Cloudflare entrega estas páginas e, por isso, vê seu endereço de internet, como qualquer serviço de hospedagem.',
     ask: 'Escreva para nós para saber quais dados temos sobre você, ou para pedir que sejam corrigidos ou excluídos.',
   },
@@ -38,11 +38,10 @@ export const privacy: PrivacyText = {
   bothH: 'As duas partes',
   controllerHtml: 'Responsável pelo tratamento: {controller}, {contact}.',
   rights: 'Você pode pedir acesso, correção ou exclusão dos seus dados e se opor ao tratamento deles. Também pode apresentar reclamação ao Garante per la protezione dei dati personali.',
-  techH: 'Detalhes técnicos',
   techHtml: [
     `Toda página é enviada com ${csp} e <code>frame-ancestors 'none'</code>: o navegador carrega scripts, estilos, fontes, imagens e frames somente deste site.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> desativa câmera, microfone e localização.',
-    'O tema e a escolha entre Simples e Especialista ficam no <code>window.name</code> da aba: nenhum cookie, nada de <code>localStorage</code> ou <code>sessionStorage</code>, nada gravado em disco, tudo some quando a aba é fechada.',
+    'O tema escolhido fica no <code>window.name</code> da aba: nenhum cookie, nada de <code>localStorage</code> ou <code>sessionStorage</code>, nada gravado em disco, tudo some quando a aba é fechada.',
     'O build falha se alguma página carregar um arquivo de outro host (<code>scripts/check-budget.mjs</code>); o site não tem script de análise de uso nem de rastreamento.',
     'As pastas de exemplo são arquivos zip gerados junto com o site e servidos por ele; baixar uma é uma requisição de página comum.',
   ],

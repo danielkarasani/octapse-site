@@ -27,7 +27,7 @@ export type Support = {
   howH: string;
   stepsHtml: string[]; // Simple numbered steps; the first holds {mail}
   contactExpertHtml: string; // holds {mail}
-  replyTime: string; // under the contact, in both voices, once site.contactEmail is set (Proton sends no auto-reply)
+  replyTime: string; // under the contact, once site.contactEmail is set (Proton sends no auto-reply)
   reportH: string;
   report: string[];
   privacyH: string;

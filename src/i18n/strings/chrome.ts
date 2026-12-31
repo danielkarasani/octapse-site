@@ -22,9 +22,7 @@ export type Chrome = {
   footNav: string;
   nav: Record<string, string>; // header labels, keyed by the English path
   foot: Record<string, string>; // footer labels, keyed by the English path
-  depth: string; // aria-label of the Simple/Expert group
-  simple: string;
-  expert: string;
+  tech: string; // summary of the fold-outs (Tech.astro)
   toDark: string;
   toLight: string;
   language: string; // aria-label of the language picker
@@ -52,8 +50,6 @@ export type Chrome = {
   railOffline: string;
   railNoAccount: string;
   notes: string[]; // the eight note chips of the closing band's graph
-  hintSimple: string; // homepage hero line under the headline
-  hintExpert: string;
 };
 
 export const chrome: Dict<Chrome> = {
@@ -65,9 +61,7 @@ export const chrome: Dict<Chrome> = {
     foot: {
       '/features': 'Features', '/demo': 'Interactive demo', '/download': 'Download', '/migrate': 'Migrate', '/roadmap': 'Roadmap', '/whats-new': "What's new", '/guides': 'Guides', '/support': 'Help', '/contribute': 'Contribute', '/privacy': 'Privacy', '/legal': 'Legal notice',
     },
-    depth: 'Explanation depth',
-    simple: 'Simple',
-    expert: 'Expert',
+    tech: 'Technical details',
     toDark: 'Switch to dark theme',
     toLight: 'Switch to light theme',
     language: 'Language',
@@ -95,8 +89,6 @@ export const chrome: Dict<Chrome> = {
     railOffline: 'Works offline',
     railNoAccount: 'No account or tracking',
     notes: ['Week plan.md', 'Trip to Lisbon', 'Thesis.md', 'Recipes', 'Clients.md', 'Lesson plans', 'Lab notebook', 'Novel draft'],
-    hintSimple: 'Plain-English view. For the technical details, switch to Expert at the top of the page.',
-    hintExpert: 'Expert view: specifications, PKM, Kanban, Eisenhower, and byte-level file details. Switch to Simple at the top for plain English.',
   },
   de: {
     home: 'Octapse, Startseite',
@@ -106,9 +98,7 @@ export const chrome: Dict<Chrome> = {
     foot: {
       '/features': 'Funktionen', '/demo': 'Interaktive Demo', '/download': 'Download', '/migrate': 'Umsteigen', '/roadmap': 'Roadmap', '/whats-new': 'Neuigkeiten', '/guides': 'Anleitungen', '/support': 'Hilfe', '/contribute': 'Mitmachen', '/privacy': 'Datenschutz', '/legal': 'Impressum',
     },
-    depth: 'Erklärtiefe',
-    simple: 'Einfach',
-    expert: 'Experte',
+    tech: 'Technische Details',
     toDark: 'Zum dunklen Design wechseln',
     toLight: 'Zum hellen Design wechseln',
     language: 'Sprache',
@@ -136,8 +126,6 @@ export const chrome: Dict<Chrome> = {
     railOffline: 'Funktioniert offline',
     railNoAccount: 'Kein Konto, kein Tracking',
     notes: ['Wochenplan.md', 'Reise nach Lissabon', 'Masterarbeit.md', 'Rezepte', 'Kunden.md', 'Unterrichtsplanung', 'Laborbuch', 'Romanentwurf'],
-    hintSimple: 'Einfache Ansicht. Für die technischen Details oben auf Experte wechseln.',
-    hintExpert: 'Expertenansicht: Spezifikationen, PKM, Kanban, Eisenhower und Details bis aufs Byte in der Datei. Oben auf Einfach wechseln für leicht verständliche Worte.',
   },
   it: {
     home: 'Octapse, pagina iniziale',
@@ -147,9 +135,7 @@ export const chrome: Dict<Chrome> = {
     foot: {
       '/features': 'Funzioni', '/demo': 'Demo interattiva', '/download': 'Download', '/migrate': 'Migrazione', '/roadmap': 'Roadmap', '/whats-new': 'Novità', '/guides': 'Guide', '/support': 'Aiuto', '/contribute': 'Contribuire', '/privacy': 'Privacy', '/legal': 'Note legali',
     },
-    depth: 'Livello di spiegazione',
-    simple: 'Semplice',
-    expert: 'Esperto',
+    tech: 'Dettagli tecnici',
     toDark: 'Passa al tema scuro',
     toLight: 'Passa al tema chiaro',
     language: 'Lingua',
@@ -177,8 +163,6 @@ export const chrome: Dict<Chrome> = {
     railOffline: 'Funziona offline',
     railNoAccount: 'Nessun account, nessun tracciamento',
     notes: ['Piano settimanale.md', 'Viaggio a Lisbona', 'Tesi.md', 'Ricette', 'Clienti.md', 'Piani di lezione', 'Quaderno di laboratorio', 'Bozza del romanzo'],
-    hintSimple: 'Vista semplice. Per i dettagli tecnici, passa a Esperto in cima alla pagina.',
-    hintExpert: 'Vista per esperti: specifiche, PKM, Kanban, Eisenhower e dettagli dei file fino al singolo byte. Passa a Semplice in cima alla pagina per parole semplici.',
   },
   sq: {
     home: 'Octapse, faqja kryesore',
@@ -188,9 +172,7 @@ export const chrome: Dict<Chrome> = {
     foot: {
       '/features': 'Veçoritë', '/demo': 'Demo interaktive', '/download': 'Shkarkimi', '/migrate': 'Kalimi', '/roadmap': 'Plani', '/whats-new': 'Çfarë ka të re', '/guides': 'Udhëzuesit', '/support': 'Ndihma', '/contribute': 'Kontribuoni', '/privacy': 'Privatësia', '/legal': 'Njoftim ligjor',
     },
-    depth: 'Thellësia e shpjegimit',
-    simple: 'E thjeshtë',
-    expert: 'Ekspert',
+    tech: 'Detaje teknike',
     toDark: 'Kalo te tema e errët',
     toLight: 'Kalo te tema e çelët',
     language: 'Gjuha',
@@ -218,8 +200,6 @@ export const chrome: Dict<Chrome> = {
     railOffline: 'Punon edhe pa internet',
     railNoAccount: 'Pa llogari, pa gjurmim',
     notes: ['Plani javor.md', 'Udhëtim në Lisbonë', 'Teza.md', 'Receta', 'Klientët.md', 'Plane mësimore', 'Fletore laboratori', 'Skicë romani'],
-    hintSimple: 'Pamje e thjeshtë. Për detajet teknike, kaloni te „Ekspert“ në krye të faqes.',
-    hintExpert: 'Pamje për ekspertë: specifikime, PKM, Kanban, Eisenhower dhe detaje të skedarëve deri te bajti. Kaloni te „E thjeshtë“ në krye të faqes për fjalë të thjeshta.',
   },
   zh: {
     home: 'Octapse，首页',
@@ -229,9 +209,7 @@ export const chrome: Dict<Chrome> = {
     foot: {
       '/features': '功能', '/demo': '交互式演示', '/download': '下载', '/migrate': '迁移', '/roadmap': '路线图', '/whats-new': '更新内容', '/guides': '指南', '/support': '帮助', '/contribute': '参与', '/privacy': '隐私', '/legal': '法律声明',
     },
-    depth: '讲解深度',
-    simple: '简单',
-    expert: '专家',
+    tech: '技术细节',
     toDark: '切换到深色主题',
     toLight: '切换到浅色主题',
     language: '语言',
@@ -259,8 +237,6 @@ export const chrome: Dict<Chrome> = {
     railOffline: '离线可用',
     railNoAccount: '无需账号，没有跟踪',
     notes: ['每周计划.md', '里斯本之旅', '论文.md', '菜谱', '客户.md', '教案', '实验记录本', '小说草稿'],
-    hintSimple: '简单视图。想看技术细节，请在页面顶部切换到“专家”。',
-    hintExpert: '专家视图：规格说明、PKM、看板、四象限，以及精确到字节的文件细节。想看通俗说明，请在页面顶部切换到“简单”。',
   },
   fr: chrome_fr,
   es: chrome_es,

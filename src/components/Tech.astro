@@ -1,0 +1,11 @@
+---
+// "Technical details": the one fold-out for file formats, specifications and exact terms. Every page speaks in plain
+// words first; whoever wants more opens it. A native <details>, so it works without JavaScript.
+import { langOf } from '../i18n';
+import { chrome } from '../i18n/strings/chrome';
+const t = chrome[langOf(Astro.url)];
+---
+<details class="tech">
+  <summary>{t.tech}</summary>
+  <div class="tech-body"><slot /></div>
+</details>

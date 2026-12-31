@@ -130,7 +130,6 @@ export const previews: Previews = {
   cap: 'Parapamje interaktive. Para nisjes do të zëvendësohet me pamje të vërteta ekrani.',
   notes: {
     treeSimple: 'Fundjavë në Lisbonë',
-    treeExpert: 'Përmbledhje e projektit dhe e kantierit',
     modes: 'Redaktim ose lexim',
     edit: { label: 'Redakto', say: 'Pamja e redaktimit aktive: Markdown i drejtpërdrejtë në skedarë të thjeshtë.' },
     read: { label: 'Vetëm lexim', say: 'Pamja e leximit aktive: lidhjet mbeten të klikueshme.' },
@@ -147,7 +146,6 @@ export const previews: Previews = {
       { label: 'Kërko', say: 'Kërkoni në të gjitha shënimet ndërsa shkruani' },
     ],
     statusSimple: 'Klikoni një shkronjë për të shkuar drejt te një veprim, ose kaloni te „Vetëm lexim“.',
-    statusExpert: 'Klikoni një këshillë tasti për lëvizjen me Ctrl+J, ose kaloni te modaliteti „Vetëm lexim“.',
   },
   tasks: {
     views: 'Ndërrimi i pamjes së detyrave',
@@ -164,7 +162,6 @@ export const previews: Previews = {
       { q: 'Më vonë', x: 'Arkivo ofertat e vjetra' },
     ],
     statusSimple: 'Klikoni një kartë për ta çuar përpara, ose kaloni te Përparësitë.',
-    statusExpert: 'Klikoni çdo kartë për ta kaluar në kolonën tjetër, ose kaloni te Eisenhower.',
     added: 'U shtua „{x}“.',
     moved: '„{x}“ u zhvendos te {col}.',
     done: 'kryer',
@@ -172,7 +169,6 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Shënime të lidhura',
-    treeExpert: 'Grafi lokal i lidhjeve',
     depth: 'Ndërrimi i thellësisë së grafit',
     one: { label: '1 lidhje', say: 'Thellësia 1: vetëm lidhjet e drejtpërdrejta.' },
     two: { label: '2 lidhje', say: 'Thellësia 2: përfshin edhe shënimet fqinje.' },
@@ -186,7 +182,6 @@ export const previews: Previews = {
       daily: { label: 'Dita', say: '2026-12-17.md · 1 lidhje · shënim i ditës në thellësi 2' },
     },
     statusSimple: 'Klikoni një shënim për të parë me se lidhet.',
-    statusExpert: 'Plani-javor.md · klikoni një nyje ose ndërroni thellësinë mes 1 dhe 2 lidhjesh.',
   },
   modules: {
     settings: 'Cilësimet',
@@ -196,7 +191,6 @@ export const previews: Previews = {
     steps: ['1/4: Shkruan .tmp (origjinali i paprekur)', '2/4: Zbraz buferin dhe fsync()', '3/4: Riemërtim atomik .tmp -> .md', '4/4: Skedari i paprekur (0 shkrime të pjesshme).'],
     names: { planner: 'Planifikuesi', ink: 'Shkrim me dorë', whiteboard: 'Tabelë e bardhë', graph: 'Grafi', typst: 'PDF Typst', sync: 'Sinkronizim' },
     statusSimple: 'Aktive: Planifikuesi dhe Shkrim me dorë. Prekni një çelës për të aktivizuar ose çaktivizuar një shtesë.',
-    statusExpert: 'Aktive: Planifikuesi, Shkrim me dorë · modulet e çaktivizuara nuk krijojnë asnjë tabelë në indeks.',
     active: 'Aktive: {x} ({n} të çaktivizuara).',
     none: 'Aktive: vetëm shënime dhe detyra (modulet opsionale të çaktivizuara).',
     atomic: 'Shkrim atomik gati: skedar i përkohshëm → fsync → riemërtim.',

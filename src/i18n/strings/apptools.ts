@@ -28,7 +28,7 @@ export type TypTemplate = { btn: string; name: string; body: string; title: stri
 
 export type AppTools = {
   tabsAria: string;
-  tabs: { rankS: string; rankE: string; typS: string; typE: string; pdfS: string; pdfE: string; opsS: string; opsE: string; safeS: string; safeE: string; quick: string };
+  tabs: { rankS: string; typS: string; pdfS: string; opsS: string; safeS: string; quick: string };
   beta: string;
   planned: string;
   rank: {
@@ -42,11 +42,8 @@ export type AppTools = {
     same: string;
     intro: string;
     boardS: string;
-    boardE: string;
     firstS: string;
-    firstE: string;
     laterS: string;
-    laterE: string;
     emptyA: string;
     emptyB: string;
   };
@@ -113,7 +110,7 @@ export type AppTools = {
 
 const en: AppTools = {
   tabsAria: 'Built-in workflow tools',
-  tabs: { rankS: 'Choose what comes first', rankE: 'Pairwise ranking', typS: 'Tidy PDFs', typE: 'Typst PDF', pdfS: 'PDF highlights', pdfE: 'PDF reader', opsS: 'Rename safely', opsE: 'Rename & replace', safeS: 'Photo privacy & backups', safeE: 'EXIF & backups', quick: 'Quick capture' },
+  tabs: { rankS: 'Choose what comes first', typS: 'Tidy PDFs', pdfS: 'PDF highlights', opsS: 'Rename safely', safeS: 'Photo privacy & backups', quick: 'Quick capture' },
   beta: 'Beta',
   planned: 'In v0.1.1',
   rank: {
@@ -127,11 +124,8 @@ const en: AppTools = {
     same: 'Same',
     intro: 'Compare two items at a time to build ordered tiers without complex scores.',
     boardS: 'Your sorted list',
-    boardE: 'Live tier board (saved in ranking note)',
     firstS: 'First',
-    firstE: 'Tier A',
     laterS: 'Later',
-    laterE: 'Tier B',
     emptyA: 'Pick a pair to rank',
     emptyB: 'Lower priority items appear here',
   },

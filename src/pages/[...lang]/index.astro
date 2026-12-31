@@ -1,11 +1,12 @@
 ---
-// Homepage v10 (/, /de, /it): calm bands with ambient motion. Simple (default) or Expert is chosen with the header switch only.
-// 1. Hero (ambient aurora) + SimpleHeroDemo (or full HeroPreview in Expert mode)
-// 2. How It Works (3 plain editorial rows in Simple; 4-area suite + Weekly-Plan byte diff in Expert)
+// Homepage v10 (/, /de, /it): calm bands with ambient motion.
+// 1. Hero (ambient aurora) + SimpleHeroDemo
+// 2. How It Works (3 plain editorial rows; HeroPreview, 4-area suite and Weekly-Plan byte diff in the fold-out, Tech.astro)
 // 3. Folder ideas: 21 example folders in 5 groups, filtered with pure CSS (src/data/folders.ts)
 // 4. Real app screenshots: placeholder frames until src/data/shots.ts holds the captures (owner, 2026-12-23: keep them)
 // 5. Common Questions + animated note-graph Endframe
 // Text: src/i18n/strings/home.ts (the two hero previews: hero.ts); the script below reads its texts from data-* attributes.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import ActionPair from '../../components/ActionPair.astro';
 import SimpleHeroDemo from '../../components/SimpleHeroDemo.astro';
@@ -42,43 +43,32 @@ const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
   description={t.description.replace('{where}', platforms)}
   jsonLd
 >
-  <!-- 1. Hero: Simple and Expert headlines; the mode switch lives in the header -->
+  <!-- 1. Hero -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-aura" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="hero-copy">
-      <h1 id="hero-h" class="only-simple">{t.h1Simple}</h1>
-      <p class="hero-sub only-simple">{t.subSimple}</p>
+      <h1 id="hero-h">{t.h1Simple}</h1>
+      <p class="hero-sub">{t.subSimple}</p>
 
-      <h1 class="only-expert">{t.h1Expert}</h1>
-      <p class="hero-sub only-expert" set:html={t.subExpertHtml} />
-
-      <p class="mode-hint" id="mode-hint" aria-live="polite" data-simple={c.hintSimple} data-expert={c.hintExpert}>{c.hintSimple}</p>
-
-      <div class="only-simple">
+      <div>
         <ActionPair secondaryHref="/demo" secondaryLabel={c.tryInteractive} />
       </div>
-      <div class="only-expert">
-        <ActionPair secondaryHref="/demo" secondaryLabel={t.workbench} />
-      </div>
     </div>
 
-    <div class="only-simple">
+    <div>
       <SimpleHeroDemo />
-    </div>
-    <div class="only-expert">
-      <HeroPreview />
     </div>
   </section>
 
-  <!-- 2. How It Works (Simple: 3 calm editorial rows | Expert: 4-area suite + byte-diff proof) -->
+  <!-- 2. How It Works: 3 calm editorial rows, then the fold-out with the 4-area suite and the byte-diff proof -->
   <section class="band band-alt" id="how-it-works" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="section-head only-simple" data-reveal>
+      <div class="section-head" data-reveal>
         <h2 id="how-h">{t.howH}</h2>
         <p class="section-sub">{t.howSub}</p>
       </div>
 
-      <div class="simple-rows only-simple">
+      <div class="simple-rows">
         <div class="simple-row" data-reveal>
           <div class="sr-copy">
             <span class="sr-num">{t.steps[0].num}</span>
@@ -144,8 +134,11 @@ const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
         </div>
       </div>
 
-      <!-- Expert view: full PKM, productivity suites, Kanban, Eisenhower, module specs & byte diff -->
-      <div class="only-expert">
+      <!-- Technical details: full PKM, productivity suites, Kanban, Eisenhower, module specs & byte diff -->
+      <Tech>
+        <h3>{t.h1Expert}</h3>
+        <p set:html={t.subExpertHtml} />
+        <HeroPreview />
         <div class="section-head" data-reveal>
           <h2>{t.expertH}</h2>
           <p class="section-sub">{t.expertSub}</p>
@@ -206,7 +199,7 @@ const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
             </div>
           </div>
         </div>
-      </div>
+      </Tech>
 
       {gates.trailer && trailer && (
         <div class="section-head" style="margin-top: var(--space-7); margin-bottom: 0;">
@@ -290,7 +283,7 @@ const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
             <summary>{t.faqWhoHtml.q}</summary>
             <p set:html={faqWho} />
           </details>
-          <details class="only-expert">
+          <details>
             <summary>{t.faqRust.q}</summary>
             <p>{t.faqRust.a}</p>
           </details>
@@ -314,7 +307,7 @@ const faqWho = t.faqWhoHtml.a.replace('{legal}', localize('/legal', lang));
       ((n === 0 ? el.dataset.none : n === 1 ? el.dataset.one : el.dataset.other) || '').replace('{n}', String(n));
     const flip = (el: HTMLElement, on: boolean) => (on ? el.dataset.on : el.dataset.off) || '';
 
-    // Helper: freehand SVG sketchpad binder (shared by Simple tab and Expert Study tab)
+    // Helper: freehand SVG sketchpad binder (shared by the hero and the fold-out's Study tab)
     const bindSketch = (svgId: string, layerId: string, clearId: string, cls: string, onEnd?: (dAttr: string) => void, onClear?: () => void) => {
       const svg = g(svgId) as SVGSVGElement | null;
       const layer = g(layerId);

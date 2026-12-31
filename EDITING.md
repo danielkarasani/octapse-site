@@ -151,7 +151,7 @@ offline: { value: "Yes", quote: "You can read and write notes without an Interne
 | Guides, Migrate, Contribute, Donate, Demo | the file of the same name | the file of the same name |
 
 - **German, Italian, Albanian and Chinese** often stand in the English file, further down, after `de: {`, `it: {`, `sq: {` and `zh: {`. If not, they have their own file like the others.
-- **Two versions:** names with `Simple` show in the Simple view, names with `Expert` in the Expert view.
+- **Two versions:** names with `Simple` show on the page, names with `Expert` in its fold-out "Technical details".
 - **Leave alone:** words in curly brackets such as `{download}`, and marks such as `<b>…</b>`.
 - **An apostrophe** in a text is `’`, not `'`. The straight one ends the text and breaks the build.
 - A sentence changed in one language stays as it was in the other 18. Change at least English, German and Italian, and note the rest.

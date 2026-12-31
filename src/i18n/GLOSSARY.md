@@ -21,7 +21,7 @@ Deliberate exceptions (a training log called „Diario“, the GitHub 翻译仓�
 ## Rules
 
 - **Address:** informal, *du* in German and *tu* in Italian (owner decision, 2026-12-19). Never *Sie* or *Lei*.
-- **Two voices:** Simple is short sentences and everyday words, no jargon; Expert may be precise and technical.
+- **Two voices:** the page's text (`Simple`) is short sentences and everyday words, no jargon; the fold-out "Technical details" (`Expert`) may be precise and technical.
   Translate each voice in its own register; never merge them.
 - **Same meaning, natural wording:** translate what a sentence says, not word by word. Keep every fact, number,
   file name syntax and limit exactly; add no claim the English does not make.

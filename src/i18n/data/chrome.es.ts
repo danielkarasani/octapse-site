@@ -10,9 +10,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funciones', '/demo': 'Demo interactiva', '/download': 'Descargar', '/migrate': 'Migrar', '/roadmap': 'Hoja de ruta', '/whats-new': 'Novedades', '/guides': 'Guías', '/support': 'Ayuda', '/contribute': 'Colaborar', '/privacy': 'Privacidad', '/legal': 'Aviso legal',
   },
-  depth: 'Nivel de detalle',
-  simple: 'Sencillo',
-  expert: 'Experto',
+  tech: 'Detalles técnicos',
   toDark: 'Cambiar al tema oscuro',
   toLight: 'Cambiar al tema claro',
   language: 'Idioma',
@@ -40,6 +38,4 @@ export const chrome: Chrome = {
   railOffline: 'Funciona sin conexión',
   railNoAccount: 'Sin cuenta ni rastreo',
   notes: ['Plan semanal.md', 'Viaje a Lisboa', 'Tesis.md', 'Recetas', 'Clientes.md', 'Planes de clase', 'Cuaderno de laboratorio', 'Borrador de novela'],
-  hintSimple: 'Vista en lenguaje sencillo. Para los detalles técnicos, cambia a «Experto» arriba en la página.',
-  hintExpert: 'Vista experta: especificaciones, PKM, Kanban, Eisenhower y detalles de los archivos a nivel de bytes. Cambia a «Sencillo» arriba para leerlo en lenguaje llano.',
 };

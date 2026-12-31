@@ -43,26 +43,26 @@ export type Say = { label: string; say: string };
 export type Previews = {
   cap: string;
   notes: {
-    treeSimple: string; treeExpert: string; modes: string; edit: Say; read: Say; callout: string;
+    treeSimple: string; modes: string; edit: Say; read: Say; callout: string;
     calloutSimple: string; tableSimple: string[][]; calloutExpert: string; tableExpert: string[][];
-    hints: string; keys: Say[]; statusSimple: string; statusExpert: string;
+    hints: string; keys: Say[]; statusSimple: string;
   };
   tasks: {
     views: string; boardSimple: string; prioSimple: string; add: string; addCards: string[];
     cols: { next: string; doing: string; done: string };
     cards: { next: string[]; doing: string[]; done: string[] };
     eisen: { q: string; x: string }[];
-    statusSimple: string; statusExpert: string; added: string; moved: string; done: string; open: string;
+    statusSimple: string; added: string; moved: string; done: string; open: string;
   };
   graph: {
-    treeSimple: string; treeExpert: string; depth: string; one: Say; two: Say; aria: string;
+    treeSimple: string; depth: string; one: Say; two: Say; aria: string;
     nodes: Record<'weekly' | 'energy' | 'beam' | 'econ' | 'ind' | 'daily', Say>;
-    statusSimple: string; statusExpert: string;
+    statusSimple: string;
   };
   modules: {
     settings: string; extras: string; modules: string; simulate: string; steps: string[];
     names: Record<'planner' | 'ink' | 'whiteboard' | 'graph' | 'typst' | 'sync', string>;
-    statusSimple: string; statusExpert: string; active: string; none: string; atomic: string;
+    statusSimple: string; active: string; none: string; atomic: string;
   };
 };
 
@@ -97,7 +97,6 @@ export type Page = {
   syncHtml: string; // gates.syncBeta
   exploreH: string;
   exploreSimple: string;
-  exploreExpert: string;
   exploreBtn: string;
   endHeadline: string;
   endSecondary: string;
@@ -109,7 +108,6 @@ const previewsEn: Previews = {
   cap: 'Interactive preview. Real captures replace this before launch.',
   notes: {
     treeSimple: 'Weekend in Lisbon',
-    treeExpert: 'Project & site summary',
     modes: 'Editor or reading mode',
     edit: { label: 'Edit', say: 'Edit view active: live Markdown in plain files.' },
     read: { label: 'Read-only', say: 'Reading View active: links stay clickable.' },
@@ -126,7 +124,6 @@ const previewsEn: Previews = {
       { label: 'Search', say: 'Search every note as you type' },
     ],
     statusSimple: 'Click a letter to jump straight to an action, or switch to Read-only.',
-    statusExpert: 'Click a key hint for Ctrl+J navigation, or switch to Read-only mode.',
   },
   tasks: {
     views: 'Task view switcher',
@@ -143,7 +140,6 @@ const previewsEn: Previews = {
       { q: 'Later', x: 'Archive old quotes' },
     ],
     statusSimple: 'Click a card to move it along, or switch to Priorities.',
-    statusExpert: 'Click any card to advance its column, or switch to Eisenhower.',
     added: 'Added "{x}".',
     moved: 'Moved "{x}" to {col}.',
     done: 'done',
@@ -151,7 +147,6 @@ const previewsEn: Previews = {
   },
   graph: {
     treeSimple: 'Linked notes',
-    treeExpert: 'Local link graph',
     depth: 'Graph depth toggle',
     one: { label: '1 link', say: 'Depth 1: direct links only.' },
     two: { label: '2 links', say: 'Depth 2: includes neighbour notes.' },
@@ -165,7 +160,6 @@ const previewsEn: Previews = {
       daily: { label: 'Daily', say: '2026-12-17.md · 1 link · depth 2 daily log' },
     },
     statusSimple: 'Click a note to see what it links to.',
-    statusExpert: 'Weekly-Plan.md · click a node or toggle 1-link / 2-link depth.',
   },
   modules: {
     settings: 'Settings',
@@ -175,7 +169,6 @@ const previewsEn: Previews = {
     steps: ['1/4: Write .tmp (original untouched)', '2/4: Flush & fsync() buffer', '3/4: Atomic rename .tmp -> .md', '4/4: File intact (0 partial writes).'],
     names: { planner: 'Planner', ink: 'Ink', whiteboard: 'Whiteboard', graph: 'Graph', typst: 'Typst PDF', sync: 'Sync' },
     statusSimple: 'On: Planner and Ink. Tap a switch to turn an extra on or off.',
-    statusExpert: 'Active: Planner, Ink · off modules create zero index tables.',
     active: 'Active: {x} ({n} off).',
     none: 'Active: Notes & tasks only (optional modules off).',
     atomic: 'Atomic write ready: temp file → fsync → rename.',
@@ -226,7 +219,6 @@ export const featuresPage: Dict<Page> = {
     cmpNote: 'The other columns describe what is common among such apps, not every one of them.',
     exploreH: 'Try every interactive tool in your browser',
     exploreSimple: 'Click through a sample notes folder and switch the extras on and off, without installing anything.',
-    exploreExpert: 'Test the live workspace, domain diagrams, module switches, and 6 workflow tools without installing anything.',
     exploreBtn: 'Open interactive demo →',
     endHeadline: 'Ready to try it on your own folder?',
     endSecondary: 'Try live demo',
@@ -276,7 +268,6 @@ export const featuresPage: Dict<Page> = {
     cmpNote: 'Die anderen Spalten beschreiben, was bei solchen Apps üblich ist, nicht jede einzelne.',
     exploreH: 'Probier jedes interaktive Werkzeug im Browser aus',
     exploreSimple: 'Klick dich durch einen Beispiel-Notizordner und schalte die Extras ein und aus, ohne etwas zu installieren.',
-    exploreExpert: 'Teste den Live-Arbeitsbereich, Fachdiagramme, Modulschalter und 6 Workflow-Werkzeuge, ohne etwas zu installieren.',
     exploreBtn: 'Interaktive Demo öffnen →',
     endHeadline: 'Bereit, es mit deinem eigenen Ordner zu probieren?',
     endSecondary: 'Live-Demo ausprobieren',
@@ -326,7 +317,6 @@ export const featuresPage: Dict<Page> = {
     cmpNote: 'Le altre colonne descrivono ciò che è comune in app di questo tipo, non ogni singola app.',
     exploreH: 'Prova ogni strumento interattivo nel browser',
     exploreSimple: 'Esplora una cartella di note di esempio e attiva o disattiva gli extra, senza installare nulla.',
-    exploreExpert: 'Prova lo spazio di lavoro dal vivo, i diagrammi per settore, gli interruttori dei moduli e 6 strumenti di lavoro senza installare nulla.',
     exploreBtn: 'Apri la demo interattiva →',
     endHeadline: 'Vuoi provarlo con la tua cartella?',
     endSecondary: 'Prova la demo dal vivo',
@@ -376,7 +366,6 @@ export const featuresPage: Dict<Page> = {
     cmpNote: 'Kolonat e tjera përshkruajnë çfarë është e zakonshme te këto aplikacione, jo secilin prej tyre.',
     exploreH: 'Provoni në shfletues çdo vegël interaktive',
     exploreSimple: 'Shfletoni një dosje shembull me shënime dhe ndizni ose fikni shtesat, pa instaluar asgjë.',
-    exploreExpert: 'Provoni hapësirën e punës në veprim, diagramet sipas fushës, çelësat e moduleve dhe 6 vegla pune, pa instaluar asgjë.',
     exploreBtn: 'Hapni demon interaktive →',
     endHeadline: 'Gati ta provoni me dosjen tuaj?',
     endSecondary: 'Provoni demon e drejtpërdrejtë',
@@ -426,7 +415,6 @@ export const featuresPage: Dict<Page> = {
     cmpNote: '其他列描述的是这类应用的常见情况，并非每一款都如此。',
     exploreH: '在浏览器中试用每个交互工具',
     exploreSimple: '浏览一个示例笔记文件夹，打开或关闭附加功能，什么都不用安装。',
-    exploreExpert: '试用实时工作区、领域图示、模块开关和 6 个工作流工具，什么都不用安装。',
     exploreBtn: '打开交互式演示 →',
     endHeadline: '准备好用你自己的文件夹试试了吗？',
     endSecondary: '试用在线演示',

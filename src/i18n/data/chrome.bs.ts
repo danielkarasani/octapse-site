@@ -10,9 +10,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funkcije', '/demo': 'Interaktivni demo', '/download': 'Preuzimanje', '/migrate': 'Prelazak', '/roadmap': 'Plan razvoja', '/whats-new': 'Novosti', '/guides': 'Vodiči', '/support': 'Pomoć', '/contribute': 'Doprinesi', '/privacy': 'Privatnost', '/legal': 'Pravne informacije',
   },
-  depth: 'Dubina objašnjenja',
-  simple: 'Jednostavno',
-  expert: 'Stručno',
+  tech: 'Tehnički detalji',
   toDark: 'Prebaci na tamnu temu',
   toLight: 'Prebaci na svijetlu temu',
   language: 'Jezik',
@@ -40,6 +38,4 @@ export const chrome: Chrome = {
   railOffline: 'Radi bez interneta',
   railNoAccount: 'Bez računa i bez praćenja',
   notes: ['Sedmični plan.md', 'Putovanje u Lisabon', 'Diplomski rad.md', 'Recepti', 'Klijenti.md', 'Pripreme za časove', 'Laboratorijski dnevnik', 'Nacrt romana'],
-  hintSimple: 'Prikaz jednostavnim riječima. Za tehničke detalje prebaci na „Stručno“ na vrhu stranice.',
-  hintExpert: 'Stručni prikaz: specifikacije, PKM, Kanban, Eisenhower i detalji datoteka do nivoa bajta. Za jednostavne riječi prebaci na „Jednostavno“ na vrhu.',
 };

@@ -129,7 +129,6 @@ export const previews: Previews = {
   cap: 'インタラクティブなプレビューです。公開前に実際の画面に差し替えます。',
   notes: {
     treeSimple: 'リスボンの週末',
-    treeExpert: 'プロジェクトと現場の概要',
     modes: 'エディターまたは閲覧モード',
     edit: { label: '編集', say: '編集表示：プレーンなファイルでMarkdownをライブ編集しています。' },
     read: { label: '読み取り専用', say: '閲覧表示：リンクはクリックできるままです。' },
@@ -146,7 +145,6 @@ export const previews: Previews = {
       { label: '検索', say: '入力しながらすべてのノートを検索' },
     ],
     statusSimple: '文字をクリックするとその操作にすぐ移動します。「読み取り専用」に切り替えることもできます。',
-    statusExpert: 'キーヒントをクリックしてCtrl+Jのナビゲーションを試すか、「読み取り専用」モードに切り替えてください。',
   },
   tasks: {
     views: 'タスク表示の切り替え',
@@ -163,7 +161,6 @@ export const previews: Previews = {
       { q: 'あとで', x: '古い見積もりをアーカイブ' },
     ],
     statusSimple: 'カードをクリックすると次へ進みます。「優先順位」に切り替えることもできます。',
-    statusExpert: 'カードをクリックすると次の列へ進みます。アイゼンハワーに切り替えることもできます。',
     added: '「{x}」を追加しました。',
     moved: '「{x}」を「{col}」に移動しました。',
     done: '完了',
@@ -171,7 +168,6 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'リンクされたノート',
-    treeExpert: 'ローカルのリンクグラフ',
     depth: 'グラフの深さの切り替え',
     one: { label: 'リンク1段', say: '深さ1：直接のリンクだけ。' },
     two: { label: 'リンク2段', say: '深さ2：隣のノートも含みます。' },
@@ -185,7 +181,6 @@ export const previews: Previews = {
       daily: { label: 'デイリー', say: '2026-12-17.md · リンク1件 · 深さ2の日次ログ' },
     },
     statusSimple: 'ノートをクリックすると、リンク先がわかります。',
-    statusExpert: '週間計画.md · ノードをクリックするか、リンク1段 / 2段の深さを切り替えてください。',
   },
   modules: {
     settings: '設定',
@@ -195,7 +190,6 @@ export const previews: Previews = {
     steps: ['1/4：.tmpを書き込み（元のファイルはそのまま）', '2/4：バッファをフラッシュしてfsync()', '3/4：.tmp -> .mdをアトミックに名前変更', '4/4：ファイルは無傷（途中までの書き込み0件）。'],
     names: { planner: 'プランナー', ink: '手書き', whiteboard: 'ホワイトボード', graph: 'グラフ', typst: 'Typst PDF', sync: '同期' },
     statusSimple: 'オン：プランナーと手書き。スイッチをタップすると追加機能をオン・オフできます。',
-    statusExpert: '有効：プランナー、手書き · オフのモジュールはインデックスのテーブルを1つも作りません。',
     active: '有効：{x}（{n}個がオフ）。',
     none: '有効：ノートとタスクのみ（オプションモジュールはオフ）。',
     atomic: 'アトミック書き込みの準備完了：一時ファイル → fsync → 名前変更。',
@@ -245,7 +239,6 @@ export const featuresPage: Page = {
   cmpNote: 'ほかの列は、この種のアプリによくある傾向を示すもので、すべてのアプリに当てはまるわけではありません。',
   exploreH: 'すべてのインタラクティブなツールをブラウザで試せます',
   exploreSimple: 'サンプルのノートフォルダをクリックして見て回り、追加機能をオン・オフできます。インストールは要りません。',
-  exploreExpert: 'ライブのワークスペース、分野別の図、モジュールのスイッチ、6つのワークフローツールを、インストールなしで試せます。',
   exploreBtn: 'インタラクティブデモを開く →',
   endHeadline: '自分のフォルダで試してみませんか。',
   endSecondary: 'ライブデモを試す',

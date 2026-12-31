@@ -10,7 +10,6 @@ export const home: Home = {
   subSimple: 'Not yaz, kontrol listelerini işaretle ve haftanı planla. Her şey telefonunda ya da bilgisayarında sıradan dosyalar olarak kaydedilir ve çevrimdışı çalışır.',
   h1Expert: 'Sade dosyalarda yerel öncelikli PKM, görevler ve görsel düşünme.',
   subExpertHtml: 'Yerel Rust çekirdeği ve SQLite FTS5 tam metin aramasıyla Markdown notlar, satır içi görevler, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), kalemle <code>.ink.svg</code> ve <code>.canvas</code> panoları.',
-  workbench: 'Tam çalışma tezgâhını aç',
   howH: 'Nasıl çalışır: üç sade adım.',
   howSub: 'Kafa karıştıran kurulum yok, bulut hesabı yok, gizli biçim yok. Sen daha fazlasını isteyene kadar her şey sakin kalır.',
   steps: [

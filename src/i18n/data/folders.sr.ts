@@ -1,7 +1,7 @@
 // Serbian (Cyrillic) text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of src/data/folders.ts,
 // which stays the English source and holds group, slug and order. Drafted by Claude; informal "ти", no gendered
 // forms addressed to the reader; terms from octapse-translations glossary/sr.md and src/i18n/GLOSSARY.md. Card text
-// at most 25 words, file extensions unchanged, `tool` shown in Expert mode only; counts stand after a noun or in brackets.
+// at most 25 words, file extensions unchanged, `tool` shown in the fold-out "Technical details"; counts stand after a noun or in brackets.
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText, FoldersUi } from '../strings/folders';
 

@@ -11,9 +11,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funkcje', '/demo': 'Interaktywne demo', '/download': 'Pobierz', '/migrate': 'Przenosiny', '/roadmap': 'Plan rozwoju', '/whats-new': 'Co nowego', '/guides': 'Poradniki', '/support': 'Pomoc', '/contribute': 'Współpraca', '/privacy': 'Prywatność', '/legal': 'Nota prawna',
   },
-  depth: 'Poziom wyjaśnień',
-  simple: 'Prosto',
-  expert: 'Ekspert',
+  tech: 'Szczegóły techniczne',
   toDark: 'Przełącz na ciemny motyw',
   toLight: 'Przełącz na jasny motyw',
   language: 'Język',
@@ -41,6 +39,4 @@ export const chrome: Chrome = {
   railOffline: 'Działa offline',
   railNoAccount: 'Bez konta i bez śledzenia',
   notes: ['Plan tygodnia.md', 'Wyjazd do Lizbony', 'Praca dyplomowa.md', 'Przepisy', 'Klienci.md', 'Konspekty lekcji', 'Dziennik laboratoryjny', 'Szkic powieści'],
-  hintSimple: 'Widok prosty. Szczegóły techniczne znajdziesz po przełączeniu na „Ekspert” u góry strony.',
-  hintExpert: 'Widok eksperta: specyfikacje, PKM, Kanban, Eisenhower i szczegóły plików co do bajtu. Prostszy język: przełącz na „Prosto” u góry strony.',
 };

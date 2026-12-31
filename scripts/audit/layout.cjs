@@ -8,17 +8,17 @@ const pages = ['', '/features', '/demo', '/download', '/migrate', '/roadmap', '/
 (async () => {
   const b = await chromium.launch(); const out = [];
   // 1.4.10 reflow at 320 px, and 1.4.4 text at 200 % in a 640 px window
-  for (const l of ['', '/de', '/sq', '/zh', '/fr', '/ja', '/ru', '/bar-it']) for (const pg of pages) for (const [w, zoom] of [[320, 1], [640, 2]]) for (const mode of ['simple', 'expert']) {
+  for (const l of ['', '/de', '/sq', '/zh', '/fr', '/ja', '/ru', '/bar-it']) for (const pg of pages) for (const [w, zoom] of [[320, 1], [640, 2]]) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } });
     await p.goto(B + ((l + pg) || '/'));
-    const r = await p.evaluate(([z, m]) => {
-      document.documentElement.dataset.mode = m;
+    const r = await p.evaluate((z) => {
+      document.querySelectorAll('main details').forEach((d) => { d.open = true; }); // every fold-out counts
       if (z > 1) document.documentElement.style.fontSize = z * 100 + '%';
       const W = document.documentElement.clientWidth; const wide = [];
       document.querySelectorAll('body *').forEach((e) => { const rc = e.getBoundingClientRect(); if (rc.width && rc.right > W + 1 && e.offsetParent && !e.closest('[aria-hidden="true"],svg,pre,.table-scroll,[data-scroll]')) wide.push(e.tagName.toLowerCase() + '.' + [...e.classList].join('.') + ' ' + Math.round(rc.right)); });
       return { sw: document.documentElement.scrollWidth, W, wide: wide.slice(0, 3) };
-    }, [zoom, mode]);
-    if (r.sw > r.W) out.push(`overflow ${(l + pg) || '/'} w=${w} text=${zoom * 100}% ${mode}: page ${r.sw}>${r.W} ${r.wide.join(' | ')}`);
+    }, zoom);
+    if (r.sw > r.W) out.push(`overflow ${(l + pg) || '/'} w=${w} text=${zoom * 100}%: page ${r.sw}>${r.W} ${r.wide.join(' | ')}`);
     await p.close();
   }
   // 2.4.7 focus visible: tab through the home page and /demo, every stop must change outline or box-shadow

@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Ugrađeni alati za rad',
-  tabs: { rankS: 'Odaberi što ide prvo', rankE: 'Rangiranje u parovima', typS: 'Uredni PDF-ovi', typE: 'PDF iz Typsta', pdfS: 'Isticanja u PDF-u', pdfE: 'Čitač PDF-a', opsS: 'Sigurno preimenovanje', opsE: 'Preimenuj i zamijeni', safeS: 'Privatnost fotografija i sigurnosne kopije', safeE: 'EXIF i sigurnosne kopije', quick: 'Brzi zapis' },
+  tabs: { rankS: 'Odaberi što ide prvo', typS: 'Uredni PDF-ovi', pdfS: 'Isticanja u PDF-u', opsS: 'Sigurno preimenovanje', safeS: 'Privatnost fotografija i sigurnosne kopije', quick: 'Brzi zapis' },
   beta: 'Beta',
   planned: 'U v0.1.1',
   rank: {
@@ -19,11 +19,8 @@ export const appTools: AppTools = {
     same: 'Jednako',
     intro: 'Uspoređuj dvije stavke odjednom i složi poredane razine bez složenih bodovanja.',
     boardS: 'Tvoj poredani popis',
-    boardE: 'Ploča razina uživo (spremljena u bilješci rangiranja)',
     firstS: 'Prvo',
-    firstE: 'Razina A',
     laterS: 'Kasnije',
-    laterE: 'Razina B',
     emptyA: 'Odaberi par za rangiranje',
     emptyB: 'Ovdje se pojavljuju stavke nižeg prioriteta',
   },

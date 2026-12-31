@@ -1,5 +1,5 @@
 ---
-// Sticky header: logo, main menu, Simple/Expert switch, language picker and theme button.
+// Sticky header: logo, main menu, language picker and theme button.
 // Labels come from src/i18n/strings/chrome.ts in the page's language; links lead to the same language
 // where that page is translated (localize), otherwise to the English page.
 // The language picker is a <details> list (LangList.astro), so it works without JavaScript; core.ts only adds
@@ -24,12 +24,8 @@ const here = basePath(Astro.url);
       </ul>
     </nav>
     <div class="head-actions">
-      <div class="mode-switch head-mode" role="group" aria-label={t.depth}>
-        <button type="button" data-mode-btn="simple" aria-pressed="true">{t.simple}</button>
-        <button type="button" data-mode-btn="expert" aria-pressed="false">{t.expert}</button>
-      </div>
       <details class="lang-pick">
-        <summary><span aria-hidden="true">{lang.split('-')[0].toUpperCase()}</span><span class="sr-only">{t.language}{colon[lang]} {langNames[lang]}</span></summary>
+        <summary><span class="lang-code" aria-hidden="true">{lang.split('-')[0].toUpperCase()}</span><span class="lang-name" aria-hidden="true">{langNames[lang]}</span><svg class="lang-more" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><span class="sr-only">{t.language}{colon[lang]} {langNames[lang]}</span></summary>
         <LangList />
       </details>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label={t.toDark} data-to-dark={t.toDark} data-to-light={t.toLight}>

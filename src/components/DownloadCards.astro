@@ -1,7 +1,7 @@
 ---
 // Download cards from src/data/releases.json. Linux and Android lead; Windows and macOS show "Soon" until their gates
 // (gates.windows, gates.mac) and then say what the system asks at the first start; iPhone and iPad stay "Soon". A file without a url is listed without a link.
-// Each file note has a Simple voice (`plain`, keyed by file label) beside the Expert one from releases.json.
+// Each file note is in plain words (`plain`, keyed by file label); the technical one stands in the page's fold-out.
 import releases from '../data/releases.json';
 import { gates } from '../config/site';
 import '../styles/download.css';
@@ -38,7 +38,7 @@ const note = (label: string, en: string) => t.fileNotes[label] || en;
         </div>
         <h3 id={`dl-${p.id}`}>{p.name}</h3>
         <p class="dl-yours">{t.yours}</p>
-        {status === 'later' && <p><span class="only-simple">{t.laterSimple}</span><span class="only-expert">{t.laterExpert}</span></p>}
+        {status === 'later' && <p>{t.laterSimple}</p>}
         {status !== 'later' && <p>{t.summaries[p.id] || p.summary}{p.id === 'linux' && <> {t.needLinux}</>}{p.id === 'android' && p.minVersion && <> {t.minAndroid.replace('{v}', p.minVersion)}</>}</p>}
         {status === 'available' && !compact && p.id === 'macos' && <p class="small">{t.macNotYet}</p>}
         {status === 'available' && !compact && t.firstStart[p.id] && <p class="small">{t.firstStart[p.id]}</p>}
@@ -47,9 +47,9 @@ const note = (label: string, en: string) => t.fileNotes[label] || en;
             {p.files.map((f) => (
               <li>
                 {live(f.url) ? (
-                  <a href={f.url}><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || note(f.label, f.note)}</span><span class="only-expert">{note(f.label, f.note)}</span>{f.size && ` · ${f.size}`}</span></a>
+                  <a href={f.url}><b>{f.label}</b><span>{plain[f.label] || note(f.label, f.note)}{f.size && ` · ${f.size}`}</span></a>
                 ) : (
-                  <span class="file"><b>{f.label}</b><span><span class="only-simple">{plain[f.label] || note(f.label, f.note)}</span><span class="only-expert">{note(f.label, f.note)}</span></span></span>
+                  <span class="file"><b>{f.label}</b><span>{plain[f.label] || note(f.label, f.note)}</span></span>
                 )}
                 {live(f.url) && f.sha256 && <p class="sha">SHA-256 {f.sha256}</p>}
               </li>

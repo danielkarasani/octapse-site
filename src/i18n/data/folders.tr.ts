@@ -1,7 +1,7 @@
 // Turkish text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of src/data/folders.ts, which
 // stays the English source and holds group, slug and order; plus the other strings of <FolderIdeas /> (`ui`).
 // Drafted by Claude; informal "sen" (bare imperatives); terms from octapse-translations glossary/tr.md and
-// src/i18n/GLOSSARY.md. Card text at most 25 words, file extensions unchanged, `tool` shown in Expert mode only.
+// src/i18n/GLOSSARY.md. Card text at most 25 words, file extensions unchanged, `tool` shown in the fold-out "Technical details".
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText, FoldersUi } from '../strings/folders';
 

@@ -8,7 +8,7 @@ export const whatsNew: WhatsNew = {
   description: 'Octapse sürümlerinde neyin değiştiği, sade bir dille.',
   kicker: 'Yenilikler',
   h1: 'Sürüm sürüm neler değişti.',
-  ledeSimple: 'Her Octapse sürümü birkaç sade cümleyle, en yenisi en üstte. Ayrıntılar için en üstten Uzman görünümüne geç.',
+  ledeSimple: 'Her Octapse sürümü birkaç sade cümleyle, en yenisi en üstte.',
   ledeExpert: 'Sürüm başına sürüm notları, en yenisi en üstte. Test sürümleri test edenler için ön sürümlerdir; ilk herkese açık sürüm: v0.1.1.',
   listLabel: 'Sürümler',
   feed: 'Yeni sürümleri herhangi bir akış okuyucusunda izle: {link}.',

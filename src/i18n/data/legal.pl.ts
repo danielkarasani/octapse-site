@@ -23,7 +23,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'To pliki w folderze, który wybierasz na telefonie lub komputerze. Aplikacja nie ma konta i niczego do nas nie wysyła.',
     sync: 'Aplikacja wysyła notatki tylko wtedy, gdy włączysz synchronizację, i tylko na serwer, który podasz.',
-    site: 'Bez plików cookie, bez śledzenia, nic nie jest zapisywane na Twoim urządzeniu. Tryb ciemny oraz wybór „Prosto” lub „Ekspert” są pamiętane tylko, dopóki ta karta jest otwarta.',
+    site: 'Bez plików cookie, bez śledzenia, nic nie jest zapisywane na Twoim urządzeniu. Tryb ciemny jest pamiętany tylko, dopóki ta karta jest otwarta.',
     host: 'Te strony dostarcza Cloudflare, więc widzi Twój adres internetowy, jak każdy hosting.',
     ask: 'Napisz do nas, aby dowiedzieć się, jakie dane o Tobie mamy, albo poprosić o ich poprawienie lub usunięcie.',
   },
@@ -41,11 +41,10 @@ export const privacy: PrivacyText = {
   bothH: 'Obie części',
   controllerHtml: 'Administrator danych: {controller}, {contact}.',
   rights: 'Możesz zażądać dostępu do swoich danych, ich sprostowania lub usunięcia oraz sprzeciwić się ich przetwarzaniu. Możesz też złożyć skargę do Garante per la protezione dei dati personali.',
-  techH: 'Szczegóły techniczne',
   techHtml: [
     'Każda strona jest wysyłana z <code>Content-Security-Policy: default-src \'self\'</code>, <code>form-action \'none\'</code> i <code>frame-ancestors \'none\'</code>: przeglądarka ładuje skrypty, style, czcionki, obrazy i ramki wyłącznie z tej strony.',
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> wyłącza kamerę, mikrofon i lokalizację.',
-    'Motyw i wybór „Prosto”/„Ekspert” są przechowywane w <code>window.name</code> karty: bez pliku cookie, bez <code>localStorage</code> i <code>sessionStorage</code>, nic nie trafia na dysk, znika po zamknięciu karty.',
+    'Wybrany motyw jest przechowywany w <code>window.name</code> karty: bez pliku cookie, bez <code>localStorage</code> i <code>sessionStorage</code>, nic nie trafia na dysk, znika po zamknięciu karty.',
     'Budowanie strony kończy się błędem, jeśli którakolwiek strona ładuje plik z innego hosta (<code>scripts/check-budget.mjs</code>); strona nie ma skryptów statystyk ani śledzenia.',
     'Przykładowe foldery to pliki zip budowane razem ze stroną i z niej serwowane; pobranie takiego pliku to zwykłe żądanie strony.',
   ],

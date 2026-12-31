@@ -10,7 +10,6 @@ export const home: Home = {
   subSimple: 'Écrire des notes, cocher des listes et planifier la semaine. Tout est enregistré sous forme de fichiers ordinaires sur votre téléphone ou votre ordinateur, et fonctionne hors ligne.',
   h1Expert: 'PKM local d’abord, tâches et pensée visuelle dans de simples fichiers.',
   subExpertHtml: 'Notes Markdown, tâches dans le texte, Kanban, Eisenhower, Day Queue, KaTeX, Typst (bêta), écriture manuscrite au stylet en <code>.ink.svg</code> et tableaux <code>.canvas</code> sur un noyau natif en Rust, avec la recherche plein texte SQLite FTS5.',
-  workbench: 'Ouvrir l’atelier complet',
   howH: 'Comment ça marche, en trois étapes simples.',
   howSub: 'Pas de configuration compliquée, pas de compte cloud, pas de format caché. Tout reste calme jusqu’à ce que vous demandiez plus.',
   steps: [

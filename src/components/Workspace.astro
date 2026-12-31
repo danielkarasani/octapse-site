@@ -136,7 +136,7 @@ const colors = ['ocean', 'amber', 'green'];
             </div>
 
             <div class="sb-pane" data-sb-pane="tags" hidden>
-              <p class="side-group"><span class="only-simple">{t.tagsSimple}</span><span class="only-expert">{t.tagsExpert}</span></p>
+              <p class="side-group">{t.tagsSimple}</p>
               {tags.map(([id, tag, k]) => (
                 <>{' '}<button type="button" class="side-btn" data-tag-note={id} data-note={id} data-pick="[data-tag-note]" data-say={`tag-out=${tag} (${k})`}>{tag} <em>{k}</em></button></>
               ))}
@@ -147,7 +147,7 @@ const colors = ['ocean', 'amber', 'green'];
               <p class="side-group" id="bl-head">{linked(2)}</p>
               <button type="button" class="side-btn" data-note="daily">{n.daily.file}</button>
               <button type="button" class="side-btn" data-note="econ">{n.econ.file}</button>
-              <p class="side-group"><span class="only-simple">{t.unlinkedSimple}</span><span class="only-expert">{t.unlinkedExpert}</span></p>
+              <p class="side-group">{t.unlinkedSimple}</p>
               <div class="ul-row" id="ul-row">
                 <span class="small-hint">{t.mention}</span>
                 <button type="button" class="fmt-chip fmt-btn" id="promote-link" data-promote-link
@@ -168,7 +168,7 @@ const colors = ['ocean', 'amber', 'green'];
               </div>
               <div class="mode-seg" role="group" aria-label={t.modeAria}>
                 <button type="button" class="mode-btn" data-note-mode="preview" data-panes="data-view:preview" aria-pressed="true">{t.preview}</button>
-                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false"><span class="only-simple">{t.plainSimple}</span><span class="only-expert">{t.plainExpert}</span></button>
+                <button type="button" id="vm-src" class="mode-btn" data-note-mode="source" data-panes="data-view:source" aria-pressed="false">{t.plainSimple}</button>
               </div>
             </div>
 
@@ -317,7 +317,7 @@ const colors = ['ocean', 'amber', 'green'];
 
             <div class="editor-foot">
               <span id="hero-count" data-tpl={t.count}>{count(1, 3)}</span>
-              <span class="only-simple">{t.footSimple}</span><span class="only-expert">{t.footExpert}</span>
+              {t.footSimple}
             </div>
           </div>
         </div>
@@ -331,8 +331,8 @@ const colors = ['ocean', 'amber', 'green'];
           <div class="queue">
             <div class="queue-head">
               <div>
-                <p class="tree-h"><span class="only-simple">{p.todaySimple}</span><span class="only-expert">{p.todayExpert}</span></p>
-                <p class="small-hint"><span class="only-simple">{p.hintSimple}</span><span class="only-expert">{p.hintExpert}</span></p>
+                <p class="tree-h">{p.todaySimple}</p>
+                <p class="small-hint">{p.hintSimple}</p>
               </div>
             </div>
             <ol class="q-list" id="q-list">
@@ -398,9 +398,9 @@ const colors = ['ocean', 'amber', 'green'];
       <Shot id="hero-visual">
         <div class="vis-bar">
           <div class="seg disk-seg" role="tablist" aria-label={v.aria}>
-            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true"><span class="only-simple">{v.drawingsSimple}</span><span class="only-expert">{v.drawingsExpert}</span></button>
+            <button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="true">{v.drawingsSimple}</button>
             <button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false" tabindex="-1">{v.mindmap}</button>
-            <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1"><span class="only-simple">{v.pinSimple}</span><span class="only-expert">{v.canvasExpert}</span></button>
+            <button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false" tabindex="-1">{v.pinSimple}</button>
             <button type="button" role="tab" id="v-t4" aria-controls="v-p4" aria-selected="false" tabindex="-1">{v.whiteboard}</button>
           </div>
           <span class="pill">{v.modsPill}</span>
@@ -492,5 +492,5 @@ const colors = ['ocean', 'amber', 'green'];
       </Shot>
     </div>
   </div>
-  {drawn && <figcaption class="cap-under"><span class="only-simple">{t.capSimple}</span><span class="only-expert" set:html={t.capExpertHtml} /></figcaption>}
+  {drawn && <figcaption class="cap-under">{t.capSimple}</figcaption>}
 </figure>

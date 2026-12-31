@@ -4,9 +4,7 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Vyber si doplňky',
-  titleExpert: 'Sestav si pracovní prostor: zvol, co se ukáže v bočním panelu',
   hintSimple: 'Přepni vypínač a sleduj, jak se změní nabídka níže',
-  hintExpert: 'Přepínej vypínače níže a sleduj, jak se aktivní zobrazení v nabídce mění naživo',
   core: 'Poznámky a úkoly',
   coreBadge: 'Jádro',
   mods: ['Denní plánovač', 'Kanban a Eisenhower', 'Rukopis perem', 'Tabule', 'Myšlenkové mapy', 'Graf odkazů'],
@@ -24,7 +22,6 @@ export const modules: Modules = {
     'obrázek toho, jak spolu tvoje poznámky souvisejí.',
   ],
   statusSimple: 'Právě teď jsou zapnuté jen poznámky a seznamy úkolů. Vypnuté doplňky se v nabídkách neukazují.',
-  statusExpert: 'Aktivní teď: jen Poznámky a úkoly. Vypnuté moduly zůstávají skryté v nabídkách a při startu nic nenačítají.',
   active: 'Aktivní: {list}.',
   none: 'Aktivní: jen Poznámky a úkoly.',
 };

@@ -20,7 +20,7 @@ export type Video = {
 };
 
 export const shots: Record<string, Shot | null> = {
-  // Homepage hero previews (Simple and Expert modes).
+  // Homepage hero previews.
   'hero-simple': null,
   'hero-expert': null,
   // EDIT: screenshots on the home page. The frames stay until a picture is set. To add one: put the file in

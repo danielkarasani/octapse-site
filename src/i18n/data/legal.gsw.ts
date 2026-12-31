@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Si sind Dateie i dem Ordner, wo du uf dim Handy oder Computer wählsch. D App het kei Konto und schickt eus nüt.',
     sync: 'Nur wänn du en iischaltisch, schickt d App dini Notize, und nur a de Server, wo du iitreit häsch.',
-    site: 'Kei Cookies, kei Tracking, nüt uf dim Gerät gspeicheret. De dunkel Modus und Eifach oder Expert bliibed nur gmerkt, solang dä Tab offe isch.',
+    site: 'Kei Cookies, kei Tracking, nüt uf dim Gerät gspeicheret. De dunkel Modus bliibt nur gmerkt, solang dä Tab offe isch.',
     host: 'Cloudflare lieferet die Syte uus und gseht drum dini Internetadrässe, wie jede Webhoster.',
     ask: 'Schriib eus, wänn du wotsch wüsse, weli Date mir über dich händ, oder wänn mir si söled korrigiere oder lösche.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Beid Teil',
   controllerHtml: 'Verantwortlich: {controller}, {contact}.',
   rights: 'Du chasch Uuskunft über dini Date verlange, si la korrigiere oder lösche und de Verarbeitig widerspräche. Du chasch dich au bim Garante per la protezione dei dati personali beschwäre.',
-  techH: 'Technischi Details',
   techHtml: [
     `Jedi Syte wird mit ${csp} und <code>frame-ancestors 'none'</code> gschickt: De Browser ladt Skripts, Styles, Schrifte, Bilder und Frames nur vo dere Syte.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> schaltet Kamera, Mikrofon und Standort ab.',
-    'S Design und d Wahl zwüsche Eifach und Expert sind im <code>window.name</code> vom Tab: kei Cookie, kei <code>localStorage</code> oder <code>sessionStorage</code>, nüt uf d Disk gschribe, weg, wänn de Tab zue gaht.',
+    'S gwählte Design isch im <code>window.name</code> vom Tab: kei Cookie, kei <code>localStorage</code> oder <code>sessionStorage</code>, nüt uf d Disk gschribe, weg, wänn de Tab zue gaht.',
     'De Build schlaht fehl, wänn e Syte e Datei vo emne andere Host ladt (<code>scripts/check-budget.mjs</code>); d Syte het kei Analytics- oder Tracking-Skript.',
     'D Biispielordner sind Zip-Dateie, wo mit de Syte baut und vo ihre uusgliferet wärded; eine abelade isch e gwöhnlichi Syte-Aafrag.',
   ],

@@ -1,7 +1,7 @@
 // The four feature tabs on /features (FeatureTabs.astro). Text follows the copy deck (BRIEF.md §6).
-// Each tab has two voices, picked by the header's Simple/Expert switch:
+// Each tab has two texts, one after the other:
 //   simple: plain words for anyone (no file formats, shortcuts or module names), three or four lines;
-//   headline/intro/bullets/more: the full technical list for Expert mode.
+//   headline/intro/bullets/more: the full technical list in the fold-out (Tech.astro).
 // Fields are HTML strings: keep them short (DESIGN_SYSTEM.md §8).
 // gate: the line shows only when that gate in src/config/site.ts is on (simple lines carry the same gates).
 // named: replaces html when gates.appNames is on (text that names another app).
@@ -12,8 +12,8 @@ export type Line = { html: string; named?: string; gate?: keyof typeof gates; ta
 export type Feature = {
   id: 'notes' | 'tasks' | 'visual' | 'local';
   label: string;
-  simple: { headline: string; intro: string; bullets: Line[] }; // Simple mode
-  headline: string; // Expert mode from here on
+  simple: { headline: string; intro: string; bullets: Line[] }; // in plain words
+  headline: string; // the fold-out from here on
   intro: string;
   bullets: Line[];
   more: Line[];

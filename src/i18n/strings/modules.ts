@@ -20,9 +20,7 @@ import { modules as modules_barit } from '../data/modules.bar-it';
 
 export type Modules = {
   titleSimple: string;
-  titleExpert: string;
   hintSimple: string;
-  hintExpert: string;
   core: string;
   coreBadge: string;
   mods: string[];
@@ -33,7 +31,6 @@ export type Modules = {
   explainAria: string;
   explain: string[];
   statusSimple: string;
-  statusExpert: string;
   active: string; // {list} = active module names, joined by the script
   none: string;
 };
@@ -41,9 +38,7 @@ export type Modules = {
 export const modules: Dict<Modules> = {
   en: {
     titleSimple: 'Choose your extras',
-    titleExpert: 'Build your workspace: toggle what shows in your sidebar',
     hintSimple: 'Flip a switch and watch the menu below change',
-    hintExpert: 'Flip switches below to see active menu views update live',
     core: 'Notes & tasks',
     coreBadge: 'Core',
     mods: ['Day planner', 'Kanban & Eisenhower', 'Stylus ink', 'Whiteboard', 'Mind maps', 'Link graph'],
@@ -61,15 +56,12 @@ export const modules: Dict<Modules> = {
       'a picture of how your notes connect.',
     ],
     statusSimple: 'Right now only notes and to-do lists are on. Extras that are off stay out of the menus.',
-    statusExpert: 'Active now: Notes & tasks only. Off modules stay hidden from menus and load nothing at start.',
     active: 'Active: {list}.',
     none: 'Active: Notes & tasks only.',
   },
   de: {
     titleSimple: 'Wähle deine Extras',
-    titleExpert: 'Stell deinen Arbeitsbereich zusammen: schalte um, was in der Seitenleiste erscheint',
     hintSimple: 'Leg einen Schalter um und sieh zu, wie sich das Menü darunter ändert',
-    hintExpert: 'Leg die Schalter unten um und sieh, wie sich die aktiven Menüansichten live ändern',
     core: 'Notizen & Aufgaben',
     coreBadge: 'Kern',
     mods: ['Tagesplaner', 'Kanban & Eisenhower', 'Handschrift', 'Whiteboard', 'Mindmaps', 'Link-Graph'],
@@ -87,15 +79,12 @@ export const modules: Dict<Modules> = {
       'ein Bild davon, wie deine Notizen zusammenhängen.',
     ],
     statusSimple: 'Gerade sind nur Notizen und To-do-Listen an. Extras, die aus sind, bleiben aus den Menüs heraus.',
-    statusExpert: 'Jetzt aktiv: nur Notizen & Aufgaben. Ausgeschaltete Module bleiben in den Menüs verborgen und laden beim Start nichts.',
     active: 'Aktiv: {list}.',
     none: 'Aktiv: nur Notizen & Aufgaben.',
   },
   it: {
     titleSimple: 'Scegli i tuoi extra',
-    titleExpert: 'Componi il tuo spazio di lavoro: scegli cosa compare nella barra laterale',
     hintSimple: 'Gira un interruttore e guarda cambiare il menu qui sotto',
-    hintExpert: 'Usa gli interruttori qui sotto per vedere le viste attive del menu aggiornarsi dal vivo',
     core: 'Note & attività',
     coreBadge: 'Base',
     mods: ['Pianificatore giornaliero', 'Kanban & Eisenhower', 'Inchiostro', 'Lavagna', 'Mappe mentali', 'Grafo dei link'],
@@ -113,15 +102,12 @@ export const modules: Dict<Modules> = {
       'un’immagine di come si collegano le tue note.',
     ],
     statusSimple: 'Ora sono attive solo le note e le liste di cose da fare. Gli extra spenti restano fuori dai menu.',
-    statusExpert: 'Attivo ora: solo note & attività. I moduli spenti restano nascosti nei menu e non caricano nulla all’avvio.',
     active: 'Attivi: {list}.',
     none: 'Attivo: solo note & attività.',
   },
   sq: {
     titleSimple: 'Zgjidhni shtesat tuaja',
-    titleExpert: 'Ndërtoni hapësirën tuaj të punës: zgjidhni çfarë shfaqet në shiritin anësor',
     hintSimple: 'Lëvizni një çelës dhe shihni si ndryshon menyja më poshtë',
-    hintExpert: 'Lëvizni çelësat më poshtë për të parë pamjet aktive të menysë të përditësohen menjëherë',
     core: 'Shënime dhe detyra',
     coreBadge: 'Bazë',
     mods: ['Planifikuesi i ditës', 'Kanban dhe Eisenhower', 'Shkrim me dorë', 'Tabelë e bardhë', 'Harta mendore', 'Grafi i lidhjeve'],
@@ -139,15 +125,12 @@ export const modules: Dict<Modules> = {
       'një pamje se si lidhen shënimet tuaja.',
     ],
     statusSimple: 'Tani janë ndezur vetëm shënimet dhe listat e detyrave. Shtesat e fikura nuk shfaqen në menytë.',
-    statusExpert: 'Aktive tani: vetëm shënime dhe detyra. Modulet e çaktivizuara mbeten të fshehura nga menytë dhe nuk ngarkojnë asgjë në nisje.',
     active: 'Aktive: {list}.',
     none: 'Aktive: vetëm shënime dhe detyra.',
   },
   zh: {
     titleSimple: '选择你的附加功能',
-    titleExpert: '搭建你的工作区：切换侧边栏中显示的内容',
     hintSimple: '拨动一个开关，看看下面的菜单怎么变',
-    hintExpert: '拨动下面的开关，看菜单中启用的视图实时更新',
     core: '笔记与任务',
     coreBadge: '核心',
     mods: ['日程', '看板与四象限', '手写', '白板', '思维导图', '关系图谱'],
@@ -165,7 +148,6 @@ export const modules: Dict<Modules> = {
       '一张图，显示你的笔记如何彼此相连。',
     ],
     statusSimple: '现在只开着笔记和待办清单。关掉的附加功能不会出现在菜单里。',
-    statusExpert: '当前启用：仅笔记与任务。关闭的模块不出现在菜单中，启动时也不加载任何内容。',
     active: '已启用：{list}。',
     none: '已启用：仅笔记与任务。',
   },

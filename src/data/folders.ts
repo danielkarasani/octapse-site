@@ -2,7 +2,7 @@
 // Shows people from every walk of life what one Octapse folder could hold.
 // Rules: plain English, card text at most 25 words, no third-party names, no banned words,
 // no exclamation marks, only file kinds Octapse keeps (.md notes, .ink.svg sketches, attachments).
-// `tool` names the optional Octapse feature the card leans on; it is shown in Expert mode only.
+// `tool` names the optional Octapse feature the card leans on; it is shown in the fold-out "Technical details".
 // Each card has a downloadable example folder: its notes and sketches live in samples/<slug>/ (see src/data/samples.ts).
 
 export type FolderGroup = 'life' | 'study' | 'work' | 'creative' | 'technical';
@@ -14,7 +14,7 @@ export type FolderIdea = {
   who: string; // who would keep it, in a few words
   desc: string; // what it does for them, at most 25 words
   files: string[]; // three or four example files inside
-  tool: string; // optional feature it leans on (Expert mode)
+  tool: string; // optional feature it leans on (shown in the fold-out)
 };
 
 export const folderGroups: { id: FolderGroup; label: string }[] = [

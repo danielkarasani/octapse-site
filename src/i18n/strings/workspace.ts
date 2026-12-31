@@ -54,11 +54,9 @@ export type WorkspaceText = {
   notes: Record<NoteId, Note>;
   sideEmpty: string;
   tagsSimple: string;
-  tagsExpert: string;
   tagHint: string;
   linked: string; // {n}
   unlinkedSimple: string;
-  unlinkedExpert: string;
   mention: string; // the unlinked mention of the economics note inside the weekly plan
   linkBtn: string;
   promoted: string; // {link}, {file}
@@ -67,7 +65,6 @@ export type WorkspaceText = {
   modeAria: string;
   preview: string;
   plainSimple: string;
-  plainExpert: string;
   pill: { done: string; today: string; added: string; draft: string };
   stTitle: string;
   states: [string, string, string, string]; // the four task tokens [ ] [/] [x] [-]
@@ -81,12 +78,9 @@ export type WorkspaceText = {
   daily: { title: string; bodyHtml: string; log: [[string, string], [string, string]] };
   count: string; // {done}, {total}
   footSimple: string;
-  footExpert: string;
   plan: {
     todaySimple: string;
-    todayExpert: string;
     hintSimple: string;
-    hintExpert: string;
     recurs: string;
     done: string;
     up: string;
@@ -108,10 +102,8 @@ export type WorkspaceText = {
   vis: {
     aria: string;
     drawingsSimple: string;
-    drawingsExpert: string;
     mindmap: string;
     pinSimple: string;
-    canvasExpert: string;
     whiteboard: string;
     modsPill: string;
     mmAria: string;
@@ -182,11 +174,9 @@ const en: WorkspaceText = {
   },
   sideEmpty: 'No matching notes.',
   tagsSimple: 'Tags',
-  tagsExpert: 'Tag tree',
   tagHint: 'Tap a tag to filter matching notes.',
   linked: 'Linked mentions ({n})',
   unlinkedSimple: 'Named but not linked yet',
-  unlinkedExpert: 'Unlinked mentions',
   mention: 'Unit economics',
   linkBtn: 'Link',
   promoted: 'Promoted to {link} inside {file}.',
@@ -195,7 +185,6 @@ const en: WorkspaceText = {
   modeAria: 'Note view mode',
   preview: 'Preview',
   plainSimple: 'Plain text',
-  plainExpert: 'Plain .md',
   pill: { done: 'Done', today: 'Today', added: 'Added', draft: 'Draft' },
   stTitle: 'Click to cycle 4 task tokens: [ ] [/] [x] [-]',
   states: ['Open', 'In progress', 'Done', 'Dropped'],
@@ -286,12 +275,9 @@ const en: WorkspaceText = {
   },
   count: '{done} of {total} tasks done',
   footSimple: 'Saved as an ordinary file',
-  footExpert: 'Minimal byte-preserving edits',
   plan: {
     todaySimple: 'Today',
-    todayExpert: 'Today · day queue',
     hintSimple: 'Tasks from all your notes. Click one to work on it, or use the arrows to change the order.',
-    hintExpert: 'Collected from your notes. Click to focus or reorder.',
     recurs: 'weekly',
     done: 'done',
     up: 'Move up',
@@ -313,10 +299,8 @@ const en: WorkspaceText = {
   vis: {
     aria: 'Visual tool selector',
     drawingsSimple: 'Drawings',
-    drawingsExpert: 'Diagrams .svg',
     mindmap: 'Mind map',
     pinSimple: 'Pinboard',
-    canvasExpert: 'Canvas board',
     whiteboard: 'Whiteboard',
     modsPill: 'Optional modules · off by default',
     mmAria: 'Select source note for mind map',

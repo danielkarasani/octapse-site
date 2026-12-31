@@ -3,6 +3,7 @@
 // has a Simple list (plain words, the default) and an Expert list, switched in the header (core.ts §3).
 // Versions and dates: src/data/changes.ts; text: src/i18n/strings/whatsnew.ts. Until gates.whatsNew is on, the
 // page is built but not linked, not in the sitemap and marked noindex (BRIEF.md §3).
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { gates } from '../../config/site';
@@ -37,8 +38,7 @@ if (thin.length) throw new Error(`whats-new (${lang}): Simple or Expert points m
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
     <p class="feed-line" set:html={t.feed.replace('{link}', `<a href="${feedHref}" type="application/atom+xml">${t.feedLink}</a>`)} />
   </section>
   <section aria-label={t.listLabel}>
@@ -50,8 +50,8 @@ if (thin.length) throw new Error(`whats-new (${lang}): Simple or Expert points m
             {c.test && <span class="status-pill is-next">{t.test}</span>}
             <time datetime={c.date}>{c.when}</time>
           </div>
-          <ul class="only-simple">{c.text.s.map((p) => <li>{p}</li>)}</ul>
-          <ul class="only-expert">{c.text.e.map((p) => <li>{p}</li>)}</ul>
+          <ul>{c.text.s.map((p) => <li>{p}</li>)}</ul>
+          <Tech><ul>{c.text.e.map((p) => <li>{p}</li>)}</ul></Tech>
         </li>
       ))}
     </ol>

@@ -1,10 +1,11 @@
 ---
-// The four feature tabs on /features. Each tab has a Simple text (plain words, .only-simple) and an Expert
-// text (the full technical list, .only-expert); the header's Simple/Expert switch shows one (core.ts §3).
+// The four feature tabs on /features. Each tab has a text in plain words and, in the fold-out (Tech.astro), the full
+// technical list.
 // Preview labels with jargon come in pairs the same way. Each preview wraps a Shot slot (real captures
 // replace the interactive widget before launch). Widget behaviour: src/scripts/features.ts, which reads the
 // texts it writes from data-* attributes here. Text in the page's language: English tabs from src/data/features.ts,
 // German and Italian from src/i18n/data/features.{de,it}.ts; previews and labels from src/i18n/strings/features.ts.
+import Tech from './Tech.astro';
 import Shot from './Shot.astro';
 import { features as featuresEn, type Line } from '../data/features';
 import { gates } from '../config/site';
@@ -55,7 +56,7 @@ const mods = [
   <div class="panel" role="tabpanel" id={`${idPrefix}-p-${f.id}`} aria-labelledby={`${idPrefix}-t-${f.id}`} hidden={i !== 0} tabindex="0">
     <div>
       <p class="panel-label">{f.label}</p>
-      <div class="only-simple">
+      <div>
         <h3>{f.simple.headline}</h3>
         <p set:html={f.simple.intro} />
         <ul class="ticks">
@@ -68,7 +69,7 @@ const mods = [
           ))}
         </ul>
       </div>
-      <div class="only-expert">
+      <Tech>
         <h3>{f.headline}</h3>
         <p set:html={f.intro} />
         <ul class="ticks">
@@ -80,45 +81,56 @@ const mods = [
             </li>
           ))}
         </ul>
-      </div>
+        {f.id === 'notes' && (
+          <div class="mini">
+            <div class="callout"><b>{n.callout}</b><p>{n.calloutExpert}</p></div>
+            <table>
+              <tr>{n.tableExpert[0].map((c) => <th>{c}</th>)}</tr>
+              <tr>{n.tableExpert[1].map((c) => <td>{c}</td>)}</tr>
+              <tr><td>{n.tableExpert[2][0]}</td><td><mark>{n.tableExpert[2][1]}</mark></td><td>{n.tableExpert[2][2]}</td></tr>
+            </table>
+          </div>
+        )}
+        {f.id === 'local' && (
+          <div class="mini">
+            <button type="button" class="fmt-chip fmt-btn" data-atomic-btn
+                data-cyc={['[data-atomic-out]', ...m.steps].join('|')}>{m.simulate}</button>
+            <p class="atomic-bar" data-atomic-out aria-live="polite">{m.atomic}</p>
+          </div>
+        )}
+      </Tech>
     </div>
     <Shot id={`feature-${f.id}`}>
       <div>
         {f.id === 'notes' && (
           <div class="mini" data-notes-card>
             <div class="mini-top">
-              <span class="tree-h"><span class="only-simple">{n.treeSimple}</span><span class="only-expert">{n.treeExpert}</span></span>
+              <span class="tree-h">{n.treeSimple}</span>
               <div class="mode-seg" role="group" aria-label={n.modes}>
                 <button type="button" class="mode-btn" data-cls=".mini:is-read:0" data-say={say('hint', n.edit.say)} aria-pressed="true">{n.edit.label}</button>
                 <button type="button" class="mode-btn" data-cls=".mini:is-read:1" data-say={say('hint', n.read.say)} aria-pressed="false">{n.read.label}</button>
               </div>
             </div>
-            <div class="callout only-simple"><b>{n.callout}</b><p>{n.calloutSimple}</p></div>
-            <table class="only-simple">
+            <div class="callout"><b>{n.callout}</b><p>{n.calloutSimple}</p></div>
+            <table>
               <tr>{n.tableSimple[0].map((c) => <th>{c}</th>)}</tr>
               <tr>{n.tableSimple[1].map((c) => <td>{c}</td>)}</tr>
               <tr><td>{n.tableSimple[2][0]}</td><td><mark>{n.tableSimple[2][1]}</mark></td><td>{n.tableSimple[2][2]}</td></tr>
-            </table>
-            <div class="callout only-expert"><b>{n.callout}</b><p>{n.calloutExpert}</p></div>
-            <table class="only-expert">
-              <tr>{n.tableExpert[0].map((c) => <th>{c}</th>)}</tr>
-              <tr>{n.tableExpert[1].map((c) => <td>{c}</td>)}</tr>
-              <tr><td>{n.tableExpert[2][0]}</td><td><mark>{n.tableExpert[2][1]}</mark></td><td>{n.tableExpert[2][2]}</td></tr>
             </table>
             <div class="hints" role="group" aria-label={n.hints}>
               {n.keys.map((h, i) => (
                 <button type="button" class="hint-btn" data-hint data-pick="[data-hint]" data-say={say('hint', h.say)}><span>{hintKeys[i]}</span> {h.label}</button>
               ))}
             </div>
-            <p class="mini-status" data-hint-out aria-live="polite"><span class="only-simple">{n.statusSimple}</span><span class="only-expert">{n.statusExpert}</span></p>
+            <p class="mini-status" data-hint-out aria-live="polite">{n.statusSimple}</p>
           </div>
         )}
         {f.id === 'tasks' && (
           <div class="mini" data-tasks-card data-v="kanban">
             <div class="mini-top">
               <div class="mode-seg" role="group" aria-label={k.views}>
-                <button type="button" class="mode-btn" data-panes="data-task-pane:kanban" data-attr=".mini:data-v:kanban" aria-pressed="true"><span class="only-simple">{k.boardSimple}</span><span class="only-expert">Kanban #status/</span></button>
-                <button type="button" class="mode-btn" data-panes="data-task-pane:eisen" data-attr=".mini:data-v:eisen" aria-pressed="false"><span class="only-simple">{k.prioSimple}</span><span class="only-expert">Eisenhower</span></button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:kanban" data-attr=".mini:data-v:kanban" aria-pressed="true">{k.boardSimple}</button>
+                <button type="button" class="mode-btn" data-panes="data-task-pane:eisen" data-attr=".mini:data-v:eisen" aria-pressed="false">{k.prioSimple}</button>
               </div>
               <button type="button" class="fmt-chip fmt-btn" data-kb-add={k.addCards.join('|')}>{k.add}</button>
             </div>
@@ -126,7 +138,7 @@ const mods = [
             <div class="mini-kanban" data-task-pane="kanban">
               {(['next', 'doing', 'done'] as const).map((col) => (
                 <div data-col={col} data-name={k.cols[col]}>
-                  <p class="kb-head"><b><span class="only-simple">{k.cols[col]}</span><span class="only-expert">#status/{col}</span></b><span data-col-count>{k.cards[col].length}</span></p>
+                  <p class="kb-head"><b>{k.cols[col]}</b><span data-col-count>{k.cards[col].length}</span></p>
                   {k.cards[col].map((c) => <button type="button" class={col === 'done' ? 'kb-card struck' : 'kb-card'} data-kb>{c}</button>)}
                 </div>
               ))}
@@ -138,13 +150,13 @@ const mods = [
               ))}
             </div>
 
-            <p class="mini-status" data-kb-out aria-live="polite" data-added={k.added} data-moved={k.moved} data-done={k.done} data-open={k.open}><span class="only-simple">{k.statusSimple}</span><span class="only-expert">{k.statusExpert}</span></p>
+            <p class="mini-status" data-kb-out aria-live="polite" data-added={k.added} data-moved={k.moved} data-done={k.done} data-open={k.open}>{k.statusSimple}</p>
           </div>
         )}
         {f.id === 'visual' && (
           <div class="mini mini-graph">
             <div class="mini-top">
-              <span class="tree-h"><span class="only-simple">{g.treeSimple}</span><span class="only-expert">{g.treeExpert}</span></span>
+              <span class="tree-h">{g.treeSimple}</span>
               <div class="mode-seg" role="group" aria-label={g.depth}>
                 <button type="button" class="mode-btn" data-cls=".mini:depth-1:1" data-say={say('graph', g.one.say)} aria-pressed="false">{g.one.label}</button>
                 <button type="button" class="mode-btn" data-cls=".mini:depth-1:0" data-say={say('graph', g.two.say)} aria-pressed="true">{g.two.label}</button>
@@ -168,21 +180,18 @@ const mods = [
                 <g class="g-node g-d2" tabindex="0" role="button" data-gnode="daily" data-pick="[data-gnode]" data-say={say('graph', g.nodes.daily.say)}><circle cx="26" cy="82" r="6"/><text x="26" y="102">{g.nodes.daily.label}</text></g>
               </g>
             </svg>
-            <p class="mini-status" data-graph-out aria-live="polite"><span class="only-simple">{g.statusSimple}</span><span class="only-expert">{g.statusExpert}</span></p>
+            <p class="mini-status" data-graph-out aria-live="polite">{g.statusSimple}</p>
           </div>
         )}
         {f.id === 'local' && (
           <div class="mini mini-modules">
             <div class="mini-top">
-              <span class="tree-h">{m.settings} &rsaquo; <span class="only-simple">{m.extras}</span><span class="only-expert">{m.modules}</span></span>
-              <button type="button" class="fmt-chip fmt-btn only-expert" data-atomic-btn
-                data-cyc={['[data-atomic-out]', ...m.steps].join('|')}>{m.simulate}</button>
+              <span class="tree-h">{m.settings} &rsaquo; {m.extras}</span>
             </div>
             {mods.filter((s) => !('gate' in s) || s.gate).map((s) => (
               <button type="button" class="mini-sw-row" role="switch" aria-checked={String(s.on)} data-mod={m.names[s.id]}><span>{m.names[s.id]}{'beta' in s && <> <em>Beta</em></>}</span><span class="toggle-track" aria-hidden="true"></span></button>
             ))}
-            <p class="mini-status" data-mod-out aria-live="polite" data-tpl={m.active} data-none={m.none}><span class="only-simple">{m.statusSimple}</span><span class="only-expert">{m.statusExpert}</span></p>
-            <p class="atomic-bar only-expert" data-atomic-out aria-live="polite">{m.atomic}</p>
+            <p class="mini-status" data-mod-out aria-live="polite" data-tpl={m.active} data-none={m.none}>{m.statusSimple}</p>
           </div>
         )}
         <p class="mini-cap">{p.cap}</p>

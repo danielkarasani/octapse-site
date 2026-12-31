@@ -30,7 +30,7 @@ export type Home = {
   subSimple: string;
   h1Expert: string;
   subExpertHtml: string;
-  workbench: string; // Expert secondary button
+  // Expert secondary button
   howH: string;
   howSub: string;
   steps: Step[];
@@ -111,7 +111,6 @@ export const home: Dict<Home> = {
     subSimple: 'Write notes, tick off checklists and plan your week. Everything is saved as ordinary files on your phone or computer, and works offline.',
     h1Expert: 'Local-first PKM, tasks, and visual thinking in plain files.',
     subExpertHtml: 'Markdown notes, inline tasks, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), stylus <code>.ink.svg</code>, and <code>.canvas</code> boards on a native Rust core with SQLite FTS5 full-text search.',
-    workbench: 'Open full workbench',
     howH: 'How it works, in three plain steps.',
     howSub: 'No confusing setup, no cloud account, and no hidden format. Everything stays calm until you ask for more.',
     steps: [
@@ -215,7 +214,6 @@ export const home: Dict<Home> = {
     subSimple: 'Schreib Notizen, hak Checklisten ab und plane deine Woche. Alles wird als gewöhnliche Dateien auf deinem Handy oder Computer gespeichert und funktioniert offline.',
     h1Expert: 'Local-first-PKM, Aufgaben und visuelles Denken in einfachen Dateien.',
     subExpertHtml: 'Markdown-Notizen, Aufgaben im Text, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), Stiftskizzen als <code>.ink.svg</code> und <code>.canvas</code>-Boards auf einem nativen Rust-Kern mit Volltextsuche über SQLite FTS5.',
-    workbench: 'Ganze Werkbank öffnen',
     howH: 'So funktioniert es, in drei einfachen Schritten.',
     howSub: 'Keine verwirrende Einrichtung, kein Cloud-Konto und kein verstecktes Format. Alles bleibt ruhig, bis du mehr willst.',
     steps: [
@@ -319,7 +317,6 @@ export const home: Dict<Home> = {
     subSimple: 'Scrivi note, spunta le checklist e pianifica la settimana. Tutto si salva come file normali sul telefono o sul computer, e funziona offline.',
     h1Expert: 'PKM local-first, attività e pensiero visivo in file semplici.',
     subExpertHtml: 'Note Markdown, attività nel testo, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), schizzi a penna <code>.ink.svg</code> e bacheche <code>.canvas</code> su un nucleo nativo in Rust con ricerca a testo completo SQLite FTS5.',
-    workbench: 'Apri l’area di lavoro completa',
     howH: 'Come funziona, in tre semplici passi.',
     howSub: 'Nessuna configurazione complicata, nessun account cloud, nessun formato nascosto. Tutto resta tranquillo finché non chiedi di più.',
     steps: [
@@ -423,7 +420,6 @@ export const home: Dict<Home> = {
     subSimple: 'Shkruani shënime, plotësoni listat e kontrollit dhe planifikoni javën. Gjithçka ruhet si skedarë të zakonshëm në telefon ose në kompjuter dhe funksionon pa internet.',
     h1Expert: 'PKM local-first, detyra dhe të menduarit vizual në skedarë të thjeshtë.',
     subExpertHtml: 'Shënime Markdown, detyra brenda tekstit, Kanban, Eisenhower, Day Queue, KaTeX, Typst (Beta), skica me laps <code>.ink.svg</code> dhe tabela <code>.canvas</code> mbi një bërthamë native në Rust, me kërkim në tekst të plotë me SQLite FTS5.',
-    workbench: 'Hap hapësirën e plotë të punës',
     howH: 'Si funksionon, në tri hapa të thjeshtë.',
     howSub: 'Pa konfigurim të ndërlikuar, pa llogari në re dhe pa format të fshehur. Gjithçka mbetet e qetë derisa të kërkoni më shumë.',
     steps: [
@@ -527,7 +523,6 @@ export const home: Dict<Home> = {
     subSimple: '写笔记、勾清单、安排一周。所有内容都以普通文件保存在你的手机或电脑上，不联网也能用。',
     h1Expert: '本地优先的 PKM、任务与可视化思考，全部基于纯文本文件。',
     subExpertHtml: 'Markdown 笔记、行内任务、看板、四象限、Day Queue、KaTeX、Typst（Beta）、手写笔 <code>.ink.svg</code> 和 <code>.canvas</code> 画布，运行在原生 Rust 内核上，配合 SQLite FTS5 全文搜索。',
-    workbench: '打开完整工作台',
     howH: '三个简单步骤，看懂它怎么用。',
     howSub: '没有复杂的设置，不需要云端账号，也没有隐藏的格式。在你想要更多之前，一切都保持安静。',
     steps: [

@@ -8,7 +8,7 @@ export const whatsNew: WhatsNew = {
   description: 'Wos sich in jeder Version va Octapse gändert hot, in einfachen Worten.',
   kicker: 'Neuigkeiten',
   h1: 'Wos sich gändert hot, Version fir Version.',
-  ledeSimple: 'Jede Version va Octapse in a paar einfachen Sätzen, die neueste zerst. Schalt obn auf Experte um, wenn du die Details willsch.',
+  ledeSimple: 'Jede Version va Octapse in a paar einfachen Sätzen, die neueste zerst.',
   ledeExpert: 'Versionshinweise je Version, die neueste zerst. Testversionen sein Vorabversionen zum Testn; die erste öffentliche Version isch v0.1.1.',
   listLabel: 'Versionen',
   feed: 'Neue Versionen konnsch du in jedem Feedreader verfolgn, mit der {link}.',

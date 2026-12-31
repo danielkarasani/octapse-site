@@ -23,7 +23,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'One su datoteke u folderu koji odabereš na telefonu ili računaru. Aplikacija nema račun i ništa nam ne šalje.',
     sync: 'Samo ako je uključiš, aplikacija šalje tvoje bilješke, i to samo na server koji je unesen.',
-    site: 'Bez kolačića, bez praćenja, ništa se ne sprema na tvoj uređaj. Tamni način i izbor „Jednostavno“ ili „Stručno“ pamte se samo dok je ova kartica otvorena.',
+    site: 'Bez kolačića, bez praćenja, ništa se ne sprema na tvoj uređaj. Tamni način pamti se samo dok je ova kartica otvorena.',
     host: 'Cloudflare isporučuje ove stranice, pa vidi tvoju internet-adresu, kao i svaki web-hosting.',
     ask: 'Piši nam da saznaš koje podatke o tebi imamo, ili da ih ispravimo ili obrišemo.',
   },
@@ -41,11 +41,10 @@ export const privacy: PrivacyText = {
   bothH: 'Oba dijela',
   controllerHtml: 'Rukovalac podacima: {controller}, {contact}.',
   rights: 'Možeš zatražiti pristup svojim podacima, njihovu ispravku ili brisanje i usprotiviti se njihovoj obradi. Možeš podnijeti i pritužbu tijelu Garante per la protezione dei dati personali.',
-  techH: 'Tehnički detalji',
   techHtml: [
     'Svaka stranica se šalje s <code>Content-Security-Policy: default-src \'self\'</code>, <code>form-action \'none\'</code> i <code>frame-ancestors \'none\'</code>: preglednik učitava skripte, stilove, fontove, slike i okvire samo s ove stranice.',
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> isključuje kameru, mikrofon i lokaciju.',
-    'Tema i izbor „Jednostavno“/„Stručno“ čuvaju se u <code>window.name</code> kartice: bez kolačića, bez <code>localStorage</code> ili <code>sessionStorage</code>, ništa se ne piše na disk, nestaje kad se kartica zatvori.',
+    'Izabrana tema čuva se u <code>window.name</code> kartice: bez kolačića, bez <code>localStorage</code> ili <code>sessionStorage</code>, ništa se ne piše na disk, nestaje kad se kartica zatvori.',
     'Izgradnja stranice ne uspijeva ako ijedna stranica učitava datoteku s drugog hosta (<code>scripts/check-budget.mjs</code>); stranica nema skriptu za analitiku ni praćenje.',
     'Primjeri foldera su zip datoteke napravljene zajedno sa stranicom i posluženi s nje; preuzimanje je običan zahtjev za stranicu.',
   ],

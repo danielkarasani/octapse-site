@@ -9,7 +9,7 @@ export const whatsNew: WhatsNew = {
   description: 'Was sich i jeder Version vo Octapse gänderet hät, i eifache Wort.',
   kicker: 'Was isch neu',
   h1: 'Was sich gänderet hät, Version für Version.',
-  ledeSimple: 'Jedi Version vo Octapse i es paar eifache Sätz, di neuscht zerscht. Schalt obe uf Expert um, wänn du d Details wotsch.',
+  ledeSimple: 'Jedi Version vo Octapse i es paar eifache Sätz, di neuscht zerscht.',
   ledeExpert: 'Versionshiwiis je Version, di neuscht zerscht. Testversione sind Vorabversione zum Teschte; di erscht öffentlich Version isch v0.1.1.',
   listLabel: 'Versione',
   feed: 'Neui Versione chasch i jedem Feedreader verfolge, mit de {link}.',

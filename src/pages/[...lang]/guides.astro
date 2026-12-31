@@ -1,7 +1,8 @@
 ---
-// /guides (and /de/guides, /it/guides): the list of short guides. Every block has a Simple voice (plain words plus a
-// "New to Octapse?" list, the default) and an Expert voice, switched in the header (core.ts §3). Per-app guides stay
+// /guides (and /de/guides, /it/guides): the list of short guides. Plain words plus a
+// "New to Octapse?" list; the technical side stands in the fold-out (Tech.astro). Per-app guides stay
 // behind gates.appNames, in English, under src/pages/guides/coming-from/. Text: src/i18n/strings/guides.ts.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { langOf, langPaths, localize } from '../../i18n';
@@ -22,14 +23,13 @@ const fill = (s: string) =>
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
   </section>
   <section aria-labelledby="all-h">
     <h2 id="all-h" class="sr-only">{t.allH}</h2>
     <div class="cards" data-spot>
-      <a class="card" data-reveal href={localize('/migrate', lang)}><h3>{t.migrate.h}</h3><p class="only-simple">{t.migrate.simple}</p><p class="only-expert">{t.migrate.expert}</p><span class="more">{t.read}</span></a>
-      <a class="card" data-reveal style="--d:60ms" href="#devices"><h3>{t.devices.h}</h3><p class="only-simple">{t.devices.simple}</p><p class="only-expert">{t.devices.expert}</p><span class="more">{t.read}</span></a>
+      <a class="card" data-reveal href={localize('/migrate', lang)}><h3>{t.migrate.h}</h3><p>{t.migrate.simple}</p><span class="more">{t.read}</span></a>
+      <a class="card" data-reveal style="--d:60ms" href="#devices"><h3>{t.devices.h}</h3><p>{t.devices.simple}</p><span class="more">{t.read}</span></a>
       {gates.comparison && <a class="card" data-reveal style="--d:120ms" href="/guides/compare"><h3>{t.compare.h}</h3><p>{t.compare.text.replace('{n}', String(compare.length))}</p><span class="more">{t.read}</span></a>}
     </div>
     <div class="prose guide-start" id="devices">
@@ -37,14 +37,21 @@ const fill = (s: string) =>
       <p>{t.devIntro}</p>
       <ol class="steps">{t.devSteps.map((s) => <li>{s}</li>)}</ol>
       <p>{t.devClash}</p>
-      <p class="only-expert" set:html={t.devExpertHtml} />
     </div>
-    <div class="prose only-simple guide-start">
+    <div class="prose guide-start">
       <h3>{t.newH}</h3>
       <ul>
         {t.newHtml.map((s) => <li set:html={fill(s)} />)}
       </ul>
     </div>
+    <Tech>
+      <p>{t.ledeExpert}</p>
+      <h3>{t.migrate.h}</h3>
+      <p>{t.migrate.expert}</p>
+      <h3>{t.devices.h}</h3>
+      <p>{t.devices.expert}</p>
+      <p set:html={t.devExpertHtml} />
+    </Tech>
   </section>
   <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
 </Base>

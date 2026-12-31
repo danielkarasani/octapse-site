@@ -109,7 +109,7 @@ doc.addEventListener('click', (ev: Event) => {
 });
 
 // The comparison table scrolls sideways on a phone: its right edge fades while more columns are hidden. The
-// observer also covers the Simple/Expert switch, which shows a table that had no size before.
+// observer also covers an opened fold-out, which shows a table that had no size before.
 all<HTMLElement>('.table-wrap').forEach((wrap) => {
   const edge = () => wrap.classList.toggle('fade-r', wrap.scrollLeft < wrap.scrollWidth - wrap.clientWidth - 2);
   wrap.addEventListener('scroll', edge, { passive: true });

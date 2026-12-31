@@ -11,9 +11,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Özellikler', '/demo': 'Etkileşimli demo', '/download': 'İndir', '/migrate': 'Geçiş', '/roadmap': 'Yol haritası', '/whats-new': 'Yenilikler', '/guides': 'Kılavuzlar', '/support': 'Yardım', '/contribute': 'Katkıda bulun', '/privacy': 'Gizlilik', '/legal': 'Yasal bilgiler',
   },
-  depth: 'Anlatım düzeyi',
-  simple: 'Basit',
-  expert: 'Uzman',
+  tech: 'Teknik ayrıntılar',
   toDark: 'Koyu temaya geç',
   toLight: 'Açık temaya geç',
   language: 'Dil',
@@ -41,6 +39,4 @@ export const chrome: Chrome = {
   railOffline: 'Çevrimdışı çalışır',
   railNoAccount: 'Hesap yok, izleme yok',
   notes: ['Hafta planı.md', 'Lizbon gezisi', 'Tez.md', 'Tarifler', 'Müşteriler.md', 'Ders planları', 'Laboratuvar defteri', 'Roman taslağı'],
-  hintSimple: 'Basit görünüm. Teknik ayrıntılar için sayfanın üstünden Uzman görünümüne geç.',
-  hintExpert: 'Uzman görünümü: belirtimler, PKM, Kanban, Eisenhower ve bayt düzeyinde dosya ayrıntıları. Sade bir anlatım için sayfanın üstünden Basit görünümüne geç.',
 };

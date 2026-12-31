@@ -5,9 +5,7 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Ekstralarını seç',
-  titleExpert: 'Çalışma alanını kur: kenar çubuğunda neyin görüneceğini aç ya da kapat',
   hintSimple: 'Bir anahtarı çevir ve aşağıdaki menünün değişmesini izle',
-  hintExpert: 'Etkin menü görünümlerinin canlı güncellendiğini görmek için aşağıdaki anahtarları çevir',
   core: 'Notlar ve görevler',
   coreBadge: 'Çekirdek',
   mods: ['Günlük planlayıcı', 'Kanban ve Eisenhower', 'Kalemle el yazısı', 'Beyaz tahta', 'Zihin haritaları', 'Bağlantı grafiği'],
@@ -25,7 +23,6 @@ export const modules: Modules = {
     'notlarının birbirine nasıl bağlandığını gösteren bir resim.',
   ],
   statusSimple: 'Şu anda yalnızca notlar ve yapılacaklar listeleri açık. Kapalı ekstralar menülerde görünmez.',
-  statusExpert: 'Şu an etkin: yalnızca Notlar ve görevler. Kapalı modüller menülerde gizli kalır ve açılışta hiçbir şey yüklemez.',
   active: 'Etkin: {list}.',
   none: 'Etkin: yalnızca Notlar ve görevler.',
 };

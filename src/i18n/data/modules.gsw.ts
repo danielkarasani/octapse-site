@@ -5,9 +5,7 @@ import type { Modules } from '../strings/modules';
 
 export const modules: Modules = {
   titleSimple: 'Wähl dini Extras',
-  titleExpert: 'Stell din Arbetsbereich zäme: Wähl, was i de Syteleiste erschiint',
   hintSimple: 'Leg en Schalter um und lueg, wie sich s Menü unde änderet',
-  hintExpert: 'Leg unde d Schalter um und lueg, wie sich d aktive Menüaasichte live aktualisiered',
   core: 'Notize & Ufgabe',
   coreBadge: 'Kern',
   mods: ['Tagesplaner', 'Kanban & Eisenhower', 'Handschrift', 'Whiteboard', 'Mindmaps', 'Link-Graph'],
@@ -25,7 +23,6 @@ export const modules: Modules = {
     'es Bild dervo, wie dini Notize zämehanged.',
   ],
   statusSimple: 'Im Moment sind nur Notize und To-do-Lischte iigschaltet. Extras, wo uus sind, bliibed us de Menüs duss.',
-  statusExpert: 'Jetzt aktiv: nur Notize & Ufgabe. Uusgschalteti Module bliibed i de Menüs versteckt und laded bim Start nüt.',
   active: 'Aktiv: {list}.',
   none: 'Aktiv: nur Notize & Ufgabe.',
 };

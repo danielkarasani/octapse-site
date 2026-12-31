@@ -1,7 +1,7 @@
 // Link preview images (Open Graph, 1200 × 630, JPEG), shown by WhatsApp, Telegram, Signal, Mastodon and others
 // when someone shares a page. Home: public/og.jpg (English) and public/og-<lang>.jpg. Each page in `pages` below
 // gets its own card too: public/og/<page>.jpg and public/og/<page>-<lang>.jpg, with the page's kicker, headline and
-// Simple lede. Every other page uses the home card (src/layouts/Base.astro, ogPages).
+// lede. Every other page uses the home card (src/layouts/Base.astro, ogPages).
 //
 // Not part of `npm run build`: run it by hand after one of those texts or the home page's "No account, works
 // offline" or "soon" line changes, then commit the images. It reads the texts from the built pages, so the images always say
@@ -74,7 +74,7 @@ async function shoot(page, t, out) {
       return {
         tag: document.documentElement.lang,
         h1: q('#hero-h'),
-        sub: q('.hero-sub.only-simple'),
+        sub: q('.hero-sub'),
         noAccount: q('.cta-sub span:last-child'),
         platforms: (/[(（]([^)）]+)[)）]/.exec(all) || [, q('.cta-sub > span:first-child')])[1],
         soon: q('.cta-sub > :nth-child(3)'),
@@ -88,7 +88,7 @@ async function shoot(page, t, out) {
         const h1 = document.querySelector('main h1');
         const head = h1?.closest('section') || document;
         const q = (s) => head.querySelector(s)?.textContent.trim() || '';
-        return { h1: h1?.textContent.trim() || '', sub: q('.lede.only-simple') || q('.lede'), platforms: q('.kicker') };
+        return { h1: h1?.textContent.trim() || '', sub: q('.lede'), platforms: q('.kicker') };
       });
       await shoot(page, { ...home, ...own, page: p }, path.join(root, 'public', 'og', lang === 'en' ? `${p}.jpg` : `${p}-${lang}.jpg`));
     }

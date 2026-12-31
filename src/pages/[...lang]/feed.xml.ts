@@ -33,7 +33,7 @@ export function GET({ url }: APIContext) {
   const entries = changes.map((ch) => {
     const e = t.entries[ch.tag];
     const title = ch.test ? `${ch.tag} · ${t.test}` : ch.tag;
-    const html = `<p><strong>${esc(c.simple)}</strong></p>${list(e.s)}<p><strong>${esc(c.expert)}</strong></p>${list(e.e)}`;
+    const html = `${list(e.s)}<p><strong>${esc(c.tech)}</strong></p>${list(e.e)}`;
     return `<entry><title>${esc(title)}</title><id>${uuid(`${ch.tag}:${lang}`)}</id>` +
       `<link rel="alternate" type="text/html" href="${esc(`${page}#${ch.tag}`)}"/>` +
       `<updated>${ch.date}T00:00:00Z</updated><summary>${esc(e.s.join(' '))}</summary>` +

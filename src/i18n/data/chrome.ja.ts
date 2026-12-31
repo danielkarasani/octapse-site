@@ -11,9 +11,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': '機能', '/demo': 'インタラクティブデモ', '/download': 'ダウンロード', '/migrate': '移行', '/roadmap': 'ロードマップ', '/whats-new': '更新情報', '/guides': 'ガイド', '/support': 'ヘルプ', '/contribute': '協力する', '/privacy': 'プライバシー', '/legal': '運営者情報',
   },
-  depth: '説明の詳しさ',
-  simple: 'シンプル',
-  expert: 'エキスパート',
+  tech: '技術的な詳細',
   toDark: 'ダークテーマに切り替え',
   toLight: 'ライトテーマに切り替え',
   language: '言語',
@@ -41,6 +39,4 @@ export const chrome: Chrome = {
   railOffline: 'オフラインで動作',
   railNoAccount: 'アカウントもトラッキングもなし',
   notes: ['週間計画.md', 'リスボン旅行', '論文.md', 'レシピ', 'クライアント.md', '授業計画', '実験ノート', '小説の下書き'],
-  hintSimple: 'シンプル表示です。技術的な詳細は、ページ上部で「エキスパート」に切り替えてください。',
-  hintExpert: 'エキスパート表示：仕様、PKM、かんばん、アイゼンハワー・マトリクス、バイト単位のファイルの詳細。わかりやすい説明は、ページ上部で「シンプル」に切り替えてください。',
 };

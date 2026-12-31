@@ -14,9 +14,6 @@
   margin: 0.85rem auto 0; max-width: 56ch; font-size: clamp(1.02rem, 1.4vw, 1.15rem);
   color: var(--muted); line-height: 1.55;
 }
-.mode-hint {
-  margin-top: 0.55rem; font-size: 0.84375rem; color: var(--muted);
-}
 
 /* SimpleHeroDemo card */
 .simple-demo-wrap { max-width: 860px; margin: 2rem auto 0; text-align: left; }

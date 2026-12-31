@@ -46,7 +46,6 @@ export type PrivacyText = {
   bothH: string;
   controllerHtml: string;
   rights: string;
-  techH: string;
   techHtml: string[];
   changed: string;
   slots: { publisher: string; contact: string; date: string };
@@ -87,7 +86,7 @@ export const privacy: Dict<PrivacyText> = {
     short: {
       notes: 'They are files in the folder you pick on your phone or computer. The app has no account and sends nothing to us.',
       sync: 'Only if you switch it on does the app send your notes, and only to the server you entered.',
-      site: 'No cookies, no tracking, nothing saved on your device. Dark mode and Simple or Expert are remembered only while this tab stays open.',
+      site: 'No cookies, no tracking, nothing saved on your device. Dark mode is remembered only while this tab stays open.',
       host: 'Cloudflare delivers these pages, so it sees your internet address, as any web host does.',
       ask: 'Write to us to find out what data we hold about you, or to have it corrected or deleted.',
     },
@@ -105,11 +104,10 @@ export const privacy: Dict<PrivacyText> = {
     bothH: 'Both parts',
     controllerHtml: 'Controller: {controller}, {contact}.',
     rights: 'You can ask for access, correction or erasure of your data and object to its processing. You can also complain to the Garante per la protezione dei dati personali.',
-    techH: 'Technical details',
     techHtml: [
       `Every page is sent with ${csp} and <code>frame-ancestors 'none'</code>: the browser loads scripts, styles, fonts, images and frames from this site only.`,
       '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> turns off camera, microphone and location.',
-      'The theme and the Simple/Expert choice live in the tab’s <code>window.name</code>: no cookie, no <code>localStorage</code> or <code>sessionStorage</code>, nothing written to disk, gone when the tab closes.',
+      'The theme choice lives in the tab’s <code>window.name</code>: no cookie, no <code>localStorage</code> or <code>sessionStorage</code>, nothing written to disk, gone when the tab closes.',
       'The build fails if any page loads a file from another host (<code>scripts/check-budget.mjs</code>); the site has no analytics or tracking script.',
       'Example folders are zip files built with the site and served from it; downloading one is an ordinary page request.',
     ],
@@ -131,7 +129,7 @@ export const privacy: Dict<PrivacyText> = {
     short: {
       notes: 'Sie sind Dateien in dem Ordner, den du auf deinem Handy oder Computer wählst. Die App hat kein Konto und schickt uns nichts.',
       sync: 'Nur wenn du die Synchronisierung einschaltest, sendet die App deine Notizen, und nur an den Server, den du eingetragen hast.',
-      site: 'Keine Cookies, kein Tracking, nichts auf deinem Gerät gespeichert. Dunkelmodus und Einfach oder Experte bleiben nur gemerkt, solange dieser Tab offen ist.',
+      site: 'Keine Cookies, kein Tracking, nichts auf deinem Gerät gespeichert. Der Dunkelmodus bleibt nur gemerkt, solange dieser Tab offen ist.',
       host: 'Cloudflare liefert diese Seiten aus und sieht deshalb deine Internetadresse, wie jeder Webhoster.',
       ask: 'Schreib uns, wenn du wissen willst, welche Daten wir über dich haben, oder wenn sie berichtigt oder gelöscht werden sollen.',
     },
@@ -149,11 +147,10 @@ export const privacy: Dict<PrivacyText> = {
     bothH: 'Für beide Teile',
     controllerHtml: 'Verantwortlich: {controller}, {contact}.',
     rights: 'Du kannst Auskunft über deine Daten, ihre Berichtigung oder Löschung verlangen und der Verarbeitung widersprechen. Du kannst dich auch beim Garante per la protezione dei dati personali beschweren, der italienischen Datenschutzbehörde.',
-    techH: 'Technische Details',
     techHtml: [
       `Jede Seite wird mit ${csp} und <code>frame-ancestors 'none'</code> gesendet: Der Browser lädt Skripte, Stylesheets, Schriften, Bilder und Frames nur von dieser Website.`,
       '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> schaltet Kamera, Mikrofon und Standort ab.',
-      'Das Farbschema und die Wahl Einfach/Experte liegen in <code>window.name</code> des Tabs: kein Cookie, kein <code>localStorage</code> oder <code>sessionStorage</code>, nichts auf die Festplatte geschrieben, weg, sobald der Tab geschlossen wird.',
+      'Das gewählte Farbschema liegt in <code>window.name</code> des Tabs: kein Cookie, kein <code>localStorage</code> oder <code>sessionStorage</code>, nichts auf die Festplatte geschrieben, weg, sobald der Tab geschlossen wird.',
       'Der Build schlägt fehl, wenn eine Seite eine Datei von einem anderen Host lädt (<code>scripts/check-budget.mjs</code>); die Website hat kein Analyse- oder Tracking-Skript.',
       'Beispielordner sind ZIP-Dateien, die mit der Website gebaut und von ihr ausgeliefert werden; einen herunterzuladen ist ein gewöhnlicher Seitenaufruf.',
     ],
@@ -175,7 +172,7 @@ export const privacy: Dict<PrivacyText> = {
     short: {
       notes: 'Sono file nella cartella che scegli sul telefono o sul computer. L’app non ha un account e non ci invia nulla.',
       sync: 'Solo se la attivi l’app invia le tue note, e solo al server che hai indicato.',
-      site: 'Niente cookie, niente tracciamento, nulla salvato sul tuo dispositivo. Tema scuro e Semplice o Esperto vengono ricordati solo finché questa scheda resta aperta.',
+      site: 'Niente cookie, niente tracciamento, nulla salvato sul tuo dispositivo. Il tema scuro viene ricordato solo finché questa scheda resta aperta.',
       host: 'Cloudflare consegna queste pagine, quindi vede il tuo indirizzo internet, come qualsiasi hosting.',
       ask: 'Scrivici per sapere quali dati abbiamo su di te, o per farli correggere o cancellare.',
     },
@@ -193,11 +190,10 @@ export const privacy: Dict<PrivacyText> = {
     bothH: 'Per entrambe le parti',
     controllerHtml: 'Titolare del trattamento: {controller}, {contact}.',
     rights: 'Puoi chiedere l’accesso ai tuoi dati, la loro rettifica o cancellazione e opporti al loro trattamento. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.',
-    techH: 'Dettagli tecnici',
     techHtml: [
       `Ogni pagina viene inviata con ${csp} e <code>frame-ancestors 'none'</code>: il browser carica script, fogli di stile, caratteri, immagini e frame solo da questo sito.`,
       '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> disattiva fotocamera, microfono e posizione.',
-      'Il tema e la scelta Semplice/Esperto stanno in <code>window.name</code> della scheda: niente cookie, niente <code>localStorage</code> o <code>sessionStorage</code>, nulla scritto su disco, spariscono quando chiudi la scheda.',
+      'Il tema scelto sta in <code>window.name</code> della scheda: niente cookie, niente <code>localStorage</code> o <code>sessionStorage</code>, nulla scritto su disco, sparisce quando chiudi la scheda.',
       'La build fallisce se una pagina carica un file da un altro host (<code>scripts/check-budget.mjs</code>); il sito non ha script di analisi o di tracciamento.',
       'Le cartelle di esempio sono file zip creati insieme al sito e serviti da esso; scaricarne una è una normale richiesta di pagina.',
     ],
@@ -219,7 +215,7 @@ export const privacy: Dict<PrivacyText> = {
     short: {
       notes: 'Janë skedarë në dosjen që zgjidhni në telefonin ose kompjuterin tuaj. Aplikacioni nuk ka llogari dhe nuk na dërgon asgjë.',
       sync: 'Vetëm nëse e aktivizoni sinkronizimin, aplikacioni i dërgon shënimet tuaja, dhe vetëm te serveri që keni dhënë.',
-      site: 'Pa cookies, pa gjurmim, asgjë e ruajtur në pajisjen tuaj. Tema e errët dhe zgjedhja „E thjeshtë“ ose „Ekspert“ mbahen mend vetëm sa kohë që kjo skedë mbetet e hapur.',
+      site: 'Pa cookies, pa gjurmim, asgjë e ruajtur në pajisjen tuaj. Tema e errët mbahet mend vetëm sa kohë që kjo skedë mbetet e hapur.',
       host: 'Cloudflare i shpërndan këto faqe, prandaj e sheh adresën tuaj të internetit, si çdo shërbim strehimi uebi.',
       ask: 'Na shkruani për të mësuar çfarë të dhënash kemi për ju, ose për t’i korrigjuar apo fshirë ato.',
     },
@@ -237,11 +233,10 @@ export const privacy: Dict<PrivacyText> = {
     bothH: 'Për të dyja pjesët',
     controllerHtml: 'Kontrolluesi i të dhënave: {controller}, {contact}.',
     rights: 'Mund të kërkoni qasje në të dhënat tuaja, korrigjimin ose fshirjen e tyre, dhe mund të kundërshtoni përpunimin e tyre. Mund të paraqisni gjithashtu ankesë te Garante per la protezione dei dati personali, autoriteti italian për mbrojtjen e të dhënave.',
-    techH: 'Detaje teknike',
     techHtml: [
       `Çdo faqe dërgohet me ${csp} dhe <code>frame-ancestors 'none'</code>: shfletuesi ngarkon skripte, fletë stili, fonte, figura dhe korniza vetëm nga ky sajt.`,
       '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> çaktivizon kamerën, mikrofonin dhe vendndodhjen.',
-      'Tema dhe zgjedhja „E thjeshtë“/„Ekspert“ ruhen në <code>window.name</code> të skedës: asnjë cookie, asnjë <code>localStorage</code> ose <code>sessionStorage</code>, asgjë e shkruar në disk, zhduken kur mbyllet skeda.',
+      'Tema e zgjedhur ruhet në <code>window.name</code> të skedës: asnjë cookie, asnjë <code>localStorage</code> ose <code>sessionStorage</code>, asgjë e shkruar në disk, zhduket kur mbyllet skeda.',
       'Ndërtimi (build) dështon nëse ndonjë faqe ngarkon një skedar nga një host tjetër (<code>scripts/check-budget.mjs</code>); sajti nuk ka asnjë skript analitike ose gjurmimi.',
       'Dosjet shembull janë skedarë zip të ndërtuar bashkë me sajtin dhe të shërbyer prej tij; shkarkimi i njërës është një kërkesë e zakonshme faqeje.',
     ],
@@ -263,7 +258,7 @@ export const privacy: Dict<PrivacyText> = {
     short: {
       notes: '它们是你在手机或电脑上所选文件夹里的文件。应用没有账号，也不向我们发送任何内容。',
       sync: '只有在你开启同步后，应用才会发送你的笔记，而且只发送到你填写的服务器。',
-      site: '没有 Cookie，没有跟踪，不在你的设备上保存任何东西。深色模式以及“简单”或“专家”的选择，只在这个标签页打开期间被记住。',
+      site: '没有 Cookie，没有跟踪，不在你的设备上保存任何东西。深色模式只在这个标签页打开期间被记住。',
       host: 'Cloudflare 负责传送这些页面，因此和任何网站托管商一样，它能看到你的网络地址。',
       ask: '写信给我们，可以了解我们持有你的哪些数据，或要求更正、删除这些数据。',
     },
@@ -281,11 +276,10 @@ export const privacy: Dict<PrivacyText> = {
     bothH: '适用于两个部分',
     controllerHtml: '数据控制者：{controller}，{contact}。',
     rights: '你可以要求查阅、更正或删除你的数据，并可以反对对其进行处理。你也可以向 Garante per la protezione dei dati personali（意大利数据保护机构）投诉。',
-    techH: '技术细节',
     techHtml: [
       `每个页面发送时都带有 ${csp.replace('</code>, <code>', '</code>、<code>')} 和 <code>frame-ancestors 'none'</code>：浏览器只从本网站加载脚本、样式、字体、图片和框架。`,
       '<code>Referrer-Policy: no-referrer</code>；<code>Permissions-Policy</code> 关闭摄像头、麦克风和位置。',
-      '主题和“简单/专家”的选择保存在标签页的 <code>window.name</code> 中：没有 Cookie，没有 <code>localStorage</code> 或 <code>sessionStorage</code>，不向磁盘写入任何内容，标签页关闭后即消失。',
+      '主题的选择保存在标签页的 <code>window.name</code> 中：没有 Cookie，没有 <code>localStorage</code> 或 <code>sessionStorage</code>，不向磁盘写入任何内容，标签页关闭后即消失。',
       '如果任何页面从其他主机加载文件，构建就会失败（<code>scripts/check-budget.mjs</code>）；本网站没有分析统计或跟踪脚本。',
       '示例文件夹是随网站一起构建、由网站本身提供的 ZIP 文件；下载一个示例文件夹就是一次普通的页面请求。',
     ],

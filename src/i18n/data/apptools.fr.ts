@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Outils de travail intégrés',
-  tabs: { rankS: 'Choisir ce qui passe en premier', rankE: 'Classement par paires', typS: 'Des PDF soignés', typE: 'PDF avec Typst', pdfS: 'Surlignages dans un PDF', pdfE: 'Lecteur PDF', opsS: 'Renommer sans risque', opsE: 'Renommer et remplacer', safeS: 'Photos privées et sauvegardes', safeE: 'EXIF et sauvegardes', quick: 'Capture rapide' },
+  tabs: { rankS: 'Choisir ce qui passe en premier', typS: 'Des PDF soignés', pdfS: 'Surlignages dans un PDF', opsS: 'Renommer sans risque', safeS: 'Photos privées et sauvegardes', quick: 'Capture rapide' },
   beta: 'Bêta',
   planned: 'Dans la v0.1.1',
   rank: {
@@ -19,11 +19,8 @@ export const appTools: AppTools = {
     same: 'Égal',
     intro: 'Comparer deux éléments à la fois pour former des niveaux ordonnés, sans scores compliqués.',
     boardS: 'La liste triée',
-    boardE: 'Tableau des niveaux en direct (enregistré dans la note de classement)',
     firstS: 'D’abord',
-    firstE: 'Niveau A',
     laterS: 'Plus tard',
-    laterE: 'Niveau B',
     emptyA: 'Choisir une paire à classer',
     emptyB: 'Les éléments moins prioritaires apparaissent ici',
   },

@@ -1,9 +1,10 @@
 ---
 // /contribute (and each language): the ways to help while the app's code is private: report a bug or an idea
 // (GitHub issues in the public download repository, or e-mail), translate, share a folder idea, try test versions
-// (shown only once releases.json publicTestVersions is true) and tell others. Every card has a Simple voice (the
-// default) and an Expert voice, switched in the header (core.ts §3). Plain links only: no form, no widget, no
+// (shown only once releases.json publicTestVersions is true) and tell others. The technical
+// side of each card stands in the fold-out below them (Tech.astro). Plain links only: no form, no widget, no
 // share buttons (BRIEF.md §4). Text: src/i18n/strings/contribute.ts.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { site } from '../../config/site';
@@ -32,19 +33,21 @@ const cards = keys.map((k) => t.cards[k as keyof typeof t.cards]);
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
   </section>
   <section aria-label={t.listLabel}>
     <ul class="two-cards contribute-cards" data-spot>
       {cards.map((c) => (
         <li class="info-card">
           <h2>{c.h}</h2>
-          <p class="only-simple" set:html={fill(c.simpleHtml)} />
-          <p class="only-expert" set:html={fill(c.expertHtml)} />
+          <p set:html={fill(c.simpleHtml)} />
         </li>
       ))}
     </ul>
+    <Tech>
+      <p>{t.ledeExpert}</p>
+      {cards.map((c) => <><h3>{c.h}</h3><p set:html={fill(c.expertHtml)} /></>)}
+    </Tech>
   </section>
   <Endframe headline={t.endHeadline} secondaryHref="/demo" secondaryLabel={t.endSecondary} />
 </Base>

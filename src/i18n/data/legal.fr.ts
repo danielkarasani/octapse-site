@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Ce sont des fichiers dans le dossier que vous choisissez sur votre téléphone ou votre ordinateur. L’app n’a pas de compte et ne nous envoie rien.',
     sync: 'L’app n’envoie vos notes que si vous l’activez, et uniquement au serveur que vous avez indiqué.',
-    site: 'Pas de cookies, pas de pistage, rien d’enregistré sur votre appareil. Le mode sombre et le choix Simple ou Expert ne sont retenus que tant que cet onglet reste ouvert.',
+    site: 'Pas de cookies, pas de pistage, rien d’enregistré sur votre appareil. Le mode sombre n’est retenu que tant que cet onglet reste ouvert.',
     host: 'Cloudflare livre ces pages et voit donc votre adresse internet, comme tout hébergeur web.',
     ask: 'Écrivez-nous pour savoir quelles données nous détenons sur vous, ou pour les faire corriger ou supprimer.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Les deux parties',
   controllerHtml: 'Responsable du traitement : {controller}, {contact}.',
   rights: 'Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, et vous opposer à leur traitement. Vous pouvez aussi introduire une réclamation auprès du Garante per la protezione dei dati personali.',
-  techH: 'Détails techniques',
   techHtml: [
     `Chaque page est envoyée avec ${csp} et <code>frame-ancestors 'none'</code> : le navigateur ne charge les scripts, styles, polices, images et cadres que depuis ce site.`,
     '<code>Referrer-Policy: no-referrer</code> ; <code>Permissions-Policy</code> désactive la caméra, le micro et la localisation.',
-    'Le thème et le choix Simple/Expert sont gardés dans le <code>window.name</code> de l’onglet : pas de cookie, ni <code>localStorage</code> ni <code>sessionStorage</code>, rien d’écrit sur le disque, tout disparaît à la fermeture de l’onglet.',
+    'Le thème choisi est gardé dans le <code>window.name</code> de l’onglet : pas de cookie, ni <code>localStorage</code> ni <code>sessionStorage</code>, rien d’écrit sur le disque, tout disparaît à la fermeture de l’onglet.',
     'La compilation échoue si une page charge un fichier depuis un autre hôte (<code>scripts/check-budget.mjs</code>) ; le site n’a aucun script de statistiques ni de pistage.',
     'Les dossiers d’exemple sont des fichiers zip construits avec le site et servis par lui ; en télécharger un est une requête de page ordinaire.',
   ],

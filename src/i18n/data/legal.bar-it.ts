@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Sie sein Dateien in dem Ordner, den du auf deinem Handy oder Computer wählsch. Die App hot koa Konto und schickt ins nix.',
     sync: 'Nur wenn du die Synchronisierung einschaltsch, schickt die App deine Notizn, und nur an den Server, den du eingetragn hosch.',
-    site: 'Koane Cookies, koa Tracking, nix auf deinem Gerät gspeichert. Dunkelmodus und Einfach oder Experte bleibn nur gmerkt, solong der Tab offen isch.',
+    site: 'Koane Cookies, koa Tracking, nix auf deinem Gerät gspeichert. Der Dunkelmodus bleibt nur gmerkt, solong der Tab offen isch.',
     host: 'Cloudflare liefert die Seiten aus und sieht drum deine Internetadresse, wia jeder Webhoster.',
     ask: 'Schreib ins, wenn du wissn willsch, welche Daten mir iber dich hobn, oder wenn sie berichtigt oder glöscht werdn solln.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Fir beide Teile',
   controllerHtml: 'Verantwortlich: {controller}, {contact}.',
   rights: 'Du konnsch Auskunft iber deine Daten, ihre Berichtigung oder Löschung verlangen und der Verarbeitung widersprechen. Du konnsch dich auch beim Garante per la protezione dei dati personali beschwern, der italienischen Datenschutzbehörde.',
-  techH: 'Technische Details',
   techHtml: [
     `Jede Seite werd mit ${csp} und <code>frame-ancestors 'none'</code> gschickt: Der Browser ladt Skripte, Stylesheets, Schriften, Bilder und Frames nur va der Website.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> schaltet Kamera, Mikrofon und Standort ab.',
-    'Des Farbschema und die Wahl Einfach/Experte liegn in <code>window.name</code> vom Tab: koa Cookie, koa <code>localStorage</code> oder <code>sessionStorage</code>, nix auf die Festplatte gschriebn, weg, sobald der Tab zuagmocht werd.',
+    'Des gwählte Farbschema liegt in <code>window.name</code> vom Tab: koa Cookie, koa <code>localStorage</code> oder <code>sessionStorage</code>, nix auf die Festplatte gschriebn, weg, sobald der Tab zuagmocht werd.',
     'Der Build schlagt fehl, wenn a Seite a Datei va an anderen Host ladt (<code>scripts/check-budget.mjs</code>); die Website hot koa Analyse- oder Tracking-Skript.',
     'Beispielordner sein ZIP-Dateien, die mit der Website gbaut und va ihr ausgeliefert werdn; oan herunterzuladn isch a gewöhnlicher Seitenaufruf.',
   ],

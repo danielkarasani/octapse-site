@@ -8,7 +8,7 @@ export const whatsNew: WhatsNew = {
   description: 'Šta se promijenilo u svakoj verziji Octapsea, jednostavnim riječima.',
   kicker: 'Šta je novo',
   h1: 'Šta se promijenilo, verziju po verziju.',
-  ledeSimple: 'Svaka verzija Octapsea u nekoliko jednostavnih rečenica, od najnovije. Za detalje na vrhu pređi na „Stručno“.',
+  ledeSimple: 'Svaka verzija Octapsea u nekoliko jednostavnih rečenica, od najnovije.',
   ledeExpert: 'Bilješke o izdanjima po verziji, od najnovije. Testne verzije su predizdanja za testere; prva javna verzija je v0.1.1.',
   listLabel: 'Verzije',
   feed: 'Prati nove verzije u bilo kojem čitaču feedova preko {link}.',

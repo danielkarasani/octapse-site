@@ -17,7 +17,7 @@ import { roadmap as roadmap_bs } from '../data/roadmap.bs';
 import { roadmap as roadmap_gsw } from '../data/roadmap.gsw';
 import { roadmap as roadmap_barit } from '../data/roadmap.bar-it';
 
-export type Item = { v?: 'simple' | 'expert'; html: string }; // v: shown in that voice only; none: both voices
+export type Item = { v?: 'simple' | 'expert'; html: string }; // v: simple stands on the card, expert in the fold-out; none: on the card
 
 export type Roadmap = {
   title: string;

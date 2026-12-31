@@ -4,7 +4,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Eingebaute Werkzeuge für den Arbeitsablauf',
-  tabs: { rankS: 'Wähle, was zuerst kommt', rankE: 'Paarweiser Vergleich', typS: 'Ordentliche PDFs', typE: 'Typst-PDF', pdfS: 'PDF-Markierungen', pdfE: 'PDF-Reader', opsS: 'Sicher umbenennen', opsE: 'Umbenennen & ersetzen', safeS: 'Foto-Privatsphäre & Backups', safeE: 'EXIF & Backups', quick: 'Schnellerfassung' },
+  tabs: { rankS: 'Wähle, was zuerst kommt', typS: 'Ordentliche PDFs', pdfS: 'PDF-Markierungen', opsS: 'Sicher umbenennen', safeS: 'Foto-Privatsphäre & Backups', quick: 'Schnellerfassung' },
   beta: 'Beta',
   planned: 'In v0.1.1',
   rank: {
@@ -18,11 +18,8 @@ export const appTools: AppTools = {
     same: 'Gleich',
     intro: 'Vergleiche immer zwei Punkte und bilde so geordnete Stufen, ganz ohne komplizierte Punktzahlen.',
     boardS: 'Deine sortierte Liste',
-    boardE: 'Live-Stufenboard (in der Ranking-Notiz gespeichert)',
     firstS: 'Zuerst',
-    firstE: 'Stufe A',
     laterS: 'Später',
-    laterE: 'Stufe B',
     emptyA: 'Wähl in einem Paar, um einzuordnen',
     emptyB: 'Weniger Wichtiges erscheint hier',
   },

@@ -6,7 +6,7 @@ export const whatsNew: WhatsNew = {
   description: '用简单的话说明 Octapse 每个版本改了什么。',
   kicker: '更新内容',
   h1: '每个版本都改了什么。',
-  ledeSimple: 'Octapse 的每个版本，用几句简单的话说清楚，新版本在前。想看细节，在顶部切换到“专家”。',
+  ledeSimple: 'Octapse 的每个版本，用几句简单的话说清楚，新版本在前。',
   ledeExpert: '各版本的发布说明，新版本在前。测试版是给测试者的预发布版本；第一个公开版本是 v0.1.1。',
   listLabel: '版本',
   feed: '可以用任意订阅阅读器关注新版本：{link}。',

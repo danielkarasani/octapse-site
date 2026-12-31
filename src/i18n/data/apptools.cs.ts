@@ -5,7 +5,7 @@ import type { AppTools } from '../strings/apptools';
 
 export const appTools: AppTools = {
   tabsAria: 'Vestavěné pracovní nástroje',
-  tabs: { rankS: 'Vybrat, co je první', rankE: 'Řazení do pořadí po dvojicích', typS: 'Úhledná PDF', typE: 'PDF přes Typst', pdfS: 'Zvýraznění v PDF', pdfE: 'Čtečka PDF', opsS: 'Bezpečné přejmenování', opsE: 'Přejmenovat a nahradit', safeS: 'Soukromí fotek a zálohy', safeE: 'EXIF a zálohy', quick: 'Rychlý zápis' },
+  tabs: { rankS: 'Vybrat, co je první', typS: 'Úhledná PDF', pdfS: 'Zvýraznění v PDF', opsS: 'Bezpečné přejmenování', safeS: 'Soukromí fotek a zálohy', quick: 'Rychlý zápis' },
   beta: 'Beta',
   planned: 'Ve verzi v0.1.1',
   rank: {
@@ -19,11 +19,8 @@ export const appTools: AppTools = {
     same: 'Stejné',
     intro: 'Porovnávej vždy dvě položky a vytvoř seřazené úrovně bez složitého bodování.',
     boardS: 'Tvůj seřazený seznam',
-    boardE: 'Živá tabule úrovní (uložená v poznámce s pořadím)',
     firstS: 'Nejdřív',
-    firstE: 'Úroveň A',
     laterS: 'Později',
-    laterE: 'Úroveň B',
     emptyA: 'Vyber dvojici k seřazení',
     emptyB: 'Sem přijdou položky s nižší prioritou',
   },

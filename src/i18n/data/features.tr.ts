@@ -129,7 +129,6 @@ export const previews: Previews = {
   cap: 'Etkileşimli önizleme. Çıkıştan önce yerini gerçek ekran görüntüleri alacak.',
   notes: {
     treeSimple: 'Lizbon’da hafta sonu',
-    treeExpert: 'Proje ve saha özeti',
     modes: 'Düzenleme ya da okuma modu',
     edit: { label: 'Düzenle', say: 'Düzenleme görünümü etkin: düz dosyalarda canlı Markdown.' },
     read: { label: 'Salt okunur', say: 'Okuma görünümü etkin: bağlantılar tıklanabilir kalır.' },
@@ -146,7 +145,6 @@ export const previews: Previews = {
       { label: 'Ara', say: 'Yazarken tüm notlarda ara' },
     ],
     statusSimple: 'Doğrudan bir eyleme gitmek için bir harfe tıkla ya da “Salt okunur” görünümüne geç.',
-    statusExpert: 'Ctrl+J gezintisi için bir tuş ipucuna tıkla ya da “Salt okunur” moduna geç.',
   },
   tasks: {
     views: 'Görev görünümü seçici',
@@ -163,7 +161,6 @@ export const previews: Previews = {
       { q: 'Sonra', x: 'Eski teklifleri arşivle' },
     ],
     statusSimple: 'Bir kartı ilerletmek için üzerine tıkla ya da Öncelikler görünümüne geç.',
-    statusExpert: 'Bir kartı sonraki sütuna geçirmek için tıkla ya da Eisenhower görünümüne geç.',
     added: '“{x}” eklendi.',
     moved: '“{x}” taşındı: {col}.',
     done: 'tamam',
@@ -171,7 +168,6 @@ export const previews: Previews = {
   },
   graph: {
     treeSimple: 'Bağlantılı notlar',
-    treeExpert: 'Yerel bağlantı grafiği',
     depth: 'Grafik derinliği seçici',
     one: { label: '1 bağlantı', say: 'Derinlik 1: yalnızca doğrudan bağlantılar.' },
     two: { label: '2 bağlantı', say: 'Derinlik 2: komşu notlar da dahil.' },
@@ -185,7 +181,6 @@ export const previews: Previews = {
       daily: { label: 'Günlük', say: '2026-12-17.md · 1 bağlantı · derinlik 2’de günlük kayıt' },
     },
     statusSimple: 'Bir notun nelere bağlandığını görmek için üzerine tıkla.',
-    statusExpert: 'Haftalık-Plan.md · bir düğüme tıkla ya da 1 / 2 bağlantı derinliği arasında geç.',
   },
   modules: {
     settings: 'Ayarlar',
@@ -195,7 +190,6 @@ export const previews: Previews = {
     steps: ['1/4: .tmp yazılıyor (asıl dosyaya dokunulmaz)', '2/4: Arabellek boşaltılıyor ve fsync()', '3/4: Atomik yeniden adlandırma .tmp -> .md', '4/4: Dosya sağlam (0 yarım yazma).'],
     names: { planner: 'Planlayıcı', ink: 'El yazısı', whiteboard: 'Beyaz tahta', graph: 'Grafik', typst: 'Typst PDF', sync: 'Eşitleme' },
     statusSimple: 'Açık: Planlayıcı ve El yazısı. Bir ekstrayı açmak ya da kapatmak için bir anahtara dokun.',
-    statusExpert: 'Etkin: Planlayıcı, El yazısı · kapalı modüller hiç dizin tablosu oluşturmaz.',
     active: 'Etkin: {x} ({n} kapalı).',
     none: 'Etkin: yalnızca notlar ve görevler (isteğe bağlı modüller kapalı).',
     atomic: 'Atomik yazma hazır: geçici dosya → fsync → yeniden adlandırma.',
@@ -245,7 +239,6 @@ export const featuresPage: Page = {
   cmpNote: 'Diğer sütunlar bu tür uygulamalarda yaygın olanı anlatır, her birini değil.',
   exploreH: 'Tüm etkileşimli araçları tarayıcında dene',
   exploreSimple: 'Hiçbir şey kurmadan örnek bir not klasöründe gezin ve ekstraları açıp kapat.',
-  exploreExpert: 'Canlı çalışma alanını, alan diyagramlarını, modül anahtarlarını ve 6 iş akışı aracını hiçbir şey kurmadan dene.',
   exploreBtn: 'Etkileşimli demoyu aç →',
   endHeadline: 'Kendi klasörünle denemeye hazır mısın?',
   endSecondary: 'Canlı demoyu dene',

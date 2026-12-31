@@ -1,8 +1,9 @@
 ---
 // /migrate (and /de/migrate, /it/migrate): how to bring notes over. App cards and their guide pages appear only when
-// gates.appNames is on (O-38); the guide pages stay English. Every block has a Simple voice (plain words plus a short
-// "Good to know" list, the default) and an Expert voice, switched in the header (core.ts §3).
+// gates.appNames is on (O-38); the guide pages stay English. Plain words and a short
+// "Good to know" list; the technical side stands in the fold-out (Tech.astro).
 // Text: src/i18n/strings/migrate.ts.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import Endframe from '../../components/Endframe.astro';
 import { gates } from '../../config/site';
@@ -19,31 +20,35 @@ const folders = `<a href="${localize('/#folders', lang)}">${t.folders}</a>`;
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
   </section>
   <section aria-labelledby="paths-h">
     <h2 id="paths-h" class="sr-only">{t.pathsH}</h2>
     <div class="two-cards" data-spot>
       <div class="info-card" data-reveal>
         <span class="card-label">{t.option.replace('{n}', '1')}</span>
-        <h3><span class="only-simple">{t.oneSimpleH}</span><span class="only-expert">{t.oneExpertH}</span></h3>
-        <p class="only-simple">{t.oneSimple}</p>
-        <p class="only-expert">{t.oneExpert}</p>
+        <h3>{t.oneSimpleH}</h3>
+        <p>{t.oneSimple}</p>
       </div>
       <div class="info-card" data-reveal style="--d:60ms">
         <span class="card-label">{t.option.replace('{n}', '2')}</span>
-        <h3><span class="only-simple">{t.twoSimpleH}</span><span class="only-expert">{t.twoExpertH}</span></h3>
-        <p class="only-simple">{t.twoSimple}</p>
-        <p class="only-expert">{t.twoExpert}</p>
+        <h3>{t.twoSimpleH}</h3>
+        <p>{t.twoSimple}</p>
       </div>
     </div>
-    <div class="prose only-simple mig-know">
+    <div class="prose mig-know">
       <h3>{t.knowH}</h3>
       <ul>
         {t.knowHtml.map((s) => <li set:html={s.replace('{folders}', folders)} />)}
       </ul>
     </div>
+    <Tech>
+      <p>{t.ledeExpert}</p>
+      <h3>{t.oneExpertH}</h3>
+      <p>{t.oneExpert}</p>
+      <h3>{t.twoExpertH}</h3>
+      <p>{t.twoExpert}</p>
+    </Tech>
   </section>
   {gates.appNames && (
     <section aria-labelledby="apps-h">
