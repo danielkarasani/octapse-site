@@ -8,7 +8,7 @@ export const whatsNew: WhatsNew = {
   description: 'Co se změnilo v každé verzi Octapse, jednoduchými slovy.',
   kicker: 'Novinky',
   h1: 'Co se změnilo, verzi po verzi.',
-  ledeSimple: 'Každá verze Octapse v několika jednoduchých větách, nejnovější nahoře. Podrobnosti uvidíš po přepnutí na „Expert“ nahoře.',
+  ledeSimple: 'Každá verze Octapse v několika jednoduchých větách, nejnovější nahoře.',
   ledeExpert: 'Poznámky k vydání po verzích, nejnovější nahoře. Testovací verze jsou předběžná vydání pro testery; první veřejná verze je v0.1.1.',
   listLabel: 'Verze',
   feed: 'Nové verze můžeš sledovat v libovolné čtečce kanálů přes {link}.',

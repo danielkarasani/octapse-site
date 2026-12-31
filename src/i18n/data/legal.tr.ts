@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Notların, telefonunda ya da bilgisayarında seçtiğin klasördeki dosyalardır. Uygulamanın hesabı yoktur ve bize hiçbir şey göndermez.',
     sync: 'Uygulama notlarını yalnızca eşitlemeyi açarsan gönderir, o zaman da yalnızca girdiğin sunucuya.',
-    site: 'Çerez yok, izleme yok, cihazına hiçbir şey kaydedilmez. Koyu mod ve Basit ya da Uzman seçimi yalnızca bu sekme açık kaldıkça hatırlanır.',
+    site: 'Çerez yok, izleme yok, cihazına hiçbir şey kaydedilmez. Koyu mod yalnızca bu sekme açık kaldıkça hatırlanır.',
     host: 'Bu sayfaları Cloudflare sunar; bu yüzden her web barındırıcısı gibi internet adresini görür.',
     ask: 'Hakkında hangi verileri tuttuğumuzu öğrenmek ya da bunları düzelttirmek veya sildirmek için bize yaz.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Her iki bölüm',
   controllerHtml: 'Veri sorumlusu: {controller}, {contact}.',
   rights: 'Verilerine erişim, bunların düzeltilmesi ya da silinmesi için başvurabilir ve işlenmelerine itiraz edebilirsin. Ayrıca Garante per la protezione dei dati personali’ye şikâyette bulunabilirsin.',
-  techH: 'Teknik ayrıntılar',
   techHtml: [
     `Her sayfa ${csp} ve <code>frame-ancestors 'none'</code> ile gönderilir: tarayıcı betikleri, stilleri, yazı tiplerini, resimleri ve çerçeveleri yalnızca bu siteden yükler.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> kamerayı, mikrofonu ve konumu kapatır.',
-    'Tema ve Basit/Uzman seçimi sekmenin <code>window.name</code> değerinde durur: çerez yok, <code>localStorage</code> ya da <code>sessionStorage</code> yok, diske hiçbir şey yazılmaz, sekme kapanınca silinir.',
+    'Tema seçimi sekmenin <code>window.name</code> değerinde durur: çerez yok, <code>localStorage</code> ya da <code>sessionStorage</code> yok, diske hiçbir şey yazılmaz, sekme kapanınca silinir.',
     'Herhangi bir sayfa başka bir sunucudan dosya yüklerse derleme başarısız olur (<code>scripts/check-budget.mjs</code>); sitede analiz ya da izleme betiği yoktur.',
     'Örnek klasörler, siteyle birlikte oluşturulan ve siteden sunulan zip dosyalarıdır; birini indirmek sıradan bir sayfa isteğidir.',
   ],

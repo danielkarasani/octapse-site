@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Jsou to soubory ve složce, kterou si vybereš v telefonu nebo počítači. Aplikace nemá účet a nic nám neposílá.',
     sync: 'Aplikace posílá tvoje poznámky jen tehdy, když synchronizaci zapneš, a jen na server, který zadáš.',
-    site: 'Žádné cookies, žádné sledování, nic uloženého ve tvém zařízení. Tmavý režim a volba mezi „Jednoduše“ a „Odborně“ se pamatují jen po dobu, kdy je tato karta otevřená.',
+    site: 'Žádné cookies, žádné sledování, nic uloženého ve tvém zařízení. Tmavý režim se pamatuje jen po dobu, kdy je tato karta otevřená.',
     host: 'Tyto stránky doručuje Cloudflare, takže vidí tvou internetovou adresu, jako každý webový hosting.',
     ask: 'Napiš nám, pokud chceš vědět, jaké údaje o tobě máme, nebo je nechat opravit či smazat.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Obě části',
   controllerHtml: 'Správce údajů: {controller}, {contact}.',
   rights: 'Můžeš požádat o přístup ke svým údajům, jejich opravu nebo výmaz a vznést námitku proti jejich zpracování. Stížnost můžeš podat také u Garante per la protezione dei dati personali.',
-  techH: 'Technické podrobnosti',
   techHtml: [
     `Každá stránka se odesílá s ${csp} a <code>frame-ancestors 'none'</code>: prohlížeč načítá skripty, styly, písma, obrázky a rámce jen z tohoto webu.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> vypíná kameru, mikrofon a polohu.',
-    'Motiv a volba „Jednoduše“ nebo „Odborně“ jsou uložené v <code>window.name</code> karty: žádná cookie, žádné <code>localStorage</code> ani <code>sessionStorage</code>, nic zapsaného na disk; po zavření karty zmizí.',
+    'Zvolený motiv je uložený v <code>window.name</code> karty: žádná cookie, žádné <code>localStorage</code> ani <code>sessionStorage</code>, nic zapsaného na disk; po zavření karty zmizí.',
     'Sestavení selže, pokud kterákoli stránka načítá soubor z jiného hostitele (<code>scripts/check-budget.mjs</code>); web nemá žádný analytický ani sledovací skript.',
     'Ukázkové složky jsou soubory zip sestavené spolu s webem a doručované z něj; stažení jedné z nich je běžný požadavek na stránku.',
   ],

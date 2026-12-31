@@ -23,7 +23,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'One su datoteke u mapi koju odabereš na mobitelu ili računalu. Aplikacija nema račun i ništa nam ne šalje.',
     sync: 'Aplikacija šalje tvoje bilješke samo ako uključiš sinkronizaciju, i to samo na poslužitelj koji je upisan.',
-    site: 'Bez kolačića, bez praćenja, ništa se ne sprema na tvoj uređaj. Tamna tema i izbor Jednostavno ili Stručno pamte se samo dok je ova kartica otvorena.',
+    site: 'Bez kolačića, bez praćenja, ništa se ne sprema na tvoj uređaj. Tamna tema pamti se samo dok je ova kartica otvorena.',
     host: 'Cloudflare isporučuje ove stranice, pa vidi tvoju internetsku adresu, kao i svaki web-hosting.',
     ask: 'Piši nam ako želiš saznati koje podatke o tebi imamo ili ako ih želiš ispraviti ili izbrisati.',
   },
@@ -41,11 +41,10 @@ export const privacy: PrivacyText = {
   bothH: 'Oba dijela',
   controllerHtml: 'Voditelj obrade: {controller}, {contact}.',
   rights: 'Možeš zatražiti pristup svojim podacima, njihov ispravak ili brisanje te prigovoriti njihovoj obradi. Možeš podnijeti i pritužbu talijanskom nadzornom tijelu Garante per la protezione dei dati personali.',
-  techH: 'Tehničke pojedinosti',
   techHtml: [
     'Svaka se stranica šalje s <code>Content-Security-Policy: default-src \'self\'</code>, <code>form-action \'none\'</code> i <code>frame-ancestors \'none\'</code>: preglednik učitava skripte, stilove, fontove, slike i okvire samo s ove stranice.',
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> isključuje kameru, mikrofon i lokaciju.',
-    'Tema i izbor Jednostavno/Stručno nalaze se u <code>window.name</code> kartice: bez kolačića, bez <code>localStorage</code> ili <code>sessionStorage</code>, ništa se ne zapisuje na disk, a nestaje kad se kartica zatvori.',
+    'Odabrana tema nalazi se u <code>window.name</code> kartice: bez kolačića, bez <code>localStorage</code> ili <code>sessionStorage</code>, ništa se ne zapisuje na disk, a nestaje kad se kartica zatvori.',
     'Izgradnja ne uspijeva ako ijedna stranica učitava datoteku s drugog poslužitelja (<code>scripts/check-budget.mjs</code>); stranica nema skriptu za analitiku ni praćenje.',
     'Primjeri mapa su zip datoteke izgrađene zajedno sa stranicom i posluženi s nje; preuzimanje je običan zahtjev za stranicom.',
   ],

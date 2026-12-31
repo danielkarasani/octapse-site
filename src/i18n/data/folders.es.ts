@@ -1,6 +1,6 @@
 // Spanish text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of src/data/folders.ts, which
 // stays the English source and holds group, slug and order. Drafted by Claude; neutral Spanish, informal "tú".
-// Same rules as there: card text at most 25 words, file extensions unchanged, `tool` shown in Expert mode only.
+// Same rules as there: card text at most 25 words, file extensions unchanged, `tool` shown in the fold-out "Technical details".
 // Terms: the app's glossary/es.md (octapse-translations) and src/i18n/GLOSSARY.md.
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText } from '../strings/folders';

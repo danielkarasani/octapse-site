@@ -1,6 +1,6 @@
 // Chinese (Simplified) text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of src/data/folders.ts, which
 // stays the English source and holds group, slug and order. Same rules as there: card text short (about 40 Chinese
-// characters at most), file extensions unchanged, `tool` shown in Expert mode only. Terms: src/i18n/GLOSSARY.md.
+// characters at most), file extensions unchanged, `tool` shown in the fold-out "Technical details". Terms: src/i18n/GLOSSARY.md.
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText } from '../strings/folders';
 

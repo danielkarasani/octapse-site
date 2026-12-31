@@ -1,8 +1,8 @@
 ---
 // /privacy (and /de/privacy, /it/privacy): the legal text (binding version: Italian, once checked; gates.legalDraft)
-// shows in BOTH voices and is never hidden. Simple adds a plain "In short" summary above it; Expert adds "Technical
-// details" below it, each fact backed by public/_headers, src/scripts/core.ts (window.name) or scripts/check-budget.mjs.
+// is never hidden. A plain "In short" summary stands above it, "Technical details" (Tech.astro) below it, each fact backed by public/_headers, src/scripts/core.ts (window.name) or scripts/check-budget.mjs.
 // Text: src/i18n/strings/legal.ts.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import { site, gates, donateOn, donateLinks } from '../../config/site';
 import { langOf, langPaths, langTags, localize } from '../../i18n';
@@ -28,12 +28,11 @@ const keys = ['notes', 'sync', 'site', 'host', 'ask'] as const;
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
   </section>
   <section class="prose" aria-label={t.aria}>
     {gates.legalDraft && <p class="notice">{t.draft}</p>}
-    <div class="only-simple">
+    <div>
       <h2>{t.shortH}</h2>
       <ul>
         {keys.filter((k) => k !== 'sync' || gates.syncBeta).map((k) => <li><strong>{t.shortLabels[k]}</strong> {t.short[k]}</li>)}
@@ -55,10 +54,10 @@ const keys = ['notes', 'sync', 'site', 'host', 'ask'] as const;
     <h2>{t.bothH}</h2>
     <p set:html={fill(t.controllerHtml)} />
     <p>{t.rights}</p>
-    <div class="only-expert">
-      <h2>{t.techH}</h2>
+    <Tech>
+      <p>{t.ledeExpert}</p>
       <ul>{t.techHtml.map((s) => <li set:html={s} />)}</ul>
-    </div>
+    </Tech>
     <p class="small">{t.changed} {changed || <span class="slot">{t.slots.date}</span>}</p>
   </section>
 </Base>

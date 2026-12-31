@@ -1,8 +1,9 @@
 ---
 // Interactive Modular Sidebar switcher: toggle optional modules on/off to see sidebar items update live.
 // Lives in a clean dedicated section on /demo#modules while keeping / focused and uncluttered.
-// .mod-explain (Simple mode only) says in plain words what each extra does.
+// .mod-explain says in plain words what each extra does.
 // Text: src/i18n/strings/modules.ts; the status line the demo script writes sits in data-active / data-none.
+import Tech from './Tech.astro';
 import { langOf, colon } from '../i18n';
 import { modules } from '../i18n/strings/modules';
 
@@ -12,8 +13,8 @@ const t = modules[lang];
 <div class="modules-box" data-reveal>
   <div class="modules-head">
     <div>
-      <p class="modules-title"><span class="only-simple">{t.titleSimple}</span><span class="only-expert">{t.titleExpert}</span></p>
-      <p class="modules-hint"><span class="only-simple">{t.hintSimple}</span><span class="only-expert">{t.hintExpert}</span></p>
+      <p class="modules-title">{t.titleSimple}</p>
+      <p class="modules-hint">{t.hintSimple}</p>
     </div>
   </div>
   <div class="switch-grid">
@@ -30,8 +31,13 @@ const t = modules[lang];
     <span class="mp-chip core">{t.tasks}</span>
     {t.mods.map((m) => <span class="mp-chip" data-mp={m} hidden>{m}</span>)}
   </div>
-  <ul class="mod-explain only-simple" aria-label={t.explainAria}>
+  <ul class="mod-explain" aria-label={t.explainAria}>
     {t.mods.map((m, i) => <li><b>{m}{colon[lang]}</b> {t.explain[i]}</li>)}
   </ul>
-  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite" data-active={t.active} data-none={t.none}><span class="only-simple">{t.statusSimple}</span><span class="only-expert">{t.statusExpert}</span></p>
+  <p class="modules-status" id="mod-status" data-mod-out aria-live="polite" data-active={t.active} data-none={t.none}>{t.statusSimple}</p>
+  <Tech>
+    <h3>{t.titleExpert}</h3>
+    <p>{t.hintExpert}</p>
+    <p>{t.statusExpert}</p>
+  </Tech>
 </div>

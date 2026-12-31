@@ -1,7 +1,7 @@
 // Swiss German (Schwiizerdütsch) text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of
 // src/data/folders.ts, which stays the English source and holds group, slug and order. Drafted by Claude; informal
 // "du", Zurich-leaning dialect spelling and terms from octapse-translations glossary/gsw.md and src/i18n/GLOSSARY.md.
-// Same rules as there: card text at most 25 words, file extensions unchanged, `tool` shown in Expert mode only.
+// Same rules as there: card text at most 25 words, file extensions unchanged, `tool` shown in the fold-out "Technical details".
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText, FoldersUi } from '../strings/folders';
 

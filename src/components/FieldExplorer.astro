@@ -1,8 +1,9 @@
 ---
 // Rebalanced 6-category workflow explorer covering Everyday, Study, Work & Writing,
 // Software & Dev, Engineering (Energy, Mechanical, Industrial & Control), and Economics.
-// title/desc/modules are the Expert voice; s = the Simple voice (plain words), shown by default.
+// title/desc/modules stand in the fold-out (Tech.astro); s = the plain words.
 // Text: src/i18n/strings/fields.ts (German and Italian in src/i18n/data/fields.*.ts); ids, files and jumps stay here.
+import Tech from './Tech.astro';
 import { langOf } from '../i18n';
 import { fieldsUi, type FieldId } from '../i18n/strings/fields';
 
@@ -47,9 +48,8 @@ const fields = base.map((f) => {
     <div class="field-panel" role="tabpanel" id={`fe-p-${f.id}`} aria-labelledby={`fe-t-${f.id}`} hidden={i !== 0} tabindex="0">
       <div class="field-copy">
         <p class="panel-label">{f.label}</p>
-        <h3><span class="only-simple">{f.s.title}</span><span class="only-expert">{f.title}</span></h3>
-        <p class="only-simple">{f.s.desc}</p>
-        <p class="only-expert">{f.desc}</p>
+        <h3>{f.s.title}</h3>
+        <p>{f.s.desc}</p>
         <div class="field-jump-row">
           {f.jumps.map((j, ji) => (
             <button
@@ -61,6 +61,11 @@ const fields = base.map((f) => {
             >{j.label} &uarr;</button>
           ))}
         </div>
+        <Tech>
+          <p><b>{f.title}</b></p>
+          <p>{f.desc}</p>
+          <p>{f.modules.join(' · ')}</p>
+        </Tech>
       </div>
       <div class="field-meta">
         <div>
@@ -69,8 +74,7 @@ const fields = base.map((f) => {
         </div>
         <div>
           <p class="tree-h">{t.toolsH}</p>
-          <div class="chip-row only-simple">{f.s.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
-          <div class="chip-row only-expert">{f.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
+          <div class="chip-row">{f.s.modules.map((m) => <span class="os-chip">{m}</span>)}</div>
         </div>
       </div>
     </div>

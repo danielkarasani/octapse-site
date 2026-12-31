@@ -25,7 +25,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'ノートは、スマートフォンやパソコンで自分が選んだフォルダにあるファイルです。アプリにはアカウントがなく、私たちには何も送りません。',
     sync: '同期をオンにした場合にだけ、アプリはノートを送ります。送り先は自分で入力したサーバーだけです。',
-    site: 'Cookieもトラッキングもなく、デバイスには何も保存されません。ダークモードと「シンプル」「エキスパート」の選択は、このタブを開いている間だけ記憶されます。',
+    site: 'Cookieもトラッキングもなく、デバイスには何も保存されません。ダークモードは、このタブを開いている間だけ記憶されます。',
     host: 'これらのページはCloudflareが配信しているため、ほかのウェブホストと同じように、Cloudflareはインターネット上のアドレスを知ることになります。',
     ask: '私たちが保有している自分のデータについて問い合わせたり、その訂正や削除を求めたりするには、ご連絡ください。',
   },
@@ -43,11 +43,10 @@ export const privacy: PrivacyText = {
   bothH: '両方に共通',
   controllerHtml: '管理者：{controller}、{contact}。',
   rights: '自分のデータへのアクセス、訂正、消去を求め、その処理に異議を申し立てることができます。また、イタリアの個人データ保護機関（Garante per la protezione dei dati personali）に苦情を申し立てることもできます。',
-  techH: '技術的な詳細',
   techHtml: [
     `すべてのページは${csp}、<code>frame-ancestors 'none'</code>付きで送信されます。ブラウザはスクリプト、スタイル、フォント、画像、フレームをこのサイトからだけ読み込みます。`,
     '<code>Referrer-Policy: no-referrer</code>。<code>Permissions-Policy</code>でカメラ、マイク、位置情報をオフにしています。',
-    'テーマと「シンプル」「エキスパート」の選択は、タブの<code>window.name</code>に保持されます。Cookieも<code>localStorage</code>も<code>sessionStorage</code>も使わず、ディスクには何も書き込まず、タブを閉じると消えます。',
+    'テーマの選択は、タブの<code>window.name</code>に保持されます。Cookieも<code>localStorage</code>も<code>sessionStorage</code>も使わず、ディスクには何も書き込まず、タブを閉じると消えます。',
     'ほかのホストからファイルを読み込むページがあると、ビルドが失敗します（<code>scripts/check-budget.mjs</code>）。このサイトにはアクセス解析やトラッキングのスクリプトはありません。',
     'サンプルフォルダは、サイトとともにビルドされ、サイトから配信されるzipファイルです。ダウンロードは通常のページのリクエストです。',
   ],

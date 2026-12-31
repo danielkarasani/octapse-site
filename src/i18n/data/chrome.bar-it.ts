@@ -11,9 +11,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funktionen', '/demo': 'Interaktive Demo', '/download': 'Download', '/migrate': 'Umsteign', '/roadmap': 'Roadmap', '/whats-new': 'Wos isch neu', '/guides': 'Anleitungen', '/support': 'Hilf', '/contribute': 'Mitmochn', '/privacy': 'Datenschutz', '/legal': 'Impressum',
   },
-  depth: 'Wia genau erklärt',
-  simple: 'Einfach',
-  expert: 'Experte',
+  tech: 'Technische Details',
   toDark: 'Zum dunklen Design wechsln',
   toLight: 'Zum hellen Design wechsln',
   language: 'Sprache',
@@ -41,6 +39,4 @@ export const chrome: Chrome = {
   railOffline: 'Geat offline',
   railNoAccount: 'Koa Konto, koa Tracking',
   notes: ['Wochnplan.md', 'Reise noch Lissabon', 'Masterarbeit.md', 'Rezepte', 'Kunden.md', 'Unterrichtsplanung', 'Laborbuch', 'Romanentwurf'],
-  hintSimple: 'Einfache Ansicht. Fir die technischen Details wechsl obn auf Experte.',
-  hintExpert: 'Expertenansicht: Spezifikationen, PKM, Kanban, Eisenhower und Details bis aufs Byte in der Datei. Fir einfache Wörter wechsl obn auf Einfach.',
 };

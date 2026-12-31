@@ -6,7 +6,7 @@ export const whatsNew: WhatsNew = {
   description: 'Was sich in jeder Version von Octapse geändert hat, in einfachen Worten.',
   kicker: 'Neuigkeiten',
   h1: 'Was sich geändert hat, Version für Version.',
-  ledeSimple: 'Jede Version von Octapse in ein paar einfachen Sätzen, die neueste zuerst. Schalte oben auf Experte um, wenn du die Details willst.',
+  ledeSimple: 'Jede Version von Octapse in ein paar einfachen Sätzen, die neueste zuerst.',
   ledeExpert: 'Versionshinweise je Version, die neueste zuerst. Testversionen sind Vorabversionen zum Testen; die erste öffentliche Version ist v0.1.1.',
   listLabel: 'Versionen',
   feed: 'Neue Versionen kannst du in jedem Feedreader verfolgen, mit der {link}.',

@@ -11,9 +11,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funktione', '/demo': 'Interaktivi Demo', '/download': 'Download', '/migrate': 'Umstiige', '/roadmap': 'Roadmap', '/whats-new': 'Was isch neu', '/guides': 'Aleitige', '/support': 'Hilf', '/contribute': 'Mitmache', '/privacy': 'Dateschutz', '/legal': 'Impressum',
   },
-  depth: 'Wie tüüf erklärt',
-  simple: 'Eifach',
-  expert: 'Expert',
+  tech: 'Technischi Details',
   toDark: 'Zum dunkle Design wächsle',
   toLight: 'Zum helle Design wächsle',
   language: 'Sprach',
@@ -41,6 +39,4 @@ export const chrome: Chrome = {
   railOffline: 'Lauft offline',
   railNoAccount: 'Kei Konto, kei Tracking',
   notes: ['Wucheplan.md', 'Reis uf Lissabon', 'Masterarbet.md', 'Rezept', 'Chunde.md', 'Unterrichtsplanig', 'Laborbuech', 'Romanentwurf'],
-  hintSimple: 'Eifachi Aasicht. Für d technische Details obe uf Expert wächsle.',
-  hintExpert: 'Expertenaasicht: Spezifikatione, PKM, Kanban, Eisenhower und Details i de Datei bis ufs Byte. Obe uf Eifach wächsle für eifachi Wort.',
 };

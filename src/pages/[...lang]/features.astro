@@ -1,7 +1,7 @@
 ---
-// Features page (/features, /de/features, /it/features): four feature tabs + comparison + link to /demo. Every
-// block has a Simple voice (plain words, the default) and an Expert voice (full technical detail), switched in the
-// header (core.ts §3). Text: src/i18n/strings/features.ts (tabs: src/i18n/data/features.{de,it}.ts).
+// Features page (/features, /de/features, /it/features): four feature tabs + comparison + link to /demo. Plain
+// words first; the full technical detail stands in fold-outs (Tech.astro). Text: src/i18n/strings/features.ts (tabs: src/i18n/data/features.{de,it}.ts).
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import FeatureTabs from '../../components/FeatureTabs.astro';
 import Endframe from '../../components/Endframe.astro';
@@ -21,8 +21,7 @@ const fill = (cell: string) =>
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
     <nav class="page-jump" aria-label={t.jump}>
       <a href="#areas">{t.jumpAreas}</a>
       <a href="#compare">{t.jumpCompare}</a>
@@ -37,11 +36,10 @@ const fill = (cell: string) =>
 
   <section id="compare" aria-labelledby="cmp-h">
     <div class="section-head">
-      <h2 id="cmp-h"><span class="only-simple">{t.cmpSimpleH}</span><span class="only-expert">{t.cmpExpertH}</span></h2>
-      <p class="section-sub only-simple">{t.subSimple}</p>
-      <p class="section-sub only-expert">{gates.appNames ? t.subExpertNamed : t.subExpert}</p>
+      <h2 id="cmp-h">{t.cmpSimpleH}</h2>
+      <p class="section-sub">{t.subSimple}</p>
     </div>
-    <div class="table-wrap only-simple" tabindex="0" role="region" aria-label={t.simpleTable}>
+    <div class="table-wrap" tabindex="0" role="region" aria-label={t.simpleTable}>
       <table class="compare">
         <thead><tr>{t.simpleHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
         <tbody>
@@ -49,21 +47,26 @@ const fill = (cell: string) =>
         </tbody>
       </table>
     </div>
-    <div class="table-wrap only-expert" tabindex="0" role="region" aria-label={t.expertTable}>
-      <table class="compare">
-        <thead><tr>{[...t.expertHead, gates.appNames ? t.appsColNamed : t.appsCol].map((h) => <th scope="col">{h}</th>)}</tr></thead>
-        <tbody>
-          {t.expertRowsHtml.map(([h, ...cells]) => <tr><th scope="row">{h}</th>{cells.map((c) => <td set:html={fill(c)} />)}</tr>)}
-        </tbody>
-      </table>
-    </div>
     <p class="small cmp-note">{t.cmpNote}</p>
+    <Tech>
+      <p>{t.ledeExpert}</p>
+      <h3>{t.cmpExpertH}</h3>
+      <p>{gates.appNames ? t.subExpertNamed : t.subExpert}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={t.expertTable}>
+        <table class="compare">
+          <thead><tr>{[...t.expertHead, gates.appNames ? t.appsColNamed : t.appsCol].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {t.expertRowsHtml.map(([h, ...cells]) => <tr><th scope="row">{h}</th>{cells.map((c) => <td set:html={fill(c)} />)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p><b>{t.exploreH}</b> {t.exploreExpert}</p>
+    </Tech>
 
     <div class="explore-bar" data-reveal>
       <div>
         <strong>{t.exploreH}</strong>
-        <span class="only-simple">{t.exploreSimple}</span>
-        <span class="only-expert">{t.exploreExpert}</span>
+        <span>{t.exploreSimple}</span>
       </div>
       <a class="btn btn-quiet" href={demo}>{t.exploreBtn}</a>
     </div>

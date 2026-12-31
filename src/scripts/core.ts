@@ -1,5 +1,5 @@
-// Shared lean runtime (§8: console greeting): scroll progress, header elevation, calm reveals, Simple/Expert toggle and theme switch
-// (both remembered for this tab only, see `remember`), OS download links, WAI-ARIA tabs with #hash activation, and (§6) pointer effects:
+// Shared lean runtime (§8: console greeting): scroll progress, header elevation, calm reveals and theme switch
+// (remembered for this tab only, see `remember`), OS download links, WAI-ARIA tabs with #hash activation, and (§6) pointer effects:
 // cursor glow, card spotlights ([data-spot] > *) and endframe parallax. §6 runs only for a fine pointer
 // without reduced motion, writes CSS variables once per frame, and never blocks scrolling (passive listener).
 
@@ -11,14 +11,14 @@ const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const byId = (id: string) => doc.getElementById(id);
 const all = <T extends Element>(s: string, p: ParentNode = doc) => [...p.querySelectorAll<T>(s)];
 
-// The theme and Simple/Expert choices follow the visitor from page to page in the same tab. They live in
+// The theme follows the visitor from page to page in the same tab. It lives in
 // window.name: tab memory, never written to disk, gone when the tab closes, and cleared by the browser when
 // the tab moves to another site. No cookies, no localStorage, no sessionStorage (BRIEF.md §4).
-// Base.astro's inline head script reads the same "octapse:t=<theme>;m=<mode>" string before first paint;
+// Base.astro's inline head script reads the same "octapse:t=<theme>" string before first paint;
 // a trailing ";h=0" means the language hint (§7) is done for this tab.
 let hintDone = /^octapse:.*;h=0$/.test(window.name);
 const remember = () => {
-  window.name = `octapse:t=${root.dataset.theme || ''};m=${root.dataset.mode === 'expert' ? 'expert' : 'simple'}${hintDone ? ';h=0' : ''}`;
+  window.name = `octapse:t=${root.dataset.theme || ''}${hintDone ? ';h=0' : ''}`;
 };
 
 // 1. Scroll progress + sticky header state
@@ -43,27 +43,7 @@ if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => io.observe(el));
 }
 
-// 3. Simple <-> Expert mode switch (header buttons; the hero hint names the current view)
-const modeBtns = all<HTMLButtonElement>('[data-mode-btn]');
-const modeHint = byId('mode-hint');
-const setMode = (mode: 'simple' | 'expert') => {
-  root.dataset.mode = mode;
-  modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode)));
-  if (modeHint) {
-    // Both texts come from the page in its language (data-simple / data-expert on #mode-hint).
-    modeHint.textContent = (mode === 'expert' ? modeHint.dataset.expert : modeHint.dataset.simple) || modeHint.textContent;
-  }
-  all(`[data-reveal].only-${mode}, .only-${mode} [data-reveal]`).forEach((el) => el.classList.add('in'));
-};
-modeBtns.forEach((b) =>
-  b.addEventListener('click', () => {
-    setMode(b.dataset.modeBtn === 'expert' ? 'expert' : 'simple');
-    remember();
-  }),
-);
-if (root.dataset.mode === 'expert') setMode('expert'); // restored by the head script: sync buttons and hint
-
-// 3b. Language pickers (header and footer): native <details>; Escape or a click outside closes one, and Escape
+// 3. Language pickers (header and footer): native <details>; Escape or a click outside closes one, and Escape
 // returns focus to its button.
 all<HTMLDetailsElement>('.lang-pick').forEach((pick) => {
   doc.addEventListener('click', (ev) => { if (pick.open && !pick.contains(ev.target as Node)) pick.open = false; });

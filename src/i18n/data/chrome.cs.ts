@@ -10,9 +10,7 @@ export const chrome: Chrome = {
   foot: {
     '/features': 'Funkce', '/demo': 'Interaktivní demo', '/download': 'Stáhnout', '/migrate': 'Přechod', '/roadmap': 'Plán vývoje', '/whats-new': 'Novinky', '/guides': 'Návody', '/support': 'Nápověda', '/contribute': 'Zapoj se', '/privacy': 'Soukromí', '/legal': 'Právní informace',
   },
-  depth: 'Hloubka vysvětlení',
-  simple: 'Jednoduše',
-  expert: 'Odborně',
+  tech: 'Technické podrobnosti',
   toDark: 'Přepnout na tmavý motiv',
   toLight: 'Přepnout na světlý motiv',
   language: 'Jazyk',
@@ -40,6 +38,4 @@ export const chrome: Chrome = {
   railOffline: 'Funguje offline',
   railNoAccount: 'Bez účtu a bez sledování',
   notes: ['Týdenní plán.md', 'Výlet do Lisabonu', 'Diplomová práce.md', 'Recepty', 'Klienti.md', 'Přípravy na hodiny', 'Laboratorní deník', 'Koncept románu'],
-  hintSimple: 'Zobrazení v jednoduché řeči. Technické podrobnosti najdeš po přepnutí na „Odborně“ nahoře na stránce.',
-  hintExpert: 'Odborné zobrazení: specifikace, PKM, Kanban, Eisenhower a podrobnosti souborů až na úroveň bajtů. Chceš-li text v jednoduché řeči, přepni nahoře na „Jednoduše“.',
 };

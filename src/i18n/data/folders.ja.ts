@@ -1,7 +1,7 @@
 // Japanese text of the "Folder ideas" cards (<FolderIdeas />), keyed by the slugs of src/data/folders.ts, which
 // stays the English source and holds group, slug and order; `ui` holds the other strings of foldersUi.ja.
 // Drafted by Claude; polite です/ます, no pronouns for the reader; terms from octapse-translations glossary/ja.md
-// and src/i18n/GLOSSARY.md. Card text short, file extensions unchanged, `tool` shown in Expert mode only.
+// and src/i18n/GLOSSARY.md. Card text short, file extensions unchanged, `tool` shown in the fold-out "Technical details".
 import type { FolderGroup } from '../../data/folders';
 import type { FolderText, FoldersUi } from '../strings/folders';
 

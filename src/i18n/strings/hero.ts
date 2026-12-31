@@ -1,5 +1,5 @@
 // Strings of the two hero previews on the home page in every language (src/i18n/index.ts):
-// <SimpleHeroDemo /> (Simple voice) and <HeroPreview /> (Expert voice). The texts the home page script writes after
+// <SimpleHeroDemo /> (hero) and <HeroPreview /> (fold-out). The texts the home page script writes after
 // a click are here too; the components render them into data-* attributes ({n} is a count). Fields ending in Html
 // are rendered with set:html and hold {link}, filled in by the component. Example note and file names may differ
 // between languages but stay the same between a preview and its saved-file view.

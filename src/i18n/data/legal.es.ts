@@ -19,7 +19,7 @@ export const privacy: PrivacyText = {
   short: {
     notes: 'Son archivos en la carpeta que eliges en tu teléfono o tu computadora. La app no tiene cuenta y no nos envía nada.',
     sync: 'Solo si la activas, la app envía tus notas, y solo al servidor que indicaste.',
-    site: 'Sin cookies, sin rastreo, nada guardado en tu dispositivo. El modo oscuro y la elección entre Sencillo y Experto se recuerdan solo mientras esta pestaña siga abierta.',
+    site: 'Sin cookies, sin rastreo, nada guardado en tu dispositivo. El modo oscuro se recuerda solo mientras esta pestaña siga abierta.',
     host: 'Cloudflare entrega estas páginas, así que ve tu dirección de internet, como cualquier alojamiento web.',
     ask: 'Escríbenos para saber qué datos tenemos sobre ti, o para que los corrijamos o los borremos.',
   },
@@ -37,11 +37,10 @@ export const privacy: PrivacyText = {
   bothH: 'Ambas partes',
   controllerHtml: 'Responsable del tratamiento: {controller}, {contact}.',
   rights: 'Puedes solicitar el acceso, la rectificación o la supresión de tus datos y oponerte a su tratamiento. También puedes presentar una reclamación ante el Garante per la protezione dei dati personali.',
-  techH: 'Detalles técnicos',
   techHtml: [
     `Cada página se envía con ${csp} y <code>frame-ancestors 'none'</code>: el navegador carga scripts, estilos, fuentes, imágenes y marcos solo desde este sitio.`,
     '<code>Referrer-Policy: no-referrer</code>; <code>Permissions-Policy</code> desactiva la cámara, el micrófono y la ubicación.',
-    'El tema y la elección entre Sencillo y Experto se guardan en el <code>window.name</code> de la pestaña: sin cookie, sin <code>localStorage</code> ni <code>sessionStorage</code>, nada escrito en el disco; desaparecen al cerrar la pestaña.',
+    'El tema elegido se guarda en el <code>window.name</code> de la pestaña: sin cookie, sin <code>localStorage</code> ni <code>sessionStorage</code>, nada escrito en el disco; desaparece al cerrar la pestaña.',
     'La compilación falla si alguna página carga un archivo de otro host (<code>scripts/check-budget.mjs</code>); el sitio no tiene scripts de analítica ni de rastreo.',
     'Las carpetas de ejemplo son archivos zip generados con el sitio y servidos desde él; descargar uno es una petición de página normal.',
   ],

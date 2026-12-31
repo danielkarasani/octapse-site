@@ -6,9 +6,10 @@
 // Text in the page's language: English cards from src/data/folders.ts, German and Italian from
 // src/i18n/strings/folders.ts (cards in src/i18n/data/folders.de.ts, .it.ts). Each language links its own
 // downloads: /samples/… in English, /de/samples/… and /it/samples/… with the translated notes.
+import Tech from './Tech.astro';
 import { folderGroups, folders, type FolderIdea } from '../data/folders';
 import '../styles/folders.css';
-import { langOf } from '../i18n';
+import { colon, langOf } from '../i18n';
 import { foldersUi } from '../i18n/strings/folders';
 const lang = langOf(Astro.url);
 const t = foldersUi[lang];
@@ -46,7 +47,6 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
           {f.files.map((file) => <li data-k={kind(file)}>{file}</li>)}
         </ul>
         <div class="fi-foot">
-          <span class="fi-tool only-expert">{f.tool}</span>
           <a class="fi-get" href={zipHref(f.slug)} download aria-label={named(t.getLabel, f.name)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>{t.get}
           </a>
@@ -56,8 +56,11 @@ const kind = (file: string) => (file.endsWith('.ink.svg') ? 'ink' : file.endsWit
   </ul>
   <p class="fi-legend" aria-hidden="true"><span><i></i>{t.kindNote}</span><span><i class="ink"></i>{t.kindSketch}</span><span><i class="att"></i>{t.kindAttachment}</span></p>
   <p class="fi-samples">
-    <span class="only-simple">{t.samplesSimple}</span>
-    <span class="only-expert" set:html={t.samplesExpertHtml} />
+    {t.samplesSimple}
     <a class="link-arrow" href={zipHref('octapse-examples')} download>{count(t.getAll)}</a>
   </p>
+  <Tech>
+    <p set:html={t.samplesExpertHtml} />
+    <ul>{cards.map((f) => <li><b>{f.name}</b>{colon[lang]} {f.tool}</li>)}</ul>
+  </Tech>
 </div>

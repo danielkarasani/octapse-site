@@ -1,8 +1,9 @@
 ---
 // Dedicated interactive playground (/demo, /de/demo, /it/demo) housing the live workspace mockup, 6-field explorer,
 // modular sidebar switcher, and 6 workflow tools. Kept off / so first-time visitors see a clean overview first.
-// Every block has a Simple voice (plain words and a "how to try it" guide, the default) and an Expert voice
-// (file formats and specifications), switched in the header (core.ts §3). Text: src/i18n/strings/demo.ts.
+// Plain words and a "how to try it" guide; file formats and
+// specifications stand in fold-outs (Tech.astro). Text: src/i18n/strings/demo.ts.
+import Tech from '../../components/Tech.astro';
 import Base from '../../layouts/Base.astro';
 import Workspace from '../../components/Workspace.astro';
 import FieldExplorer from '../../components/FieldExplorer.astro';
@@ -10,29 +11,31 @@ import ModulesSandbox from '../../components/ModulesSandbox.astro';
 import AppToolsLab from '../../components/AppToolsLab.astro';
 import Endframe from '../../components/Endframe.astro';
 import '../../styles/demo.css';
-import { langOf, langPaths } from '../../i18n';
+import { colon, langOf, langPaths } from '../../i18n';
 import { demo } from '../../i18n/strings/demo';
+import { workspace } from '../../i18n/strings/workspace';
 
 export const getStaticPaths = langPaths;
-const t = demo[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const t = demo[lang];
+const w = workspace[lang];
 ---
 <Base title={t.title} description={t.description}>
   <section class="page-head">
     <p class="kicker">{t.kicker}</p>
     <h1>{t.h1}</h1>
-    <p class="lede only-simple">{t.ledeSimple}</p>
-    <p class="lede only-expert">{t.ledeExpert}</p>
+    <p class="lede">{t.ledeSimple}</p>
     <nav class="page-jump" aria-label={t.jumpAria}>
-      <a href="#workspace"><span class="only-simple">{t.jump[0][0]}</span><span class="only-expert">{t.jump[0][1]}</span></a>
-      <a href="#fields"><span class="only-simple">{t.jump[1][0]}</span><span class="only-expert">{t.jump[1][1]}</span></a>
-      <a href="#modules"><span class="only-simple">{t.jump[2][0]}</span><span class="only-expert">{t.jump[2][1]}</span></a>
-      <a href="#tools-lab"><span class="only-simple">{t.jump[3][0]}</span><span class="only-expert">{t.jump[3][1]}</span></a>
+      <a href="#workspace">{t.jump[0][0]}</a>
+      <a href="#fields">{t.jump[1][0]}</a>
+      <a href="#modules">{t.jump[2][0]}</a>
+      <a href="#tools-lab">{t.jump[3][0]}</a>
     </nav>
   </section>
 
   <section id="workspace" aria-labelledby="ws-demo-h">
     <h2 id="ws-demo-h" class="sr-only">{t.wsH}</h2>
-    <ol class="demo-steps only-simple" aria-label={t.stepsAria}>
+    <ol class="demo-steps" aria-label={t.stepsAria}>
       {t.stepsHtml.map((s) => <li set:html={s} />)}
     </ol>
     <Workspace />
@@ -41,9 +44,8 @@ const t = demo[langOf(Astro.url)];
   <section class="band band-alt" id="fields" aria-labelledby="fe-demo-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="fe-demo-h"><span class="only-simple">{t.fields.hSimple}</span><span class="only-expert">{t.fields.hExpert}</span></h2>
-        <p class="section-sub only-simple">{t.fields.subSimple}</p>
-        <p class="section-sub only-expert">{t.fields.subExpert}</p>
+        <h2 id="fe-demo-h">{t.fields.hSimple}</h2>
+        <p class="section-sub">{t.fields.subSimple}</p>
       </div>
       <FieldExplorer />
     </div>
@@ -51,9 +53,8 @@ const t = demo[langOf(Astro.url)];
 
   <section id="modules" aria-labelledby="mod-demo-h">
     <div class="section-head" data-reveal>
-      <h2 id="mod-demo-h"><span class="only-simple">{t.modules.hSimple}</span><span class="only-expert">{t.modules.hExpert}</span></h2>
-      <p class="section-sub only-simple">{t.modules.subSimple}</p>
-      <p class="section-sub only-expert">{t.modules.subExpert}</p>
+      <h2 id="mod-demo-h">{t.modules.hSimple}</h2>
+      <p class="section-sub">{t.modules.subSimple}</p>
     </div>
     <ModulesSandbox />
   </section>
@@ -61,11 +62,20 @@ const t = demo[langOf(Astro.url)];
   <section class="band band-alt" id="tools-lab" aria-labelledby="tools-demo-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="tools-demo-h"><span class="only-simple">{t.tools.hSimple}</span><span class="only-expert">{t.tools.hExpert}</span></h2>
-        <p class="section-sub only-simple">{t.tools.subSimple}</p>
-        <p class="section-sub only-expert">{t.tools.subExpert}</p>
+        <h2 id="tools-demo-h">{t.tools.hSimple}</h2>
+        <p class="section-sub">{t.tools.subSimple}</p>
       </div>
       <AppToolsLab />
+      <Tech>
+        <p>{t.ledeExpert}</p>
+        <h3>{t.jump[0][1]}</h3>
+        <p set:html={w.capExpertHtml} />
+        <ul>
+          {[[w.tagsSimple, w.tagsExpert], [w.unlinkedSimple, w.unlinkedExpert], [w.plainSimple, w.plainExpert], [w.footSimple, w.footExpert], [w.plan.todaySimple, w.plan.todayExpert], [w.plan.hintSimple, w.plan.hintExpert], [w.vis.drawingsSimple, w.vis.drawingsExpert], [w.vis.pinSimple, w.vis.canvasExpert]]
+            .map(([plain, exact]) => <li><b>{plain}{/[.。]$/.test(plain) ? '' : colon[lang]}</b> {exact}</li>)}
+        </ul>
+        {[t.fields, t.modules, t.tools].map((s, i) => <><h3>{s.hExpert}</h3><p><b>{t.jump[i + 1][1]}</b></p><p>{s.subExpert}</p></>)}
+      </Tech>
     </div>
   </section>
 

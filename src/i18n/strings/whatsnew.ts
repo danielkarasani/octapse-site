@@ -1,5 +1,5 @@
 // Strings of /whats-new in every language (src/i18n/index.ts). `entries` is keyed by the tag in src/data/changes.ts;
-// `s` is the Simple voice (plain words, two or three points), `e` the Expert voice (precise, up to five points).
+// `s` is plain words (two or three points), `e` the technical changes in the fold-out (precise, up to five points).
 // German, Italian, Albanian and Chinese live in src/i18n/data/whatsnew.<lang>.ts. Terms: the app's glossary, then
 // src/i18n/GLOSSARY.md. Rules for entries: src/data/changes.ts.
 import type { Dict } from '../index';
@@ -45,7 +45,7 @@ const en: WhatsNew = {
   description: 'What changed in each version of Octapse, in plain words.',
   kicker: "What's new",
   h1: 'What changed, version by version.',
-  ledeSimple: 'Every version of Octapse in a few plain sentences, newest first. Switch to Expert at the top for the details.',
+  ledeSimple: 'Every version of Octapse in a few plain sentences, newest first.',
   ledeExpert: 'Release notes per version, newest first. Test versions are pre-releases for testers; the first public version is v0.1.1.',
   listLabel: 'Versions',
   feed: 'Follow new versions in any feed reader with the {link}.',

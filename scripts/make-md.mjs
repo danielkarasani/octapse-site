@@ -2,7 +2,7 @@
 // next to it, because Octapse keeps notes as plain Markdown: /index.md, /features.md, /de/features.md, …
 // The console greeting (src/scripts/core.ts §8) and a <link rel="alternate" type="text/markdown"> in every page
 // head (Base.astro) point to it. Zero dependencies: a small HTML parser reads <main> of each built page and
-// writes the Expert voice (elements marked .only-simple are left out; Simple is the page's default).
+// writes its text, the "Technical details" fold-outs included.
 // Left out as well: scripts, styles, drawings, buttons and form controls, anything hidden or aria-hidden, and
 // anything marked data-md-skip (the interactive demo, which only works in a browser).
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -43,16 +43,13 @@ function parse(html) {
 }
 
 const skip = (n) => dropTags.has(n.tag) || 'hidden' in n.attrs || n.attrs['aria-hidden'] === 'true' || 'data-md-skip' in n.attrs
-  || /(^|\s)(only-simple|sr-only|visually-hidden|skip-link)(\s|$)/.test(n.attrs.class || '');
+  || /(^|\s)(sr-only|visually-hidden|skip-link)(\s|$)/.test(n.attrs.class || '');
 const squash = (s) => s.replace(/[ \t\r\n]+/g, ' ');
-
-// An element whose text the page script swaps (data-simple / data-expert) is written in its Expert text.
-const voiced = (k) => (typeof k !== 'string' && 'data-expert' in k.attrs ? { ...k, kids: [k.attrs['data-expert']] } : k);
 
 /** Inline Markdown of a node's children. */
 function inline(n, base) {
   // Two elements side by side with no text between them (chips, label + value) get a space, as on screen.
-  return n.kids.map(voiced).map((k, i, list) => (typeof k !== 'string' && i && typeof list[i - 1] !== 'string' ? [' ', k] : [k])).flat().map((k) => {
+  return n.kids.map((k, i, list) => (typeof k !== 'string' && i && typeof list[i - 1] !== 'string' ? [' ', k] : [k])).flat().map((k) => {
     if (typeof k === 'string') return squash(k);
     if (skip(k)) return '';
     const inner = () => inline(k, base);
@@ -79,7 +76,7 @@ const text = (n) => n.kids.map((k) => (typeof k === 'string' ? k : skip(k) ? '' 
 function blocks(n, base, out = [], depth = 0) {
   let line = '';
   const flush = () => { const t = line.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim(); if (t) out.push(t); line = ''; };
-  for (const k of n.kids.map(voiced)) {
+  for (const k of n.kids) {
     if (typeof k === 'string') { line += squash(k); continue; }
     if (skip(k)) continue;
     if (!blockTags.has(k.tag)) { line += (line && !/[\s\u3000-\u9fff\uff00-\uffef]$/.test(line) ? ' ' : '') + inline({ kids: [k] }, base); continue; }
@@ -128,7 +125,7 @@ for (const file of walk(dist).filter((f) => f.endsWith('.html') && !f.endsWith('
   // Tidy spacing outside code blocks: one space, none before punctuation or inside brackets around code.
   const tidy = (b) => (b.startsWith('```') ? b : b.replace(/ {2,}/g, ' ').replace(/ ([,.;:)）。，、])/g, '$1').replace(/([(（]) /g, '$1').replace(/^ +| +$/gm, ''));
   const body = blocks(parse(main[1]), url).map(tidy).join('\n\n').replace(/\n{3,}/g, '\n\n');
-  const md = `---\ntitle: ${JSON.stringify(title)}\nurl: ${url}\nlang: ${lang}\nview: Expert\n---\n\n${body}\n`;
+  const md = `---\ntitle: ${JSON.stringify(title)}\nurl: ${url}\nlang: ${lang}\n---\n\n${body}\n`;
   writeFileSync(file.replace(/\.html$/, '.md'), md);
   made++;
 }

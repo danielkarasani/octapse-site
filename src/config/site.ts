@@ -21,7 +21,7 @@ export const site = {
   // address instead, in every language: delete the two slashes and write the real address between the quotes.
   // registeredAddress: 'Street and number, 39012 Merano (BZ), Italy',
   vatNumber: '', // VAT number (Partita IVA); shown only when filled
-  privacyLastChanged: '2026-12-30', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
+  privacyLastChanged: '2026-12-31', // ISO date of the last privacy text change, e.g. '2026-12-19'; each language formats it
   // O-51 (amended 2026-12-19): the owner's pages on the donation services, used only by /donate.
   // Each button appears once its address is filled in; with all empty, no /donate page and no footer link exist.
   // No IBAN on the page (owner, 2026-12-19): a bank transfer is offered only on request, once contactEmail is set.
